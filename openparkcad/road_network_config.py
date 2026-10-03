@@ -45,6 +45,7 @@ class SpacingSearchConfig:
     enabled: bool = False
     inter_aisle_gaps_m: tuple[float, ...] | None = None
     stall_gaps_m: tuple[float, ...] | None = None
+    stall_start_phases: tuple[float, ...] = (0.0, 0.5, 0.75)
     max_variants: int = 4
     stop_after_improvement: bool = True
 
@@ -98,7 +99,8 @@ def parse_spacing_mapping(raw: Any) -> SpacingSearchConfig:
     prefix = "optimization.road_network.spacing_search"
     if not isinstance(raw, dict):
         raise ValueError(f"{prefix} must be an object")
-    keys = {"enabled", "inter_aisle_gaps_m", "stall_gaps_m", "max_variants", "stop_after_improvement"}
+    keys = {"enabled", "inter_aisle_gaps_m", "stall_gaps_m", "stall_start_phases",
+            "max_variants", "stop_after_improvement"}
     if set(raw) - keys:
         raise ValueError(f"{prefix} has unknown keys")
     def gaps(key):
@@ -110,10 +112,21 @@ def parse_spacing_mapping(raw: Any) -> SpacingSearchConfig:
         if any(isinstance(x, bool) or not isinstance(x, int | float) or not math.isfinite(x) or x < 0 for x in values):
             raise ValueError(f"{prefix}.{key} must contain finite nonnegative numbers")
         return tuple(sorted({0.0, *(float(x) for x in values)}))
+    def phases():
+        if "stall_start_phases" not in raw:
+            return SpacingSearchConfig().stall_start_phases
+        values = raw["stall_start_phases"]
+        if not isinstance(values, list) or not 1 <= len(values) <= 8:
+            raise ValueError(f"{prefix}.stall_start_phases must be an array with 1 to 8 phases")
+        if any(isinstance(x, bool) or not isinstance(x, int | float)
+               or not math.isfinite(x) or not 0 <= x < 1 for x in values):
+            raise ValueError(f"{prefix}.stall_start_phases must contain finite fractions in [0, 1)")
+        return tuple(sorted({0.0, *(float(x) for x in values)}))
     try:
         return SpacingSearchConfig(
             enabled=_optional_bool(raw, "enabled", False), inter_aisle_gaps_m=gaps("inter_aisle_gaps_m"),
-            stall_gaps_m=gaps("stall_gaps_m"), max_variants=_optional_positive_int(raw, "max_variants", 4),
+            stall_gaps_m=gaps("stall_gaps_m"), stall_start_phases=phases(),
+            max_variants=_optional_positive_int(raw, "max_variants", 4),
             stop_after_improvement=_optional_bool(raw, "stop_after_improvement", True),
         )
     except ValueError as exc:

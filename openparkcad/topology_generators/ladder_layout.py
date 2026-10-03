@@ -52,7 +52,14 @@ def layout_from_skeleton(site: SiteSpec, skeleton: RoadSkeleton, stalls: list[Pa
             connected_aisle_ids=tuple(dict.fromkeys(connected.get(segment.id, []))),
             directionality=segment.directionality,
         )
-        object.__setattr__(aisle, "angle_degrees", _heading(aisle))
+        if segment.directionality == "one_way" or segment.source.get("generator") == "shared-gate-ray-1":
+            # Preserve ordered-road travel direction; a clipped polygon's
+            # ring order and tiny clipping edges do not define that direction.
+            start, end = segment.centerline[0], segment.centerline[-1]
+            heading = math.degrees(math.atan2(end[1]-start[1], end[0]-start[0]))
+        else:
+            heading = _heading(aisle)
+        object.__setattr__(aisle, "angle_degrees", heading)
         aisles.append(aisle)
     meta = dict(site.metadata or {})
     meta["skeleton_id"] = skeleton.skeleton_id

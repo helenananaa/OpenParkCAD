@@ -19,9 +19,12 @@ from openparkcad.road_network_config import RepairConfig
 from openparkcad.road_transitions import build_occupancy
 from openparkcad.road_traversal_models import layout_traversal_identity, parse_traversal_policy, vehicle_support_reason
 
-VERSION = "ladder-conflict-repair-1"
+from openparkcad.swept_path import _swept_envelope_scope
+
+VERSION = "ladder-conflict-repair-4"
 
 
+@_swept_envelope_scope()
 def repair_ladder_layout(
     layout: LayoutResult, config: RepairConfig, *, backend: str = "greedy", deadline: float | None = None,
 ) -> tuple[LayoutResult, dict[str, Any]]:
@@ -35,11 +38,12 @@ def repair_ladder_layout(
         "status": "not_requested", "accepted": False, "scope": "fixed_skeleton_stall_subset",
         "input_layout_identity": layout_traversal_identity(layout, policy),
         "input_stall_count": layout.stall_count, "min_retained_stalls": config.min_retained_stalls,
-        "rounds": [], "learned_conflicts": [], "removed_stalls": [],
-        "solver_scope": "learned_pair_conflicts_only_not_site_global_optimum",
+        "rounds": [], "learned_conflicts": [], "removed_stalls": [], "road_pruning": [],
+        "solver_scope": "learned_pair_conflicts_and_bounded_road_pruning_not_site_global_optimum",
     }
     current = layout
     edges: set[tuple[str, str]] = set()
+    road_excluded: set[str] = set()
     original = {stall.id: stall for stall in layout.stalls}
 
     def finish(status: str, reason: str | None = None):
@@ -50,7 +54,8 @@ def repair_ladder_layout(
                       learned_conflicts=[list(pair) for pair in sorted(edges)])
         kept = {stall.id for stall in current.stalls}
         report["removed_stalls"] = [
-            {"stall_id": stall_id, "reason": "occupied_stall_motion_conflict",
+            {"stall_id": stall_id, "reason": "road_journey_unreachable" if stall_id in road_excluded
+             else "occupied_stall_motion_conflict",
              "conflicts_with_retained": sorted(b if a == stall_id else a for a, b in edges
                                                if (a == stall_id and b in kept) or (b == stall_id and a in kept))}
             for stall_id in sorted(original.keys() - kept)
@@ -99,12 +104,35 @@ def repair_ladder_layout(
             report["final_validation"] = {
                 "geometry_preserved": exact_geometry, "road_status": road.get("status"),
                 "stall_coverage": road.get("stall_coverage"), "stall_count": current.stall_count,
+                "pose_graph_entry_to_exit_reachable": (road.get("pose_graph") or {}).get("entry_to_exit_reachable"),
+                "pose_graph_entry_reachable_parking_start_count": (road.get("pose_graph") or {}).get("entry_reachable_parking_start_count"),
+                "pose_graph_exit_reachable_parking_exit_count": (road.get("pose_graph") or {}).get("exit_reachable_parking_exit_count"),
+                "pose_graph_stall_count_with_both_road_legs": (road.get("pose_graph") or {}).get("stall_count_with_both_road_legs"),
                 "engineering_valid": (current.engineering_validation or {}).get("valid"),
             }
+            step["road_validation"] = dict(report["final_validation"])
             if time.perf_counter() >= stop_at or road.get("status") == "incomplete":
                 return finish("incomplete", "repair_time_budget_exhausted")
             if (not exact_geometry or current.stall_count < config.min_retained_stalls or not _layout_valid(current)
                     or not locks_satisfied(current, locks)[0] or lock_site_conflicts(current, locks)):
+                failed_road_ids = _road_prune_candidates(current, road, pinned, config.min_retained_stalls)
+                rounds_left = config.max_rounds - round_number - 1
+                bulk = (rounds_left == 1 and len(failed_road_ids) > 1
+                        and road["stall_coverage"] >= config.min_retained_stalls)
+                prune_ids = failed_road_ids if bulk else failed_road_ids[:1]
+                if exact_geometry and prune_ids and locks_satisfied(current, locks)[0] and not lock_site_conflicts(current, locks):
+                    road_excluded.update(prune_ids)
+                    entries = [
+                        {"round": round_number, "stall_id": stall_id,
+                         "reason": "pose_graph_stall_road_leg_unreachable",
+                         "prior_road_coverage": road["stall_coverage"], "prior_stall_count": current.stall_count,
+                         **({"strategy": "bulk_when_rounds_insufficient", "batch_size": len(prune_ids)} if bulk else {})}
+                        for stall_id in prune_ids
+                    ]
+                    step["road_prune"] = entries[0] if len(entries) == 1 else entries
+                    report["road_pruning"].extend(entries)
+                    current = replace(layout, stalls=[s for s in current.stalls if s.id not in prune_ids])
+                    continue
                 return finish("failed", "full_layout_validation_failed")
             return finish("passed")
 
@@ -116,7 +144,10 @@ def repair_ladder_layout(
                 if blocker not in original or blocker == failure["stall_id"]:
                     return finish("failed", "unresolved_collision_identity")
                 edges.add(tuple(sorted((failure["stall_id"], blocker))))
-        selected, selector = _select_stalls(sorted(original), edges, pinned, backend, stop_at)
+        eligible_ids = original.keys() - road_excluded
+        eligible = sorted(eligible_ids)
+        eligible_edges = {pair for pair in edges if pair[0] in eligible_ids and pair[1] in eligible_ids}
+        selected, selector = _select_stalls(eligible, eligible_edges, pinned, backend, stop_at)
         step["selector"] = selector
         step["proposed_stall_count"] = len(selected)
         if time.perf_counter() >= stop_at or selector["status"] == "incomplete":
@@ -129,6 +160,41 @@ def repair_ladder_layout(
         # a prior greedy deletion does not permanently exclude a better subset.
         current = replace(layout, stalls=[s for s in layout.stalls if s.id in selected])
     return finish("incomplete", "repair_round_budget_exhausted")
+
+
+def _road_prune_candidates(layout: LayoutResult, road: dict[str, Any], pinned: set[str], minimum: int) -> tuple[str, ...]:
+    """Offer removable failed stalls only when road access is the sole failed gate."""
+    if layout.stall_count <= minimum or road.get("status") != "failed" or road.get("stall_count") != layout.stall_count:
+        return ()
+    coverage = road.get("stall_coverage")
+    if not isinstance(coverage, int) or not 0 < coverage < layout.stall_count:
+        return ()
+    for gate in (layout.graph_validation, layout.maneuver_validation, layout.site_constraint_validation,
+                 layout.operational_quality):
+        if not isinstance(gate, dict) or gate.get("valid") is not True:
+            return ()
+    engineering = layout.engineering_validation or {}
+    failed_rules = (engineering.get("rules") or {}).get("failed")
+    if (not isinstance(failed_rules, list) or any(not isinstance(rule, dict) for rule in failed_rules)
+            or {rule.get("id") for rule in failed_rules} != {"road.traversal"}):
+        return ()
+    journeys = road.get("journeys")
+    stall_ids = {stall.id for stall in layout.stalls}
+    if not isinstance(journeys, list) or {row.get("stall_id") for row in journeys} != stall_ids:
+        return ()
+    if len(journeys) != layout.stall_count:
+        return ()
+    passed = [row for row in journeys if row.get("status") == "passed" and row.get("valid") is True]
+    if len(passed) != coverage:
+        return ()
+    failed = [row for row in journeys if row.get("status") == "failed" and row.get("valid") is False]
+    if len(passed) + len(failed) != len(journeys):
+        return ()
+    candidates = [row["stall_id"] for row in failed
+                  if row.get("reason") == "no_supported_route_found"
+                  and (row.get("details") or {}).get("prefilter") == "pose_graph_stall_road_leg_unreachable"
+                  and row["stall_id"] not in pinned]
+    return tuple(sorted(candidates)) if len(candidates) == len(failed) and candidates else ()
 
 
 def _select_stalls(ids: list[str], edges: set[tuple[str, str]], pinned: set[str], backend: str, deadline: float):

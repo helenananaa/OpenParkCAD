@@ -9,10 +9,11 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from openparkcad.models import LayoutResult, SiteSpec, VehicleSpec, is_articulated_vehicle
+from openparkcad.site_constraints import site_exclusion_geometry
 from openparkcad.vehicle_kinematics import MotionSegment, VehiclePose
 
 ALGORITHM_VERSION = "road-traversal-1"
-TEMPLATE_REVISION = "orthogonal-tangents-2"
+TEMPLATE_REVISION = "orthogonal-tangents-scoped-exclusions-5"
 DEFAULT_TIME_BUDGET_SECONDS = 10.0
 POSITION_TOLERANCE_M = 1e-3
 HEADING_TOLERANCE_DEGREES = 0.05
@@ -357,6 +358,8 @@ def layout_traversal_identity(layout: LayoutResult, policy: TraversalPolicy) -> 
         "heading_tolerance_degrees": policy.heading_tolerance_degrees,
         "boundary": _points_payload(layout.site.boundary),
         "obstacles": [_points_payload(item) for item in layout.site.obstacles],
+        **({"swept_path_exclusions": site_exclusion_geometry(layout.site, "swept_path").normalize().wkb_hex}
+           if policy.requested else {}),
         "entrances": [
             {
                 "id": item.id,

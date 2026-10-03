@@ -3,11 +3,16 @@
 from __future__ import annotations
 
 import math
+import struct
+from collections import OrderedDict
+from contextlib import contextmanager
+from contextvars import ContextVar
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field, replace
 from typing import Any
 
-from shapely.affinity import rotate, translate
+from shapely import convex_hull as batch_convex_hull, geometrycollections as batch_collections, polygons as batch_polygons
+from shapely.affinity import translate
 from shapely.geometry import GeometryCollection, LineString, Point as ShapelyPoint, Polygon as ShapelyPolygon, mapping
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import unary_union
@@ -24,6 +29,36 @@ from openparkcad.vehicle_kinematics import (
 )
 
 _GEOMETRY_EPSILON = 1e-9
+
+
+class _GeometryValidationMemo:
+    """Reuse checked immutable GEOS objects within one concrete occupancy.
+
+    Keep original references alive to prevent object ID reuse. Mutable point
+    sequences and invalid geometries never enter the memo.
+    """
+
+    def __init__(self):
+        self.entries: dict[int, tuple[BaseGeometry, tuple[float, ...]]] = {}
+
+    def resolve(self, raw, label: str) -> BaseGeometry:
+        if not isinstance(raw, BaseGeometry):
+            return _as_polygon(raw, label)
+        key = id(raw)
+        entry = self.entries.get(key)
+        if entry is not None:
+            assert entry[0] is raw
+            return raw
+        geometry = _as_polygon(raw, label)
+        self.entries[key] = (geometry, geometry.bounds)
+        return geometry
+
+    def bounds(self, geometry: BaseGeometry) -> tuple[float, ...]:
+        entry = self.entries.get(id(geometry))
+        if entry is not None:
+            assert entry[0] is geometry
+            return entry[1]
+        return geometry.bounds
 
 
 @dataclass(frozen=True)
@@ -122,6 +157,19 @@ def vehicle_footprint(
     include_margin: bool = True,
     rear_overhang: float | None = None,
 ) -> ShapelyPolygon:
+    """Build the vehicle body polygon at one rear-axle-centre pose."""
+    return ShapelyPolygon(_vehicle_footprint_vertices(
+        vehicle, pose, include_margin=include_margin, rear_overhang=rear_overhang,
+    ))
+
+
+def _vehicle_footprint_vertices(
+    vehicle: VehicleSpec,
+    pose: VehiclePose,
+    *,
+    include_margin: bool = True,
+    rear_overhang: float | None = None,
+) -> list[Point]:
     """Build the vehicle body polygon at one rear-axle-centre pose.
 
     The safety margin expands every side of the body.  When no rear overhang is
@@ -142,16 +190,19 @@ def vehicle_footprint(
     rear_x = -resolution.rear_overhang - margin
     front_x = vehicle.wheelbase + resolution.front_overhang + margin
     half_width = vehicle.width / 2.0 + margin
-    local = ShapelyPolygon(
-        [
-            (rear_x, -half_width),
-            (front_x, -half_width),
-            (front_x, half_width),
-            (rear_x, half_width),
-        ]
-    )
-    rotated = rotate(local, pose.heading_degrees, origin=(0.0, 0.0), use_radians=False)
-    return translate(rotated, xoff=pose.x, yoff=pose.y)
+    angle = pose.heading_degrees * math.pi / 180.0
+    cosine, sine = math.cos(angle), math.sin(angle)
+    # Preserve Shapely's axis-aligned rotation convention without building
+    # and transforming two intermediate polygons for every sampled pose.
+    if abs(cosine) < 2.5e-16:
+        cosine = 0.0
+    if abs(sine) < 2.5e-16:
+        sine = 0.0
+    return [
+        (x * cosine - y * sine + pose.x, x * sine + y * cosine + pose.y)
+        for x, y in ((rear_x, -half_width), (front_x, -half_width),
+                     (front_x, half_width), (rear_x, half_width))
+    ]
 
 
 def resolve_vehicle_overhangs(
@@ -206,11 +257,101 @@ def resolve_vehicle_overhangs(
     )
 
 
+class _SweptEnvelopeMemo:
+    """Bounded cache of pure immutable shapes, never of collision acceptance."""
+
+    def __init__(self, max_entries=8192):
+        if not isinstance(max_entries, int) or max_entries < 1:
+            raise ValueError("Envelope cache capacity must be a positive integer")
+        self.max_entries = max_entries
+        self.entries = OrderedDict()
+        self.hits = self.misses = self.evictions = 0
+
+    def resolve(self, key, build):
+        if key in self.entries:
+            self.hits += 1
+            self.entries.move_to_end(key)
+            return self.entries[key]
+        self.misses += 1
+        geometry = build()
+        self.entries[key] = geometry
+        if len(self.entries) > self.max_entries:
+            self.entries.popitem(last=False)
+            self.evictions += 1
+        return geometry
+
+
+_swept_envelope_memo = ContextVar("openparkcad_swept_envelope_memo", default=None)
+
+
+@contextmanager
+def _swept_envelope_scope(max_entries=8192):
+    """One repair invocation owns one cache; nested scopes and exceptions reset it."""
+    memo = _SweptEnvelopeMemo(max_entries)
+    token = _swept_envelope_memo.set(memo)
+    try:
+        yield memo
+    finally:
+        _swept_envelope_memo.reset(token)
+
+
+def _exact_shape_key(values, poses, straight_motion):
+    """Retain exact scalar types and bits in compact, self-delimiting byte keys."""
+    def number(value):
+        if value is None:
+            return b"n"
+        if type(value) is float:
+            return b"f" + struct.pack("!d", value)
+        encoded = str(value).encode("ascii")
+        return b"i" + struct.pack("!I", len(encoded)) + encoded
+    body = b"".join(number(value) for value in values)
+    coordinates = [value for pose in poses for value in (pose.x, pose.y, pose.heading_degrees)]
+    if all(type(value) is float for value in coordinates):
+        trajectory = b"f" + struct.pack(f"!{len(coordinates)}d", *coordinates)
+    else:
+        trajectory = b"m" + b"".join(number(value) for value in coordinates)
+    return body, trajectory, bool(straight_motion)
+
+
 def conservative_swept_envelope(
     vehicle: VehicleSpec,
     poses: Sequence[VehiclePose],
     *,
     rear_overhang: float | None = None,
+    _straight_motion: bool = False,
+) -> BaseGeometry:
+    """Build the conservative sampled sweep, reusing only exact pure shapes."""
+    memo = _swept_envelope_memo.get()
+    if memo is None or not poses or type(vehicle) is not VehicleSpec:
+        return _build_swept_envelope(vehicle, poses, rear_overhang=rear_overhang,
+                                     _straight_motion=_straight_motion)
+    if any(type(pose) is not VehiclePose for pose in poses):
+        return _build_swept_envelope(vehicle, poses, rear_overhang=rear_overhang,
+                                     _straight_motion=_straight_motion)
+    values = (vehicle.length, vehicle.width, vehicle.wheelbase, vehicle.front_overhang,
+              vehicle.rear_overhang, vehicle.swept_path_margin, rear_overhang)
+    if any(value is not None and type(value) not in (float, int) for value in values):
+        return _build_swept_envelope(vehicle, poses, rear_overhang=rear_overhang,
+                                     _straight_motion=_straight_motion)
+    if any(type(value) not in (float, int) for pose in poses
+           for value in (pose.x, pose.y, pose.heading_degrees)):
+        return _build_swept_envelope(vehicle, poses, rear_overhang=rear_overhang,
+                                     _straight_motion=_straight_motion)
+    try:
+        key = _exact_shape_key(values, poses, _straight_motion)
+    except (TypeError, ValueError, OverflowError):
+        return _build_swept_envelope(vehicle, poses, rear_overhang=rear_overhang,
+                                     _straight_motion=_straight_motion)
+    return memo.resolve(key, lambda: _build_swept_envelope(
+        vehicle, poses, rear_overhang=rear_overhang, _straight_motion=_straight_motion))
+
+
+def _build_swept_envelope(
+    vehicle: VehicleSpec,
+    poses: Sequence[VehiclePose],
+    *,
+    rear_overhang: float | None = None,
+    _straight_motion: bool = False,
 ) -> BaseGeometry:
     """Union conservative between-sample body sweeps.
 
@@ -221,10 +362,21 @@ def conservative_swept_envelope(
 
     if not poses:
         return GeometryCollection()
-    footprints = [vehicle_footprint(vehicle, pose, rear_overhang=rear_overhang) for pose in poses]
-    if len(footprints) == 1:
-        return footprints[0]
-    slabs = [unary_union((first, second)).convex_hull for first, second in zip(footprints, footprints[1:])]
+    if len(poses) == 1:
+        return vehicle_footprint(vehicle, poses[0], rear_overhang=rear_overhang)
+    # Scalar vertex arithmetic is unchanged. Only GEOS object construction and
+    # the independent pair hull operations are batched; no sampling changes.
+    footprints = batch_polygons([
+        _vehicle_footprint_vertices(vehicle, pose, rear_overhang=rear_overhang) for pose in poses
+    ])
+    if _straight_motion:
+        # Fixed-heading straight translations trace one continuous line even
+        # through reversals. Their adjacent footprint hull union is convex.
+        # Include every simulated footprint so intermediate extrema and tiny
+        # numeric translation drift remain covered; no endpoint-only shortcut.
+        return batch_convex_hull(batch_collections(footprints))
+    pairs = [[first, second] for first, second in zip(footprints, footprints[1:])]
+    slabs = batch_convex_hull(batch_collections(pairs))
     return unary_union(slabs)
 
 
@@ -241,6 +393,7 @@ def validate_swept_path(
     require_explicit_track_width: bool = True,
     geometry_tolerance: float = 1e-7,
     rear_overhang: float | None = None,
+    _geometry_cache: _GeometryValidationMemo | None = None,
 ) -> SweptPathResult:
     """Simulate, envelope, and validate a low-speed maneuver.
 
@@ -263,7 +416,10 @@ def validate_swept_path(
     footprint_resolution = resolve_vehicle_overhangs(vehicle, rear_overhang=rear_overhang)
     footprint_details = {"footprint_resolution": footprint_resolution.to_record()}
     try:
-        envelope = conservative_swept_envelope(vehicle, kinematics.poses, rear_overhang=rear_overhang)
+        envelope = conservative_swept_envelope(
+            vehicle, kinematics.poses, rear_overhang=rear_overhang,
+            _straight_motion=all(item.turn_radius is None for item in kinematics.segments),
+        )
     except ValueError as error:
         return SweptPathResult(
             False,
@@ -309,7 +465,8 @@ def validate_swept_path(
             )
 
     try:
-        obstacle_geometries = [_as_polygon(item, f"obstacles[{index}]") for index, item in enumerate(obstacles)]
+        resolve = _geometry_cache.resolve if _geometry_cache is not None else _as_polygon
+        obstacle_geometries = [resolve(item, f"obstacles[{index}]") for index, item in enumerate(obstacles)]
     except (TypeError, ValueError) as error:
         return SweptPathResult(
             False,
@@ -318,11 +475,21 @@ def validate_swept_path(
             envelope,
             details={"message": str(error), **footprint_details},
         )
-    colliding_indices = tuple(
-        index
-        for index, obstacle in enumerate(obstacle_geometries)
-        if envelope.intersects(obstacle.buffer(float(geometry_tolerance)))
-    )
+    tolerance = float(geometry_tolerance)
+    envelope_min_x, envelope_min_y, envelope_max_x, envelope_max_y = envelope.bounds
+    colliding: list[int] = []
+    for index, obstacle in enumerate(obstacle_geometries):
+        # Every item already passed the same non-empty/valid-area check above.
+        obstacle_min_x, obstacle_min_y, obstacle_max_x, obstacle_max_y = (
+            _geometry_cache.bounds(obstacle) if _geometry_cache is not None else obstacle.bounds)
+        if (obstacle_max_x + tolerance < envelope_min_x
+                or obstacle_min_x - tolerance > envelope_max_x
+                or obstacle_max_y + tolerance < envelope_min_y
+                or obstacle_min_y - tolerance > envelope_max_y):
+            continue
+        if envelope.intersects(obstacle.buffer(tolerance)):
+            colliding.append(index)
+    colliding_indices = tuple(colliding)
     if colliding_indices:
         collision = envelope.intersection(unary_union([obstacle_geometries[index] for index in colliding_indices]))
         return SweptPathResult(

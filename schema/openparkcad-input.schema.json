@@ -297,6 +297,17 @@
                 "minimum": 0
               }
             },
+            "stall_start_phases": {
+              "type": "array",
+              "default": [0, 0.5, 0.75],
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "exclusiveMaximum": 1
+              }
+            },
             "max_variants": {
               "type": "integer",
               "minimum": 1,

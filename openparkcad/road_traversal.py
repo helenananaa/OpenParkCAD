@@ -5,7 +5,9 @@ from __future__ import annotations
 import heapq
 import math
 import time
-from dataclasses import dataclass, replace
+from collections.abc import Callable
+from dataclasses import dataclass, field, replace
+from functools import partial
 from typing import Any
 
 from openparkcad.models import LayoutResult, ParkingStall
@@ -14,6 +16,7 @@ from openparkcad.phase1_support import entry_capable_entrances, exit_capable_ent
 from openparkcad.road_traversal_models import (
     ALGORITHM_VERSION,
     RoadTraversalResult,
+    TransitionEvidence,
     StallJourneyEvidence,
     TraversalPolicy,
     TraversalState,
@@ -38,16 +41,28 @@ from openparkcad.road_transitions import (
     try_arc_turn,
 )
 from openparkcad.traffic_graph import build_traffic_graph, validate_traffic_graph
-from openparkcad.vehicle_kinematics import MotionSegment, VehiclePose, rear_axle_turning_radius, simulate_bicycle_path
+from openparkcad.vehicle_kinematics import KinematicResult, MotionSegment, VehiclePose, rear_axle_turning_radius, simulate_bicycle_path
 
 _NEIGHBOR_DISTANCE_M = 22.0
+_LOCAL_PARKING_DISTANCE_M = 12.0
 _MAX_EXPANSIONS = 8000
+_RoadRecheck = Callable[[VehiclePose, tuple[MotionSegment, ...]], tuple[KinematicResult, TransitionEvidence]]
 
 
 @dataclass
 class _Graph:
     states: dict[str, TraversalState]
     outgoing: dict[str, list[tuple[str, RoadTransition, float]]]
+
+
+@dataclass
+class _ConnectionMemo:
+    # One concrete occupancy only, shared by local and full graph attempts.
+    # Never reuse across layout validation or repair invocations.
+    occupancy: OccupancySet
+    vehicle: Any
+    policy: TraversalPolicy
+    results: dict[tuple[TraversalState, TraversalState, str | None, bool], Any] = field(default_factory=dict)
 
 
 def validate_road_traversal(
@@ -129,56 +144,27 @@ def validate_road_traversal(
         if _budget_hit(active_deadline):
             return _incomplete(policy, identity, started, budget, budget_source, len(layout.stalls), "time_budget_exhausted", source_layout_id, result_layout_id or _layout_result_id(layout))
         parking_motions[stall.id] = parking_motion_for_stall(layout, stall, occupancy, policy, vehicle)
-    graph = _build_pose_graph(layout, occupancy, policy, vehicle, parking_motions, active_deadline)
-    if graph is None:
-        return _incomplete(policy, identity, started, budget, budget_source, len(layout.stalls), "time_budget_exhausted", source_layout_id, result_layout_id or _layout_result_id(layout))
-
-    journeys: list[StallJourneyEvidence] = []
-    failures: list[dict[str, Any]] = []
-    incomplete = False
-    for stall in layout.stalls:
+    local_first = layout.generation_mode == "parallel_ladder" and len(layout.stalls) >= 20
+    distances = (_LOCAL_PARKING_DISTANCE_M, _NEIGHBOR_DISTANCE_M) if local_first else (_NEIGHBOR_DISTANCE_M,)
+    local_status = None
+    connections = _ConnectionMemo(occupancy, vehicle, policy)
+    for parking_distance in distances:
+        graph = _build_pose_graph(layout, occupancy, policy, vehicle, parking_motions, active_deadline,
+                                  parking_neighbor_distance_m=parking_distance, connection_memo=connections)
+        if graph is None:
+            return _incomplete(policy, identity, started, budget, budget_source, len(layout.stalls),
+                               "time_budget_exhausted", source_layout_id, result_layout_id or _layout_result_id(layout))
+        pose_graph = _pose_graph_reachability(graph)
+        journeys, failures, incomplete = _journeys_for_graph(
+            layout, occupancy, policy, vehicle, graph, parking_motions, pose_graph, active_deadline
+        )
+        coverage = sum(1 for item in journeys if item.status == "passed" and item.valid is True)
+        if parking_distance == _NEIGHBOR_DISTANCE_M or coverage == len(layout.stalls) or not local_first:
+            break
+        local_status = "incomplete" if incomplete else "failed"
         if _budget_hit(active_deadline):
             incomplete = True
-            journeys.append(
-                StallJourneyEvidence(
-                    stall_id=stall.id,
-                    status="incomplete",
-                    valid=None,
-                    reason="time_budget_exhausted",
-                    entrance_id=None,
-                    exit_id=None,
-                    inbound_transition_ids=(),
-                    parking_family=parking_motions[stall.id].family,
-                    outbound_transition_ids=(),
-                    continuity_valid=None,
-                    reverse_distance=0.0,
-                    path_length=0.0,
-                    parked_pose=None,
-                )
-            )
-            continue
-        journey = _journey_for_stall(
-            layout,
-            stall,
-            occupancy,
-            policy,
-            vehicle,
-            graph,
-            parking_motions[stall.id],
-            active_deadline,
-        )
-        journeys.append(journey)
-        if journey.status == "incomplete":
-            incomplete = True
-        elif journey.valid is not True:
-            failures.append(
-                {
-                    "stall_id": stall.id,
-                    "status": journey.status,
-                    "reason": journey.reason,
-                    "collision_object": journey.collision_object,
-                }
-            )
+            break
 
     elapsed = time.perf_counter() - started
     coverage = sum(1 for item in journeys if item.status == "passed" and item.valid is True)
@@ -199,7 +185,7 @@ def validate_road_traversal(
         valid = False
         reason = failures[0]["reason"] if failures else "no_supported_route_found"
 
-    return RoadTraversalResult(
+    record = RoadTraversalResult(
         algorithm_version=ALGORITHM_VERSION,
         layout_identity=identity,
         policy=policy,
@@ -218,6 +204,57 @@ def validate_road_traversal(
         source_layout_id=source_layout_id,
         result_layout_id=result_layout_id or _layout_result_id(layout),
     ).to_record()
+    record["pose_graph"] = pose_graph
+    if local_first:
+        record["connection_search"] = {
+            "version": "local_parking_edges_with_full_fallback-1",
+            "local_distance_m": _LOCAL_PARKING_DISTANCE_M,
+            "full_distance_m": _NEIGHBOR_DISTANCE_M,
+            "used": "local_verified" if parking_distance == _LOCAL_PARKING_DISTANCE_M and status == "passed"
+            else "full_fallback" if parking_distance == _NEIGHBOR_DISTANCE_M else "local_incomplete",
+            "local_attempt_status": local_status,
+        }
+    return record
+
+
+def _journeys_for_graph(
+    layout: LayoutResult,
+    occupancy: OccupancySet,
+    policy: TraversalPolicy,
+    vehicle,
+    graph: _Graph,
+    parking_motions: dict[str, ParkingMotion],
+    pose_graph: dict[str, Any],
+    deadline: float | None,
+) -> tuple[list[StallJourneyEvidence], list[dict[str, Any]], bool]:
+    journeys: list[StallJourneyEvidence] = []
+    failures: list[dict[str, Any]] = []
+    incomplete = False
+    road_recheck = _road_rechecker(vehicle, occupancy, policy)
+    for stall in layout.stalls:
+        if _budget_hit(deadline):
+            incomplete = True
+            journeys.append(
+                StallJourneyEvidence(
+                    stall_id=stall.id, status="incomplete", valid=None, reason="time_budget_exhausted",
+                    entrance_id=None, exit_id=None, inbound_transition_ids=(),
+                    parking_family=parking_motions[stall.id].family, outbound_transition_ids=(),
+                    continuity_valid=None, reverse_distance=0.0, path_length=0.0, parked_pose=None,
+                )
+            )
+            continue
+        journey = _journey_for_stall(
+            layout, stall, occupancy, policy, vehicle, graph, parking_motions[stall.id], deadline,
+            road_recheck, pose_graph["entry_to_exit_reachable"],
+            stall.id in pose_graph["stall_ids_with_both_road_legs"],
+        )
+        journeys.append(journey)
+        if journey.status == "incomplete":
+            incomplete = True
+        elif journey.valid is not True:
+            failures.append({"stall_id": stall.id, "status": journey.status,
+                             "reason": journey.reason, "collision_object": journey.collision_object})
+    return journeys, failures, incomplete
 
 
 def apply_road_traversal(
@@ -297,7 +334,13 @@ def _build_pose_graph(
     vehicle,
     parking_motions: dict[str, ParkingMotion],
     deadline: float | None,
+    *,
+    parking_neighbor_distance_m: float = _NEIGHBOR_DISTANCE_M,
+    connection_memo: _ConnectionMemo | None = None,
 ) -> _Graph | None:
+    if connection_memo is None:
+        connection_memo = _ConnectionMemo(occupancy, vehicle, policy)
+    try_connection = partial(_try_add_connection, memo=connection_memo)
     states: dict[str, TraversalState] = {}
     outgoing: dict[str, list[tuple[str, RoadTransition, float]]] = {}
 
@@ -321,7 +364,7 @@ def _build_pose_graph(
     centerlines = {aisle.id: aisle_centerline(aisle) for aisle in layout.aisles}
     radius = rear_axle_turning_radius(vehicle).rear_axle_radius
     road_allowed = occupancy.road_allowed()
-    road_obstacles = occupancy.obstacles_excluding_stall(None)
+    road_obstacles = occupancy.motion_obstacles(None)
     for aisle in layout.aisles:
         if _budget_hit(deadline):
             return None
@@ -384,8 +427,8 @@ def _build_pose_graph(
             for left, right in zip(ordered, ordered[1:]):
                 if _budget_hit(deadline):
                     return None
-                _try_add_connection(vehicle, left, right, occupancy, policy, outgoing, family_hint="straight_forward")
-                _try_add_connection(vehicle, right, left, occupancy, policy, outgoing, family_hint="straight_forward")
+                try_connection(vehicle, left, right, occupancy, policy, outgoing, family_hint="straight_forward")
+                try_connection(vehicle, right, left, occupancy, policy, outgoing, family_hint="straight_forward")
 
     aisles_by_id = {aisle.id: aisle for aisle in layout.aisles}
     for aisle in layout.aisles:
@@ -402,7 +445,7 @@ def _build_pose_graph(
                     if _budget_hit(deadline):
                         return None
                     family = _junction_family(aisle.role, aisles_by_id[other_id].role, start.pose, end.pose)
-                    _try_add_connection(
+                    try_connection(
                         vehicle, start, end, occupancy, policy, outgoing, family_hint=family,
                         tangent_only=layout.generation_mode == "parallel_ladder",
                     )
@@ -417,7 +460,7 @@ def _build_pose_graph(
                 continue
             if _budget_hit(deadline):
                 return None
-            _try_add_connection(
+            try_connection(
                 vehicle, state, candidate, occupancy, policy, outgoing, family_hint="entrance_throat_to_main"
             )
     for state in list(states.values()):
@@ -430,7 +473,7 @@ def _build_pose_graph(
                 continue
             if _budget_hit(deadline):
                 return None
-            _try_add_connection(
+            try_connection(
                 vehicle, candidate, state, occupancy, policy, outgoing, family_hint="main_to_exit_throat"
             )
 
@@ -442,12 +485,12 @@ def _build_pose_graph(
             if candidate.kind != "road":
                 continue
             if motion.start_state.aisle_id and candidate.aisle_id not in {motion.start_state.aisle_id, None}:
-                if math.hypot(candidate.pose.x - motion.start_state.pose.x, candidate.pose.y - motion.start_state.pose.y) > _NEIGHBOR_DISTANCE_M:
+                if math.hypot(candidate.pose.x - motion.start_state.pose.x, candidate.pose.y - motion.start_state.pose.y) > parking_neighbor_distance_m:
                     continue
-            if math.hypot(candidate.pose.x - motion.start_state.pose.x, candidate.pose.y - motion.start_state.pose.y) <= _NEIGHBOR_DISTANCE_M:
-                _try_add_connection(vehicle, candidate, motion.start_state, occupancy, policy, outgoing)
-            if math.hypot(candidate.pose.x - motion.exit_state.pose.x, candidate.pose.y - motion.exit_state.pose.y) <= _NEIGHBOR_DISTANCE_M:
-                _try_add_connection(vehicle, motion.exit_state, candidate, occupancy, policy, outgoing)
+            if math.hypot(candidate.pose.x - motion.start_state.pose.x, candidate.pose.y - motion.start_state.pose.y) <= parking_neighbor_distance_m:
+                try_connection(vehicle, candidate, motion.start_state, occupancy, policy, outgoing)
+            if math.hypot(candidate.pose.x - motion.exit_state.pose.x, candidate.pose.y - motion.exit_state.pose.y) <= parking_neighbor_distance_m:
+                try_connection(vehicle, motion.exit_state, candidate, occupancy, policy, outgoing)
 
     return _Graph(states=states, outgoing=outgoing)
 
@@ -461,15 +504,25 @@ def _try_add_connection(
     outgoing: dict[str, list[tuple[str, RoadTransition, float]]],
     family_hint: str | None = None,
     tangent_only: bool = False,
+    *,
+    memo: _ConnectionMemo | None = None,
 ) -> None:
     if start.state_id == end.state_id:
         return
-    if tangent_only and abs(abs(wrap_heading_delta(end.pose.heading_degrees - start.pose.heading_degrees)) - 90.0) < 1e-6:
-        # Ladder road turns have exact tangent stations. Long approach/departure
-        # variants duplicate the adjacent straight graph edges at quadratic cost.
-        found = try_arc_turn(vehicle, start, end, occupancy=occupancy, policy=policy, family=family_hint or "exit_turn")
+    cache = (memo.results if memo is not None and memo.occupancy is occupancy
+             and memo.vehicle == vehicle and memo.policy == policy else None)
+    key = (start, end, family_hint, tangent_only)
+    if cache is not None and key in cache:
+        found = cache[key]
     else:
-        found = connect_states(vehicle, start, end, occupancy=occupancy, policy=policy, family_hint=family_hint)
+        if tangent_only and abs(abs(wrap_heading_delta(end.pose.heading_degrees - start.pose.heading_degrees)) - 90.0) < 1e-6:
+            # Ladder road turns have exact tangent stations. Long approach/departure
+            # variants duplicate the adjacent straight graph edges at quadratic cost.
+            found = try_arc_turn(vehicle, start, end, occupancy=occupancy, policy=policy, family=family_hint or "exit_turn")
+        else:
+            found = connect_states(vehicle, start, end, occupancy=occupancy, policy=policy, family_hint=family_hint)
+        if cache is not None:
+            cache[key] = found
     if found is None:
         return
     transition, evidence = found
@@ -496,6 +549,9 @@ def _journey_for_stall(
     graph: _Graph,
     parking: ParkingMotion,
     deadline: float | None,
+    road_recheck: _RoadRecheck | None = None,
+    entry_to_exit_reachable: bool = True,
+    stall_road_legs_reachable: bool = True,
 ) -> StallJourneyEvidence:
     if parking.details.get("unsupported"):
         return StallJourneyEvidence(
@@ -549,6 +605,42 @@ def _journey_for_stall(
             details={"prefilter": "traffic_graph_unreachable"},
         )
 
+    if not entry_to_exit_reachable:
+        return StallJourneyEvidence(
+            stall_id=stall.id,
+            status="failed",
+            valid=False,
+            reason="no_supported_route_found",
+            entrance_id=None,
+            exit_id=None,
+            inbound_transition_ids=(),
+            parking_family=parking.family,
+            outbound_transition_ids=(),
+            continuity_valid=False,
+            reverse_distance=parking.reverse_distance,
+            path_length=0.0,
+            parked_pose=parking.parked_state.pose if parking.parked_state else None,
+            details={"prefilter": "pose_graph_exit_unreachable"},
+        )
+
+    if not stall_road_legs_reachable:
+        return StallJourneyEvidence(
+            stall_id=stall.id,
+            status="failed",
+            valid=False,
+            reason="no_supported_route_found",
+            entrance_id=None,
+            exit_id=None,
+            inbound_transition_ids=(),
+            parking_family=parking.family,
+            outbound_transition_ids=(),
+            continuity_valid=False,
+            reverse_distance=parking.reverse_distance,
+            path_length=0.0,
+            parked_pose=parking.parked_state.pose if parking.parked_state else None,
+            details={"prefilter": "pose_graph_stall_road_leg_unreachable"},
+        )
+
     starts = [state for state in graph.states.values() if state.kind == "entrance_inner"]
     exits = [state for state in graph.states.values() if state.kind == "exit_inner"]
     inbound = _shortest_path(graph, [item.state_id for item in starts], parking.start_state.state_id, deadline)
@@ -590,7 +682,7 @@ def _journey_for_stall(
             details={"phase": "outbound"},
         )
 
-    recheck = _recheck_journey(vehicle, occupancy, policy, stall, inbound, parking, outbound)
+    recheck = _recheck_journey(vehicle, occupancy, policy, stall, inbound, parking, outbound, road_recheck)
     entrance_id = next((item.from_state.entrance_id for item in inbound if item.from_state.entrance_id), None)
     exit_id = next((item.to_state.entrance_id for item in reversed(outbound) if item.to_state.entrance_id), None)
     path_length = _path_cost(
@@ -635,6 +727,71 @@ def _journey_for_stall(
     )
 
 
+def _pose_graph_reachability(graph: _Graph) -> dict[str, Any]:
+    """Summarize directed, supported reachability without accepting any journey.
+
+    Road legs cannot pass through any stall's parking motion. A complete
+    journey requires the same stall's parking start to be entry-reachable and
+    its parking exit to be exit-reachable. This remains a necessary condition.
+    """
+    entries = sorted(state.state_id for state in graph.states.values() if state.kind == "entrance_inner")
+    exits = {state.state_id for state in graph.states.values() if state.kind == "exit_inner"}
+    reached = set(entries)
+    pending = list(entries)
+    incoming: dict[str, list[str]] = {}
+    for source, edges in graph.outgoing.items():
+        for to_id, transition, _cost in edges:
+            if _road_route_edge_allowed(transition):
+                incoming.setdefault(to_id, []).append(source)
+    while pending:
+        current = pending.pop()
+        for to_id, transition, _cost in graph.outgoing.get(current, []):
+            if not _road_route_edge_allowed(transition):
+                continue
+            if to_id not in reached:
+                reached.add(to_id)
+                pending.append(to_id)
+    reaches_exit = set(exits)
+    pending = list(exits)
+    while pending:
+        current = pending.pop()
+        for source in incoming.get(current, []):
+            if source not in reaches_exit:
+                reaches_exit.add(source)
+                pending.append(source)
+    starts = {state.stall_id for state in graph.states.values()
+              if state.kind == "parking_start" and state.state_id in reached}
+    finishes = {state.stall_id for state in graph.states.values()
+                if state.kind == "parking_exit" and state.state_id in reaches_exit}
+    both = (starts & finishes) - {None}
+    return {
+        "scope": "sampled_directed_vehicle_pose_graph",
+        "state_count": len(graph.states),
+        "transition_count": sum(map(len, graph.outgoing.values())),
+        "entrance_state_count": len(entries),
+        "exit_state_count": len(exits),
+        "entry_reachable_state_count": len(reached),
+        "entry_reachable_parking_start_count": len(starts - {None}),
+        "entry_reachable_parking_start_ids": sorted(starts - {None}),
+        "exit_reachable_parking_exit_count": len(finishes - {None}),
+        "exit_reachable_parking_exit_ids": sorted(finishes - {None}),
+        "stall_count_with_both_road_legs": len(both),
+        "stall_ids_with_both_road_legs": sorted(both),
+        "entry_reachable_exit_count": len(reached & exits),
+        "entry_to_exit_reachable": bool(both),
+    }
+
+
+def _road_route_edge_allowed(transition: RoadTransition) -> bool:
+    # Parking is checked exactly once for the target stall between the road
+    # legs. A road route through a different (occupied) stall is not usable.
+    if transition.road_relation in {"parking_inbound", "parking_outbound"}:
+        return False
+    if transition.segments and any(segment.distance < -1e-9 for segment in transition.segments):
+        return transition.from_state.occupancy_region == "parking"
+    return True
+
+
 def _shortest_path(
     graph: _Graph,
     starts: list[str] | set[str],
@@ -664,9 +821,8 @@ def _shortest_path(
         expansions += 1
         edges = sorted(graph.outgoing.get(current, []), key=lambda item: (item[2], item[0], item[1].transition_id))
         for to_id, transition, edge_cost in edges:
-            if transition.segments and any(segment.distance < -1e-9 for segment in transition.segments):
-                if transition.from_state.occupancy_region != "parking":
-                    continue
+            if not _road_route_edge_allowed(transition):
+                continue
             new_cost = cost + edge_cost
             previous = best.get(to_id)
             if previous is None or new_cost + 1e-12 < previous[0]:
@@ -691,6 +847,38 @@ def _reconstruct(best: dict[str, tuple[float, str | None, RoadTransition | None]
     return path
 
 
+def _road_rechecker(vehicle, occupancy: OccupancySet, policy: TraversalPolicy) -> _RoadRecheck:
+    """Reuse exact road checks only within one fixed-layout validation invocation.
+
+    No graph transition ID or rounded pose participates in the key. The closure
+    binds the vehicle, policy and fixed road occupancy; parking never uses it.
+    Continuity and trajectory assembly remain per journey, including cache hits.
+    """
+    allowed = occupancy.road_allowed()
+    obstacles = occupancy.motion_obstacles(None)
+    checks: dict[tuple[VehiclePose, tuple[MotionSegment, ...]], tuple[KinematicResult, TransitionEvidence]] = {}
+
+    def recheck(start: VehiclePose, segments: tuple[MotionSegment, ...]):
+        key = (start, segments)
+        if key not in checks:
+            checks[key] = _recheck_piece(vehicle, policy, start, segments, allowed, obstacles, "road")
+        return checks[key]
+
+    return recheck
+
+
+def _recheck_piece(vehicle, policy, start, segments, allowed, obstacles, region):
+    kinematics = simulate_bicycle_path(
+        vehicle, start, list(segments), sample_step=policy.sample_step_m,
+        max_heading_step_degrees=policy.max_heading_step_degrees,
+    )
+    evidence = evaluate_motion(
+        vehicle, start, segments, allowed=allowed, obstacles=obstacles,
+        policy=policy, family=f"recheck_{region}",
+    )
+    return kinematics, evidence
+
+
 def _recheck_journey(
     vehicle,
     occupancy: OccupancySet,
@@ -699,6 +887,7 @@ def _recheck_journey(
     inbound: list[RoadTransition],
     parking: ParkingMotion,
     outbound: list[RoadTransition],
+    road_recheck: _RoadRecheck | None = None,
 ) -> dict[str, Any]:
     pieces: list[tuple[VehiclePose, tuple[MotionSegment, ...], str]] = []
     for item in inbound:
@@ -715,27 +904,17 @@ def _recheck_journey(
     for start, segments, region in pieces:
         if cursor is not None and not poses_joinable_relaxed(cursor, start, policy):
             return {"valid": False, "reason": "journey_pose_discontinuity", "break_pose": {"x": start.x, "y": start.y}}
-        allowed = (
-            occupancy.parking_allowed(stall.id, stall.served_by_aisle_id, margin=max(vehicle.swept_path_margin, 0.3))
-            if region == "parking"
-            else occupancy.road_allowed()
-        )
-        kinematics = simulate_bicycle_path(
-            vehicle,
-            start,
-            list(segments),
-            sample_step=policy.sample_step_m,
-            max_heading_step_degrees=policy.max_heading_step_degrees,
-        )
-        evidence = evaluate_motion(
-            vehicle,
-            start,
-            segments,
-            allowed=allowed,
-            obstacles=occupancy.obstacles_excluding_stall(stall.id if region == "parking" else None),
-            policy=policy,
-            family=f"recheck_{region}",
-        )
+        if region == "road" and road_recheck is not None:
+            kinematics, evidence = road_recheck(start, segments)
+        else:
+            allowed = (
+                occupancy.parking_allowed(stall.id, stall.served_by_aisle_id, margin=max(vehicle.swept_path_margin, 0.3))
+                if region == "parking" else occupancy.road_allowed()
+            )
+            kinematics, evidence = _recheck_piece(
+                vehicle, policy, start, segments, allowed,
+                occupancy.motion_obstacles(stall.id if region == "parking" else None), region,
+            )
         if not evidence.valid:
             return {
                 "valid": False,

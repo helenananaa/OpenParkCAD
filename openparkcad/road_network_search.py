@@ -21,6 +21,39 @@ from openparkcad.topology_generators.parallel_ladder import generate_parallel_la
 
 REPORT_VERSION = "road-network-search-1"
 OFFICIAL_GENERATION_MODE = "parallel_ladder"
+ADAPTIVE_SCHEDULE_VERSION = "observed-unreachable-road-deferred-1"
+
+
+def _observe_road_connectivity(road: dict[str, Any], skeleton_id: str, unreachable: set[str]) -> None:
+    """Use completed observations as ordering hints, never infeasibility proofs."""
+    if road.get("requested") is not True or road.get("executed") is not True:
+        return
+    reachable = (road.get("pose_graph") or {}).get("entry_to_exit_reachable")
+    if road.get("status") == "passed" and reachable is True:
+        unreachable.discard(skeleton_id)
+    elif road.get("status") == "failed" and road.get("valid") is False and reachable is False:
+        unreachable.add(skeleton_id)
+
+
+def _defer_unreachable_road_variants(candidates: list[Any], next_index: int,
+                                    unreachable: set[str]) -> dict[str, Any] | None:
+    """Stable-partition remaining candidates without dropping any proposal."""
+    remaining = candidates[next_index:]
+    preferred = [c for c in remaining if c.skeleton.skeleton_id not in unreachable]
+    deferred = [c for c in remaining if c.skeleton.skeleton_id in unreachable]
+    reordered = preferred + deferred
+    if all(a is b for a, b in zip(remaining, reordered)):
+        return None
+    def candidate_id(candidate: Any) -> str:
+        return candidate.candidate_id or f"skeleton-{candidate.skeleton.skeleton_id}"
+    candidates[next_index:] = reordered
+    return {
+        "after_evaluations": next_index,
+        "basis": "observed_bounded_entry_exit_failure_not_infeasibility",
+        "observed_unreachable_road_ids": sorted(unreachable),
+        "remaining_before": [candidate_id(c) for c in remaining],
+        "remaining_after": [candidate_id(c) for c in reordered],
+    }
 
 
 def _locks_valid(layout: LayoutResult) -> bool:
@@ -62,16 +95,31 @@ def apply_road_network_search(site: SiteSpec, baseline: LayoutResult) -> LayoutR
     started = time.perf_counter()
     from openparkcad.topology_generators.ladder_spacing import expand_spacing_candidates
 
-    ladder, spacing = expand_spacing_candidates(site, ladder, config.spacing_search, deadline=started + budget_seconds)
+    ladder, spacing = expand_spacing_candidates(site, ladder, config.spacing_search,
+                                               deadline=started + budget_seconds, evaluation_limit=max_full)
+    candidates = list(ladder.candidates)
+    unreachable_road_ids: set[str] = set()
+    schedule_adjustments = []
     best_verified_score = score_total(baseline) if _layout_valid(baseline) and _locks_valid(baseline) else None
     exhausted = False
-    for index, candidate in enumerate(ladder.candidates):
-        if len(evaluated) >= max_full or (time.perf_counter() - started) >= budget_seconds:
+    exhaustion_reasons: set[str] = set()
+    attempted_evaluations = 0
+    if spacing is not None and any(item["status"] == "incomplete" for item in spacing["attempts"]):
+        exhaustion_reasons.add("refinement_time_limit")
+    for index, candidate in enumerate(candidates):
+        limits = []
+        if attempted_evaluations >= max_full:
+            limits.append("full_evaluation_limit")
+        if (time.perf_counter() - started) >= budget_seconds:
+            limits.append("refinement_time_limit")
+        if limits:
             exhausted = True
-            leftover = ladder.candidates[index:]
+            exhaustion_reasons.update(limits)
+            leftover = candidates[index:]
             for rest in leftover:
-                evaluated.append(_incomplete_skeleton_row(rest))
+                evaluated.append(_incomplete_skeleton_row(rest, budget_reasons=limits))
             break
+        attempted_evaluations += 1
         item_started = time.perf_counter()
         catalog = build_and_select_ladder_modules(site, candidate.skeleton, backend=backend)
         layout = layout_from_skeleton(site, candidate.skeleton, catalog.selected_stalls)
@@ -90,13 +138,23 @@ def apply_road_network_search(site: SiteSpec, baseline: LayoutResult) -> LayoutR
         row = _evaluated_skeleton_row(candidate, layout, catalog, valid, time.perf_counter() - item_started)
         if repair is not None:
             row["repair"] = repair
-            row["incomplete"] = repair["status"] == "incomplete"
+            row["incomplete"] = row["incomplete"] or repair["status"] == "incomplete"
+            if repair["status"] == "incomplete":
+                row["budget_reasons"].append({
+                    "repair_time_budget_exhausted": "repair_time_limit",
+                    "repair_round_budget_exhausted": "repair_round_limit",
+                }.get(repair.get("reason"), "repair_incomplete"))
             row["modules"]["selected_stall_count_before_repair"] = len(catalog.selected_stalls)
             row["modules"]["official_stall_count"] = layout.stall_count
             if not repair["accepted"]:
                 row["failure_class"] = "repair_incomplete" if row["incomplete"] else "repair_failed"
         if spacing_deadline_hit:
             row.update(incomplete=True, failure_class="budget_exhausted")
+            row["budget_reasons"].append("refinement_time_limit")
+        exhaustion_reasons.update(row["budget_reasons"])
+        if row["incomplete"]:
+            valid = False
+            row["valid"] = False
         evaluated.append(row)
         improved = valid and (best_verified_score is None or score_total(layout) > best_verified_score + 1e-6)
         if improved:
@@ -116,12 +174,17 @@ def apply_road_network_search(site: SiteSpec, baseline: LayoutResult) -> LayoutR
         if (spacing is not None and config.spacing_search.stop_after_improvement and improved
                 and candidate.skeleton.source.get("spacing_version")):
             spacing["stopped_after_improvement"] = True
-            for rest in ladder.candidates[index + 1:]:
+            for rest in candidates[index + 1:]:
                 skipped = _incomplete_skeleton_row(rest)
                 skipped.update(incomplete=False, not_evaluated=True, selected_reason="spacing_first_improvement_stop",
                                failure_class=None)
                 evaluated.append(skipped)
             break
+        _observe_road_connectivity(layout.road_traversal_validation or {},
+                                   candidate.skeleton.skeleton_id, unreachable_road_ids)
+        adjustment = _defer_unreachable_road_variants(candidates, index + 1, unreachable_road_ids)
+        if adjustment is not None:
+            schedule_adjustments.append(adjustment)
 
     fully_evaluated = sum(1 for item in evaluated if not item.get("incomplete") and not item.get("not_evaluated"))
     report = {
@@ -134,12 +197,18 @@ def apply_road_network_search(site: SiteSpec, baseline: LayoutResult) -> LayoutR
             "deduplicated": ladder.counts.get("deduplicated", 0),
             "prefilter_passed": ladder.counts.get("prefilter_passed", 0),
             "retained": ladder.counts.get("retained", 0),
+            "terminal_attempts": ladder.counts.get("terminal_attempts", 0),
+            "terminal_fallback_retained": ladder.counts.get("terminal_fallback_retained", 0),
+            "entry_station_attempts": ladder.counts.get("entry_station_attempts", 0),
+            "entry_station_retained": ladder.counts.get("entry_station_retained", 0),
             "fully_evaluated": fully_evaluated,
+            "attempted_evaluations": attempted_evaluations,
             "verified": sum(1 for item in evaluated if item["valid"]),
             "incomplete": sum(1 for item in evaluated if item.get("incomplete")),
         },
         "budget": {
-            "exhausted": exhausted or any(item.get("incomplete") for item in evaluated),
+            "exhausted": exhausted or bool(exhaustion_reasons) or any(item.get("incomplete") for item in evaluated),
+            "exhaustion_reasons": sorted(exhaustion_reasons),
             "configured_seconds": budget_seconds,
             "elapsed_seconds": time.perf_counter() - started,
             "max_full_evaluations": max_full,
@@ -149,6 +218,12 @@ def apply_road_network_search(site: SiteSpec, baseline: LayoutResult) -> LayoutR
         "baseline_retained": official is baseline or official.generation_mode != OFFICIAL_GENERATION_MODE,
         "official_mapping": official_skeleton_mapping(official) if official.generation_mode == OFFICIAL_GENERATION_MODE else None,
     }
+    if schedule_adjustments:
+        report["adaptive_candidate_schedule"] = {
+            "version": ADAPTIVE_SCHEDULE_VERSION,
+            "scope": "candidate_order_only_original_budget_and_validation",
+            "adjustments": schedule_adjustments,
+        }
     if spacing is not None:
         report["spacing_search"] = spacing
         report["counts"]["not_evaluated"] = sum(1 for row in evaluated if row.get("not_evaluated"))
@@ -167,8 +242,23 @@ def _refinement_budget_seconds(site: SiteSpec, config: RoadNetworkConfig) -> flo
     return DEFAULT_REFINEMENT_BUDGET_SECONDS
 
 
-def _incomplete_skeleton_row(candidate: Any) -> dict[str, Any]:
+def _incomplete_skeleton_row(candidate: Any, *, budget_reasons: list[str] | None = None) -> dict[str, Any]:
     return {
+        **({"topology_variant": candidate.skeleton.source["topology_variant"]}
+           if candidate.skeleton.source.get("topology_variant") else {}),
+        **({"wing_terminal_us": list(candidate.skeleton.source["wing_terminal_us"]),
+            "return_lane_offsets_m": list(candidate.skeleton.source["return_lane_offsets_m"]),
+            "parking_return_ids": list(candidate.skeleton.source["parking_return_ids"])}
+           if "wing_terminal_us" in candidate.skeleton.source else {}),
+        "terminal_u": candidate.skeleton.source.get("terminal_u"),
+        **({"exit_connection_version": candidate.skeleton.source["exit_connection_version"],
+            "connected_exit_ids": list(candidate.skeleton.source["connected_exit_ids"])}
+           if "connected_exit_ids" in candidate.skeleton.source else {}),
+        **({"connected_shared_gate_ids": list(candidate.skeleton.source["connected_shared_gate_ids"])}
+           if "connected_shared_gate_ids" in candidate.skeleton.source else {}),
+        **({"entry_u": candidate.skeleton.source["entry_u"],
+            "entry_station_version": candidate.skeleton.source["entry_station_version"]}
+           if "entry_u" in candidate.skeleton.source else {}),
         "candidate_id": candidate.candidate_id or f"skeleton-{candidate.skeleton.skeleton_id}",
         "skeleton_id": candidate.skeleton.skeleton_id,
         "family": candidate.skeleton.family,
@@ -178,6 +268,7 @@ def _incomplete_skeleton_row(candidate: Any) -> dict[str, Any]:
         "score_total": None,
         "valid": False,
         "incomplete": True,
+        "budget_reasons": list(budget_reasons or []),
         "selected_reason": "budget_exhausted",
         "failure_class": "budget_exhausted",
         "elapsed_seconds": 0.0,
@@ -210,10 +301,27 @@ def _evaluated_skeleton_row(candidate: Any, layout: LayoutResult, catalog: Any, 
             failure = "candidate_invalid"
     return {
         "skeleton_id": candidate.skeleton.skeleton_id,
+        **({"topology_variant": candidate.skeleton.source["topology_variant"]}
+           if candidate.skeleton.source.get("topology_variant") else {}),
+        **({"wing_terminal_us": list(candidate.skeleton.source["wing_terminal_us"]),
+            "return_lane_offsets_m": list(candidate.skeleton.source["return_lane_offsets_m"]),
+            "parking_return_ids": list(candidate.skeleton.source["parking_return_ids"])}
+           if "wing_terminal_us" in candidate.skeleton.source else {}),
         "geometry": snapshot_candidate_geometry(layout),
+        "terminal_u": candidate.skeleton.source.get("terminal_u"),
+        **({"exit_connection_version": candidate.skeleton.source["exit_connection_version"],
+            "connected_exit_ids": list(candidate.skeleton.source["connected_exit_ids"])}
+           if "connected_exit_ids" in candidate.skeleton.source else {}),
+        **({"connected_shared_gate_ids": list(candidate.skeleton.source["connected_shared_gate_ids"])}
+           if "connected_shared_gate_ids" in candidate.skeleton.source else {}),
+        **({"entry_u": candidate.skeleton.source["entry_u"],
+            "entry_station_version": candidate.skeleton.source["entry_station_version"]}
+           if "entry_u" in candidate.skeleton.source else {}),
         "candidate_id": candidate.candidate_id or f"skeleton-{candidate.skeleton.skeleton_id}",
-        "spacing": {key: candidate.skeleton.source.get(key) for key in
-                    ("base_skeleton_id", "inter_aisle_gap_m", "stall_gap_m")}
+        "spacing": {**{key: candidate.skeleton.source.get(key) for key in
+                       ("base_skeleton_id", "inter_aisle_gap_m", "stall_gap_m")},
+                    **({"stall_start_phase": candidate.skeleton.source["stall_start_phase"]}
+                       if candidate.skeleton.source.get("stall_start_phase") else {})}
         if candidate.skeleton.source.get("spacing_version") else None,
         "generation_mode": layout.generation_mode,
         "family": candidate.skeleton.family,
@@ -222,7 +330,9 @@ def _evaluated_skeleton_row(candidate: Any, layout: LayoutResult, catalog: Any, 
         "stall_count": layout.stall_count,
         "score_total": score_total(layout) if layout.score else None,
         "valid": valid,
-        "incomplete": False,
+        "incomplete": road.get("requested") is True and road.get("status") == "incomplete",
+        "budget_reasons": ["road_traversal_incomplete"]
+        if road.get("requested") is True and road.get("status") == "incomplete" else [],
         "selected_reason": None,
         "failure_class": failure,
         "elapsed_seconds": elapsed,
@@ -248,6 +358,10 @@ def _evaluated_skeleton_row(candidate: Any, layout: LayoutResult, catalog: Any, 
                 "requested": road.get("requested"),
                 "status": road.get("status"),
                 "valid": road.get("valid"),
+                "pose_graph_entry_to_exit_reachable": (road.get("pose_graph") or {}).get("entry_to_exit_reachable"),
+                "pose_graph_entry_reachable_parking_start_count": (road.get("pose_graph") or {}).get("entry_reachable_parking_start_count"),
+                "pose_graph_exit_reachable_parking_exit_count": (road.get("pose_graph") or {}).get("exit_reachable_parking_exit_count"),
+                "pose_graph_stall_count_with_both_road_legs": (road.get("pose_graph") or {}).get("stall_count_with_both_road_legs"),
             },
         },
     }
@@ -264,7 +378,12 @@ def _empty_report(*, requested: bool, executed: bool, families: list[str]) -> di
             "deduplicated": 0,
             "prefilter_passed": 0,
             "retained": 0,
+            "terminal_attempts": 0,
+            "terminal_fallback_retained": 0,
+            "entry_station_attempts": 0,
+            "entry_station_retained": 0,
             "fully_evaluated": 0,
+            "attempted_evaluations": 0,
             "verified": 0,
             "incomplete": 0,
         },

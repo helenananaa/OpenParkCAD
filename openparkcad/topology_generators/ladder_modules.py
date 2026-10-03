@@ -15,7 +15,7 @@ from openparkcad.road_skeleton_geometry import derive_segment_polygon
 from openparkcad.site_constraints import site_usable_area
 
 SUPPORTED_STALL_FAMILY = "perpendicular"
-MODULE_VERSION = "ladder-modules-1"
+MODULE_VERSION = "ladder-modules-2"
 
 
 @dataclass(frozen=True)
@@ -57,10 +57,12 @@ def build_and_select_ladder_modules(
         )
     usable = site_usable_area(site, "stall")
     modules: list[LadderModule] = []
-    for segment in skeleton.segments:
+    legacy_stall_order: dict[str, tuple[tuple[int, str, int], tuple[int, int, int]]] = {}
+    for segment_position, segment in enumerate(skeleton.segments):
         if segment.role != "parking_aisle":
             continue
-        modules.extend(_modules_for_segment(site, skeleton, segment, usable))
+        modules.extend(_modules_for_segment(site, skeleton, segment, usable,
+                                            legacy_stall_order, segment_position))
     conflicts = _conflicts(site, skeleton, modules)
     requested = backend
     actual = backend
@@ -83,6 +85,11 @@ def build_and_select_ladder_modules(
             selector_meta["backend_fallback_reason"] = str(exc)
     by_id = {module.module_id: module for module in modules}
     stalls = [stall for module_id in selected for stall in by_id[module_id].stalls]
+    # Keep the historical stall sequence when the chosen geometry is unchanged.
+    # Road-traversal identity contains stall order, so regrouping modules must
+    # not invalidate an otherwise identical verified layout.
+    old_order_kind = 1 if actual == "cpsat" else 0
+    stalls.sort(key=lambda stall: legacy_stall_order[stall.id][old_order_kind])
     return LadderModuleCatalog(
         modules=modules,
         conflicts=conflicts,
@@ -103,7 +110,9 @@ def build_and_select_ladder_modules(
     )
 
 
-def _modules_for_segment(site: SiteSpec, skeleton: RoadSkeleton, segment, usable) -> list[LadderModule]:
+def _modules_for_segment(site: SiteSpec, skeleton: RoadSkeleton, segment, usable,
+                         legacy_stall_order: dict[str, tuple[tuple[int, str, int], tuple[int, int, int]]],
+                         segment_position: int) -> list[LadderModule]:
     start, end = segment.centerline[0], segment.centerline[-1]
     heading = math.degrees(math.atan2(end[1] - start[1], end[0] - start[0]))
     length = math.hypot(end[0] - start[0], end[1] - start[1])
@@ -114,13 +123,16 @@ def _modules_for_segment(site: SiteSpec, skeleton: RoadSkeleton, segment, usable
         width=segment.width,
         heading_degrees=heading,
     )
+    phase = float(skeleton.source.get("stall_start_phase", 0.0))
+    if not math.isfinite(phase) or not 0.0 <= phase < 1.0:
+        raise ValueError("skeleton stall_start_phase must be a finite fraction in [0, 1)")
     stalls = place_main_family_stalls(
         site,
         site.stall,
         usable,
         virtual,
         heading,
-        0.0,
+        phase * site.stall.width,
         length,
         served_by_aisle_id=segment.id,
         v_center=0.0,
@@ -152,24 +164,34 @@ def _modules_for_segment(site: SiteSpec, skeleton: RoadSkeleton, segment, usable
                 stall_type_id=stall.stall_type_id,
             )
         )
-    chunk = 4
+    # Placement emits left/right bays interleaved at each station. A module is
+    # one side-strip: mixing sides makes a conflict on one side discard bays on
+    # the other side as well.
+    for index in range(0, len(kept), 4):
+        old_group = kept[index : index + 4]
+        old_side = old_group[0].aisle_side or "left"
+        old_id = f"mod-{skeleton.skeleton_id[:8]}-{segment.id}-{old_side}-{index}"
+        for position, stall in enumerate(old_group):
+            legacy_stall_order[stall.id] = ((-len(old_group), old_id, position),
+                                            (segment_position, index, position))
+    by_side: dict[str, list[ParkingStall]] = {}
+    for stall in kept:
+        by_side.setdefault(stall.aisle_side or "left", []).append(stall)
     modules = []
-    for index in range(0, len(kept), chunk):
-        group = kept[index : index + chunk]
-        if not group:
-            continue
-        side = group[0].aisle_side or "left"
-        module_id = f"mod-{skeleton.skeleton_id[:8]}-{segment.id}-{side}-{index}"
-        modules.append(
-            LadderModule(
-                module_id=module_id,
-                skeleton_id=skeleton.skeleton_id,
-                segment_id=segment.id,
-                side=side,
-                stalls=tuple(group),
-                depends_on_segment_id=segment.id,
+    for side, side_stalls in by_side.items():
+        for index in range(0, len(side_stalls), 4):
+            group = side_stalls[index : index + 4]
+            module_id = f"mod-{skeleton.skeleton_id[:8]}-{segment.id}-{side}-{index}"
+            modules.append(
+                LadderModule(
+                    module_id=module_id,
+                    skeleton_id=skeleton.skeleton_id,
+                    segment_id=segment.id,
+                    side=side,
+                    stalls=tuple(group),
+                    depends_on_segment_id=segment.id,
+                )
             )
-        )
     return modules
 
 

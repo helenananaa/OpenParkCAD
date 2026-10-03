@@ -13,7 +13,7 @@ from shapely.geometry import Polygon
 from openparkcad.generator import _layout_valid, generate_layout
 from openparkcad.ladder_repair import repair_ladder_layout, _select_stalls
 from openparkcad.layout_locks import lock_from_stalls, site_with_generation_locks
-from openparkcad.models import site_from_dict
+from openparkcad.models import ParkingStall, site_from_dict
 from openparkcad.parking_motion_adapter import parking_motion_for_stall
 from openparkcad.road_network_config import RepairConfig, parse_road_network_mapping
 from openparkcad.road_transitions import build_occupancy
@@ -21,6 +21,7 @@ from openparkcad.road_traversal_models import layout_traversal_identity, parse_t
 from openparkcad.topology_generators.ladder_layout import layout_from_skeleton
 from openparkcad.topology_generators.ladder_modules import build_and_select_ladder_modules
 from openparkcad.topology_generators.parallel_ladder import generate_parallel_ladder_skeletons
+from tests.road_traversal_support import through_layout
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -36,6 +37,27 @@ def raw_layout():
 
 def config_for(layout):
     return parse_road_network_mapping(layout.site.optimization["road_network"]).repair
+
+
+def road_partial_layout():
+    second = ParkingStall(
+        id="P-002", polygon=[(29, 8), (31.6, 8), (31.6, 13.4), (29, 13.4)],
+        angle_degrees=90, served_by_aisle_id="A-MAIN", stall_type_id="standard-perpendicular",
+    )
+    layout = through_layout(extra_stall=second, time_budget_seconds=30)
+    # Inset all pavement from the site boundary so the road failure is the
+    # only final engineering failure, rather than a boundary conflict.
+    site = replace(layout.site, boundary=[(-1, -1), (41, -1), (41, 21), (-1, 21)])
+    return replace(layout, site=site, generation_mode="parallel_ladder")
+
+
+def road_two_failures_layout():
+    raw = road_partial_layout()
+    third = ParkingStall(
+        id="P-003", polygon=[(34, 8), (36.6, 8), (36.6, 13.4), (34, 13.4)],
+        angle_degrees=90, served_by_aisle_id="A-MAIN", stall_type_id="standard-perpendicular",
+    )
+    return replace(raw, stalls=[*raw.stalls, third])
 
 
 @pytest.fixture(scope="module")
@@ -59,6 +81,110 @@ def test_dense_conflict_repair_validates_every_retained_journey(raw_layout, repa
     assert report["rounds"][0]["selector"]["status"] == "optimal"
     assert "not_site_global" in report["solver_scope"]
     assert raw_layout.road_traversal_validation == {}
+
+
+def test_partial_road_failure_repairs_one_stall_and_rechecks_complete_layout():
+    raw = road_partial_layout()
+    layout, report = repair_ladder_layout(
+        raw, RepairConfig(enabled=True, max_rounds=3, time_budget_seconds=30, min_retained_stalls=1),
+        backend="cpsat",
+    )
+    assert report["status"] == "passed" and report["accepted"]
+    assert report["rounds"][0]["parking_passed"] == 2
+    assert report["road_pruning"] == [{
+        "round": 0, "stall_id": "P-002", "reason": "pose_graph_stall_road_leg_unreachable",
+        "prior_road_coverage": 1, "prior_stall_count": 2,
+    }]
+    assert report["removed_stalls"] == [{
+        "stall_id": "P-002", "reason": "road_journey_unreachable", "conflicts_with_retained": [],
+    }]
+    assert [stall.id for stall in layout.stalls] == ["P-001"]
+    assert layout.aisles == raw.aisles and layout.site == raw.site
+    assert _layout_valid(layout)
+    assert layout.road_traversal_validation["status"] == "passed"
+    assert layout.road_traversal_validation["stall_coverage"] == 1
+    assert report["final_validation"]["engineering_valid"] is True
+
+
+def test_road_pruning_preserves_two_reachable_stalls_above_the_retention_floor():
+    raw = road_partial_layout()
+    third = ParkingStall(
+        id="P-003", polygon=[(7, 8), (9.6, 8), (9.6, 13.4), (7, 13.4)],
+        angle_degrees=90, served_by_aisle_id="A-MAIN", stall_type_id="standard-perpendicular",
+    )
+    raw = replace(raw, stalls=[*raw.stalls, third])
+    layout, report = repair_ladder_layout(
+        raw, RepairConfig(enabled=True, max_rounds=3, time_budget_seconds=30, min_retained_stalls=2),
+        backend="cpsat",
+    )
+    assert report["accepted"] and report["status"] == "passed"
+    assert [stall.id for stall in layout.stalls] == ["P-001", "P-003"]
+    assert report["road_pruning"][0]["prior_road_coverage"] == 2
+    assert layout.road_traversal_validation["stall_coverage"] == 2
+    assert _layout_valid(layout)
+
+
+def test_two_failed_road_legs_can_be_pruned_sequentially_to_keep_one_complete_journey():
+    raw = road_two_failures_layout()
+    layout, report = repair_ladder_layout(
+        raw, RepairConfig(enabled=True, max_rounds=3, time_budget_seconds=30, min_retained_stalls=1),
+        backend="cpsat",
+    )
+    assert report["accepted"] and report["status"] == "passed"
+    assert report["rounds"][0]["parking_passed"] == 3
+    initial = report["rounds"][0]["road_validation"]
+    assert initial["stall_coverage"] == 1
+    assert initial["pose_graph_entry_reachable_parking_start_count"] == 2
+    assert initial["pose_graph_exit_reachable_parking_exit_count"] == 1
+    assert initial["pose_graph_stall_count_with_both_road_legs"] == 1
+    assert [entry["stall_id"] for entry in report["road_pruning"]] == ["P-002", "P-003"]
+    assert [stall.id for stall in layout.stalls] == ["P-001"]
+    assert _layout_valid(layout) and layout.road_traversal_validation["stall_coverage"] == 1
+
+
+def test_two_failed_road_legs_can_be_pruned_together_when_only_one_round_remains():
+    raw = road_two_failures_layout()
+    layout, report = repair_ladder_layout(
+        raw, RepairConfig(enabled=True, max_rounds=2, time_budget_seconds=30, min_retained_stalls=1),
+        backend="cpsat",
+    )
+    assert report["accepted"] and report["status"] == "passed"
+    assert len(report["road_pruning"]) == 2
+    assert all(entry["strategy"] == "bulk_when_rounds_insufficient" and entry["batch_size"] == 2
+               for entry in report["road_pruning"])
+    assert [stall.id for stall in layout.stalls] == ["P-001"]
+    assert _layout_valid(layout) and layout.road_traversal_validation["stall_coverage"] == 1
+
+
+def test_road_pruning_respects_retention_floor_and_round_limit():
+    raw = road_partial_layout()
+    blocked, floor = repair_ladder_layout(
+        raw, RepairConfig(enabled=True, max_rounds=3, time_budget_seconds=30, min_retained_stalls=2),
+        backend="cpsat",
+    )
+    assert not floor["accepted"] and floor["reason"] == "full_layout_validation_failed"
+    assert not floor["road_pruning"] and blocked.stalls == raw.stalls
+
+    incomplete, limit = repair_ladder_layout(
+        raw, RepairConfig(enabled=True, max_rounds=1, time_budget_seconds=30, min_retained_stalls=1),
+        backend="cpsat",
+    )
+    assert limit["status"] == "incomplete" and limit["reason"] == "repair_round_budget_exhausted"
+    assert not limit["accepted"] and [stall.id for stall in incomplete.stalls] == ["P-001"]
+    assert incomplete.road_traversal_validation == raw.road_traversal_validation
+
+
+def test_road_pruning_never_removes_a_locked_stall():
+    raw = road_partial_layout()
+    lock = lock_from_stalls([raw.stalls[1]], lock_id="fixed-stall", project_object_id="P-002")
+    locked = replace(raw, site=site_with_generation_locks(raw.site, [lock]))
+    layout, report = repair_ladder_layout(
+        locked, RepairConfig(enabled=True, max_rounds=3, time_budget_seconds=30, min_retained_stalls=1),
+        backend="cpsat",
+    )
+    assert not report["accepted"] and report["reason"] == "full_layout_validation_failed"
+    assert report["pinned_stall_ids"] == ["P-002"] and not report["road_pruning"]
+    assert layout.stalls == locked.stalls
 
 
 def test_collision_diagnostic_names_actual_stalls(raw_layout):

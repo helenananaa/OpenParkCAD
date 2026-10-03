@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import math
 import time
-from dataclasses import dataclass
+from collections.abc import Sequence
+from dataclasses import dataclass, field
 from typing import Any
 
 from shapely.geometry import LineString, Point as ShapelyPoint, Polygon as ShapelyPolygon
@@ -12,6 +13,7 @@ from shapely.geometry.base import BaseGeometry
 from shapely.ops import unary_union
 
 from openparkcad.models import EntranceSpec, LayoutResult, ParkingAisle, VehicleSpec
+from openparkcad.site_constraints import site_exclusion_geometry
 from openparkcad.road_traversal_models import (
     POSITION_TOLERANCE_M,
     RoadTransition,
@@ -23,6 +25,7 @@ from openparkcad.road_traversal_models import (
     wrap_heading_delta,
 )
 from openparkcad.swept_path import (
+    _GeometryValidationMemo,
     resolve_vehicle_overhangs,
     validate_swept_path,
     vehicle_footprint,
@@ -42,6 +45,46 @@ _RADIUS_FACTORS = (1.0, 1.25, 1.5, 2.0)
 _STATION_STEP_M = 2.0
 
 
+class _ObstacleBuffers:
+    """Invocation-local buffers keyed by exact geometry identity and sagitta.
+
+    Keep geometry references alive: object IDs cannot be recycled while cached.
+    Shapely geometries are immutable; replacing an obstacle selects a new entry.
+    """
+
+    def __init__(self):
+        self.entries: dict[int, tuple[BaseGeometry, dict[float, BaseGeometry]]] = {}
+        self.geometry_checks = _GeometryValidationMemo()
+
+    def grow(self, geometry: BaseGeometry, sagitta: float) -> BaseGeometry:
+        if sagitta <= 0.0:
+            return geometry
+        key = id(geometry)
+        if key not in self.entries:
+            self.entries[key] = (geometry, {})
+        original, radii = self.entries[key]
+        assert original is geometry
+        if sagitta not in radii:
+            radii[sagitta] = geometry.buffer(sagitta)
+        return radii[sagitta]
+
+
+@dataclass(frozen=True)
+class _MotionObstacles(Sequence):
+    geometries: tuple[BaseGeometry, ...]
+    buffers: _ObstacleBuffers
+
+    def __len__(self):
+        return len(self.geometries)
+
+    def __getitem__(self, index):
+        return self.geometries[index]
+
+    def grown(self, sagitta: float) -> list[BaseGeometry]:
+        # Preserve original order and filtering so collision indices remain exact.
+        return [self.buffers.grow(item, sagitta) for item in self.geometries if not item.is_empty]
+
+
 @dataclass(frozen=True)
 class OccupancySet:
     site: BaseGeometry
@@ -50,6 +93,7 @@ class OccupancySet:
     stall_faces: dict[str, BaseGeometry]
     aisle_polygons: dict[str, BaseGeometry]
     entrance_throats: dict[str, BaseGeometry]
+    _motion_buffers: _ObstacleBuffers = field(default_factory=_ObstacleBuffers, compare=False, repr=False)
 
     def road_allowed(self) -> BaseGeometry:
         parts = [self.road_pavement, *self.entrance_throats.values()]
@@ -72,6 +116,9 @@ class OccupancySet:
             if stall_id is None or item_id != stall_id:
                 parts.append(geometry)
         return parts
+
+    def motion_obstacles(self, stall_id: str | None) -> _MotionObstacles:
+        return _MotionObstacles(tuple(self.obstacles_excluding_stall(stall_id)), self._motion_buffers)
 
 
 def heading_unit(heading_degrees: float) -> tuple[float, float]:
@@ -107,8 +154,9 @@ def build_occupancy(layout: LayoutResult) -> OccupancySet:
     }
     road_pavement = unary_union(list(aisle_polygons.values())) if aisle_polygons else ShapelyPolygon()
     stall_faces = {stall.id: ShapelyPolygon(stall.polygon) for stall in layout.stalls if len(stall.polygon) >= 3}
-    obstacle_parts = [ShapelyPolygon(item) for item in layout.site.obstacles if len(item) >= 3]
-    hard_obstacles = unary_union(obstacle_parts) if obstacle_parts else ShapelyPolygon()
+    # Use the shared scope/authority/clearance contract, including reserved
+    # areas, features and routes. Raw obstacle polygons lose those semantics.
+    hard_obstacles = site_exclusion_geometry(layout.site, "swept_path")
     throats = {entrance.id: entrance_throat_polygon(entrance) for entrance in layout.site.entrances}
     return OccupancySet(
         site=site,
@@ -206,13 +254,14 @@ def evaluate_motion(
     segments: list | tuple,
     *,
     allowed: BaseGeometry,
-    obstacles: list[BaseGeometry],
+    obstacles: Sequence[BaseGeometry],
     policy: TraversalPolicy,
     family: str,
 ) -> TransitionEvidence:
     started = time.perf_counter()
     sagitta = heading_step_sagitta(farthest_body_radius(vehicle), policy.max_heading_step_degrees)
-    grown_obstacles = [item.buffer(sagitta) if sagitta > 0.0 else item for item in obstacles if not item.is_empty]
+    grown_obstacles = (obstacles.grown(sagitta) if isinstance(obstacles, _MotionObstacles)
+                       else [item.buffer(sagitta) if sagitta > 0.0 else item for item in obstacles if not item.is_empty])
     result = validate_swept_path(
         vehicle,
         start,
@@ -221,6 +270,7 @@ def evaluate_motion(
         obstacles=grown_obstacles,
         sample_step=policy.sample_step_m,
         max_heading_step_degrees=policy.max_heading_step_degrees,
+        _geometry_cache=(obstacles.buffers.geometry_checks if isinstance(obstacles, _MotionObstacles) else None),
     )
     collision = None
     if result.reason == "swept_path_intersects_obstacle":
@@ -270,7 +320,7 @@ def try_straight(
                 start.pose,
                 segments,
                 allowed=_allowed_for(start, occupancy, stall_id),
-                obstacles=occupancy.obstacles_excluding_stall(stall_id),
+                obstacles=occupancy.motion_obstacles(stall_id),
                 policy=policy,
                 family=family,
             )
@@ -294,7 +344,7 @@ def try_straight(
         start.pose,
         segments,
         allowed=_allowed_for(start, occupancy, stall_id),
-        obstacles=occupancy.obstacles_excluding_stall(stall_id),
+        obstacles=occupancy.motion_obstacles(stall_id),
         policy=policy,
         family=family,
     )
@@ -368,7 +418,7 @@ def try_arc_turn(
             start.pose,
             (segment,),
             allowed=_allowed_for(start, occupancy, stall_id),
-            obstacles=occupancy.obstacles_excluding_stall(stall_id),
+            obstacles=occupancy.motion_obstacles(stall_id),
             policy=policy,
             family=family,
         )
@@ -417,7 +467,7 @@ def try_approach_turn(
         evidence = evaluate_motion(
             vehicle, start.pose, segments,
             allowed=_allowed_for(start, occupancy, stall_id),
-            obstacles=occupancy.obstacles_excluding_stall(stall_id),
+            obstacles=occupancy.motion_obstacles(stall_id),
             policy=policy, family=family,
         )
         if evidence.valid and poses_joinable(
@@ -517,7 +567,7 @@ def try_dogleg(
                 start.pose,
                 segments,
                 allowed=_allowed_for(start, occupancy, stall_id),
-                obstacles=occupancy.obstacles_excluding_stall(stall_id),
+                obstacles=occupancy.motion_obstacles(stall_id),
                 policy=policy,
                 family=family,
             )

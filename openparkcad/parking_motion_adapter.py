@@ -152,7 +152,7 @@ def parking_motion_for_stall(
         template.start_pose,
         inbound,
         allowed=occupancy.parking_allowed(stall.id, aisle.id, margin=max(vehicle.swept_path_margin, 0.3)),
-        obstacles=occupancy.obstacles_excluding_stall(stall.id),
+        obstacles=occupancy.motion_obstacles(stall.id),
         policy=policy,
         family=f"parking_{family}",
     )
@@ -185,7 +185,7 @@ def parking_motion_for_stall(
         template.final_pose,
         outbound,
         allowed=occupancy.parking_allowed(stall.id, aisle.id, margin=max(vehicle.swept_path_margin, 0.3)),
-        obstacles=occupancy.obstacles_excluding_stall(stall.id),
+        obstacles=occupancy.motion_obstacles(stall.id),
         policy=policy,
         family=f"parking_exit_{family}",
     )

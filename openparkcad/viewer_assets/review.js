@@ -108,6 +108,32 @@
     html += '<circle id="vehicle-marker" class="vehicle" r="0.4" visibility="hidden"/>';
     scene.innerHTML = html;
     statusLine.textContent = "candidate " + (candidate.candidate_id || "?") + " status=" + (candidate.status || "?") + " stalls=" + (candidate.stall_count == null ? "not_evaluated" : candidate.stall_count);
+    const budgetLabels = {
+      repair_time_cap: "repair time limit",
+      repair_time_limit: "repair time limit",
+      repair_round_limit: "repair round limit",
+      repair_incomplete: "repair incomplete",
+      full_evaluation_limit: "full evaluation limit",
+      search_time_limit: "search time limit",
+      refinement_time_limit: "refinement time limit",
+      road_traversal_incomplete: "road traversal validation incomplete"
+    };
+    const budgetReasons = (candidate.budget_reasons || []).map(function (reason) {
+      return budgetLabels[reason] || String(reason);
+    });
+    const elapsed = typeof candidate.duration_seconds === "number"
+      && Number.isFinite(candidate.duration_seconds)
+      ? " after " + candidate.duration_seconds.toFixed(2) + " s" : "";
+    if (candidate.status === "over_budget") {
+      statusLine.textContent += ". Search stopped at its budget limit" + elapsed + ".";
+    } else if (candidate.status === "not_solved") {
+      statusLine.textContent += ". This candidate was not evaluated.";
+    } else if (candidate.status === "stale" && candidate.not_evaluated) {
+      statusLine.textContent += ". Stale snapshot; this candidate was not evaluated.";
+    } else if (candidate.status === "stale" && candidate.incomplete) {
+      statusLine.textContent += ". Stale snapshot; its search was incomplete" + elapsed + ".";
+    }
+    if (budgetReasons.length) statusLine.textContent += " Reason: " + budgetReasons.join(", ") + ".";
     if (skeletonLine) {
       skeletonLine.textContent = "family=" + (candidate.family || (bundle.official || {}).family || "-")
         + " skeleton=" + (candidate.skeleton_id || (bundle.official || {}).skeleton_id || "-")
@@ -128,6 +154,11 @@
         return { id: a.id, role: a.role, directionality: a.directionality };
       }),
       checks_passed: candidate.checks_passed,
+      duration_seconds: candidate.duration_seconds,
+      incomplete: candidate.incomplete,
+      not_evaluated: candidate.not_evaluated,
+      budget_reasons: candidate.budget_reasons || [],
+      failure_class: candidate.failure_class,
       score: candidate.score,
       road_traversal: candidate.road_traversal,
       failed_junctions: failedJunctions

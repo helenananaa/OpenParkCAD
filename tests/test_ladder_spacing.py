@@ -21,7 +21,7 @@ from openparkcad.road_network_config import SpacingSearchConfig, parse_road_netw
 from openparkcad.road_network_search import apply_road_network_search
 from openparkcad.topology_generators.ladder_layout import layout_from_skeleton
 from openparkcad.topology_generators.ladder_modules import build_and_select_ladder_modules
-from openparkcad.topology_generators.ladder_spacing import expand_spacing_candidates
+from openparkcad.topology_generators.ladder_spacing import WINDOW_SCHEDULE, expand_spacing_candidates
 from openparkcad.topology_generators.parallel_ladder import generate_parallel_ladder_skeletons
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,6 +60,8 @@ def test_spacing_improves_verified_capacity_without_shrinking_dimensions(site, b
     assert report["counts"]["not_evaluated"] == 2
     assert report["counts"]["incomplete"] == 0
     assert not report["budget"]["exhausted"]
+    assert report["budget"]["exhaustion_reasons"] == []
+    assert report["counts"]["attempted_evaluations"] == 2
 
 
 def test_placement_variants_have_distinct_ids_but_geometry_skeleton_ids_stay_stable(site):
@@ -73,6 +75,86 @@ def test_placement_variants_have_distinct_ids_but_geometry_skeleton_ids_stay_sta
     assert report["inter_aisle_gaps_m"] == [0.0, .65]
     again, _ = expand_spacing_candidates(site, generation, SpacingSearchConfig(enabled=True))
     assert [c.candidate_id for c in expanded.candidates] == [c.candidate_id for c in again.candidates]
+
+
+def test_stall_start_phase_is_a_distinct_bounded_placement(site):
+    generation = generate_parallel_ladder_skeletons(site)
+    expanded, report = expand_spacing_candidates(
+        site, generation, SpacingSearchConfig(enabled=True, stall_start_phases=(0.0, 0.5), max_variants=3)
+    )
+    assert report["stall_start_phases"] == [0.0, 0.5]
+    first_base = generation.candidates[0].skeleton.skeleton_id
+    variants = [candidate for candidate in expanded.candidates
+                if candidate.skeleton.source.get("base_skeleton_id") == first_base]
+    assert len(variants) == 2
+    assert variants[0].skeleton.skeleton_id == variants[1].skeleton.skeleton_id
+    assert variants[0].candidate_id != variants[1].candidate_id
+    assert variants[1].skeleton.source["stall_start_phase"] == 0.5
+    original = build_and_select_ladder_modules(site, variants[0].skeleton, backend="cpsat")
+    shifted = build_and_select_ladder_modules(site, variants[1].skeleton, backend="cpsat")
+    assert original.selected_stalls != shifted.selected_stalls
+    assert all(Polygon(stall.polygon).area == pytest.approx(site.stall.width * site.stall.length)
+               for stall in shifted.selected_stalls)
+
+
+def test_enabled_spacing_search_tries_phases_by_default_and_allows_zero_only_opt_out():
+    raw = json.loads((ROOT / "tests/fixtures/generation_quality/rear_notch.json").read_text())
+    site = site_from_dict(raw)
+    generated = generate_parallel_ladder_skeletons(site)
+    configured = parse_road_network_mapping(raw["optimization"]["road_network"])
+    expanded, report = expand_spacing_candidates(site, generated, configured.spacing_search)
+    assert report["stall_start_phases"] == [0.0, 0.5, 0.75]
+    assert expanded.candidates[0] is generated.candidates[0]
+    assert expanded.candidates[1].skeleton.source.get("stall_start_phase", 0) == 0
+    assert any(candidate.skeleton.source.get("stall_start_phase", 0) > 0
+               for candidate in expanded.candidates)
+
+    raw["optimization"]["road_network"]["spacing_search"]["stall_start_phases"] = [0]
+    zero_only = parse_road_network_mapping(raw["optimization"]["road_network"]).spacing_search
+    old_schedule, old_report = expand_spacing_candidates(site, generated, zero_only)
+    assert old_report["stall_start_phases"] == [0.0]
+    assert all(candidate.skeleton.source.get("stall_start_phase", 0) == 0
+               for candidate in old_schedule.candidates)
+
+
+def test_rear_notch_phase_candidate_promotes_only_after_full_journey_validation():
+    raw = json.loads((ROOT / "tests/fixtures/generation_quality/rear_notch.json").read_text())
+    search = raw["optimization"]["road_network"]
+    search["spacing_search"]["stall_start_phases"] = [0, 0.5]
+    search["spacing_search"]["max_variants"] = 3
+    search["max_full_evaluations"] = 5
+    site = site_from_dict(raw)
+    result = apply_road_network_search(site, LayoutResult(site=site, stalls=[]))
+    report = result.layout_search["road_network_search"]
+    assert _layout_valid(result) and result.stall_count == 23
+    assert result.road_traversal_validation["status"] == "passed"
+    assert result.road_traversal_validation["stall_coverage"] == 23
+    promoted = [row for row in report["skeletons"] if row.get("selected_reason") == "promoted"]
+    assert promoted[-1]["spacing"]["stall_start_phase"] == 0.5
+    assert promoted[-1]["repair"]["accepted"]
+    assert report["counts"]["attempted_evaluations"] == 5
+
+
+def test_phase_priority_reaches_verified_gain_in_four_evaluations():
+    raw = json.loads((ROOT / "tests/fixtures/generation_quality/rear_notch.json").read_text())
+    search = raw["optimization"]["road_network"]
+    search["spacing_search"].update(stall_start_phases=[0, 0.5, 0.75], max_variants=4)
+    search["max_full_evaluations"] = 4
+    site = site_from_dict(raw)
+    result = apply_road_network_search(site, LayoutResult(site=site, stalls=[]))
+    report = result.layout_search["road_network_search"]
+    assert _layout_valid(result) and result.stall_count == 24
+    assert result.road_traversal_validation["stall_coverage"] == 24
+    assert report["counts"]["attempted_evaluations"] == 4
+    assert report["spacing_search"]["candidate_schedule"] == WINDOW_SCHEDULE
+    assert report["spacing_search"]["candidate_priority"]["basis"] == "greedy_raw_module_stalls_not_verified_capacity"
+    rows = report["skeletons"]
+    second_seed = next(row for row in rows[2:4] if row["spacing"] is None)
+    assert second_seed["skeleton_id"] != rows[0]["skeleton_id"]
+    phase = next(row for row in rows[2:4] if row["spacing"] is not None)
+    assert phase["spacing"]["stall_start_phase"] == 0.75
+    assert phase["topology_variant"] == "paired-side-wing-loops-1"
+    assert phase["repair"]["accepted"] and phase["selected_reason"] == "promoted"
 
 
 def test_oversized_spacing_is_rejected_instead_of_narrowing_roads(site):
@@ -166,7 +248,9 @@ def test_promotion_off_and_tiny_budget_preserve_valid_incumbent(site, baseline):
 
 @pytest.mark.parametrize("spacing", [None, False, {"unknown": 1}, {"max_variants": True},
     {"max_variants": 0}, {"inter_aisle_gaps_m": []}, {"stall_gaps_m": [-.1]},
-    {"stall_gaps_m": [True]}, {"stop_after_improvement": 1}, {"inter_aisle_gaps_m": None}])
+    {"stall_gaps_m": [True]}, {"stop_after_improvement": 1}, {"inter_aisle_gaps_m": None},
+    {"stall_start_phases": []}, {"stall_start_phases": [True]},
+    {"stall_start_phases": [1]}, {"stall_start_phases": [-0.1]}])
 def test_spacing_schema_and_runtime_reject_illegal_input(spacing):
     raw = json.loads((ROOT / "tests/fixtures/spacing_search/rectangle.json").read_text(encoding="utf-8"))
     raw["optimization"]["road_network"]["spacing_search"] = spacing

@@ -383,7 +383,11 @@ def _front_edge(stall: ShapelyPolygon, aisle: ShapelyPolygon, target_width: floa
         if length <= 1e-9:
             continue
         if distance <= 1e-5 or area_overlaps(edge.buffer(1e-5, cap_style=2), aisle):
-            candidates.append((distance, abs(length - target_width), -length, edge))
+            # All distances within the existing contact tolerance are ties.
+            # Otherwise a corner-touching side at exactly zero can outrank
+            # the actual frontage separated by roundoff after rotation.
+            contact_distance = 0.0 if distance <= 1e-5 else distance
+            candidates.append((contact_distance, abs(length - target_width), -length, edge))
     if not candidates:
         return None
     candidates.sort(key=lambda item: (item[0], item[1], item[2]))

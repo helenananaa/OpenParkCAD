@@ -41,7 +41,8 @@ def build_review_bundle(
             continue
         item = {
             **row, "candidate_id": candidate_id,
-            "not_evaluated": row.get("incomplete", False) or row.get("not_evaluated", False),
+            "not_evaluated": row.get("not_evaluated", False) or
+                             (row.get("incomplete", False) and row.get("stall_count") is None),
             "official_score_total": row.get("score_total"),
             "duration_seconds": row.get("elapsed_seconds"), "checks": row.get("gates") or {},
         }
@@ -186,7 +187,7 @@ def _search_candidate_snapshot(item: dict[str, Any], official_id: str) -> dict[s
     status = "failed"
     if item.get("not_evaluated") or item.get("status") == "not_solved":
         status = "not_solved"
-    elif (item.get("checks") or {}).get("road_traversal", {}).get("status") == "incomplete":
+    elif item.get("incomplete") or (item.get("checks") or {}).get("road_traversal", {}).get("status") == "incomplete":
         status = "over_budget"
     elif (item.get("checks") or {}).get("road_traversal", {}).get("status") == "unsupported":
         status = "unsupported"
@@ -214,6 +215,9 @@ def _search_candidate_snapshot(item: dict[str, Any], official_id: str) -> dict[s
         "duration_seconds": item.get("duration_seconds"),
         "scores_from_evaluation": True,
         "failure_class": item.get("failure_class"),
+        "incomplete": bool(item.get("incomplete")),
+        "not_evaluated": bool(item.get("not_evaluated")),
+        "budget_reasons": list(item.get("budget_reasons") or []),
     }
 
 
