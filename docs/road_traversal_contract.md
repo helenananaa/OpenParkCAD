@@ -34,9 +34,20 @@ legacy/greedy, and promotion behaviour.
 - Ordinary road travel may not occupy any stall face.
 - A stall’s parking motion may use its serving aisle, allowed junction area,
   and the target stall. Other stall faces are occupied exclusions.
+- Road and parking motion use the shared hard `swept_path` exclusion geometry,
+  including obstacle clearances, reserved areas, site features and protected
+  routes. Advisory declarations remain non-blocking; stall-only scopes on
+  reserved areas/features/routes do not prohibit vehicle motion. Hard physical
+  obstacles remain no-go areas under the existing site-constraint contract.
 - Each retained stall needs at least one allowed entrance / parking / exit /
   exit-entrance combination. Stalls may use different gates. The first edition
   does not delete unreachable stalls to obtain a pass.
+
+As of the scoped-exclusions revision (2026-09-26), requested journey identities
+include the normalized effective swept-path exclusions. Changing an active
+exclusion or its clearance invalidates the previous journey identity. Reports
+from earlier template revisions must be revalidated before current publication;
+an old passed record is not current evidence for the revised checks.
 
 ## Input
 
@@ -100,12 +111,65 @@ Numeric join tolerances, sample step/heading, and `swept_path_margin` are
 reported separately. Enlarging numeric join tolerance is not used to hide a
 collision.
 
+Before buffering an obstacle for the exact swept-envelope intersection, the
+validator compares their axis-aligned bounds expanded by the same numeric
+tolerance. It skips only obstacles whose expanded bounds cannot meet the
+envelope. Input obstacle geometry is still validated first; a possible contact
+still uses the original buffered intersection and reports the same obstacle
+index. This is a broad-phase performance screen, not a clearance reduction.
+
 ## Identity
 
 Evidence is bound to the exact aisle/stall geometry, entrance headings,
-vehicle parameters, occupancy assumptions, policy, and algorithm version
-`road-traversal-1`. A candidate id or stall count is not an identity. Official
+vehicle parameters, occupancy assumptions, policy, algorithm version
+`road-traversal-1` and template revision
+`orthogonal-tangents-scoped-exclusions-5`. A candidate id or stall count is not an identity. Official
 rebuilds re-run the check on the rebuilt object.
+
+Executed checks include `pose_graph`, a summary of directed reachability among
+the sampled vehicle poses and validated transition templates. In particular,
+`entry_to_exit_reachable: false` means no stall has both required road legs for
+a complete entrance-to-exit journey in that checked graph, even if the coarse
+traffic graph is connected.
+The validator rejects each stall without repeating shortest-path searches in
+that case; it still keeps unsupported and incomplete statuses distinct. A true
+value is only a necessary condition: every stall still needs its own parking,
+continuity, swept-body and full-journey checks. This summary describes the
+supported sampled vehicle model, not every physically possible path.
+
+For each stall, the inbound and outbound road searches exclude the parking
+motions of every stall. The target stall's validated parking motion is joined
+between those two road legs exactly once. `pose_graph.entry_to_exit_reachable`
+means at least one stall has both a road approach from an entrance and a road
+departure to an exit; `stall_count_with_both_road_legs` records how many.
+`entry_reachable_exit_count` counts direct road-only gate paths and may be zero
+even when a complete stall journey exists. These are necessary graph checks,
+not substitutes for swept-body and continuity validation.
+The reachability report also lists the stall IDs with an entrance approach,
+an exit departure and both road legs. A stall missing either road leg is
+rejected without a redundant shortest-path search. Eligible stalls still
+undergo their complete journey checks.
+
+Within one validation invocation, final road-piece checks may reuse results for
+an exactly equal rear-axle pose and motion-segment tuple. The invocation binds
+the vehicle, policy and road occupancy; no cache survives to another layout or
+validation call. Transition IDs and rounded coordinates are not cache keys.
+Parking pieces remain stall-specific and are checked separately. Every journey
+still checks each pose join and includes every sampled trajectory point, even
+when its road-piece result was reused. This changes computation cost, not the
+acceptance tolerances, vehicle margins, sampling policy or evidence schema.
+
+For `parallel_ladder` layouts with at least 20 stalls, the pose-graph builder
+first considers parking-start and parking-exit connections within 12 m of road
+poses. It still checks every stall's complete entrance–parking–exit journey.
+Only when every journey passes may this smaller graph be accepted. Otherwise,
+the validator rebuilds the original 22 m parking-connection graph and checks
+the complete journeys again, using the same absolute deadline. Other layout
+types and smaller ladders use the 22 m graph directly; junction and road
+connection limits are unchanged. `connection_search` reports the chosen graph
+and whether the local attempt failed or ran out of time. The shorter search
+radius is a performance heuristic, not a new parking clearance or a relaxed
+feasibility gate. A full fallback can use the remaining time budget.
 
 ## Supported template families
 

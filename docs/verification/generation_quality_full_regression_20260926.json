@@ -1,0 +1,19 @@
+{
+  "scope": "Full regression before terminal-search integration; not a clean full-suite pass",
+  "tests": 683,
+  "passed": 682,
+  "failed": 1,
+  "elapsed_seconds": 1250.48,
+  "total_coverage_percent": 84.24794386877933,
+  "branch_coverage_percent": 76.41148325358851,
+  "failure": "test_generated_ladder_all_retained_stalls_have_complete_journeys expected old template revision orthogonal-tangents-2",
+  "correction": "Assertion updated to orthogonal-tangents-scoped-exclusions-3; its three-test file passed independently",
+  "junit": "output/performance-20260926/full-tests.xml",
+  "junit_sha256": "643a244b5e5828b17cfb351e8fe782ccf656145c9a32857df7c501052f1766de",
+  "coverage": "output/performance-20260926/full-coverage.json",
+  "coverage_sha256": "5204077482f59cb3cb30f09265099571be69a1c16538fdeea88cbad397d77867",
+  "excludes": [
+    "subsequent terminal fallback search changes",
+    "real-site quality evidence"
+  ]
+}

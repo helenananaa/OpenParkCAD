@@ -1,0 +1,29 @@
+{
+  "status": "frozen_inventory_audited_not_integrated",
+  "sites": 34,
+  "sites_with_identical_candidate_order_and_ids": 33,
+  "changes": [
+    {
+      "path": "output/synthetic-characterization-next-20260929/cases/separate_entry_exit.json",
+      "before": [
+        "road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+        "road-skeleton-1:5e9b2ce08494c8855a2be1ab152fafdea77d55ca7bb30474c72c16d5f719ba6b"
+      ],
+      "after": [
+        "road-skeleton-1:d535bb94e9f92c3615c4098a41a000fa0aaf02dad93e58f17b785249dbea32e1",
+        "road-skeleton-1:68b1e0039a09dedfe847a071ef63578a794c9cafe16aeb6b7a54f6b7478e2779"
+      ]
+    }
+  ],
+  "main_source_unchanged": true,
+  "artifacts": {
+    "output/separate-exit-connection-20260930/baseline-inventory.json": "ebe38c924d92d0ae416ac8a98cac627b523e63f36b708eba3ffaa3250d71954b",
+    "output/separate-exit-connection-20260930/baseline-hashes.json": "2215d65de1d52cd8369fbd86c9b392d81173e9a4edaf77381bc40a2538a1edfb",
+    "output/separate-exit-connection-20260930/prototype-inventory.json": "ea39776c2ffbb6fb6ff1002f00b4ce6f512537e4e13d705ed6f513c4253a2c05",
+    "output/separate-exit-connection-20260930/prototype-hashes.json": "a725567de2c1e0091642172b52bbd781663a92baae67e7e1b6973a05011ddfde"
+  },
+  "limits": [
+    "Candidate identity and geometry inventory is not full layout feasibility.",
+    "Synthetic development corpus, not real-site quality or capacity optimality."
+  ]
+}

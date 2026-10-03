@@ -1,0 +1,33 @@
+{
+  "status": "evaluation_preflight_passed_not_started",
+  "cases": 12,
+  "baseline_source_inputs": 240,
+  "integrated_source_inputs": 241,
+  "qualification_success_required": true,
+  "search_budget_seconds": 120,
+  "repair_budget_seconds": 60,
+  "max_full_evaluations": 4,
+  "worker_wall_cap_seconds": 180,
+  "outcomes": "record accepted complete layouts and all rejected/incomplete/timeout cases; never count invalid stalls as accepted capacity",
+  "gates": [
+    "locks",
+    "graph",
+    "maneuver",
+    "site_constraints",
+    "engineering",
+    "operational",
+    "complete road coverage and both legs",
+    "vehicle stall and site unchanged"
+  ],
+  "sources_import_guarded": true,
+  "case_and_source_hashes_checked_each_worker": true,
+  "limitations": [
+    "preflight checks bytes and harness syntax, not runtime solve success",
+    "synthetic purpose-designed inputs; no human capacity oracle"
+  ],
+  "artifacts": {
+    "output\\synthetic-characterization-next-20260929\\manifest.json": "0c80ae2850789086b1eaa6ba38c8ba7594f02266d454648079092b355ccad97b",
+    "output\\synthetic-characterization-next-20260929\\evaluate_worker.py": "172a3d63e4f2f17722a11301ca3139f49a50f3f07c799eeec05a55429a2cfaeb",
+    "output\\synthetic-characterization-next-20260929\\evaluate_manager.py": "7ef565ba5393c4cb890bee6d5b5c3713f014107b360ea1b4f1d9b4bcd4540288"
+  }
+}

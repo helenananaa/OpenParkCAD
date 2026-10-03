@@ -1,0 +1,32 @@
+{
+  "status": "adaptive_actual_cli_delivery_prepared_before_invocations",
+  "cases": 38,
+  "total_invocations": 76,
+  "expected_accepted_exports": 70,
+  "expected_rejections": 6,
+  "source_inputs": 271,
+  "protocol_sha256": "95c0c766785fa9b190f380bf82c0109bb6aa4ccc562d2d39907ee1c775c00146",
+  "tests_and_solves_launched": false,
+  "prerequisites": "qualified root271 integration and installed37 contracts; all other heavy jobs absent",
+  "artifacts": {
+    "output/adaptive-road-order-cli-delivery-20261002/freeze.py": "bb9e79c60a25e99d1c9a402986c35674d715e073a799ff233f1be68e15ff21c0",
+    "output/adaptive-road-order-cli-delivery-20261002/run.py": "70020dab35d4977c6254b4968fa059b6b3871d576a70556296ae1f638d8914f7",
+    "output/adaptive-road-order-cli-delivery-20261002/audit.py": "1390129f63f5f8484d5338b7c60303f8e6052eb2f1fea3dc307cf5dd74cdc0a2",
+    "output/adaptive-road-order-wheel-20261002/protocol.json": "87debc60ce058e66fb06df31745c7f0b83aebef00e65ad20e5468f141d0d1fca",
+    "output/flared-exit-cli-delivery-20261002/protocol.json": "ed6531fe8fe9631c0b7d3bdaec41ffd9806dc2856d629bdfc927f3600743c95b",
+    "output/adaptive-road-order-paired-20261002/protocol.json": "1490e9a4a0f93bac3634129c81eff3926683860d1e0dd530e880023c290a42be",
+    "docs/verification/adaptive_road_order_paired_audit_20261002.json": "4fd53158fbc94aa334dad12a8372775952fd8333b38ad53a37d1e630d73d90d2",
+    "docs/verification/flared_exit_actual_cli_delivery_audit_20261002.json": "9f5158894e0daa0241e5f04c96e286a8194bd44c3ca048d90055eba64a9d1f2f",
+    "output/adaptive-road-order-integration-20261002/protocol.json": "c33279ade32c0d8bc8805211bf2090c754392d342618a3ae51273f039f79a440",
+    "tools/verify_generation_delivery.py": "55418280fb047ee3ca396b5420a58a63ba94aeb24e636cdcd06c9a488453b699"
+  },
+  "limits": [
+    "38 synthetic cases, including transformed copies and three declared controls; no field CAD or human layout oracle",
+    "76 actual CLI main invocations compare integrated source271 against installed wheel271; search-only receipts do not substitute for exports",
+    "Read-only wrapper observes the original generator once; no replaced generation, geometry mutation, gate weakening or budget change",
+    "Original vehicle, rules, locks and 120/60-second budgets with at most four full candidate evaluations",
+    "Accepted exports require complete physical report gates plus verified DXF/SVG/review/manifest identity and geometry",
+    "CLI floors are frozen from previous qualified delivery and new prototype search; CLI failures remain receipts, not silently lowered expectations",
+    "No general performance, global optimum, historical-version compatibility or release claim"
+  ]
+}

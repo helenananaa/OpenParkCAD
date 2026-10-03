@@ -1,0 +1,30 @@
+{
+  "status": "local_development_wheel_verified",
+  "wheel": "output/asymmetric-wing-20260928/final-dist/openparkcad-0.3.0-py3-none-any.whl",
+  "wheel_sha256": "0b42998413a14da41c7f3d91a9b960b20e91f47012a5569616d5d41c657c89e5",
+  "package_modules_and_assets_matched": 61,
+  "schema_files_matched": 4,
+  "installed_import_verified": true,
+  "installed_source": "isolated target directory with existing virtualenv dependencies, --no-deps",
+  "installed_solve": {
+    "stall_count": 40,
+    "complete_journeys": 40,
+    "layout_identity_matches_current_source_corpus": true,
+    "delivery_geometry_verified": true,
+    "human_review": "not_reviewed"
+  },
+  "artifacts": {
+    "output/asymmetric-wing-20260928/installed-delivery/layout.dxf": "1c7b05ee6bb40ab8d093ef423ea870c768f25f39b968b0868a4836d54721dd08",
+    "output/asymmetric-wing-20260928/installed-delivery/layout.svg": "04c77173f3287d4a54b5f980cea82880d2d63ad2a7f4cf56611903a84d72ddaf",
+    "output/asymmetric-wing-20260928/installed-delivery/report.json": "350843eba7161a0660de11a80aa15469c4b59646326979f75121e897d38a56aa",
+    "output/asymmetric-wing-20260928/installed-delivery/review.json": "1ec69d25d11102656127d6c42eee9cc6917addb61a3d13c6fd566c9d5bf7fc91",
+    "output/asymmetric-wing-20260928/installed-delivery/manifest.json": "4166d1bb4c613123a67c10c8007fc68239b4373bac17dc399311ec23aefa4f75",
+    "output/asymmetric-wing-20260928/installed-delivery/delivery-audit.json": "cf8fbd09352ffd9739f8fe4b129e49a2bd809f574117da25c3a63a83f777e407"
+  },
+  "full_regression_receipt": "docs/verification/asymmetric_wing_full_regression_20260928.json",
+  "limits": [
+    "local development wheel, not a published release",
+    "existing development dependencies were reused; this does not test a clean dependency resolution",
+    "one synthetic delivery is not real-site qualification or human approval"
+  ]
+}

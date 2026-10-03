@@ -1,0 +1,53 @@
+{
+  "status": "completed_raw_outcomes_diagnosed_not_admission",
+  "source_inputs": 266,
+  "observations": [
+    {
+      "case": "wide_wing_shared_two",
+      "accepted_site_count": 42,
+      "candidate_id": "spacing-6384673be10dbc85fcb3c438",
+      "candidate_valid": true,
+      "candidate_count_not_site_acceptance": 42,
+      "repair_status": "passed",
+      "repair_reason": null,
+      "repair_elapsed_seconds": 58.13941530000011,
+      "last_round_road_status": "passed",
+      "pruned_stall_ids": [
+        "S-PARK-1-P-025"
+      ]
+    },
+    {
+      "case": "wide_wing_shared_two_rotated134",
+      "accepted_site_count": 33,
+      "candidate_id": "spacing-a337dc09e2f3f7a46f85ce3d",
+      "candidate_valid": false,
+      "candidate_count_not_site_acceptance": 42,
+      "repair_status": "incomplete",
+      "repair_reason": "repair_time_budget_exhausted",
+      "repair_elapsed_seconds": 60.03151269999944,
+      "last_round_road_status": "incomplete",
+      "pruned_stall_ids": [
+        "S-PARK-1-P-025"
+      ]
+    }
+  ],
+  "finding": "Both orientations reach a 43-to-42 road pruning of the same stall; final road validation passes in the original and remains incomplete at the 60-second repair limit in the rotated case.",
+  "limits": [
+    "Observed synthetic development transform pair",
+    "No proof that all candidate catalogs are rotation-equivalent",
+    "Timing variation cause not established; no paired performance claim",
+    "Incomplete candidate stall counts are not accepted layouts",
+    "The forthcoming 267-input full corpus must retain the 42-stall floor in both orientations"
+  ],
+  "artifacts": {
+    "output/prospective-wing-shared-20260930/cases/wide_wing_shared_two.json": "f4ac4f5763a0d621b79ca623d749045f9c2acb34930b0786890645c89223260e",
+    "output/straight-sweep-corpus-20261001/results/wide_wing_shared_two.json": "1a68dc7f7c946862a05fdcd30081aeb03be53140c30340a3610e2e734a96c60d",
+    "output/straight-sweep-corpus-20261001/results/wide_wing_shared_two.log": "1195a1e5d7e7dd6928395d43c3ba34372c5aceb4374d1582151879992cdc878f",
+    "output/prospective-wing-shared-20260930/cases/wide_wing_shared_two_rotated134.json": "937b30d9c63624ba99850ec4ae8620f8c92b4deec08d1f067cee25b454261d18",
+    "output/straight-sweep-corpus-20261001/results/wide_wing_shared_two_rotated134.json": "eda6a25414d5c761116b0302594304ce7daef3b772f145ec9585517516452556",
+    "output/straight-sweep-corpus-20261001/results/wide_wing_shared_two_rotated134.log": "49be393c5700dda71c30b54cbca751edc2c79a32e9be3f45793d56032b289041",
+    "output/straight-sweep-corpus-20261001/manifest.json": "3df2c24dda67f37769d99123098620dcf6164c658a104974cba6aead332087da",
+    "output/straight-sweep-contract-review-20260930/prototype-hashes.json": "cf391056149383a478d11b4e1ac692165ad1b5daf0d87e2445a1bfa816fe131a",
+    "output/repair-envelope-reuse-20261001/compare_observed_wing_deadline.py": "f92e9df6355249a0fcee46e81b594e62a913a663e838855688123e61dcf0e45a"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "status": "flared_pavement_covers_previously_failed_exit_arcs_full_layout_solves_pending",
+  "case": "exit_width_4_angle_0",
+  "skeleton_id": "road-skeleton-1:64c71c7b556ce998bded9997caaa74f98f6baea7b45ebdeec92f64563080018c",
+  "arcs_rechecked": 4,
+  "unique_arc_geometries": 2,
+  "original_base_road_polygons_unchanged": true,
+  "original_vehicle_and_margin_unchanged": true,
+  "arcs": [
+    {
+      "from_pose": {
+        "x": 66.03303992400001,
+        "y": -9.233920151417847,
+        "heading_degrees": 90.0
+      },
+      "to_pose": {
+        "x": 69.96696007541786,
+        "y": -5.299999999999999,
+        "heading_degrees": 0.0
+      },
+      "radius": 3.9339201514178495,
+      "road_pass": true,
+      "sweep_area_m2": 42.695524985934284
+    },
+    {
+      "from_pose": {
+        "x": 66.03303992400001,
+        "y": -9.233920151417847,
+        "heading_degrees": 90.0
+      },
+      "to_pose": {
+        "x": 69.96696007541786,
+        "y": -5.299999999999999,
+        "heading_degrees": 0.0
+      },
+      "radius": 3.9339201514178495,
+      "road_pass": true,
+      "sweep_area_m2": 42.695524985934284
+    },
+    {
+      "from_pose": {
+        "x": 66.03303992400001,
+        "y": -1.366079848582146,
+        "heading_degrees": 270.0
+      },
+      "to_pose": {
+        "x": 69.96696007541786,
+        "y": -5.299999999999999,
+        "heading_degrees": 0.0
+      },
+      "radius": 3.933920151417852,
+      "road_pass": true,
+      "sweep_area_m2": 42.6955249859339
+    },
+    {
+      "from_pose": {
+        "x": 66.03303992400001,
+        "y": -1.366079848582146,
+        "heading_degrees": 270.0
+      },
+      "to_pose": {
+        "x": 69.96696007541786,
+        "y": -5.299999999999999,
+        "heading_degrees": 0.0
+      },
+      "radius": 3.933920151417852,
+      "road_pass": true,
+      "sweep_area_m2": 42.6955249859339
+    }
+  ],
+  "artifacts": {
+    "output/flared-exit-proposal-20261002/check_flared_sweep.py": "794d0fa4b2bfd26e8ddd384f62afc3507204d42fa56d0148299f344ddeb87755",
+    "output/flared-exit-proposal-20261002/paired-protocol.json": "5890c426fd66396fad381559f22c24bf14dff3072ce85b7baeee6214cc654718",
+    "docs/verification/flared_exit_structural_contracts_20261002.json": "f8179fa9fc4f509a42fb6252a288445d373b7c1052e96ab100ef1d504ac6d69b",
+    "docs/verification/narrow_exit_empty_road_diagnostic_20261002.json": "66cbeb4082e923277df0903d667ce7ab6afb7978799ed4435fd62edfb12cfdbc",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_4_angle_0--prototype.json": "466b0c5772ec07fc8d03e238deee673735a75bf949ce1832ef0469c7c7d036ee",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_4_angle_0.json": "88114e34049ab8d089eb2df30721cb706b60a3ec3a7b5814b99268232e96c0cb",
+    "output/flared-exit-proposal-20261002/prototype-source-hashes.json": "9933620a9e4ad62c82094b6ea3a2486972af084713ed61bc8127ed45031aee84"
+  },
+  "limits": [
+    "Original attempted base geometry; new exit pavement only",
+    "Four trace entries represent two paths; parked stalls removed",
+    "Known development paths; not independent robustness or parking capacity evidence",
+    "No full layout acceptance or integration"
+  ]
+}

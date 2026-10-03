@@ -1,0 +1,37 @@
+{
+  "status": "qualified_adaptive_order_integrated_exact_source_installed_delivery_pending",
+  "source_inputs": 271,
+  "changed_production_files": [
+    "openparkcad/road_network_search.py"
+  ],
+  "added_test_files": [
+    "tests/test_adaptive_road_order.py"
+  ],
+  "paired_outcomes": 30,
+  "paired_case_inputs": 14,
+  "incumbent_logical_cases": 47,
+  "incumbent_unique_inputs": 46,
+  "full_tests": 1087,
+  "root_bytes_match_qualified_prototype": true,
+  "prerequisites": {
+    "paired": {
+      "path": "docs/verification/adaptive_road_order_paired_audit_20261002.json",
+      "sha256": "4fd53158fbc94aa334dad12a8372775952fd8333b38ad53a37d1e630d73d90d2"
+    },
+    "incumbent": {
+      "path": "docs/verification/adaptive_road_order_incumbent_audit_20261002.json",
+      "sha256": "6459f5883b6cbb1a6cd354e11f876de61e20ae922840e67a8cc7acd8264875cd"
+    },
+    "full": {
+      "path": "docs/verification/adaptive_road_order_full_regression_20261002.json",
+      "sha256": "c3f44ebbbe98847914a4262780af9ddeccda5b4d1bdbd8795e9c868f1a7f18f9"
+    }
+  },
+  "protocol_sha256": "c33279ade32c0d8bc8805211bf2090c754392d342618a3ae51273f039f79a440",
+  "limits": [
+    "Not applied until complete prospective, incumbent and full-regression admission and all qualification processes absent",
+    "Exact qualified two-file transfer; preserve unrelated working tree without commit, push or publication",
+    "Installed package and actual CLI delivery remain pending after integration",
+    "Synthetic evidence only; no field capacity, human-CAD parity or optimality claim"
+  ]
+}

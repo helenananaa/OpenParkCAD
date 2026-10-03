@@ -1,0 +1,131 @@
+{
+  "status": "failed_exit_arcs_reproduced_and_road_site_boundary_classified",
+  "case": "exit_width_4_angle_0",
+  "skeleton_id": "road-skeleton-1:b0423c9aa3e9103f2fc7f24d5f79949df239e92c61f1af649a98836853233e39",
+  "reproduced_arcs": 4,
+  "arcs": [
+    {
+      "from_aisle": "S-PARK-0",
+      "to_aisle": "S-EXIT-0",
+      "from_pose": {
+        "x": 66.03303992400001,
+        "y": -9.233920151417847,
+        "heading_degrees": 90.0
+      },
+      "to_pose": {
+        "x": 69.96696007541786,
+        "y": -5.299999999999999,
+        "heading_degrees": 0.0
+      },
+      "radius": 3.9339201514178495,
+      "road_pass": false,
+      "site_only_pass": true,
+      "site_only_reason": null,
+      "sweep_area_m2": 42.695524985934284,
+      "missing_road_area_m2": 1.9320550489901542,
+      "outside_site_area_m2": 0.0,
+      "missing_road_bounds": [
+        69.033039924,
+        -3.2999999999999967,
+        72.87667089039405,
+        -2.6247232774267975
+      ]
+    },
+    {
+      "from_aisle": "S-PARK-0",
+      "to_aisle": "S-EXIT-0",
+      "from_pose": {
+        "x": 66.03303992400001,
+        "y": -9.233920151417847,
+        "heading_degrees": 90.0
+      },
+      "to_pose": {
+        "x": 69.96696007541786,
+        "y": -5.299999999999999,
+        "heading_degrees": 0.0
+      },
+      "radius": 3.9339201514178495,
+      "road_pass": false,
+      "site_only_pass": true,
+      "site_only_reason": null,
+      "sweep_area_m2": 42.695524985934284,
+      "missing_road_area_m2": 1.9320550489901542,
+      "outside_site_area_m2": 0.0,
+      "missing_road_bounds": [
+        69.033039924,
+        -3.2999999999999967,
+        72.87667089039405,
+        -2.6247232774267975
+      ]
+    },
+    {
+      "from_aisle": "S-PARK-0",
+      "to_aisle": "S-EXIT-0",
+      "from_pose": {
+        "x": 66.03303992400001,
+        "y": -1.366079848582146,
+        "heading_degrees": 270.0
+      },
+      "to_pose": {
+        "x": 69.96696007541786,
+        "y": -5.299999999999999,
+        "heading_degrees": 0.0
+      },
+      "radius": 3.933920151417852,
+      "road_pass": false,
+      "site_only_pass": true,
+      "site_only_reason": null,
+      "sweep_area_m2": 42.6955249859339,
+      "missing_road_area_m2": 1.932055048990066,
+      "outside_site_area_m2": 0.0,
+      "missing_road_bounds": [
+        69.033039924,
+        -7.975276722573186,
+        72.87667089039394,
+        -7.3
+      ]
+    },
+    {
+      "from_aisle": "S-PARK-0",
+      "to_aisle": "S-EXIT-0",
+      "from_pose": {
+        "x": 66.03303992400001,
+        "y": -1.366079848582146,
+        "heading_degrees": 270.0
+      },
+      "to_pose": {
+        "x": 69.96696007541786,
+        "y": -5.299999999999999,
+        "heading_degrees": 0.0
+      },
+      "radius": 3.933920151417852,
+      "road_pass": false,
+      "site_only_pass": true,
+      "site_only_reason": null,
+      "sweep_area_m2": 42.6955249859339,
+      "missing_road_area_m2": 1.932055048990066,
+      "outside_site_area_m2": 0.0,
+      "missing_road_bounds": [
+        69.033039924,
+        -7.975276722573186,
+        72.87667089039394,
+        -7.3
+      ]
+    }
+  ],
+  "all_arcs_fit_site_with_original_vehicle_and_margin": true,
+  "artifacts": {
+    "output/narrow-exit-tolerance-20261002/classify_exit_sweep.py": "11b88bf60db78e6c5f43cf8bc7c71619ac54aa7249c520db1a16f2d80e801652",
+    "docs/verification/narrow_exit_empty_road_diagnostic_20261002.json": "66cbeb4082e923277df0903d667ce7ab6afb7978799ed4435fd62edfb12cfdbc",
+    "docs/verification/narrow_exit_paired_audit_20261002.json": "69db7b613f111c68a794a0dfe8a2e2ddc746c4125382f94dfb153cff369565e7",
+    "output/narrow-exit-tolerance-20261002/paired-protocol.json": "605b87eb833b5571d30ea7ed8c9fafa9e95a8b97cebc49c2c8470bc9ea1194fc",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_4_angle_0.json": "88114e34049ab8d089eb2df30721cb706b60a3ec3a7b5814b99268232e96c0cb",
+    "output/narrow-exit-tolerance-20261002/prototype-source-hashes.json": "161061af6d5164faae4493e8a215f145933b593fdcbb32987ec1888be9a7f542"
+  },
+  "limits": [
+    "Site-only check diagnoses potential missing pavement; it is not road or full layout acceptance",
+    "Parked stalls removed; a proposed widened road must subsequently avoid stalls and exclusions",
+    "No gate, vehicle, margin, solver or physical acceptance change",
+    "Synthetic sampled arcs, no independent field or capacity evidence"
+  ]
+}

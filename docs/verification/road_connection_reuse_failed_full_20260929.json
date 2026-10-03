@@ -1,0 +1,25 @@
+{
+  "status": "full_regression_failed",
+  "tests": 843,
+  "passed": 842,
+  "failed": [
+    {
+      "classname": "tests.test_ladder_spacing",
+      "name": "test_rear_notch_phase_candidate_promotes_only_after_full_journey_validation",
+      "seconds": 120.806,
+      "failure": "AssertionError: assert (True and 18 == 23)\n +  where True = _layout_valid(LayoutResult(site=SiteSpec(name='Generation quality: rear_notch', boundary=[(0.0, 0.0), (62.0, 0.0), (62.0, 60.0), (36...er_improvement': False, 'search_scope': 'bounded_spacing_candidates_not_global_optimum'}}}, through_corridor_report={}))\n +  and   18 = LayoutResult(site=SiteSpec(name='Generation quality: rear_notch', boundary=[(0.0, 0.0), (62.0, 0.0), (62.0, 60.0), (36...er_improvement': False, 'search_scope': 'bounded_spacing_candidates_not_global_optimum'}}}, through_corridor_report={}).stall_count",
+      "traceback": "def test_rear_notch_phase_candidate_promotes_only_after_full_journey_validation():\n        raw = json.loads((ROOT / \"tests/fixtures/generation_quality/rear_notch.json\").read_text())\n        search = raw[\"optimization\"][\"road_network\"]\n        search[\"spacing_search\"][\"stall_start_phases\"] = [0, 0.5]\n        search[\"spacing_search\"][\"max_variants\"] = 3\n        search[\"max_full_evaluations\"] = 5\n        site = site_from_dict(raw)\n        result = apply_road_network_search(site, LayoutResult(site=site, stalls=[]))\n        report = result.layout_search[\"road_network_search\"]\n>       assert _layout_valid(result) and result.stall_count == 23\nE       AssertionError: assert (True and 18 == 23)\nE        +  where True = _layout_valid(LayoutResult(site=SiteSpec(name='Generation quality: rear_notch', boundary=[(0.0, 0.0), (62.0, 0.0), (62.0, 60.0), (36...er_improvement': False, 'search_scope': 'bounded_spacing_candidates_not_global_optimum'}}}, through_corridor_report={}))\nE        +  and   18 = LayoutResult(site=SiteSpec(name='Generation quality: rear_notch', boundary=[(0.0, 0.0), (62.0, 0.0), (62.0, 60.0), (36...er_improvement': False, 'search_scope': 'bounded_spacing_candidates_not_global_optimum'}}}, through_corridor_report={}).stall_count\n\ntests\\test_ladder_spacing.py:129: AssertionError"
+    }
+  ],
+  "coverage_percent": 84.6271959535745,
+  "source_inputs_verified_unchanged": 241,
+  "installed_qualification": "not_started_after_full_failure",
+  "artifacts": {
+    "output/road-connection-qualified-20260929/full-tests.xml": "d53d659f2e552182e51bdcbd9b18638c3d51d0bd1a6e4f71a4bf41f8d27ee95f",
+    "output/road-connection-qualified-20260929/full-tests.log": "6bec2b9834e5b55b8dce4f89cebfdbcb0bed8cea0224fd42daab412d9c0eab88",
+    "output/road-connection-qualified-20260929/full-coverage.json": "64d0bacdb6e2167214b305c60c08952a3bf685d55388a0b5cebd5556c99edd72",
+    "output/road-connection-qualified-20260929/full-source.zip": "5c4a3005e4f2aa06796ca0ef496b02abd96cad43d6a9c94f378a4f53b715cf3e",
+    "output/road-connection-qualified-20260929/full-source-hashes.json": "80428d235390cb5b91eb0f00c2e09d7f1592a13826c7acf0a4fa0630399bd8cb",
+    "output/road-connection-qualified-20260929/state.json": "4b86445f8d39817833a15f5e77ab8623dc6751740379c2da3835a1927ab244a4"
+  }
+}

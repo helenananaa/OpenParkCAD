@@ -1,0 +1,53 @@
+{
+  "status": "full_regression_passed",
+  "tests": 927,
+  "preceding_tests": 920,
+  "new_exit_admission_tests": 7,
+  "test_failures": 0,
+  "test_errors": 0,
+  "skipped": 0,
+  "coverage_percent_combined_lines_branches": 84.68865127145295,
+  "source_files_verified": 250,
+  "source_files_unchanged": true,
+  "integrated_prototype_bytes_matched": true,
+  "source_full_cli_deliveries": [
+    {
+      "verified": true,
+      "scope": "delivery_identity_dxf_and_svg_geometry_not_new_feasibility_validation",
+      "stall_count": 62,
+      "road_coverage": 62,
+      "dxf_objects": 69,
+      "dxf_trajectory_stalls": 62,
+      "svg_stalls": 62,
+      "layout_identity": "69e3e72bec63cedc48de941120d0cb087263af19d56bc83327bf02fb10531479",
+      "human_review": "not_reviewed",
+      "case_id": "separate_entry_exit",
+      "import_root_verified": true
+    },
+    {
+      "verified": true,
+      "scope": "delivery_identity_dxf_and_svg_geometry_not_new_feasibility_validation",
+      "stall_count": 62,
+      "road_coverage": 62,
+      "dxf_objects": 69,
+      "dxf_trajectory_stalls": 62,
+      "svg_stalls": 62,
+      "layout_identity": "9f084962cda4975023ec3bcdd7f9e7ad5d31c3a32dce64f0b31f91c6ef72ee58",
+      "human_review": "not_reviewed",
+      "case_id": "usable_exit_third",
+      "import_root_verified": true
+    }
+  ],
+  "limits": [
+    "Synthetic evidence only; no human or real-site capacity oracle",
+    "Single local environment",
+    "Existing functional test headroom retained; product search/repair budgets unchanged"
+  ],
+  "artifacts": {
+    "output/exit-admission-qualified-20260930/full-source.zip": "6855f42e23c8df129407e7c884f116fbc9fe1672962fc5ac89bc6a04f038275a",
+    "output/exit-admission-qualified-20260930/full-source-hashes.json": "76947ab5c6fb4b96c034a59c13b9f4b475ba8b8e974c816189c4500d262ee286",
+    "output/exit-admission-qualified-20260930/full-tests.xml": "5f45b9d45565abe940710040144e9f8dd340c453763f86da429de2446735e227",
+    "output/exit-admission-qualified-20260930/full-coverage.json": "7a0ee2f0acef2aaae864085ff72a704c5968385525b5e13a9a22ede0d420835e",
+    "output/exit-admission-qualified-20260930/source-delivery-audit.json": "4ee827e9024600b490072e6b526ac4a1a0caa44e3b59e904cb869e3146f34004"
+  }
+}

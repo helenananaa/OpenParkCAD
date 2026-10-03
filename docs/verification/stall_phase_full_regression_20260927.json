@@ -1,0 +1,25 @@
+{
+  "status": "full_regression_passed",
+  "tests": 736,
+  "test_failures": 0,
+  "test_errors": 0,
+  "coverage_percent_combined_lines_branches": 84.44872854126503,
+  "coverage_requirement_percent": 80,
+  "source_files_verified": 222,
+  "source_files_unchanged": true,
+  "template_revision": "orthogonal-tangents-scoped-exclusions-5",
+  "artifacts": {
+    "full-source-hashes.json": "18f5a2e639540b8b4a7ed7f3ca8633caf825e39ed4763863e8c9b175b985affe",
+    "full-source.zip": "f466bc3e1f39011daf89967366af316de3bf8a1573f9dbef0588b5b0468e20a3",
+    "full-tests.xml": "5c3a4f5dffe3982a16222d59128d79f725eee89e0b894b6f3169567d62036c35",
+    "full-coverage.json": "5d49c1c86f8314fe97e67d80306293475d6e4a2e42a8d5b02e951e89bcfeda13"
+  },
+  "limits": [
+    "single local Windows/Python environment",
+    "full regression is not real-site or human CAD qualification",
+    "installed wheel and live browser interaction were not checked by this suite"
+  ],
+  "repair_version": "ladder-conflict-repair-4",
+  "spacing_version": "ladder-spacing-search-2",
+  "candidate_schedule": "base_and_first_variant_per_skeleton_then_round_robin-1"
+}

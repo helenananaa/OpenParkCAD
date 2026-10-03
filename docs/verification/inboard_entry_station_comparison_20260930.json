@@ -1,0 +1,1033 @@
+{
+  "status": "completed_isolated_prototype_comparison_not_integrated",
+  "source_inputs_verified": {
+    "baseline": 242,
+    "prototype": 244
+  },
+  "main_source_unchanged": true,
+  "summary": {
+    "pairs_completed": 12,
+    "accepted_cases": {
+      "baseline": 9,
+      "prototype": 10
+    },
+    "capacity_gains": [
+      "entrance_neck"
+    ],
+    "capacity_regressions": [],
+    "both_lanes_without_accepted_layout": [
+      "separate_entry_exit",
+      "blocked_gate_control"
+    ],
+    "total_solver_seconds": {
+      "baseline": 514.9205111000047,
+      "prototype": 553.0107571999997
+    }
+  },
+  "pairs": [
+    {
+      "case_id": "offset_rectangle",
+      "case_sha256": "82e66e136a9e69d4ac41cbfaa8643e2523408ebd86b9ea03ea9dc6a41085faa6",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 66,
+        "returned_stall_count": 66,
+        "seconds": 36.800678499999776,
+        "cpu_seconds": 36.359375,
+        "layout_identity": "80542a729530df3cfcfcba22b9c5bcb14cfc09611d459e8f0ae5552bdd572360",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 11,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget_reasons": [
+          "full_evaluation_limit"
+        ]
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 66,
+        "returned_stall_count": 66,
+        "seconds": 36.746863700000176,
+        "cpu_seconds": 36.328125,
+        "layout_identity": "80542a729530df3cfcfcba22b9c5bcb14cfc09611d459e8f0ae5552bdd572360",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 11,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "entry_station_attempts": 0,
+          "entry_station_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget_reasons": [
+          "full_evaluation_limit"
+        ]
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    },
+    {
+      "case_id": "clipped_corner",
+      "case_sha256": "25e4d30b57085ff8d106f8e106a85e64782bf2c238049cb227cc8ee44ac4ec39",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 80,
+        "returned_stall_count": 80,
+        "seconds": 103.91292690000046,
+        "cpu_seconds": 102.5625,
+        "layout_identity": "baa6e3459f47e0c172c98535a71b78371b170cd0db7dc78e069eba4c9d9773d1",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 14,
+          "deduplicated": 0,
+          "prefilter_passed": 11,
+          "retained": 8,
+          "terminal_attempts": 3,
+          "terminal_fallback_retained": 1,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget_reasons": [
+          "full_evaluation_limit"
+        ]
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 80,
+        "returned_stall_count": 80,
+        "seconds": 104.8134343999991,
+        "cpu_seconds": 103.9375,
+        "layout_identity": "baa6e3459f47e0c172c98535a71b78371b170cd0db7dc78e069eba4c9d9773d1",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 14,
+          "deduplicated": 0,
+          "prefilter_passed": 11,
+          "retained": 8,
+          "terminal_attempts": 3,
+          "terminal_fallback_retained": 1,
+          "entry_station_attempts": 0,
+          "entry_station_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget_reasons": [
+          "full_evaluation_limit"
+        ]
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    },
+    {
+      "case_id": "tapered_boundary",
+      "case_sha256": "fd11b80cd80f3a6ca7ea1b452be174ddde06eab3c8d1f9f253c6f9fded6c4fc9",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 99,
+        "returned_stall_count": 99,
+        "seconds": 57.2347234000008,
+        "cpu_seconds": 56.65625,
+        "layout_identity": "35143e2c29d8ce476ad70f315a4a5adf04e3e9783361593934f1dca8ec847fd7",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 11,
+          "deduplicated": 0,
+          "prefilter_passed": 8,
+          "retained": 8,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget_reasons": [
+          "full_evaluation_limit"
+        ]
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 99,
+        "returned_stall_count": 99,
+        "seconds": 56.52537739999934,
+        "cpu_seconds": 55.6875,
+        "layout_identity": "35143e2c29d8ce476ad70f315a4a5adf04e3e9783361593934f1dca8ec847fd7",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 11,
+          "deduplicated": 0,
+          "prefilter_passed": 8,
+          "retained": 8,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "entry_station_attempts": 0,
+          "entry_station_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget_reasons": [
+          "full_evaluation_limit"
+        ]
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    },
+    {
+      "case_id": "left_deeper_step",
+      "case_sha256": "fab5ae6076eb7343f62bef79fa33716cf870a799b06d3fe848401c6c0100617b",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 86,
+        "returned_stall_count": 86,
+        "seconds": 93.80834340000001,
+        "cpu_seconds": 92.171875,
+        "layout_identity": "84a51e61e9ad1699467bad55bbcb009a27449442c6691ea050475603f4769286",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 15,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 4,
+          "terminal_fallback_retained": 2,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget_reasons": [
+          "full_evaluation_limit"
+        ]
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 86,
+        "returned_stall_count": 86,
+        "seconds": 96.05666109999947,
+        "cpu_seconds": 94.796875,
+        "layout_identity": "84a51e61e9ad1699467bad55bbcb009a27449442c6691ea050475603f4769286",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 19,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 4,
+          "terminal_fallback_retained": 2,
+          "entry_station_attempts": 4,
+          "entry_station_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget_reasons": [
+          "full_evaluation_limit"
+        ]
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    },
+    {
+      "case_id": "right_deeper_step",
+      "case_sha256": "406f571201abd215aa449b24b2081271678e0ac717492ccb39f93cf486abca55",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 48,
+        "returned_stall_count": 48,
+        "seconds": 46.93407079999997,
+        "cpu_seconds": 46.46875,
+        "layout_identity": "f478132cf801374bfff3b8584004600e42a3e29fe190846e4b70244fbcdc41a0",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 15,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 4,
+          "terminal_fallback_retained": 2,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget_reasons": [
+          "full_evaluation_limit"
+        ]
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 48,
+        "returned_stall_count": 48,
+        "seconds": 48.18391619999966,
+        "cpu_seconds": 47.375,
+        "layout_identity": "f478132cf801374bfff3b8584004600e42a3e29fe190846e4b70244fbcdc41a0",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 19,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 4,
+          "terminal_fallback_retained": 2,
+          "entry_station_attempts": 4,
+          "entry_station_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget_reasons": [
+          "full_evaluation_limit"
+        ]
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    },
+    {
+      "case_id": "rear_central_notch",
+      "case_sha256": "9aa49ab8b2ae8c597742301ee4da49108aabb58fa5459f0c745e9aac402ac3a9",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 46,
+        "returned_stall_count": 46,
+        "seconds": 34.801912200000515,
+        "cpu_seconds": 34.3125,
+        "layout_identity": "614ca7d3cee113e7db6e4ae1b5736b65331a55d8d6124ef50bf4174ad9f8f2b8",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 15,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 4,
+          "terminal_fallback_retained": 2,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 3,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget_reasons": [
+          "full_evaluation_limit"
+        ]
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 46,
+        "returned_stall_count": 46,
+        "seconds": 33.18770769999901,
+        "cpu_seconds": 32.796875,
+        "layout_identity": "614ca7d3cee113e7db6e4ae1b5736b65331a55d8d6124ef50bf4174ad9f8f2b8",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 19,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 4,
+          "terminal_fallback_retained": 2,
+          "entry_station_attempts": 4,
+          "entry_station_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 3,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget_reasons": [
+          "full_evaluation_limit"
+        ]
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    },
+    {
+      "case_id": "entrance_neck",
+      "case_sha256": "a764f6b5c7568f30e72f1d96da0ba24edff34e6f8bead1f3557d5a08c9e401c7",
+      "baseline": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "returned_stall_count": 0,
+        "seconds": 0.009700599999632686,
+        "cpu_seconds": 0.015625,
+        "layout_identity": "8110ea699f98b7e268bcd110cf007dbc8747aa3d972316faa624b0e1f45f1beb",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 9,
+          "deduplicated": 0,
+          "prefilter_passed": 0,
+          "retained": 0,
+          "terminal_attempts": 4,
+          "terminal_fallback_retained": 0,
+          "fully_evaluated": 0,
+          "attempted_evaluations": 0,
+          "verified": 0,
+          "incomplete": 0,
+          "not_evaluated": 0
+        },
+        "budget_reasons": []
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 58,
+        "returned_stall_count": 58,
+        "seconds": 35.56105150000076,
+        "cpu_seconds": 35.171875,
+        "layout_identity": "f7721fe3e694d7de0251eeb5b98a620a5d371a7b062be08d10f4d6d30e656453",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 21,
+          "deduplicated": 0,
+          "prefilter_passed": 8,
+          "retained": 8,
+          "terminal_attempts": 4,
+          "terminal_fallback_retained": 0,
+          "entry_station_attempts": 6,
+          "entry_station_retained": 2,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget_reasons": [
+          "full_evaluation_limit"
+        ]
+      },
+      "accepted_stall_delta": 58,
+      "layout_identity_equal": false
+    },
+    {
+      "case_id": "oblique_side_bite",
+      "case_sha256": "600dae916c61f643a6ece145435541d2b3ede4ffe426e5351b83484b26a64028",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 60,
+        "returned_stall_count": 60,
+        "seconds": 50.06358910000017,
+        "cpu_seconds": 49.5625,
+        "layout_identity": "40e359aa0aba92a56f7aee13710ffcc2110d1b7c1c753037ef98f5450749c601",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 13,
+          "deduplicated": 0,
+          "prefilter_passed": 11,
+          "retained": 8,
+          "terminal_attempts": 2,
+          "terminal_fallback_retained": 1,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget_reasons": [
+          "full_evaluation_limit"
+        ]
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 60,
+        "returned_stall_count": 60,
+        "seconds": 51.48089849999997,
+        "cpu_seconds": 50.78125,
+        "layout_identity": "40e359aa0aba92a56f7aee13710ffcc2110d1b7c1c753037ef98f5450749c601",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 13,
+          "deduplicated": 0,
+          "prefilter_passed": 11,
+          "retained": 8,
+          "terminal_attempts": 2,
+          "terminal_fallback_retained": 1,
+          "entry_station_attempts": 0,
+          "entry_station_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget_reasons": [
+          "full_evaluation_limit"
+        ]
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    },
+    {
+      "case_id": "central_island",
+      "case_sha256": "85f511cea8104d46355557ce5fd04e10b6b012ca3b4c242e2746c738b5864d48",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 42,
+        "returned_stall_count": 42,
+        "seconds": 21.750421300001108,
+        "cpu_seconds": 21.5625,
+        "layout_identity": "4af795412dd2d3842440f5d63e106c0a148d8d9ea4996819d22825e9725fedf9",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 16,
+          "deduplicated": 0,
+          "prefilter_passed": 10,
+          "retained": 8,
+          "terminal_attempts": 5,
+          "terminal_fallback_retained": 1,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget_reasons": [
+          "full_evaluation_limit"
+        ]
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 42,
+        "returned_stall_count": 42,
+        "seconds": 21.126797400000214,
+        "cpu_seconds": 20.90625,
+        "layout_identity": "4af795412dd2d3842440f5d63e106c0a148d8d9ea4996819d22825e9725fedf9",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 22,
+          "deduplicated": 0,
+          "prefilter_passed": 10,
+          "retained": 8,
+          "terminal_attempts": 5,
+          "terminal_fallback_retained": 1,
+          "entry_station_attempts": 6,
+          "entry_station_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget_reasons": [
+          "full_evaluation_limit"
+        ]
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    },
+    {
+      "case_id": "oblique_two_islands",
+      "case_sha256": "713f3f596fff681e758ce5b07d63a5e589c7569969bf8ddb63e4482ade1e712f",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 24,
+        "returned_stall_count": 24,
+        "seconds": 16.858831200001077,
+        "cpu_seconds": 16.625,
+        "layout_identity": "f6cfbab5bf4c5e7c35676dbef36f9186a9be402a2806b202946c11acbff54f2e",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 27,
+          "deduplicated": 0,
+          "prefilter_passed": 8,
+          "retained": 8,
+          "terminal_attempts": 16,
+          "terminal_fallback_retained": 2,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget_reasons": [
+          "full_evaluation_limit"
+        ]
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 24,
+        "returned_stall_count": 24,
+        "seconds": 15.862729500000569,
+        "cpu_seconds": 15.578125,
+        "layout_identity": "f6cfbab5bf4c5e7c35676dbef36f9186a9be402a2806b202946c11acbff54f2e",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 54,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 16,
+          "terminal_fallback_retained": 2,
+          "entry_station_attempts": 27,
+          "entry_station_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget_reasons": [
+          "full_evaluation_limit"
+        ]
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    },
+    {
+      "case_id": "separate_entry_exit",
+      "case_sha256": "8061b0f1c9a53cb0351fbcbcdd37f024ddf6a1b6ac839c6be582e6b51edcf6f4",
+      "baseline": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "returned_stall_count": 0,
+        "seconds": 52.73601880000024,
+        "cpu_seconds": 51.90625,
+        "layout_identity": "903b255a37f75f69b81919bc2b85bd7cbab2c47f991101a01812e77b2015e204",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 11,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 0,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget_reasons": [
+          "full_evaluation_limit"
+        ]
+      },
+      "prototype": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "returned_stall_count": 0,
+        "seconds": 53.451800700000604,
+        "cpu_seconds": 52.953125,
+        "layout_identity": "903b255a37f75f69b81919bc2b85bd7cbab2c47f991101a01812e77b2015e204",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": false,
+        "search_counts": {
+          "generated": 11,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "entry_station_attempts": 0,
+          "entry_station_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 0,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget_reasons": [
+          "full_evaluation_limit"
+        ]
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    },
+    {
+      "case_id": "blocked_gate_control",
+      "case_sha256": "51378fbb3576b9e7e3cbac786cf214fe9e1e35577dfa75dcd9bb7791aca7f437",
+      "baseline": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "returned_stall_count": 0,
+        "seconds": 0.009294900000895723,
+        "cpu_seconds": 0.0,
+        "layout_identity": "24c51b41e926efb581168cab25ccd2dde01ea7075860fe22ddb5b202b85ff801",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": true,
+        "search_counts": {
+          "generated": 5,
+          "deduplicated": 0,
+          "prefilter_passed": 0,
+          "retained": 0,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "fully_evaluated": 0,
+          "attempted_evaluations": 0,
+          "verified": 0,
+          "incomplete": 0,
+          "not_evaluated": 0
+        },
+        "budget_reasons": []
+      },
+      "prototype": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "returned_stall_count": 0,
+        "seconds": 0.013519100000848994,
+        "cpu_seconds": 0.015625,
+        "layout_identity": "24c51b41e926efb581168cab25ccd2dde01ea7075860fe22ddb5b202b85ff801",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "expected_infeasible_control": true,
+        "search_counts": {
+          "generated": 9,
+          "deduplicated": 0,
+          "prefilter_passed": 0,
+          "retained": 0,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "entry_station_attempts": 4,
+          "entry_station_retained": 0,
+          "fully_evaluated": 0,
+          "attempted_evaluations": 0,
+          "verified": 0,
+          "incomplete": 0,
+          "not_evaluated": 0
+        },
+        "budget_reasons": []
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    }
+  ],
+  "artifacts": {
+    "output/synthetic-characterization-next-20260929/manifest.json": "0c80ae2850789086b1eaa6ba38c8ba7594f02266d454648079092b355ccad97b",
+    "output/inboard-entry-cross-20260930/comparison-state.json": "390e8af51d024b69b93cd0373b90a2dcd58f0375261cb69705f31fb1ad9bf273",
+    "output/inboard-entry-cross-20260930/baseline-hashes.json": "04e3d1b45f56a0ee85b7aa16a9080532ba3763fbf2b37bf23501b23820bdf2e2",
+    "output/inboard-entry-cross-20260930/prototype-hashes.json": "1c3fe27f770bc5bdc754f64cfb3a29cbcf87efa2f2a400a4fb67fa5f59eea616",
+    "output/inboard-entry-cross-20260930/audit_comparison.py": "3c98fd9b272c9cff802693d8d574d59cc0545979f0b82a5b5936145b0b29ec67",
+    "output/inboard-entry-cross-20260930/compare.py": "77813044945d8c05afdd9fdeae9604952efa7a8a2c94ce7e20076bb9c2d72180",
+    "output/synthetic-characterization-next-20260929/cases/offset_rectangle.json": "82e66e136a9e69d4ac41cbfaa8643e2523408ebd86b9ea03ea9dc6a41085faa6",
+    "output/inboard-entry-cross-20260930/comparison-results/offset_rectangle-baseline.json": "579a7a40958d7e8ecd40c5e8d5b1920482bd24beef1eb74a9dd6efd672a05188",
+    "output/inboard-entry-cross-20260930/comparison-results/offset_rectangle-baseline.log": "3a6ef2690ca86db8ddb6c41b598adc6b3303e5a005bdf427cd1f32b60cbf6241",
+    "output/inboard-entry-cross-20260930/comparison-results/offset_rectangle-prototype.json": "eb270327105c81036ed4a56d54ee64185b957a656f75fb90e70dd48b5e45ef12",
+    "output/inboard-entry-cross-20260930/comparison-results/offset_rectangle-prototype.log": "bb1a5e833654b46e4bbd4faee90f4adef2ca891ef4fbe16be851e847bd20e3ab",
+    "output/synthetic-characterization-next-20260929/cases/clipped_corner.json": "25e4d30b57085ff8d106f8e106a85e64782bf2c238049cb227cc8ee44ac4ec39",
+    "output/inboard-entry-cross-20260930/comparison-results/clipped_corner-baseline.json": "305b710379cdfee8db04bcf1b458dffcf426b375dcd93fadfd2c8b522b996dd3",
+    "output/inboard-entry-cross-20260930/comparison-results/clipped_corner-baseline.log": "9e9ad35987717c34e9d26444497bc20f7f26fa8545d7f4b142707828a5348fd6",
+    "output/inboard-entry-cross-20260930/comparison-results/clipped_corner-prototype.json": "f0f5a6079e0681a7f2b7905b8824e184065da3abb507991a8f83af379f1c795a",
+    "output/inboard-entry-cross-20260930/comparison-results/clipped_corner-prototype.log": "342b4d19cb4b4fa7caa33e9022a577eec4148cc55b5a948775c5d0dc5f7a53e5",
+    "output/synthetic-characterization-next-20260929/cases/tapered_boundary.json": "fd11b80cd80f3a6ca7ea1b452be174ddde06eab3c8d1f9f253c6f9fded6c4fc9",
+    "output/inboard-entry-cross-20260930/comparison-results/tapered_boundary-baseline.json": "a95403a255432a5efab8f2f54dbaad4d03cde4539a8343aadba4f34fa49d5bb4",
+    "output/inboard-entry-cross-20260930/comparison-results/tapered_boundary-baseline.log": "8ee9c2370e1527a6805cbef57c84114aae978992eb7c84bdfd82466bf526e2d5",
+    "output/inboard-entry-cross-20260930/comparison-results/tapered_boundary-prototype.json": "664041f2b8645fc233c0cffd622a210d5a9f40b8f50057d8e9706278feebcba1",
+    "output/inboard-entry-cross-20260930/comparison-results/tapered_boundary-prototype.log": "14bba279413360797afaa473fcb50d05f47d662330071f4659c472121dc4ffb2",
+    "output/synthetic-characterization-next-20260929/cases/left_deeper_step.json": "fab5ae6076eb7343f62bef79fa33716cf870a799b06d3fe848401c6c0100617b",
+    "output/inboard-entry-cross-20260930/comparison-results/left_deeper_step-baseline.json": "a0b89a12f70a226ccf961256d5d93d7b4bf32dd57d79a4954bfb2e944f32da18",
+    "output/inboard-entry-cross-20260930/comparison-results/left_deeper_step-baseline.log": "bcf719bdcdaa41e197ef7be40c8f03943aea23d482f7edae99373d320b9fe81d",
+    "output/inboard-entry-cross-20260930/comparison-results/left_deeper_step-prototype.json": "99ba1ef1400008fd4f517af8f9daf0697a686b0ea38b39661c40b6983352c87b",
+    "output/inboard-entry-cross-20260930/comparison-results/left_deeper_step-prototype.log": "1976199ab3a50737c587419e80c9f463c2853ef535a8af10f4c657dde065226e",
+    "output/synthetic-characterization-next-20260929/cases/right_deeper_step.json": "406f571201abd215aa449b24b2081271678e0ac717492ccb39f93cf486abca55",
+    "output/inboard-entry-cross-20260930/comparison-results/right_deeper_step-baseline.json": "731fc836fce63e1140896ccfa18c2f3c6350c3da8addc9f5fb5abcc006e4be53",
+    "output/inboard-entry-cross-20260930/comparison-results/right_deeper_step-baseline.log": "c982c217c93fc000d5f0488746a6a06f55fd41e3cb2c2c574f1b78bd99eccc91",
+    "output/inboard-entry-cross-20260930/comparison-results/right_deeper_step-prototype.json": "0a25861d97031929c8a7b5bb2f3f991a404e952020a76348c1a8fb65250bbefc",
+    "output/inboard-entry-cross-20260930/comparison-results/right_deeper_step-prototype.log": "d9f752a0a594ba2432f609a5b68217bff2f483a8b7586519d49eff82eac85c5a",
+    "output/synthetic-characterization-next-20260929/cases/rear_central_notch.json": "9aa49ab8b2ae8c597742301ee4da49108aabb58fa5459f0c745e9aac402ac3a9",
+    "output/inboard-entry-cross-20260930/comparison-results/rear_central_notch-baseline.json": "d4d0d1d0380d9dee3bc16673a401b861a436382555d8d216d3cac1bbd8fec8c8",
+    "output/inboard-entry-cross-20260930/comparison-results/rear_central_notch-baseline.log": "786774a0594e389d3a2cafe47002bcdd5c03c9beb5d809944589e6168878ef60",
+    "output/inboard-entry-cross-20260930/comparison-results/rear_central_notch-prototype.json": "e4279c11a3992842061a38ad0147763e4cf8ed957c13c2c1ae9b88f3f0530948",
+    "output/inboard-entry-cross-20260930/comparison-results/rear_central_notch-prototype.log": "a6055ee0a1d40dc5aec3e0eda3163837f4d1c928fcf2e6890227e1cd4495237b",
+    "output/synthetic-characterization-next-20260929/cases/entrance_neck.json": "a764f6b5c7568f30e72f1d96da0ba24edff34e6f8bead1f3557d5a08c9e401c7",
+    "output/inboard-entry-cross-20260930/comparison-results/entrance_neck-baseline.json": "02f54bb3e55270c4cac8cab0e4882cc77c834a915a78fb9d3f6e0b4c61c705dd",
+    "output/inboard-entry-cross-20260930/comparison-results/entrance_neck-baseline.log": "296b24fc9e1db502d3c2b62b327ccecc3f623e12cf32d66958e3932a1253728e",
+    "output/inboard-entry-cross-20260930/comparison-results/entrance_neck-prototype.json": "ad224e613a30b31eb77af5aeecb8933c96078df309348b808ab3f164f9f5780a",
+    "output/inboard-entry-cross-20260930/comparison-results/entrance_neck-prototype.log": "bd6d451fd1463f90a822cfc2f40fb452e1b54d4bf8ff9746076fa2a6a5aa363e",
+    "output/synthetic-characterization-next-20260929/cases/oblique_side_bite.json": "600dae916c61f643a6ece145435541d2b3ede4ffe426e5351b83484b26a64028",
+    "output/inboard-entry-cross-20260930/comparison-results/oblique_side_bite-baseline.json": "3ea0454457152aca65e027469d2c490664a64fd80d5663c077185181657958d0",
+    "output/inboard-entry-cross-20260930/comparison-results/oblique_side_bite-baseline.log": "06e989966399d7dd10c9cb224328f308e12177671fa72a2f7c08c15bd868b303",
+    "output/inboard-entry-cross-20260930/comparison-results/oblique_side_bite-prototype.json": "602851fd2693e9aa991711ebe45e9d9a2fc294af90a1bfc76406606083c2068b",
+    "output/inboard-entry-cross-20260930/comparison-results/oblique_side_bite-prototype.log": "433599a035c7a929c394fd608538890ea2197db9c4c39cf55d021c555b7a39d4",
+    "output/synthetic-characterization-next-20260929/cases/central_island.json": "85f511cea8104d46355557ce5fd04e10b6b012ca3b4c242e2746c738b5864d48",
+    "output/inboard-entry-cross-20260930/comparison-results/central_island-baseline.json": "b085b6f6838989a381d9eb049cf0115f6a28957eff30620cdbbaeb2e3342b3a8",
+    "output/inboard-entry-cross-20260930/comparison-results/central_island-baseline.log": "1434624f4fb6f16d3d4b7ed221e36aba7962bcf14718d93fba779fabfd504c67",
+    "output/inboard-entry-cross-20260930/comparison-results/central_island-prototype.json": "409759193b528383b119f34bc3b37ce378f0c490b560e7108a2d959ed4e95fd0",
+    "output/inboard-entry-cross-20260930/comparison-results/central_island-prototype.log": "d7590dde71b9491ff50d646786f0e00b96b4719b5ecd9ccff492df8715340bdf",
+    "output/synthetic-characterization-next-20260929/cases/oblique_two_islands.json": "713f3f596fff681e758ce5b07d63a5e589c7569969bf8ddb63e4482ade1e712f",
+    "output/inboard-entry-cross-20260930/comparison-results/oblique_two_islands-baseline.json": "fb71b07f93fb6bceb7e2beae053baea8e654325a9461996e0b7ab963fcfa576e",
+    "output/inboard-entry-cross-20260930/comparison-results/oblique_two_islands-baseline.log": "5f9b156d82dd5e617ba5da98a34dd89cc06fa289a311387e04ac8afa658cb15d",
+    "output/inboard-entry-cross-20260930/comparison-results/oblique_two_islands-prototype.json": "243d1294377fad0d58420ed55ea6115293c035b0d0af25f61047f64814677983",
+    "output/inboard-entry-cross-20260930/comparison-results/oblique_two_islands-prototype.log": "ba2c37e43516ab170e0aad79a5c4bb37d078dbb0328eb45f705e106b1ebf4b57",
+    "output/synthetic-characterization-next-20260929/cases/separate_entry_exit.json": "8061b0f1c9a53cb0351fbcbcdd37f024ddf6a1b6ac839c6be582e6b51edcf6f4",
+    "output/inboard-entry-cross-20260930/comparison-results/separate_entry_exit-baseline.json": "9df236bed217ad2fa0d0c51b246a84a688f6cbee1330677a123bdda24b73aeef",
+    "output/inboard-entry-cross-20260930/comparison-results/separate_entry_exit-baseline.log": "e32168e63b8c5fa87147505549352ba917440fac69540098a400e5b10acfe01d",
+    "output/inboard-entry-cross-20260930/comparison-results/separate_entry_exit-prototype.json": "57c501d3feca4790ad25d6f00e79cebd8e0b836d58d507cc63fd6ab82a785ec2",
+    "output/inboard-entry-cross-20260930/comparison-results/separate_entry_exit-prototype.log": "5201f532826303c7cbcbf7e8c123f7d3837515a8c12bafc3234c617ae75e510d",
+    "output/synthetic-characterization-next-20260929/cases/blocked_gate_control.json": "51378fbb3576b9e7e3cbac786cf214fe9e1e35577dfa75dcd9bb7791aca7f437",
+    "output/inboard-entry-cross-20260930/comparison-results/blocked_gate_control-baseline.json": "73b3110e7ea1425c0aa9834b97ed354c386d38e023797214f7ea85629d1e3ab3",
+    "output/inboard-entry-cross-20260930/comparison-results/blocked_gate_control-baseline.log": "5599dae2dc9741eb085f76db9551f250e93b323575b51988d1c21710c2a2fd19",
+    "output/inboard-entry-cross-20260930/comparison-results/blocked_gate_control-prototype.json": "fdc4723af6bb5eecc6edc45b8270843bb7eb139934127c1168cbf904bf73fb09",
+    "output/inboard-entry-cross-20260930/comparison-results/blocked_gate_control-prototype.log": "42c4fe03f9ddbb6eb886a869e669458e1a6528e6f85b0a2d4b679ef5370260ea"
+  },
+  "limits": [
+    "Algorithm-informed synthetic validation; no human or real-site capacity oracle",
+    "Single serial pair per case; timing and deadline outcomes can vary",
+    "Rejected bounded-search output does not prove physical infeasibility",
+    "Unchanged product budgets and complete acceptance gates; no full-suite or installed prototype qualification implied"
+  ]
+}

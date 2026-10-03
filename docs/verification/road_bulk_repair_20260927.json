@@ -1,0 +1,115 @@
+{
+  "status": "bounded_road_subset_recovery_verified",
+  "repair_version": "ladder-conflict-repair-4",
+  "constructed_three_stall": {
+    "previous": "rejected_with_one_complete_journey_of_three",
+    "current": "one_retained_stall_with_one_complete_journey",
+    "all_final_gates_passed": true,
+    "source": "constructed_synthetic_fixed_skeleton"
+  },
+  "historical_shifted_candidate": {
+    "source": "historical_experimental_synthetic_generator_not_current_default_search",
+    "initial_selected_stalls": 52,
+    "previous": "rejected_after_twenty_retained_stalls_and_three_complete_journeys",
+    "current": "three_retained_stalls_with_three_complete_journeys",
+    "bulk_removed_failed_stalls": 17,
+    "official_layout_improvement_claimed": false
+  },
+  "frozen_synthetic_search": {
+    "case_count": 12,
+    "positive_cases": 10,
+    "negative_cases": 2,
+    "candidate_road_pruning_events": 0,
+    "cases": {
+      "offset_left": {
+        "prior_accepted_stalls": 42,
+        "current_accepted_stalls": 42,
+        "layout_identity_unchanged": true,
+        "road_pruning_events_in_evaluated_candidates": 0
+      },
+      "clipped_corner": {
+        "prior_accepted_stalls": 36,
+        "current_accepted_stalls": 36,
+        "layout_identity_unchanged": true,
+        "road_pruning_events_in_evaluated_candidates": 0
+      },
+      "tapered": {
+        "prior_accepted_stalls": 50,
+        "current_accepted_stalls": 50,
+        "layout_identity_unchanged": true,
+        "road_pruning_events_in_evaluated_candidates": 0
+      },
+      "interior_obstacle": {
+        "prior_accepted_stalls": 48,
+        "current_accepted_stalls": 48,
+        "layout_identity_unchanged": true,
+        "road_pruning_events_in_evaluated_candidates": 0
+      },
+      "offset_right": {
+        "prior_accepted_stalls": 48,
+        "current_accepted_stalls": 48,
+        "layout_identity_unchanged": true,
+        "road_pruning_events_in_evaluated_candidates": 0
+      },
+      "rear_notch": {
+        "prior_accepted_stalls": 18,
+        "current_accepted_stalls": 18,
+        "layout_identity_unchanged": true,
+        "road_pruning_events_in_evaluated_candidates": 0
+      },
+      "two_obstacles": {
+        "prior_accepted_stalls": 39,
+        "current_accepted_stalls": 39,
+        "layout_identity_unchanged": true,
+        "road_pruning_events_in_evaluated_candidates": 0
+      },
+      "oblique_parcel": {
+        "prior_accepted_stalls": 54,
+        "current_accepted_stalls": 54,
+        "layout_identity_unchanged": true,
+        "road_pruning_events_in_evaluated_candidates": 0
+      },
+      "too_narrow": {
+        "outcome": "rejected"
+      },
+      "gate_barrier": {
+        "outcome": "rejected"
+      },
+      "fresh_oblique47": {
+        "prior_accepted_stalls": 36,
+        "current_accepted_stalls": 36,
+        "layout_identity_unchanged": true,
+        "road_pruning_events_in_evaluated_candidates": 0
+      },
+      "fresh_taper113": {
+        "prior_accepted_stalls": 60,
+        "current_accepted_stalls": 60,
+        "layout_identity_unchanged": true,
+        "road_pruning_events_in_evaluated_candidates": 0
+      }
+    }
+  },
+  "targeted_tests_passed": 36,
+  "source_sha256": {
+    "archived_v3_repair": "a9bd050cf2c32dad4001c22516d453ff83d6c416d0f26c7862e04c3546d475d9",
+    "current_v4_repair": "bf6c240de8a5b2be6cd4c2198da9a62513ffaa0bb66481defc53f9121b8292a5"
+  },
+  "artifacts_sha256": {
+    "output/road-bulk-20260927/probe.py": "f621765c3587e0392f155e928ba610c7b5c6305a5520e813edc9691f76f0e864",
+    "output/road-bulk-20260927/three-stall-comparison.json": "2d5d652b3da1e75ccc04cc341fe6bd754d32e53123405371428987f7094150e9",
+    "output/generation-trigger-20260927/shift4-v3.json": "e3ef1e980d5cb609d3a793320c0694be4f6168304c7bd98d260559b4f5265383",
+    "output/road-bulk-20260927/shift4-v4.json": "8b078bec3be6a5b97cfea9412e86a0c70cae2380d32371f7b69525466e1d5096",
+    "output/road-bulk-20260927/corpus/plan.json": "b81df920b0e56b3eae6b375a2ace08780262db07803af7d622158737f920d95e",
+    "output/road-bulk-20260927/corpus/source.zip": "e023d24c435b7d5d1726fcdb6f24f503b315026308a29517cb8c8af8942b28e8",
+    "output/road-bulk-20260927/corpus/summary.json": "e4f28462630bae09f461cc8824b63b58b040fe98e8b77eea68b8fa6ecc60c304",
+    "output/road-bulk-targeted-20260927.xml": "48ede88322aed591f4e3f1a8e86195f0908f35453b057fe334c16e1ce7342803"
+  },
+  "limits": [
+    "the recovered three-stall example is a constructed fixed-skeleton synthetic layout",
+    "the shifted candidate uses historical experimental geometry and is not part of current default search",
+    "the frozen corpus has been consumed repeatedly and is not independent real-site evidence",
+    "all retained stalls still require complete parking and road journey revalidation",
+    "subset repair does not prove maximum capacity or whole-site design quality",
+    "human CAD reference and approval are unavailable"
+  ]
+}

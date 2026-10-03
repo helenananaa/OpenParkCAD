@@ -1,0 +1,41 @@
+{
+  "status": "installed_actual_delivery_viewer_browser_interactions_and_evidence_ownership_audited",
+  "source_inputs": 271,
+  "synthetic_case": "gate_inboard_16",
+  "accepted_stalls": 41,
+  "complete_journeys": 41,
+  "layout_identity": "cfebc09517600dca97d3f044484b43e32d01035c4cc699cae218605cd6364a13",
+  "browser_interaction_checkpoints": 9,
+  "official_geometry_and_journeys_rendered": true,
+  "journey_layer_toggle_verified": true,
+  "preview_and_unevaluated_candidates_do_not_reuse_official_journeys": true,
+  "unevaluated_candidate_and_full_evaluation_limit_explicit": true,
+  "animation_motion_and_candidate_switch_cleanup_verified": true,
+  "console_errors_or_warnings": 0,
+  "installed_asset_text_equivalence_verified": true,
+  "raw_asset_newline_difference_retained": true,
+  "temporary_browser_tab_closed": true,
+  "temporary_loopback_server_processes_absent": true,
+  "independent_gui_scope": "one actual installed solve bundle; not all76 CLI invocations or field acceptance",
+  "extra_vehicle_solves": 0,
+  "full_actual_cli_delivery_admitted": false,
+  "artifacts": {
+    "output/adaptive-viewer-ui-normalized-20261002/audit.py": "43e11b68df95a6d75ffb5dc562c0c869ca932b875be1991e3155a148c0609b37",
+    "output/adaptive-viewer-ui-normalized-20261002/prepared.json": "8417fa1855e92dd32840b2233a4d6cd9d0097f718ff7d13f3df9ff9b5434526e",
+    "output/adaptive-viewer-ui-normalized-20261002/preparation-repair-binding.json": "f04bfb468d9413486b4a9a80c6ceeae31a6fed556a79a3445571fcdd1e027418",
+    "output/adaptive-viewer-ui-normalized-20261002/browser-checks.json": "a2416ca7cadf3609e63b8590b591ae78b26b169fc5ef2a954c4e336e78bf7b25",
+    "output/adaptive-viewer-ui-normalized-20261002/official-initial.jpg": "2e426103d0aa17792390c047164cda5d9e14af25382c938a2f933e8c01d08e0c",
+    "output/adaptive-viewer-ui-normalized-20261002/official-restored.jpg": "da3165720f7d9a0f6153f2c0ed8d2d0c3b198b2d34f51467197948d1d1d183cc",
+    "output/adaptive-viewer-ui-normalized-20261002/unevaluated-candidate.jpg": "67ea7f81e9c1e8ccc3b9592fee5d5a1ea051f56796dcd2f2848f680fe5ada028",
+    "output/adaptive-viewer-ui-normalized-20261002/server-terminal-absence.json": "450e66d8e558d0ce9a1fd308ef122d9275a9a8d9b3c295a8266aed9935217299",
+    "output/adaptive-viewer-ui-normalized-20261002/process-identities.json": "5fb94dce5267eb1e3ba1bedaa5d43063de63960c1004d14e8ef1064b668bc0f4",
+    "output/adaptive-viewer-ui-20261002/preparation-failure-review.json": "20a06088efb78efac648c1ca090c616e8b8e39c518a755bab8d5e44de2b45c4e"
+  },
+  "limits": [
+    "Installed offline viewer of an independently verified actual delivery; no invented or modified layout evidence",
+    "Nine interaction checkpoints on one synthetic case, not arbitrary candidate/vehicle/viewport coverage",
+    "Original strict byte-copy check failed on text newline normalization; failed helpers and outputs retained",
+    "Raw installed package bytes remain independently qualified; generated asset decoded text and browser execution verified",
+    "Actual CLI76 qualification and lateral physical experiments remain pending; no human approval or field claim"
+  ]
+}

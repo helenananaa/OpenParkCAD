@@ -1,0 +1,38 @@
+{
+  "status": "full_regression_passed",
+  "tests": 912,
+  "preceding_tests": 904,
+  "new_entry_station_tests": 8,
+  "test_failures": 0,
+  "test_errors": 0,
+  "skipped": 0,
+  "coverage_percent_combined_lines_branches": 84.64071451125446,
+  "source_files_verified": 244,
+  "source_files_unchanged": true,
+  "integrated_prototype_bytes_matched": true,
+  "source_full_cli_neck_delivery": {
+    "verified": true,
+    "scope": "delivery_identity_dxf_and_svg_geometry_not_new_feasibility_validation",
+    "stall_count": 58,
+    "road_coverage": 58,
+    "dxf_objects": 64,
+    "dxf_trajectory_stalls": 58,
+    "svg_stalls": 58,
+    "layout_identity": "f7721fe3e694d7de0251eeb5b98a620a5d371a7b062be08d10f4d6d30e656453",
+    "human_review": "not_reviewed",
+    "case_id": "entrance_neck",
+    "import_root_verified": true
+  },
+  "limits": [
+    "Synthetic evidence only; no human or real-site capacity oracle",
+    "Single local environment",
+    "Existing functional test headroom retained; product search/repair budgets unchanged"
+  ],
+  "artifacts": {
+    "output/inboard-entry-qualified-20260930/full-source.zip": "74ddf0546c29cd5a8f443a2d3b30b6a1ccdcb7682e083046dc3c697417f9368d",
+    "output/inboard-entry-qualified-20260930/full-source-hashes.json": "2215d65de1d52cd8369fbd86c9b392d81173e9a4edaf77381bc40a2538a1edfb",
+    "output/inboard-entry-qualified-20260930/full-tests.xml": "c83357d6341298a8b1b67f5d2f03447e49ce28752d881ab8e2c5c1e7348f2722",
+    "output/inboard-entry-qualified-20260930/full-coverage.json": "8bfeb2b6351660fca3478fe5ae90d5cc5c0395a514359f540e2aa96823af54de",
+    "output/inboard-entry-qualified-20260930/source-neck-audit.json": "0a12389fc56acdc943ef1dbffa2d547333f397d878180dc31952878355dfc5ac"
+  }
+}

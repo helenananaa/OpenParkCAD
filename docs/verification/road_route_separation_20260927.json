@@ -1,0 +1,96 @@
+{
+  "status": "targeted_regressions_and_frozen_synthetic_corpus_passed",
+  "change": "road legs exclude all stall parking transitions; same-stall approach/departure graph prefilter",
+  "template_revision": "orthogonal-tangents-scoped-exclusions-4",
+  "regressions": [
+    {
+      "file": "output/road-route-separation-20260927/route-v4-tests.xml",
+      "tests": 70,
+      "sha256": "ac48e2777f8ec5dd6df4a600bfdc96ee502f37dabdb097830b63df0dc9f2e9ec"
+    },
+    {
+      "file": "output/road-route-separation-20260927/route-v4-integration-tests.xml",
+      "tests": 46,
+      "sha256": "0af498cb72203072d0d2f5248d16d62a096fe3b85845f85e5f3138b45e387590"
+    }
+  ],
+  "regression_total": 116,
+  "source_cli_delivery": {
+    "site": "rear_notch",
+    "verified": true,
+    "verification_scope": "delivery_identity_dxf_and_svg_geometry_not_new_feasibility_validation",
+    "stall_count": 18,
+    "road_coverage": 18,
+    "dxf_objects": 24,
+    "dxf_trajectory_stalls": 18,
+    "svg_stalls": 18,
+    "layout_identity_matches_corpus": true,
+    "human_review": "not_reviewed",
+    "artifacts": {
+      "output/road-route-separation-v4-20260927/delivery/layout.dxf": "769c1cb0d03f3c150371f57cdb52a4fe4055c44aef7f9fc76f922e95bdbdcb8b",
+      "output/road-route-separation-v4-20260927/delivery/layout.svg": "25b3fb048fe3347d8772404cd0562c8fe53476e9899330b1e5d4f1d2b0d89930",
+      "output/road-route-separation-v4-20260927/delivery/report.json": "bcd2e58a4775abd9782d4e92972c579f38f7d1ee2e160d25fbd8eea626d086ac",
+      "output/road-route-separation-v4-20260927/delivery/review.json": "c9b7b1b8f076f6631a40e35839d92c5a4748c744a419e2f7ec43e71b1ec8f568",
+      "output/road-route-separation-v4-20260927/delivery/manifest.json": "67b1382bafbcbfa9417d4ae4971d2346b11a13d2d0d26168178500d74311d09e"
+    }
+  },
+  "corpus": {
+    "scope": "parallel_ladder_search_with_complete_vehicle_checks",
+    "source": "synthetic",
+    "human_reference": "not_available",
+    "cells": 4,
+    "execution_errors": 0,
+    "negative_control_failures": 0,
+    "passing_cases": {
+      "rear_notch": {
+        "accepted_stalls": 18,
+        "complete_journeys": 18,
+        "official_mapping_matches_pre_revision_run": true,
+        "new_layout_identity": "53b96a244a2e8546d8bf371324b634bed425e6239bd68ce88731db30f077bf52",
+        "old_layout_identity": "d75fb8a7c67650fbef68b37f1ecd5b1203117a4182a3f37d82a6c7a0cf75bc87"
+      },
+      "oblique_parcel": {
+        "accepted_stalls": 54,
+        "complete_journeys": 54,
+        "official_mapping_matches_pre_revision_run": true,
+        "new_layout_identity": "7cd66685628e0e3cbd12088a5e0d7edf644524130191b7b17fd7a89576642c32",
+        "old_layout_identity": "78e75f1ec3b7bf828eb74062e632e12ddf6b8404fead0def779dc14338415dcc"
+      },
+      "fresh_taper113": {
+        "accepted_stalls": 60,
+        "complete_journeys": 60,
+        "official_mapping_matches_pre_revision_run": true,
+        "new_layout_identity": "d9c0ad910da334adfd9f35d08cf93e06e6163408055117e9807061c27496063f",
+        "old_layout_identity": "4e7f55a015479bb630c6f0cd691956ec2bf06f9c0f84b1f0cb5d91241140511f"
+      }
+    },
+    "gate_barrier": "not_accepted"
+  },
+  "source_hashes": {
+    "openparkcad/road_traversal.py": "86c92e61191ddba628e5f795ded23d8f367d5754ca12d553c8fa318d92193bc6",
+    "openparkcad/road_traversal_models.py": "5b715529dd5f8746febe1738f14f7ea120a5572367d2ef26c5624b69d8629170",
+    "openparkcad/ladder_repair.py": "ba9806d335e4fe90e2ab3a38e208c03ac67e02fba863c9906b87d4170a4e6fb9",
+    "openparkcad/road_network_search.py": "9642f60651686b68d6b6def42ee39ab4bce77b526e19bcf6b2a3a71ef2df79a9"
+  },
+  "test_hashes": {
+    "tests/test_pose_graph_reachability.py": "11583509d374bc94420d493edb4c1bd25a23522ed913f30c86f4e073dbcb8c1b",
+    "tests/test_ladder_journey_closure.py": "9fb547534d4e57f74cf005a0089e6e83e1c2f97365c606b3bf03707573ddf100"
+  },
+  "artifacts": {
+    "output/road-route-separation-v4-20260927/corpus/plan.json": "52bf9a3d4fec1779676ee8bdf2cd95feafa49825886c1acb464ec8e173dcb9db",
+    "output/road-route-separation-v4-20260927/corpus/progress.json": "3b8f50f5b0ea16d66802268b4a13d7623b927b59bfaaa335667ecd988e6899bf",
+    "output/road-route-separation-v4-20260927/corpus/summary.json": "acb676e0e3ab1969a9be67930dc1991395fad85b1b76071ac07b0457b58bf345",
+    "output/road-route-separation-v4-20260927/corpus/source.zip": "ef787393ebabd1bf625f64959c977f5f3a6ce3aef6e8032b18541866512d3ebb",
+    "output/road-route-separation-v4-20260927/corpus/rear_notch-1.json": "172635283947d3befec809e01686cf4c3086116aaeac7f52d7a2f835fee6c4db",
+    "output/road-route-separation-v4-20260927/corpus/oblique_parcel-1.json": "204b71f2bbf3ca9a7e5d6e559064f383fcfb2581a31ac29a32214c78b89c1c8f",
+    "output/road-route-separation-v4-20260927/corpus/gate_barrier-1.json": "f0f7bbd5bd2b45ea38b926e6db334ee33196443f430a33c7ce9eda9e574f9cc9",
+    "output/road-route-separation-v4-20260927/corpus/fresh_taper113-1.json": "de44adff8fc2d90ffd45d4bc141f17be8be74b286cb397c8578851854a8d1af7"
+  },
+  "limits": [
+    "all four corpus cases are synthetic and have been used in prior development",
+    "official mapping equality compares candidate and object IDs, not complete output geometry bytes",
+    "graph reachability is necessary but not sufficient for complete vehicle feasibility",
+    "shared-host timing and budget exhaustion are descriptive, not a performance improvement claim",
+    "whole-suite coverage, wheel qualification, real-site trials and live browser review have not been refreshed"
+  ]
+}

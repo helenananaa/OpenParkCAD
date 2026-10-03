@@ -1,0 +1,58 @@
+{
+  "status": "terminal_qualification_independently_audited",
+  "source_inputs": 246,
+  "tests": 920,
+  "coverage_percent_combined_lines_branches": 84.67622343054869,
+  "package_files": 61,
+  "schemas": 4,
+  "reports": [
+    {
+      "lane": "source",
+      "case_id": "separate_entry_exit",
+      "stalls": 62,
+      "complete_report_gates_verified": true,
+      "report_sha256": "e30e3422971d16b7ebd09520c04826fd0a0f2fb750579e125a29bf9ce3e5d923"
+    },
+    {
+      "lane": "installed",
+      "case_id": "gate_inboard_16",
+      "stalls": 41,
+      "complete_report_gates_verified": true,
+      "report_sha256": "052318390a3a1b7022efbf6f69d786fc4aae656f5f137f5ec8bd178ab4c9cb58"
+    },
+    {
+      "lane": "installed",
+      "case_id": "skinny_deep_wing_24",
+      "stalls": 17,
+      "complete_report_gates_verified": true,
+      "report_sha256": "e0115bf709a542a9bee9f5051e76ce8d6ed2cc2e375e57282f0d4c29f2ec5bf4"
+    },
+    {
+      "lane": "installed",
+      "case_id": "two_obstacles",
+      "stalls": 42,
+      "complete_report_gates_verified": true,
+      "report_sha256": "e4670b45d8d126825d5ed48e208b40ad34ecf2ca8e4b7aa537966aeab20d1096"
+    },
+    {
+      "lane": "installed",
+      "case_id": "entrance_neck",
+      "stalls": 58,
+      "complete_report_gates_verified": true,
+      "report_sha256": "9bc089a759cc302190399b4c4378da4de33f7c5efabd772d450e9308a749f595"
+    },
+    {
+      "lane": "installed",
+      "case_id": "separate_entry_exit",
+      "stalls": 62,
+      "complete_report_gates_verified": true,
+      "report_sha256": "f3db88b17f1795a6feaa302bed5bf8afa5c5fe09bb5e6cb128a02ad5401a5de6"
+    }
+  ],
+  "limits": [
+    "Single local development environment; unpublished wheel with existing dependencies.",
+    "Synthetic cases only; no real-site or human-layout capacity reference.",
+    "Report audit inspects completed pipeline checks, not an independent physics implementation.",
+    "No optimal capacity or general timing claim."
+  ]
+}

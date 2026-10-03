@@ -1,0 +1,133 @@
+{
+  "status": "targeted_regressions_and_frozen_corpus_passed",
+  "behavior": "sampled directed pose graph reachability exposes common exit disconnection and rejects it without repeated per-stall shortest paths",
+  "negative_natural_case": "fresh_taper113 second base skeleton: connected traffic graph, 20 parking-valid retained stalls, zero valid journeys because no entry-reachable exit pose",
+  "regression": {
+    "road_integration": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "90",
+      "time": "79.127",
+      "timestamp": "2026-09-27T11:20:02.547322+08:00",
+      "hostname": "DESKTOP-K6P66JD"
+    },
+    "final_repair_reporting": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "27",
+      "time": "39.461",
+      "timestamp": "2026-09-27T11:21:41.078985+08:00",
+      "hostname": "DESKTOP-K6P66JD"
+    }
+  },
+  "corpus": {
+    "scope": "parallel_ladder_search_with_complete_vehicle_checks",
+    "source": "synthetic",
+    "human_reference": "not_available",
+    "cells": 2,
+    "execution_errors": 0,
+    "negative_control_failures": 0,
+    "results": [
+      {
+        "case_id": "gate_barrier",
+        "split": "negative",
+        "repeat": 1,
+        "outcome": "not_accepted",
+        "accepted_stalls": 0,
+        "road_status": null,
+        "road_coverage": 0,
+        "layout_identity": null,
+        "elapsed_seconds": 0.007894500000475091,
+        "counts": {
+          "generated": 12,
+          "deduplicated": 0,
+          "prefilter_passed": 0,
+          "retained": 0,
+          "terminal_attempts": 8,
+          "terminal_fallback_retained": 0,
+          "fully_evaluated": 0,
+          "attempted_evaluations": 0,
+          "verified": 0,
+          "incomplete": 0,
+          "not_evaluated": 0
+        },
+        "budget": {
+          "exhausted": false,
+          "exhaustion_reasons": [],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 0.001073999999789521,
+          "max_full_evaluations": 4
+        },
+        "failures": {}
+      },
+      {
+        "case_id": "fresh_taper113",
+        "split": "holdout_v2",
+        "repeat": 1,
+        "outcome": "valid",
+        "accepted_stalls": 60,
+        "road_status": "passed",
+        "road_coverage": 60,
+        "layout_identity": "4e7f55a015479bb630c6f0cd691956ec2bf06f9c0f84b1f0cb5d91241140511f",
+        "elapsed_seconds": 120.04031279999981,
+        "counts": {
+          "generated": 10,
+          "deduplicated": 0,
+          "prefilter_passed": 8,
+          "retained": 8,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "fully_evaluated": 3,
+          "attempted_evaluations": 4,
+          "verified": 3,
+          "incomplete": 5,
+          "not_evaluated": 0
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit",
+            "refinement_time_limit",
+            "repair_time_limit",
+            "road_traversal_incomplete"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 120.00777720000042,
+          "max_full_evaluations": 4
+        },
+        "failures": {
+          "repair_time_budget_exhausted": 1,
+          "budget_exhausted": 4
+        }
+      }
+    ]
+  },
+  "unchanged_positive_layout_identity": "4e7f55a015479bb630c6f0cd691956ec2bf06f9c0f84b1f0cb5d91241140511f",
+  "source_hashes": {
+    "openparkcad/road_traversal.py": "6bda5707aa8d91adb1a9f711d0e43eaa020170015f2c7a57c72d4c6a580ed44f",
+    "openparkcad/ladder_repair.py": "ba9806d335e4fe90e2ab3a38e208c03ac67e02fba863c9906b87d4170a4e6fb9",
+    "openparkcad/road_network_search.py": "9642f60651686b68d6b6def42ee39ab4bce77b526e19bcf6b2a3a71ef2df79a9"
+  },
+  "test_hash": "52c8d117238fdcfb2ac86317f5c0e5d52df3c8f40646abf27c74b76ddd4d7ef3",
+  "artifacts": {
+    "output/road-pose-20260927/tests.xml": "08f2bcc81a0484dd08affa82dac926e023619c211c1aa6929bfae40178149c9f",
+    "output/road-pose-20260927/final-tests.xml": "ae398e24ca457b5451b96d00b6af761a5cbdeb8b10b32abb837956f127f9c2ec",
+    "output/road-pose-20260927/corpus/fresh_taper113-1.json": "95f3726c20e229700e10768733fb0116a2d1427d8247c254a57b1b68e38a97c8",
+    "output/road-pose-20260927/corpus/gate_barrier-1.json": "f1eeb4054d36183e1e6e4304780e42519d4cbc8d087e76e3903cd7d233e5e363",
+    "output/road-pose-20260927/corpus/plan.json": "05f27e163464d0f61c17aec0285baa80b3810f1a333dd77fc58b6d7c4afcc8b1",
+    "output/road-pose-20260927/corpus/progress.json": "716a827cd4e5c2cbb7f5c5aecfa1c38efaaddd30f3b8e4aaaeeba9c0bcdb8d4c",
+    "output/road-pose-20260927/corpus/summary.json": "33bf6a8ea80c8d125a40ac8c99efb29b93b1403eb54c2ac8730e25ea7627edbd",
+    "output/road-pose-20260927/corpus/source.zip": "ce0fb50e8214fcfab9498f18a19ad11d0fd1def29cdcc1cab6f04ee252a39e04"
+  },
+  "limits": [
+    "two synthetic cases in the fresh corpus; prior holdout label already consumed",
+    "the reachability summary is necessary, not sufficient, for any stall to pass",
+    "timing and deadline-exhaustion results are descriptive on a shared host, not a speedup claim",
+    "full-suite coverage and installed wheel predate this change",
+    "no real-site or live-browser interaction qualification"
+  ]
+}

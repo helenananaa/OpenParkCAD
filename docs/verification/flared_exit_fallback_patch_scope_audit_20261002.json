@@ -1,0 +1,41 @@
+{
+  "status": "fallback_patch_scope_independently_verified_full_qualification_pending",
+  "control_inputs": 269,
+  "candidate_inputs": 270,
+  "changed_production_files": [
+    "openparkcad/topology_generators/parallel_ladder.py"
+  ],
+  "added_test_files": [
+    "tests/test_flared_dedicated_exit.py"
+  ],
+  "removed_inputs": [],
+  "unchanged_existing_tests": 178,
+  "unchanged_inputs": 268,
+  "physical_validation_modules_byte_unchanged": [
+    "openparkcad/vehicle_kinematics.py",
+    "openparkcad/road_transitions.py",
+    "openparkcad/road_skeleton_validation.py",
+    "openparkcad/road_traversal.py",
+    "openparkcad/road_traversal_models.py",
+    "openparkcad/engineering_validation.py"
+  ],
+  "runtime_assets_byte_unchanged": 2,
+  "support_files_byte_unchanged": 6,
+  "targeted_contracts_passed": 33,
+  "patch": "output/flared-exit-fallback-review-20261002/candidate.patch",
+  "root_control_unchanged": true,
+  "artifacts": {
+    "output/flared-exit-fallback-review-20261002/audit_patch_scope.py": "ea475b34c7bfff63355c669e71e397f8584cd679e62c484efde666838756434d",
+    "output/flared-exit-fallback-review-20261002/candidate.patch": "d11c5fc170c3efc75ae67919d3d7204bc2d23ba98820953b50777d13c56185d3",
+    "docs/verification/flared_exit_fallback_structural_contracts_20261002.json": "2e748951759a0f9340fef40c577c627926c1e059701622e53d2f09e38da2159b",
+    "output/flared-exit-fallback-20261002/control-source-hashes.json": "79fac47aefb3e1ebee04a05f83c1b85346e531f927afabada74ff6c799860630",
+    "output/flared-exit-fallback-20261002/prototype-source-hashes.json": "b90a2c5ba5c0f69baf168665549874fdca7e7b4460c30ec4896c856bacbb2f2f",
+    "output/flared-exit-fallback-20261002/runtime-asset-hashes.json": "dcb21b4d8104fbcd258f45521d12e909363386d8840051e036e5973e642af665",
+    "output/flared-exit-fallback-20261002/support-hashes.json": "8ff4b6282e5b3cef746b54b64384076a20e01116002f4892c2b8bc7d4c119629"
+  },
+  "limits": [
+    "Exact patch scope and structural contracts only; full regression and revised capacity results pending",
+    "Unchanged validation modules establish unchanged rules, not layout feasibility or optimum quality",
+    "Prepared patch is not integrated, committed, installed or released"
+  ]
+}

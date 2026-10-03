@@ -1,0 +1,44 @@
+{
+  "status": "manual_excluded_wing_feasibility_audited_not_integrated",
+  "current_product_stalls": 12,
+  "manual_candidates": [
+    {
+      "stall_gap_m": 0.65,
+      "stall_start_phase": 0.75,
+      "raw_stalls": 17,
+      "accepted_stalls": 17,
+      "layout_identity": "dbbb62b34aee0ef474d473dca0b721bf25ebde4408601321f735df8039413533",
+      "elapsed_seconds": 14.221789100000024
+    },
+    {
+      "stall_gap_m": 0,
+      "stall_start_phase": 0,
+      "raw_stalls": 21,
+      "accepted_stalls": 10,
+      "layout_identity": "58b4803a3ad1a18b3a24afac00abfb664a9778dfd185ce5a7488826bdc8766e7",
+      "elapsed_seconds": 21.948223500000495
+    }
+  ],
+  "source_inputs_verified": 237,
+  "geometry_preserved": true,
+  "budget": {
+    "search_seconds": 120,
+    "repair_seconds": 60,
+    "repair_rounds": 3
+  },
+  "integrated_into_product": false,
+  "limits": [
+    "Two prescribed manual candidates on one used synthetic geometry; no full search comparison",
+    "17 is not a capacity bound or optimality proof",
+    "Dense 21-stall proposal retains 10; raw capacity is not feasibility",
+    "No real CAD or human layout reference; product admission remains separately unqualified"
+  ],
+  "artifacts": {
+    "output/motion-obstacle-reuse-20260928/skinny-journey-probe.json": "d36da192fca05a401a480a6642951a71e35325793040ddf0c75a03b8e9eb2dbd",
+    "output/motion-obstacle-reuse-20260928/corpus/skinny_deep_wing_24-1.json": "33c21dd23df14bf26fd7ffa82f2a9375db35f484c92319d6c3a21b01430274a0",
+    "output/wing-generalization-v2-20260928/fixtures/skinny_deep_wing_24.json": "8e3fd13f88d52357ab5f804e5c71cfab2698125814f2892d25810b167e8e4a40",
+    "output/motion-obstacle-reuse-20260928/probe_skinny_journeys.py": "575b7742d54b95c3c9f5a1a94967dcb7d84b28b374aeeae357d32378797be409",
+    "output/motion-obstacle-reuse-20260928/full-source.zip": "c07a0e8439692c2ea56ee8fc4ab5f0b74d1ecb803340f1fef5664b24f02c6f21",
+    "output/motion-obstacle-reuse-20260928/full-source-hashes.json": "d537424751c52ae95237fafa658d9bce05f16e6bb752d723039197ab422761e5"
+  }
+}

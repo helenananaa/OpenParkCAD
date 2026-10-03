@@ -1,0 +1,49 @@
+{
+  "status": "serial_lateral_qualification_controller_dispatched_waiting_for_exact_live_owner",
+  "controller_process_identities": [
+    {
+      "ProcessId": 10052,
+      "ParentProcessId": 26396,
+      "CommandLine": "\"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Scripts\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\lateral-regression-serial-20261002\\run.py\"",
+      "CreationTicks": "639265413164881530"
+    },
+    {
+      "ProcessId": 45580,
+      "ParentProcessId": 10052,
+      "CommandLine": "\"D:\\anaconda\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\lateral-regression-serial-20261002\\run.py\"",
+      "CreationTicks": "639265413166261120"
+    }
+  ],
+  "predecessor_identity": {
+    "ProcessId": 37444,
+    "CommandLine": "\"D:\\anaconda\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-delivery-serial-20261002\\run.py\"",
+    "CreationTicks": "639265384006182960"
+  },
+  "actual_cli_manager_identity": {
+    "ProcessId": 41192,
+    "ParentProcessId": 660,
+    "CommandLine": "\"D:\\anaconda\\python.exe\" -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-road-order-cli-delivery-20261002\\run.py",
+    "CreationTicks": "639265390385582140"
+  },
+  "steps": 4,
+  "expected_physical_cells": 121,
+  "expected_full_tests": 1095,
+  "source_inputs": {
+    "root": 271,
+    "prototype": 273
+  },
+  "heavy_jobs_launched_by_this_controller": 0,
+  "root_integrated": false,
+  "goal_complete": false,
+  "artifacts": {
+    "output/lateral-regression-serial-20261002/protocol.json": "4b073d418272feef2e2bd1c9ef325ae1bf357fa0ccfc22d046eec073b31faf54",
+    "output/lateral-regression-serial-20261002/dispatch.json": "cd1931e4be229c5fbd5d42d5999f23c22148f31abd48ef6b9bef3903944db875",
+    "output/lateral-regression-serial-20261002/initial-live-confirmation.json": "352580abfe94d4b1ce93924b8db9f038fcd378abaf72010e2c8a6b19594b66ae",
+    "output/lateral-regression-serial-20261002/audit_dispatch.py": "f90f0358b89460db704fa50cd41dcfdd6e32b8aa647f9206075d2a97f87d9c0e"
+  },
+  "limits": [
+    "Waiting controller only; none of its physical or test stages has started",
+    "Current sole heavy delivery job remains owned by the original exact process",
+    "Failed or regressing outcomes retain evidence and prevent later admission; no automatic root integration"
+  ]
+}

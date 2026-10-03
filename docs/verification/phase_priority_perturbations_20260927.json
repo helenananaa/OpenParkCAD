@@ -1,0 +1,100 @@
+{
+  "status": "pre_registered_synthetic_perturbations_four_gains_two_ties_no_regression",
+  "source": "deterministic_perturbations_of_previously_used_synthetic_fixtures",
+  "seed": 20260927,
+  "sample_count": 6,
+  "improved": 4,
+  "tied": 2,
+  "regressed": 0,
+  "results": {
+    "rear_notch-1": {
+      "control": {
+        "accepted_stalls": 18,
+        "result_sha256": "95ceff89f21de2ffa6a951affffbb38dafe776336179ca2b216113154f0851a5"
+      },
+      "phase": {
+        "accepted_stalls": 23,
+        "result_sha256": "5671dd1a4f6c05656c9c8924a06335858eb1c4adc3c899ab55df1d02272f515d"
+      },
+      "difference": 5
+    },
+    "rear_notch-2": {
+      "control": {
+        "accepted_stalls": 18,
+        "result_sha256": "81f2fdff86bf491cc18750dce277baf748371df5c49ef9eb521ce9d7b01fad21"
+      },
+      "phase": {
+        "accepted_stalls": 18,
+        "result_sha256": "35c6eff98a50d5f09f9c04e7ef1667c27e773d1185dd54bfabb71c71e9a2dc81"
+      },
+      "difference": 0
+    },
+    "tapered-1": {
+      "control": {
+        "accepted_stalls": 49,
+        "result_sha256": "f74b915ce36202a084056533e0ef7819731f996f6d1057076680304dbbf4954d"
+      },
+      "phase": {
+        "accepted_stalls": 54,
+        "result_sha256": "71e12b9c3f0f4982703cb9c55f5afbdc5e198ad1a455973e2c1d27d2b997344f"
+      },
+      "difference": 5
+    },
+    "tapered-2": {
+      "control": {
+        "accepted_stalls": 51,
+        "result_sha256": "9f9bae46ea5adf62edf643fbed46d06f6f297bcc73d0040c5920c6f6ab7b0779"
+      },
+      "phase": {
+        "accepted_stalls": 57,
+        "result_sha256": "5c301cb9c87cb2c5df852213b560d49d05dab196f450abe18e27daa64f0ca67d"
+      },
+      "difference": 6
+    },
+    "offset_left-1": {
+      "control": {
+        "accepted_stalls": 42,
+        "result_sha256": "094c600900ca2722f75264f261adea58eedbd7010adde2e9134cd7702c1cc339"
+      },
+      "phase": {
+        "accepted_stalls": 48,
+        "result_sha256": "e0c85612894a6c3e0d70359d82a307f2fd380e0ff4efa77d4dcc6c2974e040ae"
+      },
+      "difference": 6
+    },
+    "offset_left-2": {
+      "control": {
+        "accepted_stalls": 48,
+        "result_sha256": "62c8e8cd6d6433321189ae74cb016520ba2835caf9440e4f729d44e84fe54777"
+      },
+      "phase": {
+        "accepted_stalls": 48,
+        "result_sha256": "32d4efa7473420dfe4b4db027e8fe731ff0594dd98271e778680633de9784932"
+      },
+      "difference": 0
+    }
+  },
+  "budgets": {
+    "control": {
+      "max_full_evaluations": 4,
+      "refinement_budget_seconds": 180
+    },
+    "phase": {
+      "max_full_evaluations": 4,
+      "refinement_budget_seconds": 180,
+      "stall_start_phases": [
+        0,
+        0.5,
+        0.75
+      ]
+    }
+  },
+  "archive_sha256": "7aa17ec473e28228b0cb04967ac673c385ee9f5bca0ee8c5ca03a83ddbaa355d",
+  "summary_sha256": "91be8ba230c886cbafd45273f6d49450d8a584ee6221d2121f3ef3af89c9792b",
+  "limits": [
+    "Derived synthetic geometry, not independent licensed real CAD.",
+    "One run per cell is not a reliability distribution.",
+    "Four full evaluations and 180 seconds were held equal; elapsed time is descriptive.",
+    "No human reference design or global-optimum certificate is available."
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "status": "compact_key_repeat_probes_audited_failed_not_integrated",
+  "source_inputs": 268,
+  "targeted_tests": 265,
+  "new_cache_tests": 12,
+  "new_compact_key_tests": 13,
+  "physical_probes": [
+    {
+      "case": "clipped_corner",
+      "index": 0,
+      "returncode": 0,
+      "count": 72,
+      "floor": 80,
+      "seconds": 120.46123670000088
+    },
+    {
+      "case": "left_deeper_step",
+      "index": 1,
+      "returncode": 0,
+      "count": 86,
+      "floor": 86,
+      "seconds": 110.31719929999963
+    },
+    {
+      "case": "wide_wing_shared_two",
+      "index": 2,
+      "returncode": 0,
+      "count": 42,
+      "floor": 42,
+      "seconds": 58.43310249999922
+    },
+    {
+      "case": "wide_wing_shared_two_rotated134",
+      "index": 3,
+      "returncode": 0,
+      "count": 42,
+      "floor": 42,
+      "seconds": 62.10998120000113
+    },
+    {
+      "case": "clipped_corner",
+      "index": 4,
+      "returncode": 0,
+      "count": 80,
+      "floor": 80,
+      "seconds": 116.72308909999992
+    },
+    {
+      "case": "left_deeper_step",
+      "index": 5,
+      "returncode": 0,
+      "count": 86,
+      "floor": 86,
+      "seconds": 94.08266820000063
+    }
+  ],
+  "floor_failures": [
+    {
+      "case": "clipped_corner",
+      "index": 0,
+      "returncode": 0,
+      "count": 72,
+      "floor": 80,
+      "seconds": 120.46123670000088
+    }
+  ],
+  "transform_equal": true,
+  "artifacts": {
+    "output/synthetic-characterization-next-20260929/cases/clipped_corner.json": "25e4d30b57085ff8d106f8e106a85e64782bf2c238049cb227cc8ee44ac4ec39",
+    "output/compact-envelope-cache-20261001/probe-results/0-clipped_corner.json": "921fa14ea2ffb38f502865b903e067b5956957aeacd39a0321050ce4283aa366",
+    "output/compact-envelope-cache-20261001/probe-results/0-clipped_corner.log": "c7dfeadf9117a683baccfd0c51989851e171611497c84c6f36276963b8577a50",
+    "output/synthetic-characterization-next-20260929/cases/left_deeper_step.json": "fab5ae6076eb7343f62bef79fa33716cf870a799b06d3fe848401c6c0100617b",
+    "output/compact-envelope-cache-20261001/probe-results/1-left_deeper_step.json": "fda14e7f3b26113e2cb0cb710a9673f94d194fea5324ceed5ba57f4c76a916b9",
+    "output/compact-envelope-cache-20261001/probe-results/1-left_deeper_step.log": "425341ec0de38c8ad71b33103ad920411155570b758fedfe6c07b2e5aa796794",
+    "output/prospective-wing-shared-20260930/cases/wide_wing_shared_two.json": "f4ac4f5763a0d621b79ca623d749045f9c2acb34930b0786890645c89223260e",
+    "output/compact-envelope-cache-20261001/probe-results/2-wide_wing_shared_two.json": "2f13cfb05ee8012e867c11d6695b19db9200e58b5930c8eed309e62ae0cb77dd",
+    "output/compact-envelope-cache-20261001/probe-results/2-wide_wing_shared_two.log": "5a470553f66af5b77c0e6e73f2cf9819f9cac2a3347ab9ea833c8d50dd2367f9",
+    "output/prospective-wing-shared-20260930/cases/wide_wing_shared_two_rotated134.json": "937b30d9c63624ba99850ec4ae8620f8c92b4deec08d1f067cee25b454261d18",
+    "output/compact-envelope-cache-20261001/probe-results/3-wide_wing_shared_two_rotated134.json": "a42a747a08318f2a3743cae4b1407c76c35c1277b4433c1d83c236462bf20101",
+    "output/compact-envelope-cache-20261001/probe-results/3-wide_wing_shared_two_rotated134.log": "29a8976c2ef0c995e083da78c7719bd8950d22939c6ec5e4368a2db831b0e9fa",
+    "output/compact-envelope-cache-20261001/probe-results/4-clipped_corner.json": "23432d836f8ea54823c079e56e13e28ec7920410f00f9743de50047e7c4c9527",
+    "output/compact-envelope-cache-20261001/probe-results/4-clipped_corner.log": "0349c818965fe9d94f3d9180ca1d6b1d1285b7d28643162cd8717c7c530f8d75",
+    "output/compact-envelope-cache-20261001/probe-results/5-left_deeper_step.json": "b5948019d063349108eacec07685f322ac2ee5ce506f9052dde75f4da9d50d12",
+    "output/compact-envelope-cache-20261001/probe-results/5-left_deeper_step.log": "55be9a64ed5b28bf6c8f4b22db774848f5b2af6ef78d2eac9819e51b0b30942e",
+    "output/compact-envelope-cache-20261001/prototype-hashes.json": "6e807da71fc2db08be64eb60ed9ba9afd9eaa9d8d9236306085833c1a397d835",
+    "output/repair-envelope-reuse-20261001/prototype-hashes.json": "5980082604a2e7dd9cab7459f84f051cb483af9c4dd167a04a63c6f5679499ca",
+    "output/shared-gate-portfolio-20260930/baseline-hashes.json": "76947ab5c6fb4b96c034a59c13b9f4b475ba8b8e974c816189c4500d262ee286",
+    "output/straight-sweep-corpus-20261001/manifest.json": "3df2c24dda67f37769d99123098620dcf6164c658a104974cba6aead332087da",
+    "output/compact-envelope-cache-20261001/state.json": "29a664f75f2d3c2786f4eee7f38419e5d89201e172a0be77cfd51b3c3acebb33",
+    "output/compact-envelope-cache-20261001/probe-state.json": "cbc4bde2a05a9d8882255a98f491d34a142ac0ba3b2ea028aa412b979c7042ed",
+    "output/compact-envelope-cache-20261001/contracts.xml": "0032eb1823b57e3c61249bc0a557902753023c5382a29e99488490d43084c1a7",
+    "output/compact-envelope-cache-20261001/contracts.log": "513506c844dc747be69703f1e9cab46066b91c2accbbaed67f98e474128b99fc",
+    "output/compact-envelope-cache-20261001/run_contracts.py": "8fdcc3b43cbce9e128f7c2a04267fedc327c4b306948374045259d187afde493",
+    "output/compact-envelope-cache-20261001/run_probes.py": "75f932fe804f24c78fff5d4b5d52d611fc04d732472705b290b3452af0cccc35",
+    "output/compact-envelope-cache-20261001/audit_probes.py": "b24c3b3e88432b3dbb13a0481a74e6f76a97fa6b7db865f836eabff8f9291c4d"
+  },
+  "limitations": [
+    "Observed synthetic sites; no real-site or human-layout benchmark",
+    "Two repeats of each critical site do not prove general deadline stability",
+    "Production physical gates audited; no independent physics implementation",
+    "No paired control timing claim; broader corpus and product qualification pending"
+  ]
+}

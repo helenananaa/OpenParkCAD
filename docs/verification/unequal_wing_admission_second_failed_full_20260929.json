@@ -1,0 +1,23 @@
+{
+  "status": "full_regression_failed",
+  "tests": 832,
+  "passed": 831,
+  "failed": [
+    {
+      "classname": "tests.test_asymmetric_wing_loops",
+      "name": "test_complete_search_retains_only_fully_validated_stalls",
+      "seconds": 189.519,
+      "failure": "AssertionError: assert (True and 26 >= 35)\n +  where True = _layout_valid(LayoutResult(site=SiteSpec(name='Synthetic shape characterization: stepped_left', boundary=[(0.0, 0.0), (64.0, 0.0), (...er_improvement': False, 'search_scope': 'bounded_spacing_candidates_not_global_optimum'}}}, through_corridor_report={}))\n +  and   26 = LayoutResult(site=SiteSpec(name='Synthetic shape characterization: stepped_left', boundary=[(0.0, 0.0), (64.0, 0.0), (...er_improvement': False, 'search_scope': 'bounded_spacing_candidates_not_global_optimum'}}}, through_corridor_report={}).stall_count"
+    }
+  ],
+  "coverage_percent": 84.66998191681736,
+  "source_inputs_verified_unchanged": 240,
+  "installed_qualification": "not_started_after_full_failure",
+  "artifacts": {
+    "output\\unequal-wing-admission-final-20260929\\full-tests.xml": "7a1298608f380f198d5031b8b09d1b8b5ef1345f065bb05c355c2e0efbb4650b",
+    "output\\unequal-wing-admission-final-20260929\\full-tests.log": "4e92478bc038a7e5d710b122ea0cee8b477aa6751a29762930cc5d66d22dc3e4",
+    "output\\unequal-wing-admission-final-20260929\\full-coverage.json": "ae941aaf4ce02dbc19b447f06e3d50afd288fcbafb100199622b7f4c8322ed30",
+    "output\\unequal-wing-admission-final-20260929\\full-source.zip": "b4f2946708684322ed553e95edd5c068ff85845e18926bf98577170d6e35e813",
+    "output\\unequal-wing-admission-final-20260929\\full-source-hashes.json": "fa61301eeec9c96e78304f1a86ec9ee1837e7290de2ca218ce9883ab389fab19"
+  }
+}

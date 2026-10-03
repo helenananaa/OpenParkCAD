@@ -1,0 +1,535 @@
+{
+  "status": "existing_cli_candidate_evidence_and_budget_deferrals_independently_disaggregated",
+  "actual_cli_calls": 24,
+  "geometric_cases": 12,
+  "source_inputs": 271,
+  "rows": [
+    {
+      "case_id": "gate_inboard_16",
+      "lane": "source",
+      "candidate_rows": 8,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 4,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-10ce84cfa721961fef8beda9",
+      "official_stalls": 41,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 4
+      }
+    },
+    {
+      "case_id": "gate_inboard_16",
+      "lane": "installed",
+      "candidate_rows": 8,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 4,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-10ce84cfa721961fef8beda9",
+      "official_stalls": 41,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 4
+      }
+    },
+    {
+      "case_id": "skinny_deep_wing_24",
+      "lane": "installed",
+      "candidate_rows": 5,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 1,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-78de7346e4d1daea9ff23321",
+      "official_stalls": 17,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 1
+      }
+    },
+    {
+      "case_id": "skinny_deep_wing_24",
+      "lane": "source",
+      "candidate_rows": 5,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 1,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-78de7346e4d1daea9ff23321",
+      "official_stalls": 17,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 1
+      }
+    },
+    {
+      "case_id": "two_obstacles",
+      "lane": "source",
+      "candidate_rows": 8,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 4,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-e21d3ff944ad08edb0a10a24",
+      "official_stalls": 42,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 4
+      }
+    },
+    {
+      "case_id": "two_obstacles",
+      "lane": "installed",
+      "candidate_rows": 8,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 4,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-e21d3ff944ad08edb0a10a24",
+      "official_stalls": 42,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 4
+      }
+    },
+    {
+      "case_id": "entrance_neck",
+      "lane": "installed",
+      "candidate_rows": 8,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 4,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-009627740105672cc4ee850b",
+      "official_stalls": 58,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 4
+      }
+    },
+    {
+      "case_id": "entrance_neck",
+      "lane": "source",
+      "candidate_rows": 8,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 4,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-009627740105672cc4ee850b",
+      "official_stalls": 58,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 4
+      }
+    },
+    {
+      "case_id": "separate_entry_exit",
+      "lane": "source",
+      "candidate_rows": 8,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 4,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-f7085de74721eccc44b972d1",
+      "official_stalls": 62,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 4
+      }
+    },
+    {
+      "case_id": "separate_entry_exit",
+      "lane": "installed",
+      "candidate_rows": 8,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 4,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-f7085de74721eccc44b972d1",
+      "official_stalls": 62,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 4
+      }
+    },
+    {
+      "case_id": "usable_exit_third",
+      "lane": "installed",
+      "candidate_rows": 8,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 4,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-3a0bb622bfdcc1dfb09b19cc",
+      "official_stalls": 62,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 4
+      }
+    },
+    {
+      "case_id": "usable_exit_third",
+      "lane": "source",
+      "candidate_rows": 8,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 4,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-3a0bb622bfdcc1dfb09b19cc",
+      "official_stalls": 62,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 4
+      }
+    },
+    {
+      "case_id": "shared_side_exit",
+      "lane": "source",
+      "candidate_rows": 8,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 4,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-1e1bb173171102b053ce434c",
+      "official_stalls": 62,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 4
+      }
+    },
+    {
+      "case_id": "shared_side_exit",
+      "lane": "installed",
+      "candidate_rows": 8,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 4,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-1e1bb173171102b053ce434c",
+      "official_stalls": 62,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 4
+      }
+    },
+    {
+      "case_id": "primary_shared_side_shared",
+      "lane": "installed",
+      "candidate_rows": 8,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 4,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-1c89d3714e85529e7d6d8c32",
+      "official_stalls": 72,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 4
+      }
+    },
+    {
+      "case_id": "primary_shared_side_shared",
+      "lane": "source",
+      "candidate_rows": 8,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 4,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-1c89d3714e85529e7d6d8c32",
+      "official_stalls": 72,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 4
+      }
+    },
+    {
+      "case_id": "narrow_wing_shared_low",
+      "lane": "source",
+      "candidate_rows": 6,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 2,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-297e1eda1dad927a9364977c",
+      "official_stalls": 13,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 2
+      }
+    },
+    {
+      "case_id": "narrow_wing_shared_low",
+      "lane": "installed",
+      "candidate_rows": 6,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 2,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-297e1eda1dad927a9364977c",
+      "official_stalls": 13,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 2
+      }
+    },
+    {
+      "case_id": "wide_wing_shared_two",
+      "lane": "installed",
+      "candidate_rows": 8,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 4,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-6384673be10dbc85fcb3c438",
+      "official_stalls": 42,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 4
+      }
+    },
+    {
+      "case_id": "wide_wing_shared_two",
+      "lane": "source",
+      "candidate_rows": 8,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 4,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-6384673be10dbc85fcb3c438",
+      "official_stalls": 42,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 4
+      }
+    },
+    {
+      "case_id": "wide_wing_entry_only_two",
+      "lane": "source",
+      "candidate_rows": 8,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 4,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "skeleton-road-skeleton-1:9febe60fdea08882f4c0db5457423acd98117666bb518cc2e3693e8454b608b8",
+      "official_stalls": 12,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 4
+      }
+    },
+    {
+      "case_id": "wide_wing_entry_only_two",
+      "lane": "installed",
+      "candidate_rows": 8,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 4,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "skeleton-road-skeleton-1:9febe60fdea08882f4c0db5457423acd98117666bb518cc2e3693e8454b608b8",
+      "official_stalls": 12,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 4
+      }
+    },
+    {
+      "case_id": "clipped_corner",
+      "lane": "installed",
+      "candidate_rows": 8,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 4,
+      "valid_complete_candidates": 4,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 4,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-bea314e89d4e71f0756b6f1e",
+      "official_stalls": 80,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {},
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 4
+      }
+    },
+    {
+      "case_id": "clipped_corner",
+      "lane": "source",
+      "candidate_rows": 8,
+      "attempted_candidate_rows": 4,
+      "completed_candidate_rows": 3,
+      "valid_complete_candidates": 3,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 1,
+      "not_attempted_due_to_budget": 4,
+      "other_not_evaluated_candidates": 0,
+      "official_candidate_id": "spacing-bea314e89d4e71f0756b6f1e",
+      "official_stalls": 80,
+      "completed_rejection_failure_classes": {},
+      "attempted_incomplete_failure_classes": {
+        "budget_exhausted": 1
+      },
+      "not_attempted_budget_reason_counts": {
+        "full_evaluation_limit": 4,
+        "refinement_time_limit": 4
+      }
+    }
+  ],
+  "lane_totals": {
+    "source": {
+      "calls": 12,
+      "candidate_rows": 91,
+      "attempted_candidate_rows": 48,
+      "completed_candidate_rows": 47,
+      "valid_complete_candidates": 47,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 1,
+      "not_attempted_due_to_budget": 43,
+      "other_not_evaluated_candidates": 0
+    },
+    "installed": {
+      "calls": 12,
+      "candidate_rows": 91,
+      "attempted_candidate_rows": 48,
+      "completed_candidate_rows": 48,
+      "valid_complete_candidates": 48,
+      "rejected_complete_candidates": 0,
+      "attempted_but_incomplete_candidates": 0,
+      "not_attempted_due_to_budget": 43,
+      "other_not_evaluated_candidates": 0
+    }
+  },
+  "all_official_candidates_have_complete_positive_evidence": true,
+  "new_vehicle_solves": 0,
+  "optimal_capacity_proven": false,
+  "artifacts": {
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/gate_inboard_16/source/report.json": "c145d06992e98f6a513e45c42933a8ccb09e335f120c0d4c73227b70cb892c5f",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/gate_inboard_16/installed/report.json": "885ec9f581e0866b00e6caffac7996d0e9a610c21f8cbae566719ac6e544a746",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/skinny_deep_wing_24/installed/report.json": "b776520749d11ffc062689e225c4a7ec3adee566bf6bd09bbb6270fa9dd631e0",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/skinny_deep_wing_24/source/report.json": "03f671a69436add32142e4e42c6db9fdb10c39c6d11a2cca8dc7acca14ac155f",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/two_obstacles/source/report.json": "d4d40725eb65e25eff36f800f3b3c2d17b45a126668413d13a5797b4895400df",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/two_obstacles/installed/report.json": "9ea84d736c35670fbce857cc8060d9afef89f04eb36eca071d7e09403c37061c",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/entrance_neck/installed/report.json": "fb17a951860ee122835e84a52f06706d58d0586497f3e3529a898c79add83920",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/entrance_neck/source/report.json": "fe2a7a0928456109babcd9bf666d8f1ea66127964c02b9cff532d35346eae7a8",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/separate_entry_exit/source/report.json": "9bf49093270c0f2d4c5e58cc58f3588af07045bcd0c2c855d5ff84d5d46f2299",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/separate_entry_exit/installed/report.json": "baaa3841d44d752e6c8b1819c350619483a7eaff6651c36b47ad429a610d5650",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/usable_exit_third/installed/report.json": "22e23c1a5b9e0c539e6e138aa7ab4607d80c5d84b851c38f1f9bd35d63785424",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/usable_exit_third/source/report.json": "b490142e8484bea22f5136f8539199647599869be77ea4ab4b85c083f9d84ed8",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/shared_side_exit/source/report.json": "539e66fe9b092e20c8d636af12e4cd8f765f2147103a667451f883f46d3d8042",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/shared_side_exit/installed/report.json": "b4ae8aa1035b0a78e6b2e24f2b1ae384f843649be0649d2a8d116ada189d1622",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/primary_shared_side_shared/installed/report.json": "4cee192ac7aaa3fd86977027fd266d58cf001d6fee279e3c847a75fd0fa42bb5",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/primary_shared_side_shared/source/report.json": "a19f22af7838c5b074ad542b5ec11acf54331b7b691486f670cb3668f45c7012",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/narrow_wing_shared_low/source/report.json": "87a5764b92a478622bf5c329e22b41a616d107cb6dcc0213db0b34968adbe319",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/narrow_wing_shared_low/installed/report.json": "b91df852bd9af3278f8a4cc70a126c4af764151d587efce6406852d2c5ada8bc",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/wide_wing_shared_two/installed/report.json": "a081feeb8f028f53d995e824bb2acd61c963339b9d2e3118ba888949a5add3ee",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/wide_wing_shared_two/source/report.json": "cbc17b907c84a822783688191190289c7922fb981b49dd77a73cb24e9cbac18f",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/wide_wing_entry_only_two/source/report.json": "f995251cbf27e1e8640ec50e61e10d2ca32a167d8bf224f070c730a629aa9524",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/wide_wing_entry_only_two/installed/report.json": "a4a125c644572cceb5dc4645acef1bf4d286cda92cdff447664bcc476629122d",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/clipped_corner/installed/report.json": "bbb4efd1b7ba5626d98dc221aa3631f9a2465c174573dd7f8dc6af61c4cd4d23",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/clipped_corner/source/report.json": "30fc319ea93f28c5f2e4e4d537496530fd4e1035a148973438a9c67ab8a3750a",
+    "docs/verification/adaptive_actual_cli_receipt_prefix_24_20261002.json": "6f3ef08d79eac09ee2ced2faeca30938801ba17082bcfe5af1c257b313352c71",
+    "output/adaptive-cli-prefix-audits-20261002/prefix-24/completed-prefix.json": "18adc1063e56c9ed0580e22303a5124d84ec1c92ed1bf1e57f1e4e4c7af2a09c",
+    "output/adaptive-cli-search-coverage-20261002/audit_v2.py": "0fd84ee99eda284d2d5348f717ad822067af79a6490a561e1626d1070ff9f375",
+    "output/adaptive-cli-search-coverage-20261002/audit.py": "d1fac04541ceb6300763eae9b8651484c71c926e137df326a63f59c463c78708",
+    "output/adaptive-cli-search-coverage-20261002/first-audit-review.json": "20aa2ac6bb765b14b25067e4896a8293b06bc7e5cb45fd673b148381ebb324c9",
+    "output/adaptive-cli-search-coverage-20261002/prepare_schema_repair.py": "9ade5d778a108ebbb39e4bf75dda9d1b280f54ae19da3eadc9ca07d8f7ff55c7"
+  },
+  "limits": [
+    "Observed candidate attempts on twelve older synthetic geometries; source/installed rows are repeated coverage",
+    "Candidate rows include spacing variants sharing road skeletons; they are not independent sites or necessarily distinct physical road networks",
+    "An unvisited budget placeholder is not a completed negative physical assessment",
+    "Attempted but incomplete candidates are not completed infeasibility proofs",
+    "Complete rejected candidates remain bounded algorithm results, not proofs of physical infeasibility",
+    "Counts show exposure under max4 full evaluations; no change to budgets, ranking, validation or outputs",
+    "Road refinement may return a fully accepted official layout with unassessed alternatives; no site-capacity oracle exists"
+  ]
+}

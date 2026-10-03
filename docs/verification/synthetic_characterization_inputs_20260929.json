@@ -1,0 +1,33 @@
+{
+  "status": "new_synthetic_inputs_frozen_not_evaluated",
+  "cases": 12,
+  "seed": 2026092923,
+  "schema_model_geometry_checks": 12,
+  "blocked_gate_controls": 1,
+  "source_inputs_verified_unchanged": 241,
+  "manifest": "output\\synthetic-characterization-next-20260929\\manifest.json",
+  "manifest_sha256": "0c80ae2850789086b1eaa6ba38c8ba7594f02266d454648079092b355ccad97b",
+  "generator": "output\\synthetic-characterization-next-20260929\\freeze_cases.py",
+  "generator_sha256": "f006504c698bb7240ddb16a6e782a5ae2c1e0603922229dd22122a8ed29157eb",
+  "case_hashes": {
+    "cases/offset_rectangle.json": "82e66e136a9e69d4ac41cbfaa8643e2523408ebd86b9ea03ea9dc6a41085faa6",
+    "cases/clipped_corner.json": "25e4d30b57085ff8d106f8e106a85e64782bf2c238049cb227cc8ee44ac4ec39",
+    "cases/tapered_boundary.json": "fd11b80cd80f3a6ca7ea1b452be174ddde06eab3c8d1f9f253c6f9fded6c4fc9",
+    "cases/left_deeper_step.json": "fab5ae6076eb7343f62bef79fa33716cf870a799b06d3fe848401c6c0100617b",
+    "cases/right_deeper_step.json": "406f571201abd215aa449b24b2081271678e0ac717492ccb39f93cf486abca55",
+    "cases/rear_central_notch.json": "9aa49ab8b2ae8c597742301ee4da49108aabb58fa5459f0c745e9aac402ac3a9",
+    "cases/entrance_neck.json": "a764f6b5c7568f30e72f1d96da0ba24edff34e6f8bead1f3557d5a08c9e401c7",
+    "cases/oblique_side_bite.json": "600dae916c61f643a6ece145435541d2b3ede4ffe426e5351b83484b26a64028",
+    "cases/central_island.json": "85f511cea8104d46355557ce5fd04e10b6b012ca3b4c242e2746c738b5864d48",
+    "cases/oblique_two_islands.json": "713f3f596fff681e758ce5b07d63a5e589c7569969bf8ddb63e4482ade1e712f",
+    "cases/separate_entry_exit.json": "8061b0f1c9a53cb0351fbcbcdd37f024ddf6a1b6ac839c6be582e6b51edcf6f4",
+    "cases/blocked_gate_control.json": "51378fbb3576b9e7e3cbac786cf214fe9e1e35577dfa75dcd9bb7791aca7f437"
+  },
+  "limits": [
+    "synthetic purpose-designed stress inputs",
+    "settings use an existing vehicle/configuration template",
+    "two oblique cases additionally test large translations",
+    "not real-site, human, global-optimum or independent population evidence"
+  ],
+  "evaluation": "not_started; wait until current serial qualification finishes"
+}

@@ -1,0 +1,116 @@
+{
+  "status": "module_side_split_catalog_equivalence_passed",
+  "source": "previously_used_synthetic_fixtures",
+  "old_module_source_sha256": "d39251c19b695054cbde323621956a7c91c8fe4491c5cfede92602af729c4bef",
+  "current_module_source_sha256": "034e05639d542c9d22fbc9998a73c93390c2fa7d083a2cffc44aa57522d27bab",
+  "old_source_archive_sha256": "6973a2a2d3be717d16168bedba6accd437c669ec5bc7896f0af4cebaa1e62295",
+  "audit_script_sha256": "2d94ff0bd2a9582b7626cfb810db09fc765b0b8a34740f283a0bdad3db928c60",
+  "cases": [
+    {
+      "case": "clipped_corner",
+      "candidate_count": 8,
+      "backend_comparisons": 16,
+      "old_mixed_modules": 134,
+      "new_mixed_modules": 0,
+      "selected_stall_objects_and_order_equal": true
+    },
+    {
+      "case": "fresh_oblique47",
+      "candidate_count": 8,
+      "backend_comparisons": 16,
+      "old_mixed_modules": 150,
+      "new_mixed_modules": 0,
+      "selected_stall_objects_and_order_equal": true
+    },
+    {
+      "case": "fresh_taper113",
+      "candidate_count": 8,
+      "backend_comparisons": 16,
+      "old_mixed_modules": 214,
+      "new_mixed_modules": 0,
+      "selected_stall_objects_and_order_equal": true
+    },
+    {
+      "case": "gate_barrier",
+      "candidate_count": 0,
+      "backend_comparisons": 0,
+      "old_mixed_modules": 0,
+      "new_mixed_modules": 0,
+      "selected_stall_objects_and_order_equal": true
+    },
+    {
+      "case": "interior_obstacle",
+      "candidate_count": 8,
+      "backend_comparisons": 16,
+      "old_mixed_modules": 158,
+      "new_mixed_modules": 0,
+      "selected_stall_objects_and_order_equal": true
+    },
+    {
+      "case": "oblique_parcel",
+      "candidate_count": 8,
+      "backend_comparisons": 16,
+      "old_mixed_modules": 210,
+      "new_mixed_modules": 0,
+      "selected_stall_objects_and_order_equal": true
+    },
+    {
+      "case": "offset_left",
+      "candidate_count": 8,
+      "backend_comparisons": 16,
+      "old_mixed_modules": 136,
+      "new_mixed_modules": 0,
+      "selected_stall_objects_and_order_equal": true
+    },
+    {
+      "case": "offset_right",
+      "candidate_count": 8,
+      "backend_comparisons": 16,
+      "old_mixed_modules": 154,
+      "new_mixed_modules": 0,
+      "selected_stall_objects_and_order_equal": true
+    },
+    {
+      "case": "rear_notch",
+      "candidate_count": 8,
+      "backend_comparisons": 16,
+      "old_mixed_modules": 80,
+      "new_mixed_modules": 0,
+      "selected_stall_objects_and_order_equal": true
+    },
+    {
+      "case": "tapered",
+      "candidate_count": 8,
+      "backend_comparisons": 16,
+      "old_mixed_modules": 196,
+      "new_mixed_modules": 0,
+      "selected_stall_objects_and_order_equal": true
+    },
+    {
+      "case": "too_narrow",
+      "candidate_count": 0,
+      "backend_comparisons": 0,
+      "old_mixed_modules": 0,
+      "new_mixed_modules": 0,
+      "selected_stall_objects_and_order_equal": true
+    },
+    {
+      "case": "two_obstacles",
+      "candidate_count": 8,
+      "backend_comparisons": 16,
+      "old_mixed_modules": 82,
+      "new_mixed_modules": 0,
+      "selected_stall_objects_and_order_equal": true
+    }
+  ],
+  "totals": {
+    "cases": 12,
+    "backend_comparisons": 160,
+    "old_mixed_modules": 1514,
+    "new_mixed_modules": 0
+  },
+  "limits": [
+    "catalog equality is not full site feasibility",
+    "the fixtures are synthetic and previously used during development"
+  ]
+}

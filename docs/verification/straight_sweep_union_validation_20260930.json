@@ -1,0 +1,104 @@
+{
+  "status": "straight_sweep_micro_and_probes_audited_passed_not_integrated",
+  "source_inputs": 266,
+  "targeted_tests": 216,
+  "new_straight_tests": 61,
+  "microbenchmark": [
+    {
+      "lane": "control",
+      "seconds": 0.6221936999991158,
+      "cpu_seconds": 0.625
+    },
+    {
+      "lane": "prototype",
+      "seconds": 0.1856315999993967,
+      "cpu_seconds": 0.1875
+    },
+    {
+      "lane": "prototype",
+      "seconds": 0.17286710000007588,
+      "cpu_seconds": 0.171875
+    },
+    {
+      "lane": "control",
+      "seconds": 0.678230600000461,
+      "cpu_seconds": 0.671875
+    }
+  ],
+  "microbenchmark_mean_seconds": {
+    "control": 0.6502121499997884,
+    "prototype": 0.1792493499997363
+  },
+  "microbenchmark_mean_change_percent": -72.43217463718653,
+  "physical_probes": [
+    {
+      "case": "clipped_corner",
+      "returncode": 0,
+      "count": 80,
+      "floor": 80,
+      "seconds": 120.4872763000003
+    },
+    {
+      "case": "left_deeper_step",
+      "returncode": 0,
+      "count": 86,
+      "floor": 86,
+      "seconds": 118.53356940000049
+    },
+    {
+      "case": "unseen_narrow_wing_obstacle",
+      "returncode": 0,
+      "count": 17,
+      "floor": 17,
+      "seconds": 48.37479450000137
+    },
+    {
+      "case": "unseen_narrow_wing_obstacle_rotated61",
+      "returncode": 0,
+      "count": 17,
+      "floor": 17,
+      "seconds": 45.00956529999894
+    }
+  ],
+  "floor_failures": [],
+  "transform_equal": true,
+  "artifacts": {
+    "output/straight-sweep-contract-review-20260930/benchmark-results/0-control.json": "be42dd849ca8d4ace263351c16bb23b14e7ed44333dcfe0d414975c500d491b6",
+    "output/straight-sweep-contract-review-20260930/benchmark-results/0-control.log": "711ffdee3fa7d2e9af6c814ce25595d837065699ac609e6a7116e723d45965cb",
+    "output/straight-sweep-contract-review-20260930/benchmark-results/1-prototype.json": "a2de5286437a65657d76ede5d55c59b628d2da3996c72382e7b8dc321c1c2dcc",
+    "output/straight-sweep-contract-review-20260930/benchmark-results/1-prototype.log": "c7563fc6e673acdee37bdd582c91b1fac46646894fdbb60fef00c1c964eb42ce",
+    "output/straight-sweep-contract-review-20260930/benchmark-results/2-prototype.json": "102d36ac36c1f1e26f095ef093369f3e340f75e55db03e2643e7fed9d1b0f9ef",
+    "output/straight-sweep-contract-review-20260930/benchmark-results/2-prototype.log": "28af5fa4a93f3bbb404482c32f0376c641b3aec31607ffd40e04a644f4534263",
+    "output/straight-sweep-contract-review-20260930/benchmark-results/3-control.json": "2f05116004e999d7381c51cc25a739fa315bf61ffe8d8f77d53c198af7a5fb3f",
+    "output/straight-sweep-contract-review-20260930/benchmark-results/3-control.log": "ae90214ac74e9e8618439bc3a56387e1dd334dd6d9a4d741c5793ae8de49575f",
+    "output/synthetic-characterization-next-20260929/cases/clipped_corner.json": "25e4d30b57085ff8d106f8e106a85e64782bf2c238049cb227cc8ee44ac4ec39",
+    "output/straight-sweep-contract-review-20260930/probe-results/clipped_corner.json": "5f360866cf37861201b3a5b9de0be55e251befd2bdcc0e929017a6e4e66e46a0",
+    "output/straight-sweep-contract-review-20260930/probe-results/clipped_corner.log": "ffcd4d4d055483837568b4c346f2a0dc92a919986e2d08f6e235f36a2a028f2a",
+    "output/synthetic-characterization-next-20260929/cases/left_deeper_step.json": "fab5ae6076eb7343f62bef79fa33716cf870a799b06d3fe848401c6c0100617b",
+    "output/straight-sweep-contract-review-20260930/probe-results/left_deeper_step.json": "a87417f2362fac5ae117177a2f9be627e2772cc8a216a8f9725e20881364d1d7",
+    "output/straight-sweep-contract-review-20260930/probe-results/left_deeper_step.log": "50c401d80509c16527f9994c4bb8eb15a43723a07f84285fed410f5aec733d2a",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_narrow_wing_obstacle.json": "6fc25583c92a9cd6676eb53ffd3e663b1c1d7503aeb13092cf6ca28a92548706",
+    "output/straight-sweep-contract-review-20260930/probe-results/unseen_narrow_wing_obstacle.json": "2c43a4c95502d2b617846d9793777841d01aa24b1bbc4243ef7c2cf41e1cb2ce",
+    "output/straight-sweep-contract-review-20260930/probe-results/unseen_narrow_wing_obstacle.log": "8e1408c6484a8f48c4240f947ad87d98093534a0d5440d469ec9d2c94b66b03b",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_narrow_wing_obstacle_rotated61.json": "95bd7d15576559ae7b8443ccad8c2bcdf9c75ad3159a8e41a457f9802d433ba2",
+    "output/straight-sweep-contract-review-20260930/probe-results/unseen_narrow_wing_obstacle_rotated61.json": "c712f7dec9672207a89ac5be7aa16672a671a74a3ebf1c95f1183ac9b4aa9cd5",
+    "output/straight-sweep-contract-review-20260930/probe-results/unseen_narrow_wing_obstacle_rotated61.log": "4c2bd6d53f017507fb90026cc313de4b2d9c6f1cb9f6655cc9f59c91315a729e",
+    "output/straight-sweep-contract-review-20260930/contracts.xml": "fc8acf3deb7415d66d8447f1539327f0ff3153aba18b661aa27d4bb3abd94d8f",
+    "output/straight-sweep-contract-review-20260930/contracts-invocation.json": "94132a226c7e30b3c51aa8d87ad1dd764a131257eba5bc41173ee1341dd6e4d8",
+    "output/straight-sweep-contract-review-20260930/prototype-hashes.json": "cf391056149383a478d11b4e1ac692165ad1b5daf0d87e2445a1bfa816fe131a",
+    "output/rotation-stable-fallback-20260930/prototype-hashes.json": "7dee0e49bdd98bc106c35ae60c71139665a97dbca0db7f5c948590291f7a04ba",
+    "output/shared-gate-portfolio-20260930/baseline-hashes.json": "76947ab5c6fb4b96c034a59c13b9f4b475ba8b8e974c816189c4500d262ee286",
+    "output/straight-sweep-contract-review-20260930/benchmark_worker.py": "1f70b756912d3df8aea6f3e3fa1633ecaa09a386a56f1597e964b9a8563bdc27",
+    "output/straight-sweep-contract-review-20260930/validate_after_contracts.py": "bc48bf04cfc46f4b516b04bc38e67a9f818da56a68460ebaa0530c91af100c37",
+    "output/straight-sweep-contract-review-20260930/audit_validation.py": "9043b0c5ca91197bb7743643b9a2e9940dd329d8c6fc238f3d895a49baa48a93",
+    "output/straight-sweep-contract-review-20260930/harness-revision.json": "aeb530ea3a44975dd897335816f855ef39a7c20834c93d9e0b84c1172583b796",
+    "output/straight-sweep-contract-review-20260930/validation-state.json": "38ffd22b3130bdf19f3acd0dc6f432e7d41bc203329638947eff48af4bed3f55",
+    "output/rotation-stable-fallback-20260930/corpus-manifest.json": "6f1052cab5d11e8360a8cf27d56529392be5c3c2ed151d206a6f99d59f8b66fe"
+  },
+  "limitations": [
+    "six-heading straight microbenchmark; no general performance claim",
+    "four observed synthetic site probes; no human benchmark or global optimum",
+    "production physical gates audited; no independent physics implementation",
+    "broader corpus, full regression and installed delivery remain pending"
+  ]
+}

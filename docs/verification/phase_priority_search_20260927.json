@@ -1,0 +1,136 @@
+{
+  "status": "five_matched_four_evaluation_gains_no_default_corpus_change",
+  "source": "previously_used_synthetic_fixtures",
+  "human_reference": "not_available",
+  "matched_budgets": {
+    "control": {
+      "max_full_evaluations": 4,
+      "refinement_budget_seconds": 180
+    },
+    "phase": {
+      "max_full_evaluations": 4,
+      "refinement_budget_seconds": 180,
+      "stall_start_phases": [
+        0,
+        0.5,
+        0.75
+      ]
+    }
+  },
+  "comparison": {
+    "rear_notch": {
+      "control": {
+        "accepted_stalls": 18,
+        "road_coverage": 18,
+        "winning_phase": null,
+        "result_sha256": "49b39fbe515621ddb699ce084239a2fce4ca395b6521e87d7c05c3d444266d16"
+      },
+      "phase": {
+        "accepted_stalls": 23,
+        "road_coverage": 23,
+        "winning_phase": 0.5,
+        "result_sha256": "ab72490ae8902548bb8efadb23b12c663ca02b637150b366cf6ca97a6a757e2a"
+      }
+    },
+    "fresh_oblique47": {
+      "control": {
+        "accepted_stalls": 36,
+        "road_coverage": 36,
+        "winning_phase": null,
+        "result_sha256": "db3bed9585378457f9767c854ffa43a02198cb01d91bcd848130f5eca9e16c71"
+      },
+      "phase": {
+        "accepted_stalls": 42,
+        "road_coverage": 42,
+        "winning_phase": 0.75,
+        "result_sha256": "ecd00aba59d110b1787791a8701afc7df4a3070b6e2350511c1654fe95c1b253"
+      }
+    },
+    "tapered": {
+      "control": {
+        "accepted_stalls": 50,
+        "road_coverage": 50,
+        "winning_phase": null,
+        "result_sha256": "3e66a127145084af526205aeee911ed6bf709f6a66cdda9af38a96753d05166a"
+      },
+      "phase": {
+        "accepted_stalls": 56,
+        "road_coverage": 56,
+        "winning_phase": 0.75,
+        "result_sha256": "211d3262af0164f86f8e528747db7eae2f0f4c40b769837708f6baa9b92cb7a2"
+      }
+    },
+    "offset_left": {
+      "control": {
+        "accepted_stalls": 42,
+        "road_coverage": 42,
+        "winning_phase": null,
+        "result_sha256": "6affd74d6137dbb97c703a449b4b44c218aa3be56718bbe4b0a1061c2165ad5e"
+      },
+      "phase": {
+        "accepted_stalls": 48,
+        "road_coverage": 48,
+        "winning_phase": 0.75,
+        "result_sha256": "d9b0a2a63a204fd87bc1a98d2b19c9e365ad5c79bacbf5ebf6f5fe9e4ab87bdf"
+      }
+    },
+    "offset_right": {
+      "control": {
+        "accepted_stalls": 48,
+        "road_coverage": 48,
+        "winning_phase": null,
+        "result_sha256": "bbe5dab1dfe4aefbdb8c976791cfd1e427749a3d31b0b4f680e9362b0975c8a2"
+      },
+      "phase": {
+        "accepted_stalls": 53,
+        "road_coverage": 53,
+        "winning_phase": 0.5,
+        "result_sha256": "447c50ec03203a9bc3c518fb10d6d1fefc8451564dc094490b706afd33ac515d"
+      }
+    },
+    "too_narrow": {
+      "control": {
+        "accepted_stalls": 0,
+        "road_coverage": 0,
+        "winning_phase": null,
+        "result_sha256": "97d299f816133370b94e2a888445968085ffd10f9bf5590e06d348f7664f73e1"
+      },
+      "phase": {
+        "accepted_stalls": 0,
+        "road_coverage": 0,
+        "winning_phase": null,
+        "result_sha256": "54b2b4ff3ea6174fc669d2f913086bd30331b9e47991b25e7578ec21aa87e034"
+      }
+    },
+    "gate_barrier": {
+      "control": {
+        "accepted_stalls": 0,
+        "road_coverage": 0,
+        "winning_phase": null,
+        "result_sha256": "b924beef64ce4af5316af5279031961eb32a8bfac813abc09c61ee0147392cd9"
+      },
+      "phase": {
+        "accepted_stalls": 0,
+        "road_coverage": 0,
+        "winning_phase": null,
+        "result_sha256": "0c40348f2fdb85797562cf0820d91084928c805075a7454258926eab13afc9f8"
+      }
+    }
+  },
+  "default_corpus": {
+    "cases": 12,
+    "positive_cases": 10,
+    "negative_cases": 2,
+    "official_outcomes_and_layout_identities_unchanged": true,
+    "summary_sha256": "e79884bbca3c4fcc2edfc459bde12d89711a02ae7ad7d19165defb7a2006f88d"
+  },
+  "source_archive_sha256": "e8a21de0f915caf750288e6d5bef9261d9cb212063e32cb6443dfb1e25bc2227",
+  "paired_summary_sha256": "c78a36cf1b5ec025a0aea7824ec67a3030fac3b0ee92979788614d929831ee13",
+  "limits": [
+    "All cases are previously used synthetic inputs, not independent real sites.",
+    "Each paired cell ran once; no stability distribution is inferred.",
+    "Both modes used four full evaluations and 180 seconds; comparison does not isolate runtime speed.",
+    "Greedy raw module count prioritizes candidates but is not verified capacity or an admissible score bound.",
+    "Unevaluated candidates do not establish a global optimum or code compliance."
+  ]
+}

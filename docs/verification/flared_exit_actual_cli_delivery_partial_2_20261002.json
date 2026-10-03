@@ -1,0 +1,29 @@
+{
+  "status": "partial_actual_cli_delivery_independently_audited_remaining_cases_pending",
+  "completed_invocations": 2,
+  "complete_pairs": 1,
+  "accepted_deliveries": 2,
+  "rejections": 0,
+  "total_invocations": 48,
+  "protocol_sha256": "ed6531fe8fe9631c0b7d3bdaec41ffd9806dc2856d629bdfc927f3600743c95b",
+  "auditor_sha256": "f7dd471543a83b885cc7151d2604da4c97ac1add4a6652f780cbce23508d53c1",
+  "artifacts": {
+    "output/flared-exit-cli-delivery-20261002/deliveries/gate_inboard_16/source/layout.dxf": "e28437bfae97c6c055cd06930aae5fd087e51a88dfcddf404d4ea1f1c1610bab",
+    "output/flared-exit-cli-delivery-20261002/deliveries/gate_inboard_16/source/layout.svg": "74034b5e3ac36004506ad2d81fd3b89ddc02f92ee7778e23dda01319653f8f16",
+    "output/flared-exit-cli-delivery-20261002/deliveries/gate_inboard_16/source/manifest.json": "2ed6826ccfbc1ecc23f876fee9742930db8144ed312911d7a23d9facd8e0d131",
+    "output/flared-exit-cli-delivery-20261002/deliveries/gate_inboard_16/source/report.json": "67b25b3ff5cd527bf96b27a66fdc3c26d18dc341d277c4c5c0e224c3e090da89",
+    "output/flared-exit-cli-delivery-20261002/deliveries/gate_inboard_16/source/result.json": "4c84e3d0aecd4ee95e81da432342364270d71059a03b7c0e00f1385fef53fecc",
+    "output/flared-exit-cli-delivery-20261002/deliveries/gate_inboard_16/source/review.json": "5fd5865abb300e73e01072ac55b6944a8fb6c7c091ffe52207f3a6d3185e2559",
+    "output/flared-exit-cli-delivery-20261002/deliveries/gate_inboard_16/installed/layout.dxf": "8b96a1ab8bb9ee90a0f4d252c958686ec115ad85b62442ad1523b0a3274ed41a",
+    "output/flared-exit-cli-delivery-20261002/deliveries/gate_inboard_16/installed/layout.svg": "74034b5e3ac36004506ad2d81fd3b89ddc02f92ee7778e23dda01319653f8f16",
+    "output/flared-exit-cli-delivery-20261002/deliveries/gate_inboard_16/installed/manifest.json": "63a23b6b541e0c11db4aadbeb076e6c16f92e17162de78f4217f42571e2ea512",
+    "output/flared-exit-cli-delivery-20261002/deliveries/gate_inboard_16/installed/report.json": "660ff27f397a16488e88c630ec550dec8731ec5e0dffc0422b56f4c43df442ce",
+    "output/flared-exit-cli-delivery-20261002/deliveries/gate_inboard_16/installed/result.json": "01dfab6d5a1baf6aa27b95325c9257d094056343f86bdb71ef7ccf4dbe1dee52",
+    "output/flared-exit-cli-delivery-20261002/deliveries/gate_inboard_16/installed/review.json": "65b5579956d93eedd9ab4cec00852e3d295f821c67793322fe7bbab1cc149ff1"
+  },
+  "limitations": [
+    "synthetic development corpus; no real site or human layout benchmark",
+    "bounded wall clock; no capacity oracle",
+    "export verifier confirms output identity and geometry; original report supplies feasibility gates"
+  ]
+}

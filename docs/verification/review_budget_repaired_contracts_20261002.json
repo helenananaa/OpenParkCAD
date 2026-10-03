@@ -1,0 +1,21 @@
+{
+  "status": "isolated_review_contracts_passed_not_integrated",
+  "source_inputs": 269,
+  "targeted_tests": 15,
+  "new_budget_status_tests": 9,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "root_source_unchanged": true,
+  "artifacts": {
+    "output/review-budget-repaired-20261002/prepare_and_test.py": "baa6f3ccdc05e46e5238d20c622edcbf1bba216a92ae5237b3a6598f5cfebdba",
+    "output/review-budget-repaired-20261002/preparation.json": "7922d05a92b3994951cccfb2a78bdb6a16fc027c0e8157926828d31674b08acc",
+    "output/review-budget-repaired-20261002/source-hashes.json": "79fac47aefb3e1ebee04a05f83c1b85346e531f927afabada74ff6c799860630",
+    "output/review-budget-repaired-20261002/contracts.xml": "5b5da8eaeb9d265dcf8f3ed09c6a10ecbd08df9c8cd6494999a6f0a4c46899c5",
+    "output/review-budget-repaired-20261002/contracts.log": "ba76c10a5d5e7aaad0455347530e077bac1896578c73c4afd49aa6f4f0f7796d"
+  },
+  "limits": [
+    "No browser rendering, product integration or full UX regression yet",
+    "Status-shell tests make no capacity or feasibility claim"
+  ]
+}

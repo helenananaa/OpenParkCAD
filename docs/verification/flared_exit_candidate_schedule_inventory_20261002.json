@@ -1,0 +1,3475 @@
+{
+  "status": "observed_candidate_schedule_contributions_audited",
+  "summary": {
+    "cases": 39,
+    "accepted_cases": 35,
+    "cases_with_four_complete_evaluations": 35,
+    "slots": [
+      {
+        "slot": 1,
+        "evaluated_cases": 35,
+        "cases_improving_prior_candidate_score": 35,
+        "cases_improving_prior_candidate_capacity": 35
+      },
+      {
+        "slot": 2,
+        "evaluated_cases": 35,
+        "cases_improving_prior_candidate_score": 34,
+        "cases_improving_prior_candidate_capacity": 34
+      },
+      {
+        "slot": 3,
+        "evaluated_cases": 35,
+        "cases_improving_prior_candidate_score": 11,
+        "cases_improving_prior_candidate_capacity": 11
+      },
+      {
+        "slot": 4,
+        "evaluated_cases": 35,
+        "cases_improving_prior_candidate_score": 4,
+        "cases_improving_prior_candidate_capacity": 4
+      }
+    ],
+    "fourth_slot_improving_cases": [
+      "unseen_narrow_shared",
+      "unseen_narrow_wing_obstacle",
+      "unseen_wide_two_obstacles",
+      "unseen_narrow_wing_obstacle_rotated61"
+    ],
+    "fourth_slot_no_score_gain_cases": [
+      "offset_rectangle",
+      "clipped_corner",
+      "tapered_boundary",
+      "left_deeper_step",
+      "right_deeper_step",
+      "rear_central_notch",
+      "entrance_neck",
+      "oblique_side_bite",
+      "central_island",
+      "oblique_two_islands",
+      "separate_entry_exit",
+      "primary_shared_side_shared",
+      "primary_shared_narrow_side",
+      "three_shared_gates",
+      "three_shared_gates_rotated217",
+      "separate_exit_rotated37",
+      "exit_first_rotated217",
+      "dual_exit_rotated113",
+      "narrow_exit_rotated323",
+      "shared_side_exit",
+      "shared_side_exit_rotated37",
+      "narrow_wing_shared_low",
+      "narrow_wing_shared_mid",
+      "wide_wing_shared_two",
+      "wide_wing_entry_only_two",
+      "narrow_wing_shared_low_rotated29",
+      "wide_wing_shared_two_rotated134",
+      "unseen_wide_two_shared",
+      "unseen_wide_entry_only",
+      "unseen_offset_entry_only",
+      "unseen_wide_entry_only_rotated147"
+    ]
+  },
+  "rows": [
+    {
+      "case_id": "offset_rectangle",
+      "accepted": true,
+      "official_stalls": 66,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:02cf0cbf1288ccec5f9c7082bb5958350fd89dbfa1f286ab1b6bd8f35809d47a",
+          "skeleton_id": "road-skeleton-1:02cf0cbf1288ccec5f9c7082bb5958350fd89dbfa1f286ab1b6bd8f35809d47a",
+          "base_skeleton_id": "road-skeleton-1:02cf0cbf1288ccec5f9c7082bb5958350fd89dbfa1f286ab1b6bd8f35809d47a",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 28,
+          "score_total": 2800.0,
+          "elapsed_seconds": 7.922357699997519,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-5ebe66d89dbf76d0af34c9e5",
+          "skeleton_id": "road-skeleton-1:f8dddff41682d5b1d20a930ec8f5dad2ce506c4503f597ba1d79a9ab0b1ce2c1",
+          "base_skeleton_id": "road-skeleton-1:02cf0cbf1288ccec5f9c7082bb5958350fd89dbfa1f286ab1b6bd8f35809d47a",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:02cf0cbf1288ccec5f9c7082bb5958350fd89dbfa1f286ab1b6bd8f35809d47a",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 66,
+          "score_total": 6600.0,
+          "elapsed_seconds": 10.385186100000283,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-13db9ba253d1e9f14fede0b5",
+          "skeleton_id": "road-skeleton-1:f8dddff41682d5b1d20a930ec8f5dad2ce506c4503f597ba1d79a9ab0b1ce2c1",
+          "base_skeleton_id": "road-skeleton-1:02cf0cbf1288ccec5f9c7082bb5958350fd89dbfa1f286ab1b6bd8f35809d47a",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:02cf0cbf1288ccec5f9c7082bb5958350fd89dbfa1f286ab1b6bd8f35809d47a",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 66,
+          "score_total": 6600.0,
+          "elapsed_seconds": 10.712580699997488,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:d945301095de4c1b94931ab9d2ab490742f6f3715efb2d5d54a59a210892582b",
+          "skeleton_id": "road-skeleton-1:d945301095de4c1b94931ab9d2ab490742f6f3715efb2d5d54a59a210892582b",
+          "base_skeleton_id": "road-skeleton-1:d945301095de4c1b94931ab9d2ab490742f6f3715efb2d5d54a59a210892582b",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 21,
+          "score_total": 2100.0,
+          "elapsed_seconds": 9.915462200002366,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 2800.0,
+          "best_verified_candidate_capacity": 28
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 6600.0,
+          "best_verified_candidate_capacity": 66
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 6600.0,
+          "best_verified_candidate_capacity": 66
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 6600.0,
+          "best_verified_candidate_capacity": 66
+        }
+      ]
+    },
+    {
+      "case_id": "clipped_corner",
+      "accepted": true,
+      "official_stalls": 80,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:983be9b24672b30e31d6ad0d974cd9e954cfcdfc623ea0d3ca290cca797a3bbb",
+          "skeleton_id": "road-skeleton-1:983be9b24672b30e31d6ad0d974cd9e954cfcdfc623ea0d3ca290cca797a3bbb",
+          "base_skeleton_id": "road-skeleton-1:983be9b24672b30e31d6ad0d974cd9e954cfcdfc623ea0d3ca290cca797a3bbb",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 36,
+          "score_total": 3600.0,
+          "elapsed_seconds": 8.142990000000282,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-76363323ff8eb81744e82868",
+          "skeleton_id": "road-skeleton-1:95af1f710396cb6d8e5d65e9ea7754a8a57154cf075df6f73a4fb8519cad0740",
+          "base_skeleton_id": "road-skeleton-1:983be9b24672b30e31d6ad0d974cd9e954cfcdfc623ea0d3ca290cca797a3bbb",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:983be9b24672b30e31d6ad0d974cd9e954cfcdfc623ea0d3ca290cca797a3bbb",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 72,
+          "score_total": 7200.0,
+          "elapsed_seconds": 9.969467099999747,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-bea314e89d4e71f0756b6f1e",
+          "skeleton_id": "road-skeleton-1:1f07a33b5fbfb1275a81d73f4f1c4f8296dafe16847318368f0b3d0d6755e217",
+          "base_skeleton_id": "road-skeleton-1:1f07a33b5fbfb1275a81d73f4f1c4f8296dafe16847318368f0b3d0d6755e217",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:1f07a33b5fbfb1275a81d73f4f1c4f8296dafe16847318368f0b3d0d6755e217",
+            "inter_aisle_gap_m": 0.0,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.5
+          },
+          "valid": true,
+          "stall_count": 80,
+          "score_total": 8000.0,
+          "elapsed_seconds": 40.649296100000356,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:1f07a33b5fbfb1275a81d73f4f1c4f8296dafe16847318368f0b3d0d6755e217",
+          "skeleton_id": "road-skeleton-1:1f07a33b5fbfb1275a81d73f4f1c4f8296dafe16847318368f0b3d0d6755e217",
+          "base_skeleton_id": "road-skeleton-1:1f07a33b5fbfb1275a81d73f4f1c4f8296dafe16847318368f0b3d0d6755e217",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 52,
+          "score_total": 5200.0,
+          "elapsed_seconds": 33.74222109999755,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 3600.0,
+          "best_verified_candidate_capacity": 36
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 7200.0,
+          "best_verified_candidate_capacity": 72
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 8000.0,
+          "best_verified_candidate_capacity": 80
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 8000.0,
+          "best_verified_candidate_capacity": 80
+        }
+      ]
+    },
+    {
+      "case_id": "tapered_boundary",
+      "accepted": true,
+      "official_stalls": 99,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:a0a73cfe9b9c385bfa9f5cb9d3d76a8a916a755687f96a9355e2c61ce06f33f2",
+          "skeleton_id": "road-skeleton-1:a0a73cfe9b9c385bfa9f5cb9d3d76a8a916a755687f96a9355e2c61ce06f33f2",
+          "base_skeleton_id": "road-skeleton-1:a0a73cfe9b9c385bfa9f5cb9d3d76a8a916a755687f96a9355e2c61ce06f33f2",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 43,
+          "score_total": 4300.0,
+          "elapsed_seconds": 11.613384700001916,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-6e7a087d70b80d02cb63d0dd",
+          "skeleton_id": "road-skeleton-1:b65760fa17d492dadb5e627d52ecf4389cab96773d4cceb0099f97e531ae402b",
+          "base_skeleton_id": "road-skeleton-1:a0a73cfe9b9c385bfa9f5cb9d3d76a8a916a755687f96a9355e2c61ce06f33f2",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:a0a73cfe9b9c385bfa9f5cb9d3d76a8a916a755687f96a9355e2c61ce06f33f2",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 99,
+          "score_total": 9900.0,
+          "elapsed_seconds": 16.584880899998097,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-76cb52e8d5b7750202fae114",
+          "skeleton_id": "road-skeleton-1:b65760fa17d492dadb5e627d52ecf4389cab96773d4cceb0099f97e531ae402b",
+          "base_skeleton_id": "road-skeleton-1:a0a73cfe9b9c385bfa9f5cb9d3d76a8a916a755687f96a9355e2c61ce06f33f2",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:a0a73cfe9b9c385bfa9f5cb9d3d76a8a916a755687f96a9355e2c61ce06f33f2",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 99,
+          "score_total": 9900.0,
+          "elapsed_seconds": 15.48317500000121,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:6bf377b27e4394d9644eef3e498af53851f1bbca477857cbb2d2dfbb91c23763",
+          "skeleton_id": "road-skeleton-1:6bf377b27e4394d9644eef3e498af53851f1bbca477857cbb2d2dfbb91c23763",
+          "base_skeleton_id": "road-skeleton-1:6bf377b27e4394d9644eef3e498af53851f1bbca477857cbb2d2dfbb91c23763",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 33,
+          "score_total": 3300.0,
+          "elapsed_seconds": 8.390704899997218,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 4300.0,
+          "best_verified_candidate_capacity": 43
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 9900.0,
+          "best_verified_candidate_capacity": 99
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 9900.0,
+          "best_verified_candidate_capacity": 99
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 9900.0,
+          "best_verified_candidate_capacity": 99
+        }
+      ]
+    },
+    {
+      "case_id": "left_deeper_step",
+      "accepted": true,
+      "official_stalls": 86,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:d51b28d2f75c24ef9a6b614a48340b2da296122d56518a555d973abfc97ef84f",
+          "skeleton_id": "road-skeleton-1:d51b28d2f75c24ef9a6b614a48340b2da296122d56518a555d973abfc97ef84f",
+          "base_skeleton_id": "road-skeleton-1:d51b28d2f75c24ef9a6b614a48340b2da296122d56518a555d973abfc97ef84f",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 28,
+          "score_total": 2800.0,
+          "elapsed_seconds": 7.781698399998277,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-93434954cd420ba67152b46b",
+          "skeleton_id": "road-skeleton-1:07d2b0f86a36e1aa938aa55ee49bc2309679e44009485bc07bfb909a5c97c6b6",
+          "base_skeleton_id": "road-skeleton-1:d51b28d2f75c24ef9a6b614a48340b2da296122d56518a555d973abfc97ef84f",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:d51b28d2f75c24ef9a6b614a48340b2da296122d56518a555d973abfc97ef84f",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 60,
+          "score_total": 6000.0,
+          "elapsed_seconds": 9.963593899999978,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-9d648288599e63660d7c9222",
+          "skeleton_id": "road-skeleton-1:9a0ee294b5aeb9e79a464bc1e6524854bd364fc3d1a1672c60798f0a8dc7e247",
+          "base_skeleton_id": "road-skeleton-1:9a0ee294b5aeb9e79a464bc1e6524854bd364fc3d1a1672c60798f0a8dc7e247",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:9a0ee294b5aeb9e79a464bc1e6524854bd364fc3d1a1672c60798f0a8dc7e247",
+            "inter_aisle_gap_m": 0.0,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.5
+          },
+          "valid": true,
+          "stall_count": 86,
+          "score_total": 8600.0,
+          "elapsed_seconds": 35.323146499998984,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:9a0ee294b5aeb9e79a464bc1e6524854bd364fc3d1a1672c60798f0a8dc7e247",
+          "skeleton_id": "road-skeleton-1:9a0ee294b5aeb9e79a464bc1e6524854bd364fc3d1a1672c60798f0a8dc7e247",
+          "base_skeleton_id": "road-skeleton-1:9a0ee294b5aeb9e79a464bc1e6524854bd364fc3d1a1672c60798f0a8dc7e247",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 55,
+          "score_total": 5500.0,
+          "elapsed_seconds": 29.488566799998807,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 2800.0,
+          "best_verified_candidate_capacity": 28
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 6000.0,
+          "best_verified_candidate_capacity": 60
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 8600.0,
+          "best_verified_candidate_capacity": 86
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 8600.0,
+          "best_verified_candidate_capacity": 86
+        }
+      ]
+    },
+    {
+      "case_id": "right_deeper_step",
+      "accepted": true,
+      "official_stalls": 48,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:b3e8013f93d2955b365e442baa8cf5cdb572467e0a190d0214a31ec50cf14bb5",
+          "skeleton_id": "road-skeleton-1:b3e8013f93d2955b365e442baa8cf5cdb572467e0a190d0214a31ec50cf14bb5",
+          "base_skeleton_id": "road-skeleton-1:b3e8013f93d2955b365e442baa8cf5cdb572467e0a190d0214a31ec50cf14bb5",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 20,
+          "score_total": 2000.0,
+          "elapsed_seconds": 10.259066700000403,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-d3afaf491be680850a188e06",
+          "skeleton_id": "road-skeleton-1:c888cecd7759ff152be07053b33f797b6347a8d033dfc5c9909b1de0c029adde",
+          "base_skeleton_id": "road-skeleton-1:b3e8013f93d2955b365e442baa8cf5cdb572467e0a190d0214a31ec50cf14bb5",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:b3e8013f93d2955b365e442baa8cf5cdb572467e0a190d0214a31ec50cf14bb5",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 48,
+          "score_total": 4800.0,
+          "elapsed_seconds": 12.310973999999987,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-1e1be8bff0ec536301aa96be",
+          "skeleton_id": "road-skeleton-1:bf63914bc5a9b61b41d6a45129bee84f6178675daea252df90bc3037fed4caa0",
+          "base_skeleton_id": "road-skeleton-1:bf63914bc5a9b61b41d6a45129bee84f6178675daea252df90bc3037fed4caa0",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:bf63914bc5a9b61b41d6a45129bee84f6178675daea252df90bc3037fed4caa0",
+            "inter_aisle_gap_m": 0.0,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.5
+          },
+          "valid": true,
+          "stall_count": 40,
+          "score_total": 4000.0,
+          "elapsed_seconds": 11.16213389999757,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:bf63914bc5a9b61b41d6a45129bee84f6178675daea252df90bc3037fed4caa0",
+          "skeleton_id": "road-skeleton-1:bf63914bc5a9b61b41d6a45129bee84f6178675daea252df90bc3037fed4caa0",
+          "base_skeleton_id": "road-skeleton-1:bf63914bc5a9b61b41d6a45129bee84f6178675daea252df90bc3037fed4caa0",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 25,
+          "score_total": 2500.0,
+          "elapsed_seconds": 17.32665519999864,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 2000.0,
+          "best_verified_candidate_capacity": 20
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 4800.0,
+          "best_verified_candidate_capacity": 48
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 4800.0,
+          "best_verified_candidate_capacity": 48
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 4800.0,
+          "best_verified_candidate_capacity": 48
+        }
+      ]
+    },
+    {
+      "case_id": "rear_central_notch",
+      "accepted": true,
+      "official_stalls": 46,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:39c2475643f8f1c6c1abd3acae6a51445f3d8655e5e6c7ce452a2ab94bba31d3",
+          "skeleton_id": "road-skeleton-1:39c2475643f8f1c6c1abd3acae6a51445f3d8655e5e6c7ce452a2ab94bba31d3",
+          "base_skeleton_id": "road-skeleton-1:39c2475643f8f1c6c1abd3acae6a51445f3d8655e5e6c7ce452a2ab94bba31d3",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 20,
+          "score_total": 2000.0,
+          "elapsed_seconds": 9.144925099997636,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-ce8bef84ccf7678322e8001e",
+          "skeleton_id": "road-skeleton-1:744dba040978e60e5d33bddae828d62385780c07ca8c4cd131bd15d7143595f8",
+          "base_skeleton_id": "road-skeleton-1:39c2475643f8f1c6c1abd3acae6a51445f3d8655e5e6c7ce452a2ab94bba31d3",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:39c2475643f8f1c6c1abd3acae6a51445f3d8655e5e6c7ce452a2ab94bba31d3",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 42,
+          "score_total": 4200.0,
+          "elapsed_seconds": 10.728928099997574,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-9477f4f9921376bef45f70e9",
+          "skeleton_id": "road-skeleton-1:744dba040978e60e5d33bddae828d62385780c07ca8c4cd131bd15d7143595f8",
+          "base_skeleton_id": "road-skeleton-1:39c2475643f8f1c6c1abd3acae6a51445f3d8655e5e6c7ce452a2ab94bba31d3",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:39c2475643f8f1c6c1abd3acae6a51445f3d8655e5e6c7ce452a2ab94bba31d3",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.5
+          },
+          "valid": true,
+          "stall_count": 46,
+          "score_total": 4600.0,
+          "elapsed_seconds": 12.021413499998744,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:d25bb081eb6c168641f2f40895b9794dc708f13b1bdc7ae4ddb8769b3f66cbad",
+          "skeleton_id": "road-skeleton-1:d25bb081eb6c168641f2f40895b9794dc708f13b1bdc7ae4ddb8769b3f66cbad",
+          "base_skeleton_id": "road-skeleton-1:d25bb081eb6c168641f2f40895b9794dc708f13b1bdc7ae4ddb8769b3f66cbad",
+          "spacing": null,
+          "valid": false,
+          "stall_count": 15,
+          "score_total": null,
+          "elapsed_seconds": 6.230948000000353,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "candidate_invalid"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 2000.0,
+          "best_verified_candidate_capacity": 20
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 4200.0,
+          "best_verified_candidate_capacity": 42
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 4600.0,
+          "best_verified_candidate_capacity": 46
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 4600.0,
+          "best_verified_candidate_capacity": 46
+        }
+      ]
+    },
+    {
+      "case_id": "entrance_neck",
+      "accepted": true,
+      "official_stalls": 58,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:acd740d6111080d443577668980c17774404467818b347161de6f8bbd2008725",
+          "skeleton_id": "road-skeleton-1:acd740d6111080d443577668980c17774404467818b347161de6f8bbd2008725",
+          "base_skeleton_id": "road-skeleton-1:acd740d6111080d443577668980c17774404467818b347161de6f8bbd2008725",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 24,
+          "score_total": 2400.0,
+          "elapsed_seconds": 5.581065500002296,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-05a1a042ca47a86eb3ec115c",
+          "skeleton_id": "road-skeleton-1:e4dfb5813a74a043888ed474b650a6f44824104b05d4d5c679f6a0edda0afd33",
+          "base_skeleton_id": "road-skeleton-1:acd740d6111080d443577668980c17774404467818b347161de6f8bbd2008725",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:acd740d6111080d443577668980c17774404467818b347161de6f8bbd2008725",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 54,
+          "score_total": 5400.0,
+          "elapsed_seconds": 7.944053999999596,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-009627740105672cc4ee850b",
+          "skeleton_id": "road-skeleton-1:e4dfb5813a74a043888ed474b650a6f44824104b05d4d5c679f6a0edda0afd33",
+          "base_skeleton_id": "road-skeleton-1:acd740d6111080d443577668980c17774404467818b347161de6f8bbd2008725",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:acd740d6111080d443577668980c17774404467818b347161de6f8bbd2008725",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.5
+          },
+          "valid": true,
+          "stall_count": 58,
+          "score_total": 5800.0,
+          "elapsed_seconds": 9.679167800000869,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:ddbb20a7adf5ec7ca5865652c23f452e0643ef90f14b275bbd73180cf945c2a6",
+          "skeleton_id": "road-skeleton-1:ddbb20a7adf5ec7ca5865652c23f452e0643ef90f14b275bbd73180cf945c2a6",
+          "base_skeleton_id": "road-skeleton-1:ddbb20a7adf5ec7ca5865652c23f452e0643ef90f14b275bbd73180cf945c2a6",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 18,
+          "score_total": 1800.0,
+          "elapsed_seconds": 7.018769999998767,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 2400.0,
+          "best_verified_candidate_capacity": 24
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 5400.0,
+          "best_verified_candidate_capacity": 54
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 5800.0,
+          "best_verified_candidate_capacity": 58
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 5800.0,
+          "best_verified_candidate_capacity": 58
+        }
+      ]
+    },
+    {
+      "case_id": "oblique_side_bite",
+      "accepted": true,
+      "official_stalls": 60,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:963ad714d2babdb4c1fff1ac4a39d0c0163a0928cb1606e7c37e3a91e4019a76",
+          "skeleton_id": "road-skeleton-1:963ad714d2babdb4c1fff1ac4a39d0c0163a0928cb1606e7c37e3a91e4019a76",
+          "base_skeleton_id": "road-skeleton-1:963ad714d2babdb4c1fff1ac4a39d0c0163a0928cb1606e7c37e3a91e4019a76",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 24,
+          "score_total": 2400.0,
+          "elapsed_seconds": 8.292485199999646,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-904b97ab8c608f33f7642dda",
+          "skeleton_id": "road-skeleton-1:2edb07477466e15f55e6b6fb8a27334335c44b1df8db1cbb0f89dc0dcc062883",
+          "base_skeleton_id": "road-skeleton-1:963ad714d2babdb4c1fff1ac4a39d0c0163a0928cb1606e7c37e3a91e4019a76",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:963ad714d2babdb4c1fff1ac4a39d0c0163a0928cb1606e7c37e3a91e4019a76",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 60,
+          "score_total": 6000.0,
+          "elapsed_seconds": 10.158203399998456,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-88a3973f84818cab8dd439c9",
+          "skeleton_id": "road-skeleton-1:0e05b87a6280d0684ac8a400d8eb1a50f9dea9d0fd5d1ff97cdbe1a8fe6fe2d6",
+          "base_skeleton_id": "road-skeleton-1:0e05b87a6280d0684ac8a400d8eb1a50f9dea9d0fd5d1ff97cdbe1a8fe6fe2d6",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:0e05b87a6280d0684ac8a400d8eb1a50f9dea9d0fd5d1ff97cdbe1a8fe6fe2d6",
+            "inter_aisle_gap_m": 0.0,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.5
+          },
+          "valid": true,
+          "stall_count": 44,
+          "score_total": 4400.0,
+          "elapsed_seconds": 17.07771910000156,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "spacing-655edd1713994f3cccfe56eb",
+          "skeleton_id": "road-skeleton-1:2edb07477466e15f55e6b6fb8a27334335c44b1df8db1cbb0f89dc0dcc062883",
+          "base_skeleton_id": "road-skeleton-1:963ad714d2babdb4c1fff1ac4a39d0c0163a0928cb1606e7c37e3a91e4019a76",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:963ad714d2babdb4c1fff1ac4a39d0c0163a0928cb1606e7c37e3a91e4019a76",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 60,
+          "score_total": 6000.0,
+          "elapsed_seconds": 8.750186799999938,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 2400.0,
+          "best_verified_candidate_capacity": 24
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 6000.0,
+          "best_verified_candidate_capacity": 60
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 6000.0,
+          "best_verified_candidate_capacity": 60
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 6000.0,
+          "best_verified_candidate_capacity": 60
+        }
+      ]
+    },
+    {
+      "case_id": "central_island",
+      "accepted": true,
+      "official_stalls": 42,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:3d7c89699129da9f9fcac57f0ed82d892ceede31288d5fab807fe8864ced90bc",
+          "skeleton_id": "road-skeleton-1:3d7c89699129da9f9fcac57f0ed82d892ceede31288d5fab807fe8864ced90bc",
+          "base_skeleton_id": "road-skeleton-1:3d7c89699129da9f9fcac57f0ed82d892ceede31288d5fab807fe8864ced90bc",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 21,
+          "score_total": 2100.0,
+          "elapsed_seconds": 4.352631999998266,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-d0aed101582099ddcc5a47cb",
+          "skeleton_id": "road-skeleton-1:863d632cfdeb8e2114b6e0bacffa9d6644da6a62e04736ce7c30865041c87416",
+          "base_skeleton_id": "road-skeleton-1:3d7c89699129da9f9fcac57f0ed82d892ceede31288d5fab807fe8864ced90bc",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:3d7c89699129da9f9fcac57f0ed82d892ceede31288d5fab807fe8864ced90bc",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 40,
+          "score_total": 4000.0,
+          "elapsed_seconds": 4.9775401999977475,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-eca3650771eb76f517e2028f",
+          "skeleton_id": "road-skeleton-1:863d632cfdeb8e2114b6e0bacffa9d6644da6a62e04736ce7c30865041c87416",
+          "base_skeleton_id": "road-skeleton-1:3d7c89699129da9f9fcac57f0ed82d892ceede31288d5fab807fe8864ced90bc",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:3d7c89699129da9f9fcac57f0ed82d892ceede31288d5fab807fe8864ced90bc",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 42,
+          "score_total": 4200.0,
+          "elapsed_seconds": 5.843840399997134,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:e6116136b8008b668c0c11fce9990859e7f5ba7ef5e2d4961ade3e61f8557ca2",
+          "skeleton_id": "road-skeleton-1:e6116136b8008b668c0c11fce9990859e7f5ba7ef5e2d4961ade3e61f8557ca2",
+          "base_skeleton_id": "road-skeleton-1:e6116136b8008b668c0c11fce9990859e7f5ba7ef5e2d4961ade3e61f8557ca2",
+          "spacing": null,
+          "valid": false,
+          "stall_count": 13,
+          "score_total": null,
+          "elapsed_seconds": 4.674337600001309,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "candidate_invalid"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 2100.0,
+          "best_verified_candidate_capacity": 21
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 4000.0,
+          "best_verified_candidate_capacity": 40
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 4200.0,
+          "best_verified_candidate_capacity": 42
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 4200.0,
+          "best_verified_candidate_capacity": 42
+        }
+      ]
+    },
+    {
+      "case_id": "oblique_two_islands",
+      "accepted": true,
+      "official_stalls": 24,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:0afeeae51ca967bb423264ecf1a5e2dabb36e21019e9493098eeec8823f295c9",
+          "skeleton_id": "road-skeleton-1:0afeeae51ca967bb423264ecf1a5e2dabb36e21019e9493098eeec8823f295c9",
+          "base_skeleton_id": "road-skeleton-1:0afeeae51ca967bb423264ecf1a5e2dabb36e21019e9493098eeec8823f295c9",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 10,
+          "score_total": 1000.0,
+          "elapsed_seconds": 5.052955700000894,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-c6fd79dd1717de9c60e628cd",
+          "skeleton_id": "road-skeleton-1:f7b292f164ef2e8c8ba7941746e3383f4ebb19a6b5b5a32a8a15e1da0e053f6c",
+          "base_skeleton_id": "road-skeleton-1:0afeeae51ca967bb423264ecf1a5e2dabb36e21019e9493098eeec8823f295c9",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:0afeeae51ca967bb423264ecf1a5e2dabb36e21019e9493098eeec8823f295c9",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 24,
+          "score_total": 2400.0,
+          "elapsed_seconds": 4.867259099999501,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-a06b1e14b30f0568ce6dc617",
+          "skeleton_id": "road-skeleton-1:f7b292f164ef2e8c8ba7941746e3383f4ebb19a6b5b5a32a8a15e1da0e053f6c",
+          "base_skeleton_id": "road-skeleton-1:0afeeae51ca967bb423264ecf1a5e2dabb36e21019e9493098eeec8823f295c9",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:0afeeae51ca967bb423264ecf1a5e2dabb36e21019e9493098eeec8823f295c9",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 24,
+          "score_total": 2400.0,
+          "elapsed_seconds": 4.995803999998316,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:e0796c7a4a74ef0465ea86ebae619d70049ab677562bb1473112c06e62d41850",
+          "skeleton_id": "road-skeleton-1:e0796c7a4a74ef0465ea86ebae619d70049ab677562bb1473112c06e62d41850",
+          "base_skeleton_id": "road-skeleton-1:e0796c7a4a74ef0465ea86ebae619d70049ab677562bb1473112c06e62d41850",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 8,
+          "score_total": 800.0,
+          "elapsed_seconds": 3.7211753000010503,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 1000.0,
+          "best_verified_candidate_capacity": 10
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 2400.0,
+          "best_verified_candidate_capacity": 24
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 2400.0,
+          "best_verified_candidate_capacity": 24
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 2400.0,
+          "best_verified_candidate_capacity": 24
+        }
+      ]
+    },
+    {
+      "case_id": "separate_entry_exit",
+      "accepted": true,
+      "official_stalls": 62,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:d535bb94e9f92c3615c4098a41a000fa0aaf02dad93e58f17b785249dbea32e1",
+          "skeleton_id": "road-skeleton-1:d535bb94e9f92c3615c4098a41a000fa0aaf02dad93e58f17b785249dbea32e1",
+          "base_skeleton_id": "road-skeleton-1:d535bb94e9f92c3615c4098a41a000fa0aaf02dad93e58f17b785249dbea32e1",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 27,
+          "score_total": 2700.0,
+          "elapsed_seconds": 7.302159999999276,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-f7085de74721eccc44b972d1",
+          "skeleton_id": "road-skeleton-1:d777926f4fb796a62ab371f9dd893480c794dcbd601bfbece271e9bb5975b239",
+          "base_skeleton_id": "road-skeleton-1:d535bb94e9f92c3615c4098a41a000fa0aaf02dad93e58f17b785249dbea32e1",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:d535bb94e9f92c3615c4098a41a000fa0aaf02dad93e58f17b785249dbea32e1",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 62,
+          "score_total": 6200.0,
+          "elapsed_seconds": 9.341618799997377,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-73223b857019732b0ab91adb",
+          "skeleton_id": "road-skeleton-1:d777926f4fb796a62ab371f9dd893480c794dcbd601bfbece271e9bb5975b239",
+          "base_skeleton_id": "road-skeleton-1:d535bb94e9f92c3615c4098a41a000fa0aaf02dad93e58f17b785249dbea32e1",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:d535bb94e9f92c3615c4098a41a000fa0aaf02dad93e58f17b785249dbea32e1",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 60,
+          "score_total": 6000.0,
+          "elapsed_seconds": 9.766281000000163,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:68b1e0039a09dedfe847a071ef63578a794c9cafe16aeb6b7a54f6b7478e2779",
+          "skeleton_id": "road-skeleton-1:68b1e0039a09dedfe847a071ef63578a794c9cafe16aeb6b7a54f6b7478e2779",
+          "base_skeleton_id": "road-skeleton-1:68b1e0039a09dedfe847a071ef63578a794c9cafe16aeb6b7a54f6b7478e2779",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 19,
+          "score_total": 1900.0,
+          "elapsed_seconds": 7.2577172000019345,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 2700.0,
+          "best_verified_candidate_capacity": 27
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 6200.0,
+          "best_verified_candidate_capacity": 62
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 6200.0,
+          "best_verified_candidate_capacity": 62
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 6200.0,
+          "best_verified_candidate_capacity": 62
+        }
+      ]
+    },
+    {
+      "case_id": "blocked_gate_control",
+      "accepted": false,
+      "official_stalls": 0,
+      "candidates": [],
+      "prefix": []
+    },
+    {
+      "case_id": "primary_shared_side_shared",
+      "accepted": true,
+      "official_stalls": 72,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+          "skeleton_id": "road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+          "base_skeleton_id": "road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 30,
+          "score_total": 2999.75,
+          "elapsed_seconds": 9.377232300001197,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-1c89d3714e85529e7d6d8c32",
+          "skeleton_id": "road-skeleton-1:8b71f35c8c959df04f21e88dea1c0538e12c59c98f032e15ebd14c5f751222ae",
+          "base_skeleton_id": "road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 72,
+          "score_total": 7199.25,
+          "elapsed_seconds": 12.239447799998743,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-5c6ebec0ab28cce9b6a93f07",
+          "skeleton_id": "road-skeleton-1:8b71f35c8c959df04f21e88dea1c0538e12c59c98f032e15ebd14c5f751222ae",
+          "base_skeleton_id": "road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 72,
+          "score_total": 7199.25,
+          "elapsed_seconds": 11.87632769999982,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:5e9b2ce08494c8855a2be1ab152fafdea77d55ca7bb30474c72c16d5f719ba6b",
+          "skeleton_id": "road-skeleton-1:5e9b2ce08494c8855a2be1ab152fafdea77d55ca7bb30474c72c16d5f719ba6b",
+          "base_skeleton_id": "road-skeleton-1:5e9b2ce08494c8855a2be1ab152fafdea77d55ca7bb30474c72c16d5f719ba6b",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 23,
+          "score_total": 2300.0,
+          "elapsed_seconds": 5.851769400000194,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 2999.75,
+          "best_verified_candidate_capacity": 30
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 7199.25,
+          "best_verified_candidate_capacity": 72
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 7199.25,
+          "best_verified_candidate_capacity": 72
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 7199.25,
+          "best_verified_candidate_capacity": 72
+        }
+      ]
+    },
+    {
+      "case_id": "primary_shared_narrow_side",
+      "accepted": true,
+      "official_stalls": 72,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+          "skeleton_id": "road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+          "base_skeleton_id": "road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 30,
+          "score_total": 3000.0,
+          "elapsed_seconds": 9.45407520000299,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-1c89d3714e85529e7d6d8c32",
+          "skeleton_id": "road-skeleton-1:8b71f35c8c959df04f21e88dea1c0538e12c59c98f032e15ebd14c5f751222ae",
+          "base_skeleton_id": "road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 72,
+          "score_total": 7200.0,
+          "elapsed_seconds": 13.233814399998664,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-5c6ebec0ab28cce9b6a93f07",
+          "skeleton_id": "road-skeleton-1:8b71f35c8c959df04f21e88dea1c0538e12c59c98f032e15ebd14c5f751222ae",
+          "base_skeleton_id": "road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 72,
+          "score_total": 7200.0,
+          "elapsed_seconds": 12.28704469999866,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:5e9b2ce08494c8855a2be1ab152fafdea77d55ca7bb30474c72c16d5f719ba6b",
+          "skeleton_id": "road-skeleton-1:5e9b2ce08494c8855a2be1ab152fafdea77d55ca7bb30474c72c16d5f719ba6b",
+          "base_skeleton_id": "road-skeleton-1:5e9b2ce08494c8855a2be1ab152fafdea77d55ca7bb30474c72c16d5f719ba6b",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 23,
+          "score_total": 2300.0,
+          "elapsed_seconds": 6.2279880000023695,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 3000.0,
+          "best_verified_candidate_capacity": 30
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 7200.0,
+          "best_verified_candidate_capacity": 72
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 7200.0,
+          "best_verified_candidate_capacity": 72
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 7200.0,
+          "best_verified_candidate_capacity": 72
+        }
+      ]
+    },
+    {
+      "case_id": "primary_shared_blocked_side",
+      "accepted": false,
+      "official_stalls": 0,
+      "candidates": [],
+      "prefix": []
+    },
+    {
+      "case_id": "three_shared_gates",
+      "accepted": true,
+      "official_stalls": 72,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+          "skeleton_id": "road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+          "base_skeleton_id": "road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 30,
+          "score_total": 2999.5,
+          "elapsed_seconds": 9.640974599999026,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-1c89d3714e85529e7d6d8c32",
+          "skeleton_id": "road-skeleton-1:8b71f35c8c959df04f21e88dea1c0538e12c59c98f032e15ebd14c5f751222ae",
+          "base_skeleton_id": "road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 72,
+          "score_total": 7198.5,
+          "elapsed_seconds": 12.684819599999173,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-5c6ebec0ab28cce9b6a93f07",
+          "skeleton_id": "road-skeleton-1:8b71f35c8c959df04f21e88dea1c0538e12c59c98f032e15ebd14c5f751222ae",
+          "base_skeleton_id": "road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 72,
+          "score_total": 7198.5,
+          "elapsed_seconds": 12.737933199998224,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:5e9b2ce08494c8855a2be1ab152fafdea77d55ca7bb30474c72c16d5f719ba6b",
+          "skeleton_id": "road-skeleton-1:5e9b2ce08494c8855a2be1ab152fafdea77d55ca7bb30474c72c16d5f719ba6b",
+          "base_skeleton_id": "road-skeleton-1:5e9b2ce08494c8855a2be1ab152fafdea77d55ca7bb30474c72c16d5f719ba6b",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 23,
+          "score_total": 2300.0,
+          "elapsed_seconds": 5.363414999999804,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 2999.5,
+          "best_verified_candidate_capacity": 30
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 7198.5,
+          "best_verified_candidate_capacity": 72
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 7198.5,
+          "best_verified_candidate_capacity": 72
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 7198.5,
+          "best_verified_candidate_capacity": 72
+        }
+      ]
+    },
+    {
+      "case_id": "three_shared_gates_rotated217",
+      "accepted": true,
+      "official_stalls": 72,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:f7a35fbc9f8083221bdfcf321b337eff2549b07db1f8318b2806b2017ce97e8f",
+          "skeleton_id": "road-skeleton-1:f7a35fbc9f8083221bdfcf321b337eff2549b07db1f8318b2806b2017ce97e8f",
+          "base_skeleton_id": "road-skeleton-1:f7a35fbc9f8083221bdfcf321b337eff2549b07db1f8318b2806b2017ce97e8f",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 30,
+          "score_total": 2999.5,
+          "elapsed_seconds": 9.018188400001236,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-66eba29ffc3d9d21ef3fcaae",
+          "skeleton_id": "road-skeleton-1:5c8ad246ca07978f6447f83bc6b534f5894cef5cee705634beab612ac7bb8fff",
+          "base_skeleton_id": "road-skeleton-1:f7a35fbc9f8083221bdfcf321b337eff2549b07db1f8318b2806b2017ce97e8f",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:f7a35fbc9f8083221bdfcf321b337eff2549b07db1f8318b2806b2017ce97e8f",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 72,
+          "score_total": 7198.5,
+          "elapsed_seconds": 13.491767600000458,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-04f851048dd4b027c3e346ae",
+          "skeleton_id": "road-skeleton-1:5c8ad246ca07978f6447f83bc6b534f5894cef5cee705634beab612ac7bb8fff",
+          "base_skeleton_id": "road-skeleton-1:f7a35fbc9f8083221bdfcf321b337eff2549b07db1f8318b2806b2017ce97e8f",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:f7a35fbc9f8083221bdfcf321b337eff2549b07db1f8318b2806b2017ce97e8f",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 72,
+          "score_total": 7198.5,
+          "elapsed_seconds": 13.393158800001402,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:1129cc35effae3450432c54eee205d7ca6b379bbe570f37488dde34cebedc0fd",
+          "skeleton_id": "road-skeleton-1:1129cc35effae3450432c54eee205d7ca6b379bbe570f37488dde34cebedc0fd",
+          "base_skeleton_id": "road-skeleton-1:1129cc35effae3450432c54eee205d7ca6b379bbe570f37488dde34cebedc0fd",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 23,
+          "score_total": 2300.0,
+          "elapsed_seconds": 6.046977099998912,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 2999.5,
+          "best_verified_candidate_capacity": 30
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 7198.5,
+          "best_verified_candidate_capacity": 72
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 7198.5,
+          "best_verified_candidate_capacity": 72
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 7198.5,
+          "best_verified_candidate_capacity": 72
+        }
+      ]
+    },
+    {
+      "case_id": "separate_exit_rotated37",
+      "accepted": true,
+      "official_stalls": 62,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:a6508acaa94a6ee814118f18b9457cae395bc841667b58bfc8d62f0a1852a0c4",
+          "skeleton_id": "road-skeleton-1:a6508acaa94a6ee814118f18b9457cae395bc841667b58bfc8d62f0a1852a0c4",
+          "base_skeleton_id": "road-skeleton-1:a6508acaa94a6ee814118f18b9457cae395bc841667b58bfc8d62f0a1852a0c4",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 27,
+          "score_total": 2700.0,
+          "elapsed_seconds": 8.129686699998274,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-4207ca86707db0f5827721a5",
+          "skeleton_id": "road-skeleton-1:8b44f708fc7b57ba09a12387e5617c426cc3ca5a13cbdf4c0653b6d2da4da85e",
+          "base_skeleton_id": "road-skeleton-1:a6508acaa94a6ee814118f18b9457cae395bc841667b58bfc8d62f0a1852a0c4",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:a6508acaa94a6ee814118f18b9457cae395bc841667b58bfc8d62f0a1852a0c4",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 62,
+          "score_total": 6200.0,
+          "elapsed_seconds": 10.4025681000021,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-7821c62a1a1c5f42543b2340",
+          "skeleton_id": "road-skeleton-1:8b44f708fc7b57ba09a12387e5617c426cc3ca5a13cbdf4c0653b6d2da4da85e",
+          "base_skeleton_id": "road-skeleton-1:a6508acaa94a6ee814118f18b9457cae395bc841667b58bfc8d62f0a1852a0c4",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:a6508acaa94a6ee814118f18b9457cae395bc841667b58bfc8d62f0a1852a0c4",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 60,
+          "score_total": 6000.0,
+          "elapsed_seconds": 10.363468100000318,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:2e0817f2b0d90f3a3eb88247a8bf1667c4e67778af6e4f2b3d50127602a71d34",
+          "skeleton_id": "road-skeleton-1:2e0817f2b0d90f3a3eb88247a8bf1667c4e67778af6e4f2b3d50127602a71d34",
+          "base_skeleton_id": "road-skeleton-1:2e0817f2b0d90f3a3eb88247a8bf1667c4e67778af6e4f2b3d50127602a71d34",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 19,
+          "score_total": 1900.0,
+          "elapsed_seconds": 6.764410299998417,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 2700.0,
+          "best_verified_candidate_capacity": 27
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 6200.0,
+          "best_verified_candidate_capacity": 62
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 6200.0,
+          "best_verified_candidate_capacity": 62
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 6200.0,
+          "best_verified_candidate_capacity": 62
+        }
+      ]
+    },
+    {
+      "case_id": "exit_first_rotated217",
+      "accepted": true,
+      "official_stalls": 62,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:72439f10f908d71ee5eef2d5814f9a305e40e0c8be6a827b977f754851b80248",
+          "skeleton_id": "road-skeleton-1:72439f10f908d71ee5eef2d5814f9a305e40e0c8be6a827b977f754851b80248",
+          "base_skeleton_id": "road-skeleton-1:72439f10f908d71ee5eef2d5814f9a305e40e0c8be6a827b977f754851b80248",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 27,
+          "score_total": 2700.0,
+          "elapsed_seconds": 7.948158700000931,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-26f43707f7022c98e2ec73ea",
+          "skeleton_id": "road-skeleton-1:e06fb84cd758b45f441ec8b0fc3f902353b52b590be8427da1f7635ba1f05b14",
+          "base_skeleton_id": "road-skeleton-1:72439f10f908d71ee5eef2d5814f9a305e40e0c8be6a827b977f754851b80248",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:72439f10f908d71ee5eef2d5814f9a305e40e0c8be6a827b977f754851b80248",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 62,
+          "score_total": 6200.0,
+          "elapsed_seconds": 11.07782369999768,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-7831cdd22d98c0526f87b871",
+          "skeleton_id": "road-skeleton-1:e06fb84cd758b45f441ec8b0fc3f902353b52b590be8427da1f7635ba1f05b14",
+          "base_skeleton_id": "road-skeleton-1:72439f10f908d71ee5eef2d5814f9a305e40e0c8be6a827b977f754851b80248",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:72439f10f908d71ee5eef2d5814f9a305e40e0c8be6a827b977f754851b80248",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 60,
+          "score_total": 6000.0,
+          "elapsed_seconds": 10.821801400001277,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:a0ea9fc723aac039a9e1227cc099a68d41dc854069b99145c485aa35cacb3094",
+          "skeleton_id": "road-skeleton-1:a0ea9fc723aac039a9e1227cc099a68d41dc854069b99145c485aa35cacb3094",
+          "base_skeleton_id": "road-skeleton-1:a0ea9fc723aac039a9e1227cc099a68d41dc854069b99145c485aa35cacb3094",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 19,
+          "score_total": 1900.0,
+          "elapsed_seconds": 7.409878999998909,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 2700.0,
+          "best_verified_candidate_capacity": 27
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 6200.0,
+          "best_verified_candidate_capacity": 62
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 6200.0,
+          "best_verified_candidate_capacity": 62
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 6200.0,
+          "best_verified_candidate_capacity": 62
+        }
+      ]
+    },
+    {
+      "case_id": "dual_exit_rotated113",
+      "accepted": true,
+      "official_stalls": 74,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:59fdcfdcb602fe3a24e004fd6e05f8fb57c2729b77a3ff2273ee6f0c8728a89a",
+          "skeleton_id": "road-skeleton-1:59fdcfdcb602fe3a24e004fd6e05f8fb57c2729b77a3ff2273ee6f0c8728a89a",
+          "base_skeleton_id": "road-skeleton-1:59fdcfdcb602fe3a24e004fd6e05f8fb57c2729b77a3ff2273ee6f0c8728a89a",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 34,
+          "score_total": 3400.0,
+          "elapsed_seconds": 10.811284799998248,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-b5690f6ea986a4e1609564b2",
+          "skeleton_id": "road-skeleton-1:99c76ed8ee3a2293cf39b0881f9a0637fc3d34a1683b1dcea948dcdba9f4f0dd",
+          "base_skeleton_id": "road-skeleton-1:59fdcfdcb602fe3a24e004fd6e05f8fb57c2729b77a3ff2273ee6f0c8728a89a",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:59fdcfdcb602fe3a24e004fd6e05f8fb57c2729b77a3ff2273ee6f0c8728a89a",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 70,
+          "score_total": 7000.0,
+          "elapsed_seconds": 12.663928700003453,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-77ead2d18035dc9e03bd6984",
+          "skeleton_id": "road-skeleton-1:99c76ed8ee3a2293cf39b0881f9a0637fc3d34a1683b1dcea948dcdba9f4f0dd",
+          "base_skeleton_id": "road-skeleton-1:59fdcfdcb602fe3a24e004fd6e05f8fb57c2729b77a3ff2273ee6f0c8728a89a",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:59fdcfdcb602fe3a24e004fd6e05f8fb57c2729b77a3ff2273ee6f0c8728a89a",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.5
+          },
+          "valid": true,
+          "stall_count": 74,
+          "score_total": 7400.0,
+          "elapsed_seconds": 13.86968650000199,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:2597c48c2338f03e92add109e36d7a6e8ea9601283fa8dcf9f9c2dab40e72c43",
+          "skeleton_id": "road-skeleton-1:2597c48c2338f03e92add109e36d7a6e8ea9601283fa8dcf9f9c2dab40e72c43",
+          "base_skeleton_id": "road-skeleton-1:2597c48c2338f03e92add109e36d7a6e8ea9601283fa8dcf9f9c2dab40e72c43",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 24,
+          "score_total": 2400.0,
+          "elapsed_seconds": 6.4297698000009404,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 3400.0,
+          "best_verified_candidate_capacity": 34
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 7000.0,
+          "best_verified_candidate_capacity": 70
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 7400.0,
+          "best_verified_candidate_capacity": 74
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 7400.0,
+          "best_verified_candidate_capacity": 74
+        }
+      ]
+    },
+    {
+      "case_id": "blocked_exit_rotated17",
+      "accepted": false,
+      "official_stalls": 0,
+      "candidates": [],
+      "prefix": []
+    },
+    {
+      "case_id": "narrow_exit_rotated323",
+      "accepted": true,
+      "official_stalls": 19,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:4e8fe506921bce4b9804bc4b416d5e409858cd0265ff18bfe0474b35d5412562",
+          "skeleton_id": "road-skeleton-1:4e8fe506921bce4b9804bc4b416d5e409858cd0265ff18bfe0474b35d5412562",
+          "base_skeleton_id": "road-skeleton-1:4e8fe506921bce4b9804bc4b416d5e409858cd0265ff18bfe0474b35d5412562",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 12,
+          "score_total": 1200.0,
+          "elapsed_seconds": 8.06241179999779,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-4024d53348032efc661a4c18",
+          "skeleton_id": "road-skeleton-1:a99bddf1cdc7449a16266ac447127fe4109bb49fb17f26db7a27ba07aafd7f2a",
+          "base_skeleton_id": "road-skeleton-1:4e8fe506921bce4b9804bc4b416d5e409858cd0265ff18bfe0474b35d5412562",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:4e8fe506921bce4b9804bc4b416d5e409858cd0265ff18bfe0474b35d5412562",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 19,
+          "score_total": 1900.0,
+          "elapsed_seconds": 17.30733060000057,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-641176b6531bfc5819ddefd3",
+          "skeleton_id": "road-skeleton-1:a99bddf1cdc7449a16266ac447127fe4109bb49fb17f26db7a27ba07aafd7f2a",
+          "base_skeleton_id": "road-skeleton-1:4e8fe506921bce4b9804bc4b416d5e409858cd0265ff18bfe0474b35d5412562",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:4e8fe506921bce4b9804bc4b416d5e409858cd0265ff18bfe0474b35d5412562",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.5
+          },
+          "valid": true,
+          "stall_count": 18,
+          "score_total": 1800.0,
+          "elapsed_seconds": 10.269362600000022,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "spacing-afcf5efb225ef2e7ef30f5f8",
+          "skeleton_id": "road-skeleton-1:a99bddf1cdc7449a16266ac447127fe4109bb49fb17f26db7a27ba07aafd7f2a",
+          "base_skeleton_id": "road-skeleton-1:4e8fe506921bce4b9804bc4b416d5e409858cd0265ff18bfe0474b35d5412562",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:4e8fe506921bce4b9804bc4b416d5e409858cd0265ff18bfe0474b35d5412562",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 19,
+          "score_total": 1900.0,
+          "elapsed_seconds": 12.19141330000275,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 1200.0,
+          "best_verified_candidate_capacity": 12
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 1900.0,
+          "best_verified_candidate_capacity": 19
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 1900.0,
+          "best_verified_candidate_capacity": 19
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 1900.0,
+          "best_verified_candidate_capacity": 19
+        }
+      ]
+    },
+    {
+      "case_id": "shared_side_exit",
+      "accepted": true,
+      "official_stalls": 62,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:3b64ae45396ddb7973d71d0859c015df44c9b0928521f4d9396a81c1da136a88",
+          "skeleton_id": "road-skeleton-1:3b64ae45396ddb7973d71d0859c015df44c9b0928521f4d9396a81c1da136a88",
+          "base_skeleton_id": "road-skeleton-1:3b64ae45396ddb7973d71d0859c015df44c9b0928521f4d9396a81c1da136a88",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 27,
+          "score_total": 2700.0,
+          "elapsed_seconds": 7.516479000001709,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-1e1bb173171102b053ce434c",
+          "skeleton_id": "road-skeleton-1:83e8e8b678cf2b3aee0f3f68c6d171b1349a7f4a38116a756dbe98c540660a85",
+          "base_skeleton_id": "road-skeleton-1:3b64ae45396ddb7973d71d0859c015df44c9b0928521f4d9396a81c1da136a88",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:3b64ae45396ddb7973d71d0859c015df44c9b0928521f4d9396a81c1da136a88",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 62,
+          "score_total": 6200.0,
+          "elapsed_seconds": 10.51553100000092,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-cc589a1d2201bb9fcd6a0953",
+          "skeleton_id": "road-skeleton-1:83e8e8b678cf2b3aee0f3f68c6d171b1349a7f4a38116a756dbe98c540660a85",
+          "base_skeleton_id": "road-skeleton-1:3b64ae45396ddb7973d71d0859c015df44c9b0928521f4d9396a81c1da136a88",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:3b64ae45396ddb7973d71d0859c015df44c9b0928521f4d9396a81c1da136a88",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 60,
+          "score_total": 6000.0,
+          "elapsed_seconds": 10.266531799999939,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:f6ab678fe87b82884aa6051f299b9ebe0197a72ecdccf8aed5a488e303e9a0f4",
+          "skeleton_id": "road-skeleton-1:f6ab678fe87b82884aa6051f299b9ebe0197a72ecdccf8aed5a488e303e9a0f4",
+          "base_skeleton_id": "road-skeleton-1:f6ab678fe87b82884aa6051f299b9ebe0197a72ecdccf8aed5a488e303e9a0f4",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 19,
+          "score_total": 1900.0,
+          "elapsed_seconds": 7.81487449999986,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 2700.0,
+          "best_verified_candidate_capacity": 27
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 6200.0,
+          "best_verified_candidate_capacity": 62
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 6200.0,
+          "best_verified_candidate_capacity": 62
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 6200.0,
+          "best_verified_candidate_capacity": 62
+        }
+      ]
+    },
+    {
+      "case_id": "shared_side_exit_rotated37",
+      "accepted": true,
+      "official_stalls": 62,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:0a838991cfebd22da8c40db26c6938c4910a9d5be7088a23fac308f70f6ab52d",
+          "skeleton_id": "road-skeleton-1:0a838991cfebd22da8c40db26c6938c4910a9d5be7088a23fac308f70f6ab52d",
+          "base_skeleton_id": "road-skeleton-1:0a838991cfebd22da8c40db26c6938c4910a9d5be7088a23fac308f70f6ab52d",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 27,
+          "score_total": 2700.0,
+          "elapsed_seconds": 9.578854700001102,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-0e2d013564a736dca8dce2e3",
+          "skeleton_id": "road-skeleton-1:a0e5d266fb83d70d5ae056b17147e919fa87bbb8e96fdb292f0448bd8cc55f76",
+          "base_skeleton_id": "road-skeleton-1:0a838991cfebd22da8c40db26c6938c4910a9d5be7088a23fac308f70f6ab52d",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:0a838991cfebd22da8c40db26c6938c4910a9d5be7088a23fac308f70f6ab52d",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 62,
+          "score_total": 6200.0,
+          "elapsed_seconds": 11.565985199998977,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-66ab7dc2da3e0ca4804bcd67",
+          "skeleton_id": "road-skeleton-1:a0e5d266fb83d70d5ae056b17147e919fa87bbb8e96fdb292f0448bd8cc55f76",
+          "base_skeleton_id": "road-skeleton-1:0a838991cfebd22da8c40db26c6938c4910a9d5be7088a23fac308f70f6ab52d",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:0a838991cfebd22da8c40db26c6938c4910a9d5be7088a23fac308f70f6ab52d",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 60,
+          "score_total": 6000.0,
+          "elapsed_seconds": 11.337764700001571,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:2006285b5cc703ca9c3df82a9c65a77a8fab80190338442bd6d2230af7b90e26",
+          "skeleton_id": "road-skeleton-1:2006285b5cc703ca9c3df82a9c65a77a8fab80190338442bd6d2230af7b90e26",
+          "base_skeleton_id": "road-skeleton-1:2006285b5cc703ca9c3df82a9c65a77a8fab80190338442bd6d2230af7b90e26",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 19,
+          "score_total": 1900.0,
+          "elapsed_seconds": 7.3693181999988155,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 2700.0,
+          "best_verified_candidate_capacity": 27
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 6200.0,
+          "best_verified_candidate_capacity": 62
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 6200.0,
+          "best_verified_candidate_capacity": 62
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 6200.0,
+          "best_verified_candidate_capacity": 62
+        }
+      ]
+    },
+    {
+      "case_id": "blocked_shared_side_exit",
+      "accepted": false,
+      "official_stalls": 0,
+      "candidates": [],
+      "prefix": []
+    },
+    {
+      "case_id": "narrow_wing_shared_low",
+      "accepted": true,
+      "official_stalls": 13,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:1d534353d4d7e5463d734a06bbf467b1e2ac21bfd98b30d1253ecfe9ebf06f51",
+          "skeleton_id": "road-skeleton-1:1d534353d4d7e5463d734a06bbf467b1e2ac21bfd98b30d1253ecfe9ebf06f51",
+          "base_skeleton_id": "road-skeleton-1:1d534353d4d7e5463d734a06bbf467b1e2ac21bfd98b30d1253ecfe9ebf06f51",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 9,
+          "score_total": 900.0,
+          "elapsed_seconds": 4.005650399998558,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-297e1eda1dad927a9364977c",
+          "skeleton_id": "road-skeleton-1:36edef4491d6341dc4546a3f36ff996bf494a78b0a6106ccfef8afa3b93b8dc4",
+          "base_skeleton_id": "road-skeleton-1:36edef4491d6341dc4546a3f36ff996bf494a78b0a6106ccfef8afa3b93b8dc4",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:36edef4491d6341dc4546a3f36ff996bf494a78b0a6106ccfef8afa3b93b8dc4",
+            "inter_aisle_gap_m": 0.0,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.5
+          },
+          "valid": true,
+          "stall_count": 13,
+          "score_total": 1300.0,
+          "elapsed_seconds": 11.481383700000151,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "skeleton-road-skeleton-1:36edef4491d6341dc4546a3f36ff996bf494a78b0a6106ccfef8afa3b93b8dc4",
+          "skeleton_id": "road-skeleton-1:36edef4491d6341dc4546a3f36ff996bf494a78b0a6106ccfef8afa3b93b8dc4",
+          "base_skeleton_id": "road-skeleton-1:36edef4491d6341dc4546a3f36ff996bf494a78b0a6106ccfef8afa3b93b8dc4",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 10,
+          "score_total": 1000.0,
+          "elapsed_seconds": 11.706360700001824,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "spacing-20ed88932d99607470ec135c",
+          "skeleton_id": "road-skeleton-1:36edef4491d6341dc4546a3f36ff996bf494a78b0a6106ccfef8afa3b93b8dc4",
+          "base_skeleton_id": "road-skeleton-1:36edef4491d6341dc4546a3f36ff996bf494a78b0a6106ccfef8afa3b93b8dc4",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:36edef4491d6341dc4546a3f36ff996bf494a78b0a6106ccfef8afa3b93b8dc4",
+            "inter_aisle_gap_m": 0.0,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 12,
+          "score_total": 1200.0,
+          "elapsed_seconds": 14.380713000002288,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 900.0,
+          "best_verified_candidate_capacity": 9
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 1300.0,
+          "best_verified_candidate_capacity": 13
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 1300.0,
+          "best_verified_candidate_capacity": 13
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 1300.0,
+          "best_verified_candidate_capacity": 13
+        }
+      ]
+    },
+    {
+      "case_id": "narrow_wing_shared_mid",
+      "accepted": true,
+      "official_stalls": 13,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:1d534353d4d7e5463d734a06bbf467b1e2ac21bfd98b30d1253ecfe9ebf06f51",
+          "skeleton_id": "road-skeleton-1:1d534353d4d7e5463d734a06bbf467b1e2ac21bfd98b30d1253ecfe9ebf06f51",
+          "base_skeleton_id": "road-skeleton-1:1d534353d4d7e5463d734a06bbf467b1e2ac21bfd98b30d1253ecfe9ebf06f51",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 9,
+          "score_total": 900.0,
+          "elapsed_seconds": 3.461537600000156,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-297e1eda1dad927a9364977c",
+          "skeleton_id": "road-skeleton-1:36edef4491d6341dc4546a3f36ff996bf494a78b0a6106ccfef8afa3b93b8dc4",
+          "base_skeleton_id": "road-skeleton-1:36edef4491d6341dc4546a3f36ff996bf494a78b0a6106ccfef8afa3b93b8dc4",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:36edef4491d6341dc4546a3f36ff996bf494a78b0a6106ccfef8afa3b93b8dc4",
+            "inter_aisle_gap_m": 0.0,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.5
+          },
+          "valid": true,
+          "stall_count": 13,
+          "score_total": 1299.75,
+          "elapsed_seconds": 9.668816800000059,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "skeleton-road-skeleton-1:36edef4491d6341dc4546a3f36ff996bf494a78b0a6106ccfef8afa3b93b8dc4",
+          "skeleton_id": "road-skeleton-1:36edef4491d6341dc4546a3f36ff996bf494a78b0a6106ccfef8afa3b93b8dc4",
+          "base_skeleton_id": "road-skeleton-1:36edef4491d6341dc4546a3f36ff996bf494a78b0a6106ccfef8afa3b93b8dc4",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 10,
+          "score_total": 999.75,
+          "elapsed_seconds": 10.14220440000281,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "spacing-20ed88932d99607470ec135c",
+          "skeleton_id": "road-skeleton-1:36edef4491d6341dc4546a3f36ff996bf494a78b0a6106ccfef8afa3b93b8dc4",
+          "base_skeleton_id": "road-skeleton-1:36edef4491d6341dc4546a3f36ff996bf494a78b0a6106ccfef8afa3b93b8dc4",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:36edef4491d6341dc4546a3f36ff996bf494a78b0a6106ccfef8afa3b93b8dc4",
+            "inter_aisle_gap_m": 0.0,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 12,
+          "score_total": 1199.75,
+          "elapsed_seconds": 13.808280100001866,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 900.0,
+          "best_verified_candidate_capacity": 9
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 1299.75,
+          "best_verified_candidate_capacity": 13
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 1299.75,
+          "best_verified_candidate_capacity": 13
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 1299.75,
+          "best_verified_candidate_capacity": 13
+        }
+      ]
+    },
+    {
+      "case_id": "wide_wing_shared_two",
+      "accepted": true,
+      "official_stalls": 42,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:c02c600b80a85999ca680ac0551bb04aebcff81d8373b534cd5bcc80c94f22c1",
+          "skeleton_id": "road-skeleton-1:c02c600b80a85999ca680ac0551bb04aebcff81d8373b534cd5bcc80c94f22c1",
+          "base_skeleton_id": "road-skeleton-1:c02c600b80a85999ca680ac0551bb04aebcff81d8373b534cd5bcc80c94f22c1",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 21,
+          "score_total": 2100.0,
+          "elapsed_seconds": 5.704811399999016,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-b908f92b1ef3a04c76096e08",
+          "skeleton_id": "road-skeleton-1:2d031cfff3d283450072b7ccde7460ddf1515a05db3970d12d4db14990e28f45",
+          "base_skeleton_id": "road-skeleton-1:c02c600b80a85999ca680ac0551bb04aebcff81d8373b534cd5bcc80c94f22c1",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:c02c600b80a85999ca680ac0551bb04aebcff81d8373b534cd5bcc80c94f22c1",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 33,
+          "score_total": 3300.0,
+          "elapsed_seconds": 5.172204500002408,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-6384673be10dbc85fcb3c438",
+          "skeleton_id": "road-skeleton-1:3539a48ffda2096ad83c2a28cf10535186ab0b884c59c801913cfdd4dcc1f82c",
+          "base_skeleton_id": "road-skeleton-1:3539a48ffda2096ad83c2a28cf10535186ab0b884c59c801913cfdd4dcc1f82c",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:3539a48ffda2096ad83c2a28cf10535186ab0b884c59c801913cfdd4dcc1f82c",
+            "inter_aisle_gap_m": 0.0,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.5
+          },
+          "valid": true,
+          "stall_count": 42,
+          "score_total": 4199.75,
+          "elapsed_seconds": 19.331592399998044,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:3539a48ffda2096ad83c2a28cf10535186ab0b884c59c801913cfdd4dcc1f82c",
+          "skeleton_id": "road-skeleton-1:3539a48ffda2096ad83c2a28cf10535186ab0b884c59c801913cfdd4dcc1f82c",
+          "base_skeleton_id": "road-skeleton-1:3539a48ffda2096ad83c2a28cf10535186ab0b884c59c801913cfdd4dcc1f82c",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 29,
+          "score_total": 2899.75,
+          "elapsed_seconds": 14.459766100000707,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 2100.0,
+          "best_verified_candidate_capacity": 21
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 3300.0,
+          "best_verified_candidate_capacity": 33
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 4199.75,
+          "best_verified_candidate_capacity": 42
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 4199.75,
+          "best_verified_candidate_capacity": 42
+        }
+      ]
+    },
+    {
+      "case_id": "wide_wing_entry_only_two",
+      "accepted": true,
+      "official_stalls": 12,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:9febe60fdea08882f4c0db5457423acd98117666bb518cc2e3693e8454b608b8",
+          "skeleton_id": "road-skeleton-1:9febe60fdea08882f4c0db5457423acd98117666bb518cc2e3693e8454b608b8",
+          "base_skeleton_id": "road-skeleton-1:9febe60fdea08882f4c0db5457423acd98117666bb518cc2e3693e8454b608b8",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 12,
+          "score_total": 1200.0,
+          "elapsed_seconds": 8.442363399997703,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-dff3de319f3940fe7c54e60e",
+          "skeleton_id": "road-skeleton-1:a4e262bc9f3fe3e26d8382ee3ef0e309c57fd6c62b3c95818161997eb22d75a4",
+          "base_skeleton_id": "road-skeleton-1:9febe60fdea08882f4c0db5457423acd98117666bb518cc2e3693e8454b608b8",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:9febe60fdea08882f4c0db5457423acd98117666bb518cc2e3693e8454b608b8",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 9,
+          "score_total": 900.0,
+          "elapsed_seconds": 7.952463199999329,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "skeleton-road-skeleton-1:9e00285a8a47d0d20a1e8ad0397c8e24b56f041c3450f50364cd9788fd106d6e",
+          "skeleton_id": "road-skeleton-1:9e00285a8a47d0d20a1e8ad0397c8e24b56f041c3450f50364cd9788fd106d6e",
+          "base_skeleton_id": "road-skeleton-1:9e00285a8a47d0d20a1e8ad0397c8e24b56f041c3450f50364cd9788fd106d6e",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 6,
+          "score_total": 600.0,
+          "elapsed_seconds": 9.730280799998582,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "spacing-e2b1ebb80c68ccb2b4c0622a",
+          "skeleton_id": "road-skeleton-1:1bcc72e5cb9b8c3221aca05e6c3785ec2fa71cef59036e711bede326d93e3607",
+          "base_skeleton_id": "road-skeleton-1:9e00285a8a47d0d20a1e8ad0397c8e24b56f041c3450f50364cd9788fd106d6e",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:9e00285a8a47d0d20a1e8ad0397c8e24b56f041c3450f50364cd9788fd106d6e",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 12,
+          "score_total": 1200.0,
+          "elapsed_seconds": 9.9967003999991,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 1200.0,
+          "best_verified_candidate_capacity": 12
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 1200.0,
+          "best_verified_candidate_capacity": 12
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 1200.0,
+          "best_verified_candidate_capacity": 12
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 1200.0,
+          "best_verified_candidate_capacity": 12
+        }
+      ]
+    },
+    {
+      "case_id": "narrow_wing_shared_low_rotated29",
+      "accepted": true,
+      "official_stalls": 13,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:ced9ca9335d7a7e64a3f38d502fe769742a12e7718629bff833efa2b3f93a993",
+          "skeleton_id": "road-skeleton-1:ced9ca9335d7a7e64a3f38d502fe769742a12e7718629bff833efa2b3f93a993",
+          "base_skeleton_id": "road-skeleton-1:ced9ca9335d7a7e64a3f38d502fe769742a12e7718629bff833efa2b3f93a993",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 9,
+          "score_total": 900.0,
+          "elapsed_seconds": 3.2313112000010733,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-99eb5bd71481530dcb5efdbd",
+          "skeleton_id": "road-skeleton-1:534aa7e74cf02b4f06db74eae7f02e5ec6485cb11bcf56772817f2452ed294df",
+          "base_skeleton_id": "road-skeleton-1:534aa7e74cf02b4f06db74eae7f02e5ec6485cb11bcf56772817f2452ed294df",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:534aa7e74cf02b4f06db74eae7f02e5ec6485cb11bcf56772817f2452ed294df",
+            "inter_aisle_gap_m": 0.0,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.5
+          },
+          "valid": true,
+          "stall_count": 13,
+          "score_total": 1300.0,
+          "elapsed_seconds": 9.392853599998489,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "skeleton-road-skeleton-1:534aa7e74cf02b4f06db74eae7f02e5ec6485cb11bcf56772817f2452ed294df",
+          "skeleton_id": "road-skeleton-1:534aa7e74cf02b4f06db74eae7f02e5ec6485cb11bcf56772817f2452ed294df",
+          "base_skeleton_id": "road-skeleton-1:534aa7e74cf02b4f06db74eae7f02e5ec6485cb11bcf56772817f2452ed294df",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 10,
+          "score_total": 1000.0,
+          "elapsed_seconds": 9.484518500001286,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "spacing-e46e4efc8c6d9409c04ed9c5",
+          "skeleton_id": "road-skeleton-1:534aa7e74cf02b4f06db74eae7f02e5ec6485cb11bcf56772817f2452ed294df",
+          "base_skeleton_id": "road-skeleton-1:534aa7e74cf02b4f06db74eae7f02e5ec6485cb11bcf56772817f2452ed294df",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:534aa7e74cf02b4f06db74eae7f02e5ec6485cb11bcf56772817f2452ed294df",
+            "inter_aisle_gap_m": 0.0,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 12,
+          "score_total": 1200.0,
+          "elapsed_seconds": 13.311009000000922,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 900.0,
+          "best_verified_candidate_capacity": 9
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 1300.0,
+          "best_verified_candidate_capacity": 13
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 1300.0,
+          "best_verified_candidate_capacity": 13
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 1300.0,
+          "best_verified_candidate_capacity": 13
+        }
+      ]
+    },
+    {
+      "case_id": "wide_wing_shared_two_rotated134",
+      "accepted": true,
+      "official_stalls": 42,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:8209fa03283d3d110a49417cd82d6c95ed98be720ab6735fd65102dc060b3e04",
+          "skeleton_id": "road-skeleton-1:8209fa03283d3d110a49417cd82d6c95ed98be720ab6735fd65102dc060b3e04",
+          "base_skeleton_id": "road-skeleton-1:8209fa03283d3d110a49417cd82d6c95ed98be720ab6735fd65102dc060b3e04",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 14,
+          "score_total": 1400.0,
+          "elapsed_seconds": 4.9510656999991625,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-1da5658973455da08b13fd01",
+          "skeleton_id": "road-skeleton-1:60d42ed67bf362d06d9146da22d680ac60384a99080d72d065bf3e79a2ec559d",
+          "base_skeleton_id": "road-skeleton-1:8209fa03283d3d110a49417cd82d6c95ed98be720ab6735fd65102dc060b3e04",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:8209fa03283d3d110a49417cd82d6c95ed98be720ab6735fd65102dc060b3e04",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 33,
+          "score_total": 3300.0,
+          "elapsed_seconds": 5.857771400002093,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-a337dc09e2f3f7a46f85ce3d",
+          "skeleton_id": "road-skeleton-1:d75dd3ececcb0517f3be8af5da7941afc7e59ac307262018f0e446a6c281785e",
+          "base_skeleton_id": "road-skeleton-1:d75dd3ececcb0517f3be8af5da7941afc7e59ac307262018f0e446a6c281785e",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:d75dd3ececcb0517f3be8af5da7941afc7e59ac307262018f0e446a6c281785e",
+            "inter_aisle_gap_m": 0.0,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.5
+          },
+          "valid": true,
+          "stall_count": 42,
+          "score_total": 4199.75,
+          "elapsed_seconds": 18.867768600001,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:d75dd3ececcb0517f3be8af5da7941afc7e59ac307262018f0e446a6c281785e",
+          "skeleton_id": "road-skeleton-1:d75dd3ececcb0517f3be8af5da7941afc7e59ac307262018f0e446a6c281785e",
+          "base_skeleton_id": "road-skeleton-1:d75dd3ececcb0517f3be8af5da7941afc7e59ac307262018f0e446a6c281785e",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 29,
+          "score_total": 2899.75,
+          "elapsed_seconds": 15.165260300000227,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 1400.0,
+          "best_verified_candidate_capacity": 14
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 3300.0,
+          "best_verified_candidate_capacity": 33
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 4199.75,
+          "best_verified_candidate_capacity": 42
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 4199.75,
+          "best_verified_candidate_capacity": 42
+        }
+      ]
+    },
+    {
+      "case_id": "unseen_narrow_shared",
+      "accepted": true,
+      "official_stalls": 30,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:77327b4f49f27be53c3c1f17cc0bc33f96f72875016c2866e77911c8d89a971e",
+          "skeleton_id": "road-skeleton-1:77327b4f49f27be53c3c1f17cc0bc33f96f72875016c2866e77911c8d89a971e",
+          "base_skeleton_id": "road-skeleton-1:77327b4f49f27be53c3c1f17cc0bc33f96f72875016c2866e77911c8d89a971e",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 11,
+          "score_total": 1100.0,
+          "elapsed_seconds": 4.434261300000799,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-6537e7c2def84964e919ff5e",
+          "skeleton_id": "road-skeleton-1:bae62490e7f2b0b72258f8d6af5bd828be2388c9f39c9790da552aec1a2f092b",
+          "base_skeleton_id": "road-skeleton-1:77327b4f49f27be53c3c1f17cc0bc33f96f72875016c2866e77911c8d89a971e",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:77327b4f49f27be53c3c1f17cc0bc33f96f72875016c2866e77911c8d89a971e",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 27,
+          "score_total": 2700.0,
+          "elapsed_seconds": 4.645089800000278,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-a283b7a0790774f62569a518",
+          "skeleton_id": "road-skeleton-1:6c2510c20783376cf091b0a931d5f35e29ee92e1866165eda5b67bf2f085140c",
+          "base_skeleton_id": "road-skeleton-1:6c2510c20783376cf091b0a931d5f35e29ee92e1866165eda5b67bf2f085140c",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:6c2510c20783376cf091b0a931d5f35e29ee92e1866165eda5b67bf2f085140c",
+            "inter_aisle_gap_m": 0.0,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.5
+          },
+          "valid": true,
+          "stall_count": 18,
+          "score_total": 1800.0,
+          "elapsed_seconds": 12.99499410000135,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "spacing-73bee78763c302e2945abbc9",
+          "skeleton_id": "road-skeleton-1:bae62490e7f2b0b72258f8d6af5bd828be2388c9f39c9790da552aec1a2f092b",
+          "base_skeleton_id": "road-skeleton-1:77327b4f49f27be53c3c1f17cc0bc33f96f72875016c2866e77911c8d89a971e",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:77327b4f49f27be53c3c1f17cc0bc33f96f72875016c2866e77911c8d89a971e",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 30,
+          "score_total": 3000.0,
+          "elapsed_seconds": 4.8035128000010445,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 1100.0,
+          "best_verified_candidate_capacity": 11
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 2700.0,
+          "best_verified_candidate_capacity": 27
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 2700.0,
+          "best_verified_candidate_capacity": 27
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 3000.0,
+          "best_verified_candidate_capacity": 30
+        }
+      ]
+    },
+    {
+      "case_id": "unseen_wide_two_shared",
+      "accepted": true,
+      "official_stalls": 55,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:a4ac7c498b929fcf9c6590f307fb447b94b64dc68e1b77ab9edfe6c311493d97",
+          "skeleton_id": "road-skeleton-1:a4ac7c498b929fcf9c6590f307fb447b94b64dc68e1b77ab9edfe6c311493d97",
+          "base_skeleton_id": "road-skeleton-1:a4ac7c498b929fcf9c6590f307fb447b94b64dc68e1b77ab9edfe6c311493d97",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 25,
+          "score_total": 2500.0,
+          "elapsed_seconds": 6.698163899996871,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-294950524a7e199a7d173f6b",
+          "skeleton_id": "road-skeleton-1:f1c35d50aaef94ea9e4d29990614e7cc9738ed99c66584dabf338711737942dc",
+          "base_skeleton_id": "road-skeleton-1:a4ac7c498b929fcf9c6590f307fb447b94b64dc68e1b77ab9edfe6c311493d97",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:a4ac7c498b929fcf9c6590f307fb447b94b64dc68e1b77ab9edfe6c311493d97",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 52,
+          "score_total": 5200.0,
+          "elapsed_seconds": 7.765308999998524,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-5151ba524e30e65357db96ef",
+          "skeleton_id": "road-skeleton-1:635642fa0b3a29c7621780ea93449dc52b8e157189c21c4003931fcfc447c824",
+          "base_skeleton_id": "road-skeleton-1:635642fa0b3a29c7621780ea93449dc52b8e157189c21c4003931fcfc447c824",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:635642fa0b3a29c7621780ea93449dc52b8e157189c21c4003931fcfc447c824",
+            "inter_aisle_gap_m": 0.0,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.5
+          },
+          "valid": true,
+          "stall_count": 55,
+          "score_total": 5499.25,
+          "elapsed_seconds": 22.53248330000133,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:635642fa0b3a29c7621780ea93449dc52b8e157189c21c4003931fcfc447c824",
+          "skeleton_id": "road-skeleton-1:635642fa0b3a29c7621780ea93449dc52b8e157189c21c4003931fcfc447c824",
+          "base_skeleton_id": "road-skeleton-1:635642fa0b3a29c7621780ea93449dc52b8e157189c21c4003931fcfc447c824",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 35,
+          "score_total": 3499.5,
+          "elapsed_seconds": 19.85504370000126,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 2500.0,
+          "best_verified_candidate_capacity": 25
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 5200.0,
+          "best_verified_candidate_capacity": 52
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 5499.25,
+          "best_verified_candidate_capacity": 55
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 5499.25,
+          "best_verified_candidate_capacity": 55
+        }
+      ]
+    },
+    {
+      "case_id": "unseen_wide_entry_only",
+      "accepted": true,
+      "official_stalls": 17,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:46e9d8bfbd6612cae94df6e3a7e23e9b7d19bc93b88de30fdb9fab7b538add1b",
+          "skeleton_id": "road-skeleton-1:46e9d8bfbd6612cae94df6e3a7e23e9b7d19bc93b88de30fdb9fab7b538add1b",
+          "base_skeleton_id": "road-skeleton-1:46e9d8bfbd6612cae94df6e3a7e23e9b7d19bc93b88de30fdb9fab7b538add1b",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 11,
+          "score_total": 1100.0,
+          "elapsed_seconds": 12.177709999999934,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-fce29608cdabff3a2adfd10e",
+          "skeleton_id": "road-skeleton-1:6b60bcb9d5d535d8ecf1aeb7111496c0dc66f254c37e916916c1c586fc4605f4",
+          "base_skeleton_id": "road-skeleton-1:46e9d8bfbd6612cae94df6e3a7e23e9b7d19bc93b88de30fdb9fab7b538add1b",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:46e9d8bfbd6612cae94df6e3a7e23e9b7d19bc93b88de30fdb9fab7b538add1b",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 16,
+          "score_total": 1600.0,
+          "elapsed_seconds": 12.933351599996968,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-b64009a856c7bf5d92cf049c",
+          "skeleton_id": "road-skeleton-1:6b60bcb9d5d535d8ecf1aeb7111496c0dc66f254c37e916916c1c586fc4605f4",
+          "base_skeleton_id": "road-skeleton-1:46e9d8bfbd6612cae94df6e3a7e23e9b7d19bc93b88de30fdb9fab7b538add1b",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:46e9d8bfbd6612cae94df6e3a7e23e9b7d19bc93b88de30fdb9fab7b538add1b",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 17,
+          "score_total": 1700.0,
+          "elapsed_seconds": 14.854204299997946,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:1a8314656e9e01d5b82f84f5f70cefdb4feeb736ae3425d93b203f5f872a4ece",
+          "skeleton_id": "road-skeleton-1:1a8314656e9e01d5b82f84f5f70cefdb4feeb736ae3425d93b203f5f872a4ece",
+          "base_skeleton_id": "road-skeleton-1:1a8314656e9e01d5b82f84f5f70cefdb4feeb736ae3425d93b203f5f872a4ece",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 4,
+          "score_total": 400.0,
+          "elapsed_seconds": 16.070756699999038,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 1100.0,
+          "best_verified_candidate_capacity": 11
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 1600.0,
+          "best_verified_candidate_capacity": 16
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 1700.0,
+          "best_verified_candidate_capacity": 17
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 1700.0,
+          "best_verified_candidate_capacity": 17
+        }
+      ]
+    },
+    {
+      "case_id": "unseen_narrow_wing_obstacle",
+      "accepted": true,
+      "official_stalls": 17,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:01a14f734a52646b99f87402c8e40fb46561edeecaa601c5cf3818c9caf9f9d7",
+          "skeleton_id": "road-skeleton-1:01a14f734a52646b99f87402c8e40fb46561edeecaa601c5cf3818c9caf9f9d7",
+          "base_skeleton_id": "road-skeleton-1:01a14f734a52646b99f87402c8e40fb46561edeecaa601c5cf3818c9caf9f9d7",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 7,
+          "score_total": 700.0,
+          "elapsed_seconds": 5.193423699998675,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-f5f51909083323e6e7758cf1",
+          "skeleton_id": "road-skeleton-1:d0ca0df6f4a2acbb6a408916b672dce1f9a642eae494a4314c982e4114bb5165",
+          "base_skeleton_id": "road-skeleton-1:01a14f734a52646b99f87402c8e40fb46561edeecaa601c5cf3818c9caf9f9d7",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:01a14f734a52646b99f87402c8e40fb46561edeecaa601c5cf3818c9caf9f9d7",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 15,
+          "score_total": 1500.0,
+          "elapsed_seconds": 6.018175600001996,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-cb9b27456a98d1b293b816b5",
+          "skeleton_id": "road-skeleton-1:f0bab3242079217380229137464d46378cad526fbebdf3b063fe861ba32732e6",
+          "base_skeleton_id": "road-skeleton-1:f0bab3242079217380229137464d46378cad526fbebdf3b063fe861ba32732e6",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:f0bab3242079217380229137464d46378cad526fbebdf3b063fe861ba32732e6",
+            "inter_aisle_gap_m": 0.0,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.5
+          },
+          "valid": true,
+          "stall_count": 10,
+          "score_total": 1000.0,
+          "elapsed_seconds": 12.695101400000567,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "spacing-3c8d9438cbe304feb6cb2deb",
+          "skeleton_id": "road-skeleton-1:d0ca0df6f4a2acbb6a408916b672dce1f9a642eae494a4314c982e4114bb5165",
+          "base_skeleton_id": "road-skeleton-1:01a14f734a52646b99f87402c8e40fb46561edeecaa601c5cf3818c9caf9f9d7",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:01a14f734a52646b99f87402c8e40fb46561edeecaa601c5cf3818c9caf9f9d7",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 17,
+          "score_total": 1700.0,
+          "elapsed_seconds": 7.060847800003103,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 700.0,
+          "best_verified_candidate_capacity": 7
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 1500.0,
+          "best_verified_candidate_capacity": 15
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 1500.0,
+          "best_verified_candidate_capacity": 15
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 1700.0,
+          "best_verified_candidate_capacity": 17
+        }
+      ]
+    },
+    {
+      "case_id": "unseen_wide_two_obstacles",
+      "accepted": true,
+      "official_stalls": 56,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:495b42d32de8b6af3bb4cbf0238db37c44466cb2621af85abed552c9a15ce931",
+          "skeleton_id": "road-skeleton-1:495b42d32de8b6af3bb4cbf0238db37c44466cb2621af85abed552c9a15ce931",
+          "base_skeleton_id": "road-skeleton-1:495b42d32de8b6af3bb4cbf0238db37c44466cb2621af85abed552c9a15ce931",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 26,
+          "score_total": 2600.0,
+          "elapsed_seconds": 3.8500639000012598,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-a6871d5c6606ac6a12086c7f",
+          "skeleton_id": "road-skeleton-1:30a6bd95eb24e990c48e501bc1d69738dfb9f6b7c57fde1461ba9022bdbe11c1",
+          "base_skeleton_id": "road-skeleton-1:495b42d32de8b6af3bb4cbf0238db37c44466cb2621af85abed552c9a15ce931",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:495b42d32de8b6af3bb4cbf0238db37c44466cb2621af85abed552c9a15ce931",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 54,
+          "score_total": 5400.0,
+          "elapsed_seconds": 4.30119150000246,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-314ef39676afbdf9467447eb",
+          "skeleton_id": "road-skeleton-1:dcc9afeb6e39baccd399d061ac44d3df288cd0f8ceafe996d6295e48c1631ee3",
+          "base_skeleton_id": "road-skeleton-1:dcc9afeb6e39baccd399d061ac44d3df288cd0f8ceafe996d6295e48c1631ee3",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:dcc9afeb6e39baccd399d061ac44d3df288cd0f8ceafe996d6295e48c1631ee3",
+            "inter_aisle_gap_m": 0.0,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.5
+          },
+          "valid": true,
+          "stall_count": 40,
+          "score_total": 3999.5,
+          "elapsed_seconds": 11.69424639999852,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "spacing-737b7e093bba66874839b084",
+          "skeleton_id": "road-skeleton-1:30a6bd95eb24e990c48e501bc1d69738dfb9f6b7c57fde1461ba9022bdbe11c1",
+          "base_skeleton_id": "road-skeleton-1:495b42d32de8b6af3bb4cbf0238db37c44466cb2621af85abed552c9a15ce931",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:495b42d32de8b6af3bb4cbf0238db37c44466cb2621af85abed552c9a15ce931",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 56,
+          "score_total": 5600.0,
+          "elapsed_seconds": 4.44073859999844,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 2600.0,
+          "best_verified_candidate_capacity": 26
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 5400.0,
+          "best_verified_candidate_capacity": 54
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 5400.0,
+          "best_verified_candidate_capacity": 54
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 5600.0,
+          "best_verified_candidate_capacity": 56
+        }
+      ]
+    },
+    {
+      "case_id": "unseen_offset_entry_only",
+      "accepted": true,
+      "official_stalls": 8,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:a872b5e82d418d7642062dce4e22890a111491acb6d730f9f0a740f51081a036",
+          "skeleton_id": "road-skeleton-1:a872b5e82d418d7642062dce4e22890a111491acb6d730f9f0a740f51081a036",
+          "base_skeleton_id": "road-skeleton-1:a872b5e82d418d7642062dce4e22890a111491acb6d730f9f0a740f51081a036",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 6,
+          "score_total": 600.0,
+          "elapsed_seconds": 5.395383499999298,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-555743aba6a748418e32f6f8",
+          "skeleton_id": "road-skeleton-1:31759c59f3702582dbf83f8f7e6d929501e55380f33302ddd490e7910c19b9f1",
+          "base_skeleton_id": "road-skeleton-1:a872b5e82d418d7642062dce4e22890a111491acb6d730f9f0a740f51081a036",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:a872b5e82d418d7642062dce4e22890a111491acb6d730f9f0a740f51081a036",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 8,
+          "score_total": 800.0,
+          "elapsed_seconds": 6.543368599999667,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "skeleton-road-skeleton-1:7456c572117cffc05ecf3920b29b5780c1686f017fb00ea2be49cadc4cccf525",
+          "skeleton_id": "road-skeleton-1:7456c572117cffc05ecf3920b29b5780c1686f017fb00ea2be49cadc4cccf525",
+          "base_skeleton_id": "road-skeleton-1:7456c572117cffc05ecf3920b29b5780c1686f017fb00ea2be49cadc4cccf525",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 5,
+          "score_total": 500.0,
+          "elapsed_seconds": 2.880759899999248,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "spacing-23121ce194a9d814d544dcd0",
+          "skeleton_id": "road-skeleton-1:076979a6db84c89a008137205847e3bfec0af74c5d75c7f30a9af82e5e6095f7",
+          "base_skeleton_id": "road-skeleton-1:7456c572117cffc05ecf3920b29b5780c1686f017fb00ea2be49cadc4cccf525",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:7456c572117cffc05ecf3920b29b5780c1686f017fb00ea2be49cadc4cccf525",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 8,
+          "score_total": 800.0,
+          "elapsed_seconds": 3.467570999997406,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 600.0,
+          "best_verified_candidate_capacity": 6
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 800.0,
+          "best_verified_candidate_capacity": 8
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 800.0,
+          "best_verified_candidate_capacity": 8
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 800.0,
+          "best_verified_candidate_capacity": 8
+        }
+      ]
+    },
+    {
+      "case_id": "unseen_narrow_wing_obstacle_rotated61",
+      "accepted": true,
+      "official_stalls": 17,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:60468f28e6bcb3d8c2600fe53bcc9c1c3b3280ac32b2e875fc48060b32207991",
+          "skeleton_id": "road-skeleton-1:60468f28e6bcb3d8c2600fe53bcc9c1c3b3280ac32b2e875fc48060b32207991",
+          "base_skeleton_id": "road-skeleton-1:60468f28e6bcb3d8c2600fe53bcc9c1c3b3280ac32b2e875fc48060b32207991",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 7,
+          "score_total": 700.0,
+          "elapsed_seconds": 2.785980799999379,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-def28a352f3bd79e00f01e81",
+          "skeleton_id": "road-skeleton-1:54fc37b5b569bb8324677336428fe236efa5007cd131b68410910b4354c0d336",
+          "base_skeleton_id": "road-skeleton-1:60468f28e6bcb3d8c2600fe53bcc9c1c3b3280ac32b2e875fc48060b32207991",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:60468f28e6bcb3d8c2600fe53bcc9c1c3b3280ac32b2e875fc48060b32207991",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 15,
+          "score_total": 1500.0,
+          "elapsed_seconds": 5.129169899999397,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-fd05792432fa17fb9e64c69b",
+          "skeleton_id": "road-skeleton-1:b72ccfb0a38bdc4bf7eaa4159f1bc5d0a2096e1af73c2d5037558b999c7ce6f2",
+          "base_skeleton_id": "road-skeleton-1:b72ccfb0a38bdc4bf7eaa4159f1bc5d0a2096e1af73c2d5037558b999c7ce6f2",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:b72ccfb0a38bdc4bf7eaa4159f1bc5d0a2096e1af73c2d5037558b999c7ce6f2",
+            "inter_aisle_gap_m": 0.0,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.5
+          },
+          "valid": true,
+          "stall_count": 10,
+          "score_total": 1000.0,
+          "elapsed_seconds": 7.903491099998064,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "spacing-ffe338d10d7385abb45ad8ca",
+          "skeleton_id": "road-skeleton-1:54fc37b5b569bb8324677336428fe236efa5007cd131b68410910b4354c0d336",
+          "base_skeleton_id": "road-skeleton-1:60468f28e6bcb3d8c2600fe53bcc9c1c3b3280ac32b2e875fc48060b32207991",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:60468f28e6bcb3d8c2600fe53bcc9c1c3b3280ac32b2e875fc48060b32207991",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 17,
+          "score_total": 1700.0,
+          "elapsed_seconds": 5.098423499999626,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 700.0,
+          "best_verified_candidate_capacity": 7
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 1500.0,
+          "best_verified_candidate_capacity": 15
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 1500.0,
+          "best_verified_candidate_capacity": 15
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 1700.0,
+          "best_verified_candidate_capacity": 17
+        }
+      ]
+    },
+    {
+      "case_id": "unseen_wide_entry_only_rotated147",
+      "accepted": true,
+      "official_stalls": 17,
+      "candidates": [
+        {
+          "slot": 1,
+          "candidate_id": "skeleton-road-skeleton-1:afe4a349790192b99916680e98cc8b8eb6f17e02efcb948aef161c980e233178",
+          "skeleton_id": "road-skeleton-1:afe4a349790192b99916680e98cc8b8eb6f17e02efcb948aef161c980e233178",
+          "base_skeleton_id": "road-skeleton-1:afe4a349790192b99916680e98cc8b8eb6f17e02efcb948aef161c980e233178",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 11,
+          "score_total": 1100.0,
+          "elapsed_seconds": 4.910611000002973,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "recovered_feasible"
+        },
+        {
+          "slot": 2,
+          "candidate_id": "spacing-1a72125f0845aba29b36a4d1",
+          "skeleton_id": "road-skeleton-1:20a515ef62575a973b3fecbec05c6f7320077d747fa2f41c5a1933f10d540eb0",
+          "base_skeleton_id": "road-skeleton-1:afe4a349790192b99916680e98cc8b8eb6f17e02efcb948aef161c980e233178",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:afe4a349790192b99916680e98cc8b8eb6f17e02efcb948aef161c980e233178",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65
+          },
+          "valid": true,
+          "stall_count": 16,
+          "score_total": 1600.0,
+          "elapsed_seconds": 5.873912800001563,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 3,
+          "candidate_id": "spacing-3a758dabbf3bd329f5725354",
+          "skeleton_id": "road-skeleton-1:20a515ef62575a973b3fecbec05c6f7320077d747fa2f41c5a1933f10d540eb0",
+          "base_skeleton_id": "road-skeleton-1:afe4a349790192b99916680e98cc8b8eb6f17e02efcb948aef161c980e233178",
+          "spacing": {
+            "base_skeleton_id": "road-skeleton-1:afe4a349790192b99916680e98cc8b8eb6f17e02efcb948aef161c980e233178",
+            "inter_aisle_gap_m": 0.65,
+            "stall_gap_m": 0.65,
+            "stall_start_phase": 0.75
+          },
+          "valid": true,
+          "stall_count": 17,
+          "score_total": 1700.0,
+          "elapsed_seconds": 7.448384299997997,
+          "improved_previous_candidate_score": true,
+          "improved_previous_candidate_capacity": true,
+          "selected_reason": "promoted"
+        },
+        {
+          "slot": 4,
+          "candidate_id": "skeleton-road-skeleton-1:15cb8124f42c0639097e5034f80bdea9d9fcd9ff05038cb69e1c6e656fd8b4e2",
+          "skeleton_id": "road-skeleton-1:15cb8124f42c0639097e5034f80bdea9d9fcd9ff05038cb69e1c6e656fd8b4e2",
+          "base_skeleton_id": "road-skeleton-1:15cb8124f42c0639097e5034f80bdea9d9fcd9ff05038cb69e1c6e656fd8b4e2",
+          "spacing": null,
+          "valid": true,
+          "stall_count": 4,
+          "score_total": 400.0,
+          "elapsed_seconds": 7.703844499999832,
+          "improved_previous_candidate_score": false,
+          "improved_previous_candidate_capacity": false,
+          "selected_reason": "valid_not_better"
+        }
+      ],
+      "prefix": [
+        {
+          "slot": 1,
+          "best_verified_candidate_score": 1100.0,
+          "best_verified_candidate_capacity": 11
+        },
+        {
+          "slot": 2,
+          "best_verified_candidate_score": 1600.0,
+          "best_verified_candidate_capacity": 16
+        },
+        {
+          "slot": 3,
+          "best_verified_candidate_score": 1700.0,
+          "best_verified_candidate_capacity": 17
+        },
+        {
+          "slot": 4,
+          "best_verified_candidate_score": 1700.0,
+          "best_verified_candidate_capacity": 17
+        }
+      ]
+    }
+  ],
+  "artifacts": {
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/offset_rectangle.json": "303b9ef1c13977a761b2450a03aa0dc76871341f20919d606f82c6939bdc409c",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/clipped_corner.json": "702250b6c9b33a691b8a5061b6882bf8c90e8b3cbf2ad52ec4802b881a5e1f24",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/tapered_boundary.json": "3e03435d4d52cf566f5e9381b8297c6ef2a86cb1520b5e389448bacc66e96345",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/left_deeper_step.json": "02c8e6ab32d036cbe485d14fd3923dea9239c96fad296ace8752e8d7b8475d17",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/right_deeper_step.json": "ed58ae3797bd605c516ab7fcaa95d79bca9a81d05835b7fc36b671fa182d6137",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/rear_central_notch.json": "26392e4ef9c1ebc29c3156bf1cac4e622499201bec370988a30c24ff021e7e00",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/entrance_neck.json": "baf5e5b15721353d5c183e4350463a7b279091dbc5061e584187113c65110e25",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/oblique_side_bite.json": "f1d54332744808b6aa62ce92db30bb205272e19fcd6061ba330e01552b6b0a21",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/central_island.json": "dcddec10c9dd0d663a822fcc4c24e9c260a4f5b01bbd20459584cd315823dde7",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/oblique_two_islands.json": "b3f947afdbfd4500653e455a55910fc9bff793dbbcc5d30cb44e0d0ef8c508dc",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/separate_entry_exit.json": "2cd0069a08228ba2cdda7a9ee52e53a373b036fcf033285d9f1ccc2da1105856",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/blocked_gate_control.json": "29a239f71589527f5159cf4a51c430c36dec73a7f7840456187cde3977caa0fd",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/primary_shared_side_shared.json": "1c3e0908717dc15e8247bf08030f706ea0961b1f33f09e8808bdfc712b48737f",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/primary_shared_narrow_side.json": "31e40c531485bdb6c999967b9535a3b33a43310f0d7998ba58b6f47c7fad3a8e",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/primary_shared_blocked_side.json": "e1bd4a4b980c297301e6f11671e8de2b465632ffe3709b0bc03bba9075e2c023",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/three_shared_gates.json": "2e70848359db726354e49288fdcf24147412c0c373d9367835057771eec2c39b",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/three_shared_gates_rotated217.json": "a7539c0eaf6d4e7ba85e6fccd5115e337849b36bf1d1ef89745a3c4b6eca2d9e",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/separate_exit_rotated37.json": "01c9b77ea27e8f6db42324e4cb5ffe5aa430cc21fecf07e83bfe276a05f1156c",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/exit_first_rotated217.json": "4cc4cfdb03672ebe40bb3fe5ee3a50141e2204de52fc70a80d24f0c2e9ebde0e",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/dual_exit_rotated113.json": "4ee2f4edc177c7314f67a91285e9868b7cf8b958f0563b8d23674b1870a38745",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/blocked_exit_rotated17.json": "d62a8ab6e7a9a2ccec80cb5cb0d852ac399467182858b6f2704bb5adac70dabd",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/narrow_exit_rotated323.json": "fcb2e3f37b0e278dab75cd0090e9acbfe30ff5348217b4cae76a030f9d53ffcc",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/shared_side_exit.json": "76e9f8e29ab4ce6fa77f2c908469557f2514225c4aa6f0f54b332ea7429670f4",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/shared_side_exit_rotated37.json": "3235e71ffe0a74c480f6accc7776ba9a3e5bc369fcffcef92233183d8838c209",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/blocked_shared_side_exit.json": "b4210b756538e5b00c60cf824b063d0ae6caa93d26f9084b556e6f4b0f82d1e9",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/narrow_wing_shared_low.json": "6c131db50da5f41ecfb5fc9b0822787a7d194c287c494716ed0e36ecd3334ff6",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/narrow_wing_shared_mid.json": "a3c1665d2374651042b7fb8a241b3e0ec443b927844d8c38751ec132762a79b3",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/wide_wing_shared_two.json": "36a02ff741d50d34195f7b1b81537f3c4ecc6f727a9e0a0c0d4044239c05c901",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/wide_wing_entry_only_two.json": "dff9f14d3036cddb774748df546867d398d6c11c65396af6e364859350c4e750",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/narrow_wing_shared_low_rotated29.json": "8acf8e20d339ced9e8b29b6ca583a906d5d57b942e7a2ad8f0815527c3123fbe",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/wide_wing_shared_two_rotated134.json": "0de77c64e811050f505b488569844426e89af0283762bb9bafc6a5c38f5e46bd",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/unseen_narrow_shared.json": "0530a909efa40a22fec2675842b0d977e92edf2fd84d00a49062efc4a075d149",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/unseen_wide_two_shared.json": "a34dbe6cf87036107c5e09e694f3bee7c2a71544bf066607c22899cbef344c1d",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/unseen_wide_entry_only.json": "0c007a3cb43322ac5a50e1343eae8445178018b05c42b92caf4dfae3f767e6d9",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/unseen_narrow_wing_obstacle.json": "c0891010ba1c1d73393d10b88c1fc744952216e9bfc27704669c77fcf0766aaf",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/unseen_wide_two_obstacles.json": "fcbb60fd110191152a48c96f71421e282e5103229b5e5d8757a2b2e1cc754535",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/unseen_offset_entry_only.json": "52a99b33f43fe394f1e8ac7834ed628bce47b22a150a91162760ec28f69ee8ca",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/unseen_narrow_wing_obstacle_rotated61.json": "d7fc152db06ffedac5daf8a8852af34f8eee0082f9f4bb59faf88b95d887e210",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/unseen_wide_entry_only_rotated147.json": "5af7804306a1ffc4efad8aa7a95995f943b5580c59108f323051b3858f145175"
+  },
+  "inspector_sha256": "cd3d2e3dd7608e6e9d5e435d06521ec8075fa0acaee6a31d326f1c6223ab8382",
+  "source_inputs": 270,
+  "prerequisite_sha256": "0c149b54f2675e56f2c400c3c95c7e63fdad9c5b6b02aa0243c319e877cb6b26",
+  "limitations": [
+    "Retrospective synthetic development analysis, not a new schedule experiment",
+    "Prefix scores compare evaluated ladder candidates, not legacy baseline or a capacity oracle",
+    "Observed lack of improvement does not authorize skipping that candidate on new sites",
+    "Schedule changes must preserve hard gates and undergo equal-budget capacity and latency checks"
+  ]
+}

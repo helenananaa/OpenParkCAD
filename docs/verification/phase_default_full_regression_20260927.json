@@ -1,0 +1,37 @@
+{
+  "status": "full_regression_passed",
+  "tests": 748,
+  "test_failures": 0,
+  "test_errors": 0,
+  "coverage_percent_combined_lines_branches": 84.55593158327997,
+  "coverage_requirement_percent": 80,
+  "source_files_verified": 224,
+  "source_files_unchanged": true,
+  "artifact_directory": "output/phase-default-20260928",
+  "qualification_date": "2026-09-28",
+  "suite_elapsed_seconds": 1353.106,
+  "test_adjustment": "verify preserved first-three skeleton coverage for default phases and explicit zero-only mode",
+  "template_revision": "orthogonal-tangents-scoped-exclusions-5",
+  "artifacts": {
+    "full-source-hashes.json": "d769b3a4ea8afc0df391faf14ea1f0bb871df2fe651d94f3c9bb9f39945a3018",
+    "full-source.zip": "ff2c44951ac5980e588e7f61ea244f6a638c22cb0b26b8e7407273093d662ea8",
+    "full-tests.xml": "a1f9ce13aae334314ab1e4b5aaa8a3ab914a8c1ab48686dc8e9a155fd72728aa",
+    "full-coverage.json": "5813db9d49451e16bcb270c6e60ddf6181412b09e3ce0ca5626ed5099c1b5ee1"
+  },
+  "limits": [
+    "single local Windows/Python environment",
+    "full regression is not real-site or human CAD qualification",
+    "installed wheel and live browser interaction were not checked by this suite"
+  ],
+  "repair_version": "ladder-conflict-repair-4",
+  "spacing_version": "ladder-spacing-search-2",
+  "candidate_schedule": "first_three_then_raw_module_priority-1",
+  "module_version": "ladder-modules-2",
+  "connection_search_version": "local_parking_edges_with_full_fallback-1",
+  "obstacle_broad_phase": "conservative_bbox_before_exact_buffer_intersection-1",
+  "default_stall_start_phases": [
+    0.0,
+    0.5,
+    0.75
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "status": "guarded_downstream_lateral_regression_preflight_independently_audited",
+  "logical_cases": 47,
+  "unique_inputs": 46,
+  "actual_qualified_capacity_floors_preserved": 47,
+  "transform_groups": 9,
+  "required_secondary_proofs": 2,
+  "expected_full_test_identities": 1095,
+  "existing_qualified_test_identities": 1087,
+  "new_lateral_test_identities": 8,
+  "minimum_combined_coverage_percent": 80,
+  "checks": [
+    {
+      "protocol_path": "output/lateral-incumbent-guarded-20261002/protocol.json",
+      "protocol_sha256": "41c688807280b89e1e8ae4ab99f4eaf03f6aa8b5fe9ed31a7494a3a44f731f30",
+      "frozen_process_command_executed": true,
+      "preceding_jobs_currently_present": true,
+      "observed_processes": [
+        {
+          "ProcessId": 42576,
+          "CommandLine": "\"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Scripts\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-delivery-serial-20261002\\run.py\""
+        },
+        {
+          "ProcessId": 37444,
+          "CommandLine": "\"D:\\anaconda\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-delivery-serial-20261002\\run.py\""
+        },
+        {
+          "ProcessId": 660,
+          "CommandLine": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Scripts\\python.exe -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-road-order-cli-delivery-20261002\\run.py"
+        },
+        {
+          "ProcessId": 41192,
+          "CommandLine": "\"D:\\anaconda\\python.exe\" -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-road-order-cli-delivery-20261002\\run.py"
+        },
+        {
+          "ProcessId": 53684,
+          "CommandLine": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Scripts\\python.exe -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-road-order-cli-delivery-20261002\\run.py source clipped_corner"
+        },
+        {
+          "ProcessId": 48828,
+          "CommandLine": "\"D:\\anaconda\\python.exe\" -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-road-order-cli-delivery-20261002\\run.py source clipped_corner"
+        }
+      ],
+      "tests_or_solves_launched": false
+    },
+    {
+      "protocol_path": "output/lateral-full-regression-guarded-20261002/protocol.json",
+      "protocol_sha256": "ab9ce7b56bfbbaf4f5c601dc92290db009432aba253636f2db8262466f50df28",
+      "frozen_process_command_executed": true,
+      "preceding_jobs_currently_present": true,
+      "observed_processes": [
+        {
+          "ProcessId": 42576,
+          "CommandLine": "\"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Scripts\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-delivery-serial-20261002\\run.py\""
+        },
+        {
+          "ProcessId": 37444,
+          "CommandLine": "\"D:\\anaconda\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-delivery-serial-20261002\\run.py\""
+        },
+        {
+          "ProcessId": 660,
+          "CommandLine": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Scripts\\python.exe -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-road-order-cli-delivery-20261002\\run.py"
+        },
+        {
+          "ProcessId": 41192,
+          "CommandLine": "\"D:\\anaconda\\python.exe\" -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-road-order-cli-delivery-20261002\\run.py"
+        },
+        {
+          "ProcessId": 53684,
+          "CommandLine": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Scripts\\python.exe -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-road-order-cli-delivery-20261002\\run.py source clipped_corner"
+        },
+        {
+          "ProcessId": 48828,
+          "CommandLine": "\"D:\\anaconda\\python.exe\" -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-road-order-cli-delivery-20261002\\run.py source clipped_corner"
+        }
+      ],
+      "tests_or_solves_launched": false
+    }
+  ],
+  "artifacts": {
+    "output/lateral-incumbent-guarded-20261002/run.py": "9e37f49168dfd90089bbb71d8226d4a8bf6326d0abd1ca45a06c244b3d4c6b98",
+    "output/lateral-incumbent-guarded-20261002/audit.py": "53b6408553031232680a68c936ea3a582e7b280022b74beb462801600459b51d",
+    "output/lateral-incumbent-guarded-20261002/prerequisite.py": "d0f2b2fddab0e04f353e757d5902dea69c9e7beaea69d6fb69813a1e1b67338a",
+    "output/lateral-incumbent-guarded-20261002/protocol.json": "41c688807280b89e1e8ae4ab99f4eaf03f6aa8b5fe9ed31a7494a3a44f731f30",
+    "output/lateral-full-regression-guarded-20261002/run.py": "8cb242664db4b2ce6a231e60db36454b4137798f8126e6984a5fea059b1c1043",
+    "output/lateral-full-regression-guarded-20261002/audit.py": "808605226d617328969d01a7912ac88e3add6a0c50ff0504a998bde03a539f96",
+    "output/lateral-full-regression-guarded-20261002/prerequisite.py": "d0f2b2fddab0e04f353e757d5902dea69c9e7beaea69d6fb69813a1e1b67338a",
+    "output/lateral-full-regression-guarded-20261002/protocol.json": "ab9ce7b56bfbbaf4f5c601dc92290db009432aba253636f2db8262466f50df28"
+  },
+  "vehicle_solves_executed": 0,
+  "tests_executed": 0,
+  "root_source_inputs_unchanged": 271,
+  "root_integration_admitted": false,
+  "limits": [
+    "Preflight and syntax/process-observation evidence only; no downstream outcomes yet",
+    "Eight statically derived test identities must match actual successful pilot XML before full execution",
+    "Current live predecessors correctly prevent concurrent qualification work; no new manager launched"
+  ]
+}

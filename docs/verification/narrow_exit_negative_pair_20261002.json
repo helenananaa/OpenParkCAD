@@ -1,0 +1,32 @@
+{
+  "status": "narrow_exit_negative_pair_independently_verified_other_pairs_running",
+  "case": "exit_width_2p4_angle_0",
+  "input_sha256": "b9755de8bf05e599975eae5cb8a729ecc9b4d6810e12420df41aad8cba9dda11",
+  "outcomes_verified": 2,
+  "planned_outcomes": 16,
+  "results": {
+    "control": {
+      "accepted_count": 0,
+      "complete_accepted_layout": false,
+      "seconds": 69.0583547999995
+    },
+    "prototype": {
+      "accepted_count": 0,
+      "complete_accepted_layout": false,
+      "seconds": 67.17625609999959
+    }
+  },
+  "artifacts": {
+    "output/narrow-exit-tolerance-20261002/paired-protocol.json": "605b87eb833b5571d30ea7ed8c9fafa9e95a8b97cebc49c2c8470bc9ea1194fc",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_2p4_angle_0.json": "b9755de8bf05e599975eae5cb8a729ecc9b4d6810e12420df41aad8cba9dda11",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_2p4_angle_0--control.json": "a176e298b94b961aec1477cdb8afb71b8a9085201635e724df0b46cf48a1c94c",
+    "output/narrow-exit-tolerance-20261002/control-source-hashes.json": "79fac47aefb3e1ebee04a05f83c1b85346e531f927afabada74ff6c799860630",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_2p4_angle_0--prototype.json": "258905d3e6b2912f66304137bd0aeaba21ac350167d99a79957f8312cb49f202",
+    "output/narrow-exit-tolerance-20261002/prototype-source-hashes.json": "161061af6d5164faae4493e8a215f145933b593fdcbb32987ec1888be9a7f542"
+  },
+  "limits": [
+    "Synthetic negative gate input only; no positive capacity conclusion",
+    "A bounded rejection is not an independent general infeasibility proof",
+    "Input metadata scenario names are inherited; manifest ID and SHA identify each variant"
+  ]
+}

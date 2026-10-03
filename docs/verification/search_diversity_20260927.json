@@ -1,0 +1,98 @@
+{
+  "status": "bounded_search_diversity_increased_without_measured_capacity_lift",
+  "candidate_schedule": "base_and_first_variant_per_skeleton_then_round_robin-1",
+  "constructed_case": {
+    "source": "synthetic_constructed_to_test_schedule",
+    "human_reference": "not_available",
+    "full_evaluation_limit": 4,
+    "accepted_stalls_before": 24,
+    "accepted_stalls_after": 24,
+    "official_layout_identity_unchanged": true,
+    "base_skeletons_evaluated_before": 1,
+    "base_skeletons_evaluated_after": 2
+  },
+  "frozen_synthetic_corpus": {
+    "positive_cases": {
+      "rear_notch": {
+        "accepted_stalls_and_journeys": 18,
+        "layout_identity_unchanged": true,
+        "base_skeletons_evaluated_before": 1,
+        "base_skeletons_evaluated_after": 2
+      },
+      "two_obstacles": {
+        "accepted_stalls_and_journeys": 39,
+        "layout_identity_unchanged": true,
+        "base_skeletons_evaluated_before": 1,
+        "base_skeletons_evaluated_after": 2
+      },
+      "fresh_taper113": {
+        "accepted_stalls_and_journeys": 60,
+        "layout_identity_unchanged": true,
+        "base_skeletons_evaluated_before": 1,
+        "base_skeletons_evaluated_after": 2
+      }
+    },
+    "gate_barrier": "rejected"
+  },
+  "broader_old_vs_new_synthetic": {
+    "case_count": 7,
+    "all_passed_with_complete_journeys_and_unchanged_layout_identity": true,
+    "accepted_stalls_by_case": {
+      "offset_left": 42,
+      "clipped_corner": 36,
+      "tapered": 50,
+      "interior_obstacle": 48,
+      "offset_right": 48,
+      "oblique_parcel": 54,
+      "fresh_oblique47": 36
+    }
+  },
+  "turn_fallback_probe": {
+    "case": "fresh_taper113_second_skeleton",
+    "strict_road_coverage": 0,
+    "general_turn_road_coverage": 0,
+    "decision": "do_not_enable_general_junction_turns_from_this_probe"
+  },
+  "targeted_tests_passed": {
+    "spacing_rotation_terminal": 60,
+    "search_diversity": 2
+  },
+  "old_spacing_source_sha256": "62978daff32c193e440727d367104e5198d20f7b2a7d9af2758c10a70795bb19",
+  "new_spacing_source_sha256": "821d88c09d1821ae00d0b20ec1768d27d0f5e698a2030860e1e9f7e92be42a1c",
+  "artifacts_sha256": {
+    "output/search-diversity-20260927/side_obstacles.json": "445fc3875cb992830daf598e137d7b83af817ab4b4ecaba7c095424546692fb4",
+    "output/search-diversity-20260927/baseline-clean.json": "7f746eccdc7c60ba021a4c53b69e288b3e20d65a79fa087c125db47b71f872c3",
+    "output/search-diversity-20260927/interleaved-clean.json": "d2fc67a6e6a9e2f6ee7a84042bad8065be7d3ddc11b78e8bbdb56337411c6230",
+    "output/generation-trigger-20260927/full-source.zip": "6de7d960aff4c02b9b91d2715b031b4e1c596e7a876fb64e82789e946f6f5178",
+    "output/generation-trigger-20260927/probe_turn_fallback.py": "9a263f548fbeb7c36ea17a69065b391a5565a950b06ed2c67f94388ce82c669d",
+    "output/generation-trigger-20260927/turn-fallback-probe.json": "b0da4229db4d520f5a397d6b933889e5beac18ec3b1bf2a27b161da0b944fd02",
+    "output/search-diversity-20260927/corpus/source.zip": "dc0ffd2e02b6d2b9d9730e330876410569097188388194c3031ac78161e6e11f",
+    "output/search-diversity-20260927/corpus/summary.json": "264364d0870ba80c33a67ca6a183f8672f251cb7b6f2d182551a14c84bbecac5",
+    "output/search-diversity-20260927/broader_compare.py": "046817a3dea0d3810b5980653b857ae1254c106dfeafc62beeadd6db7881012d",
+    "output/search-diversity-20260927/broader/summary.json": "eba10fa72124fe3dc153d1a346fd288224ad7cfdd9daa8d82bbd247739e46954",
+    "output/search-diversity-20260927/targeted-before-new-test.xml": "bc00a7b2eaa04ec3b9f0e8ed29d1ec596e3b4c0bd8e1713a63fff782c8f98f48",
+    "output/search-diversity-20260927/diversity-tests.xml": "e25206d3828189da1af53c9f0ec4deb1bd5d1aa820c797d03af2a765f74d9207",
+    "output/search-diversity-20260927/broader/offset_left-old.json": "397a1ced80fc597a7f4b41af0c0f290c3afa1feabad60301ad0acb0f6437f80e",
+    "output/search-diversity-20260927/broader/offset_left-new.json": "d5b4bd4ea6cef7bde0947cf0add40386751b608ed221eea0b5dbbbbbb8b0de66",
+    "output/search-diversity-20260927/broader/clipped_corner-old.json": "b10b25e7a8bcd0567bfbfb517f43063c893ebd5670fde7da748a08d1c4d3ef9c",
+    "output/search-diversity-20260927/broader/clipped_corner-new.json": "353fe8bfa984d869cb59d010a5c270b7eb687ce680bbb524b23c3581e61ae319",
+    "output/search-diversity-20260927/broader/tapered-old.json": "6a6d050b5a89c6caab4be30ee17c5ece26d125d5c1f48fd24eb298bb03072afc",
+    "output/search-diversity-20260927/broader/tapered-new.json": "28f5789ccea61a14e8dae67cfc805ddc1c2d3ba43152324b9cf20eb8746d0f7f",
+    "output/search-diversity-20260927/broader/interior_obstacle-old.json": "d499c485c743cc5e4c5b66a12ebc6e913630e6db77f8a88099613abfcaa53bc7",
+    "output/search-diversity-20260927/broader/interior_obstacle-new.json": "c1b85f66104f14b4e90003e98d9013085ebfc7f430a5ac18400531bdc5e60d3b",
+    "output/search-diversity-20260927/broader/offset_right-old.json": "87affbec0b50d4fdca53c1847ff1de92a7c5cb59ddfc11d5feab968e5707a892",
+    "output/search-diversity-20260927/broader/offset_right-new.json": "1dcaa70434951d6369bd6a27ac9c64441d240e5617d86c87b4ca61fe305abec0",
+    "output/search-diversity-20260927/broader/oblique_parcel-old.json": "0786e876b5c0f2a848fc34399da110bac4397f6b3257c2b26ee19526709a1aab",
+    "output/search-diversity-20260927/broader/oblique_parcel-new.json": "56fbaa93fa91df7089850192601b0ce16887caf306bf00d714a0a1fa371d9428",
+    "output/search-diversity-20260927/broader/fresh_oblique47-old.json": "cb5cc6b61a71161abd782c60e10e4c988ae4065a71b877ed85225ee08f20b628",
+    "output/search-diversity-20260927/broader/fresh_oblique47-new.json": "be72dfaa30ca76f8e65980bb3907b07dd3e7707134190f12c82dddf63debc791"
+  },
+  "limits": [
+    "the constructed case was designed after observing the scheduling gap and is not an independent real-site benchmark",
+    "the eleven frozen corpus cases are previously consumed synthetic data",
+    "no accepted capacity lift is observed in these cases",
+    "shared-host elapsed times are descriptive and are not a matched speed comparison",
+    "the search remains bounded and does not prove a site-global optimum",
+    "real-site CAD reference and human design review remain unavailable"
+  ]
+}

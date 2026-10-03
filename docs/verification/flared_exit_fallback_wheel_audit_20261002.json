@@ -1,0 +1,22 @@
+{
+  "status": "integrated_flared_wheel_bytes_and_installed_contracts_independently_audited_cli_capacity_pending",
+  "source_inputs": 270,
+  "installed_tests": 25,
+  "installed_flared_contracts": 10,
+  "installed_review_contracts": 15,
+  "package_files": 61,
+  "schemas": 4,
+  "runtime_assets": 2,
+  "root_source_unchanged": true,
+  "artifacts": {
+    "docs/verification/flared_exit_fallback_wheel_20261002.json": "311d9201d2a84879ca8b4ef64309619bcba17040eec67c149677dbd8ddd4e479",
+    "output/flared-exit-wheel-20261002/installed-contracts.xml": "402e108803d1468a936789119a2743e12e1305b220cec038e1c322c5d8da394d",
+    "output/flared-exit-wheel-20261002/qualified-source-hashes.json": "b90a2c5ba5c0f69baf168665549874fdca7e7b4460c30ec4896c856bacbb2f2f",
+    "output/flared-exit-wheel-20261002/build-failure-provenance.json": "26d3b7fa811d93f45ca307a253c1aca27248f2507a331668e87f4cde51280cbf",
+    "output/flared-exit-wheel-20261002/dist/openparkcad-0.3.0-py3-none-any.whl": "602bc092ea0d1d866c680130eea8a86dc9fcd1f0559c70823698aebb537899db"
+  },
+  "limits": [
+    "Actual installed CLI capacity and export qualification remains pending",
+    "Existing development environment, not clean-machine or release qualification"
+  ]
+}

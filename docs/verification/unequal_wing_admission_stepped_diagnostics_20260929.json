@@ -1,0 +1,210 @@
+{
+  "status": "serial_diagnostics_audited",
+  "source_inputs_verified_unchanged": 240,
+  "runs": {
+    "covered-headroom": {
+      "stall_count": 40,
+      "valid": true,
+      "elapsed_seconds": 163.5425264000005,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 300.0,
+        "elapsed_seconds": 163.30322880000313,
+        "max_full_evaluations": 4
+      },
+      "rows": [
+        {
+          "stall_count": 8,
+          "valid": true,
+          "budget_reasons": [],
+          "repair_status": "passed",
+          "repair_reason": null,
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "passed",
+            "stall_coverage": 8,
+            "stall_count": 8,
+            "pose_graph_entry_to_exit_reachable": true,
+            "pose_graph_entry_reachable_parking_start_count": 8,
+            "pose_graph_exit_reachable_parking_exit_count": 8,
+            "pose_graph_stall_count_with_both_road_legs": 8,
+            "engineering_valid": true
+          }
+        },
+        {
+          "stall_count": 12,
+          "valid": true,
+          "budget_reasons": [],
+          "repair_status": "passed",
+          "repair_reason": null,
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "passed",
+            "stall_coverage": 12,
+            "stall_count": 12,
+            "pose_graph_entry_to_exit_reachable": true,
+            "pose_graph_entry_reachable_parking_start_count": 12,
+            "pose_graph_exit_reachable_parking_exit_count": 12,
+            "pose_graph_stall_count_with_both_road_legs": 12,
+            "engineering_valid": true
+          }
+        },
+        {
+          "stall_count": 40,
+          "valid": true,
+          "budget_reasons": [],
+          "repair_status": "passed",
+          "repair_reason": null,
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "passed",
+            "stall_coverage": 40,
+            "stall_count": 40,
+            "pose_graph_entry_to_exit_reachable": true,
+            "pose_graph_entry_reachable_parking_start_count": 40,
+            "pose_graph_exit_reachable_parking_exit_count": 40,
+            "pose_graph_stall_count_with_both_road_legs": 40,
+            "engineering_valid": true
+          }
+        },
+        {
+          "stall_count": 26,
+          "valid": true,
+          "budget_reasons": [],
+          "repair_status": "passed",
+          "repair_reason": null,
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "passed",
+            "stall_coverage": 26,
+            "stall_count": 26,
+            "pose_graph_entry_to_exit_reachable": true,
+            "pose_graph_entry_reachable_parking_start_count": 26,
+            "pose_graph_exit_reachable_parking_exit_count": 26,
+            "pose_graph_stall_count_with_both_road_legs": 26,
+            "engineering_valid": true
+          }
+        }
+      ]
+    },
+    "normal-product": {
+      "stall_count": 12,
+      "valid": true,
+      "elapsed_seconds": 120.19527830000152,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit",
+          "refinement_time_limit",
+          "repair_time_limit",
+          "road_traversal_incomplete"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 120.01597139999649,
+        "max_full_evaluations": 4
+      },
+      "rows": [
+        {
+          "stall_count": 8,
+          "valid": true,
+          "budget_reasons": [],
+          "repair_status": "passed",
+          "repair_reason": null,
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "passed",
+            "stall_coverage": 8,
+            "stall_count": 8,
+            "pose_graph_entry_to_exit_reachable": true,
+            "pose_graph_entry_reachable_parking_start_count": 8,
+            "pose_graph_exit_reachable_parking_exit_count": 8,
+            "pose_graph_stall_count_with_both_road_legs": 8,
+            "engineering_valid": true
+          }
+        },
+        {
+          "stall_count": 12,
+          "valid": true,
+          "budget_reasons": [],
+          "repair_status": "passed",
+          "repair_reason": null,
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "passed",
+            "stall_coverage": 12,
+            "stall_count": 12,
+            "pose_graph_entry_to_exit_reachable": true,
+            "pose_graph_entry_reachable_parking_start_count": 12,
+            "pose_graph_exit_reachable_parking_exit_count": 12,
+            "pose_graph_stall_count_with_both_road_legs": 12,
+            "engineering_valid": true
+          }
+        },
+        {
+          "stall_count": 40,
+          "valid": false,
+          "budget_reasons": [
+            "road_traversal_incomplete",
+            "repair_time_limit"
+          ],
+          "repair_status": "incomplete",
+          "repair_reason": "repair_time_budget_exhausted",
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "incomplete",
+            "stall_coverage": 4,
+            "stall_count": 40,
+            "pose_graph_entry_to_exit_reachable": true,
+            "pose_graph_entry_reachable_parking_start_count": 40,
+            "pose_graph_exit_reachable_parking_exit_count": 40,
+            "pose_graph_stall_count_with_both_road_legs": 40,
+            "engineering_valid": false
+          }
+        },
+        {
+          "stall_count": 26,
+          "valid": false,
+          "budget_reasons": [
+            "road_traversal_incomplete",
+            "repair_time_limit",
+            "refinement_time_limit"
+          ],
+          "repair_status": "incomplete",
+          "repair_reason": "repair_time_budget_exhausted",
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "incomplete",
+            "stall_coverage": 0,
+            "stall_count": 26,
+            "pose_graph_entry_to_exit_reachable": null,
+            "pose_graph_entry_reachable_parking_start_count": null,
+            "pose_graph_exit_reachable_parking_exit_count": null,
+            "pose_graph_stall_count_with_both_road_legs": null,
+            "engineering_valid": false
+          }
+        }
+      ]
+    }
+  },
+  "limits": [
+    "synthetic used development fixture",
+    "single repeat per configuration",
+    "covered headroom passes but does not explain the preceding failed full-suite outcome",
+    "product diagnostic proves deadline rejection on this run, not timing-independent capacity or regression cause",
+    "no production or test gate changed"
+  ],
+  "next_action": "profile duplicate motion and road validation work under immutable geometry and unchanged product budgets",
+  "artifacts": {
+    "output\\unequal-wing-admission-final-20260929\\diagnose_stepped.py": "4d9b8c28c7223f7b6633f5f108af2905c11a1db044db2cc122e19dc243bc500e",
+    "output\\unequal-wing-admission-final-20260929\\diagnose_stepped_manager.py": "b33551392e096840d420f4bf65f55ba625929b7285301d8b160d3a4c38de9d7a",
+    "output\\unequal-wing-admission-final-20260929\\stepped-covered-headroom.json": "e5e0fa5aef47ce8decbab0d547046f6ba6cf66d21a697fb3d4cc1bbd36e0afeb",
+    "output\\unequal-wing-admission-final-20260929\\stepped-covered-headroom.log": "caa9ff1fd5d8d11c609be55395d767041ca65cef73c1468397a8ddaa1c22381a",
+    "output\\unequal-wing-admission-final-20260929\\stepped-normal-product.json": "745675e0ac1325987bec7bd5ec5a697e18909fbf70c86cd966b29148b9e39a95",
+    "output\\unequal-wing-admission-final-20260929\\stepped-normal-product.log": "838b742a5c594baeecdd38f390f6f585e2793bd448e9647de4bec33e3a66da91",
+    "output\\unequal-wing-admission-final-20260929\\stepped-diagnostic-state.json": "a9e6c24ac93e00c13f7948bb14d0b2d641c1b8e31f9c7328bbfa3d8a7c56448b",
+    "output\\unequal-wing-admission-final-20260929\\.stepped-headroom-coverage": "890778a3e6c0eea60245ae1a72af8cb2f289c8abbacb33a19a3de299b5da3f06"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "status": "first_six_outcomes_audited_proposal_fails_predeclared_admission_other_solves_running",
+  "completed_outcomes_audited": 6,
+  "planned_outcomes": 16,
+  "outcomes": [
+    {
+      "case": "exit_width_2p4_angle_0",
+      "lane": "control",
+      "accepted_stalls": 0
+    },
+    {
+      "case": "exit_width_2p4_angle_0",
+      "lane": "prototype",
+      "accepted_stalls": 0
+    },
+    {
+      "case": "exit_width_3_angle_0",
+      "lane": "control",
+      "accepted_stalls": 0
+    },
+    {
+      "case": "exit_width_3_angle_0",
+      "lane": "prototype",
+      "accepted_stalls": 0
+    },
+    {
+      "case": "exit_width_4_angle_0",
+      "lane": "control",
+      "accepted_stalls": 0
+    },
+    {
+      "case": "exit_width_4_angle_0",
+      "lane": "prototype",
+      "accepted_stalls": 0
+    }
+  ],
+  "four_meter_proposal_diagnostics": [
+    {
+      "candidate_id": "skeleton-road-skeleton-1:b0423c9aa3e9103f2fc7f24d5f79949df239e92c61f1af649a98836853233e39",
+      "stall_count": 13,
+      "road": {
+        "requested": true,
+        "status": "failed",
+        "valid": false,
+        "pose_graph_entry_to_exit_reachable": false,
+        "pose_graph_entry_reachable_parking_start_count": 13,
+        "pose_graph_exit_reachable_parking_exit_count": 0,
+        "pose_graph_stall_count_with_both_road_legs": 0
+      },
+      "reason": "full_layout_validation_failed"
+    },
+    {
+      "candidate_id": "spacing-d58055d15788201dc2a2ac19",
+      "stall_count": 21,
+      "road": {
+        "requested": true,
+        "status": "failed",
+        "valid": false,
+        "pose_graph_entry_to_exit_reachable": false,
+        "pose_graph_entry_reachable_parking_start_count": 21,
+        "pose_graph_exit_reachable_parking_exit_count": 0,
+        "pose_graph_stall_count_with_both_road_legs": 0
+      },
+      "reason": "full_layout_validation_failed"
+    },
+    {
+      "candidate_id": "spacing-92b6dfd95821915a639e9219",
+      "stall_count": 19,
+      "road": {
+        "requested": true,
+        "status": "failed",
+        "valid": false,
+        "pose_graph_entry_to_exit_reachable": false,
+        "pose_graph_entry_reachable_parking_start_count": 19,
+        "pose_graph_exit_reachable_parking_exit_count": 0,
+        "pose_graph_stall_count_with_both_road_legs": 0
+      },
+      "reason": "full_layout_validation_failed"
+    },
+    {
+      "candidate_id": "spacing-d17596748bcab22389694fb0",
+      "stall_count": 20,
+      "road": {
+        "requested": true,
+        "status": "failed",
+        "valid": false,
+        "pose_graph_entry_to_exit_reachable": false,
+        "pose_graph_entry_reachable_parking_start_count": 20,
+        "pose_graph_exit_reachable_parking_exit_count": 0,
+        "pose_graph_stall_count_with_both_road_legs": 0
+      },
+      "reason": "full_layout_validation_failed"
+    }
+  ],
+  "failed_admission_requirement": "Complete accepted layout on both 4 m 0/323 cases; 0 degree case is rejected",
+  "artifacts": {
+    "output/narrow-exit-tolerance-20261002/audit_first_six.py": "4f2c3079780ef5e933431eb6647bf2c0c61d8fa5fec3495e94d827a2e909ba06",
+    "output/narrow-exit-tolerance-20261002/paired-protocol.json": "605b87eb833b5571d30ea7ed8c9fafa9e95a8b97cebc49c2c8470bc9ea1194fc",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_2p4_angle_0.json": "b9755de8bf05e599975eae5cb8a729ecc9b4d6810e12420df41aad8cba9dda11",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_2p4_angle_0--control.json": "a176e298b94b961aec1477cdb8afb71b8a9085201635e724df0b46cf48a1c94c",
+    "output/narrow-exit-tolerance-20261002/control-source-hashes.json": "79fac47aefb3e1ebee04a05f83c1b85346e531f927afabada74ff6c799860630",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_2p4_angle_0--prototype.json": "258905d3e6b2912f66304137bd0aeaba21ac350167d99a79957f8312cb49f202",
+    "output/narrow-exit-tolerance-20261002/prototype-source-hashes.json": "161061af6d5164faae4493e8a215f145933b593fdcbb32987ec1888be9a7f542",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_3_angle_0.json": "c49ddcf84637442f5e4e9803532222228c03e0ad4ad6790f15c1e6395a7d1f45",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_3_angle_0--control.json": "a462340bd9ffb2a2f35013f80a3c9d4b6f95ac2582f891fcb298b264191824cb",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_3_angle_0--prototype.json": "c914aaae6920691ed88543f7602d2bdbd0f229c26fea4d6fad5bf54013c19084",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_4_angle_0.json": "88114e34049ab8d089eb2df30721cb706b60a3ec3a7b5814b99268232e96c0cb",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_4_angle_0--control.json": "6f56490a0f346ae33c029d0ec29edf3a44209a4de938af5aa0058df29ce57232",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_4_angle_0--prototype.json": "466b0c5772ec07fc8d03e238deee673735a75bf949ce1832ef0469c7c7d036ee"
+  },
+  "limits": [
+    "Remaining ten outcomes still required for full comparison diagnostics",
+    "Synthetic bounded search, no independent feasibility/capacity oracle",
+    "No source mutation, acceptance relaxation or integration"
+  ]
+}

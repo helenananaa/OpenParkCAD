@@ -1,0 +1,216 @@
+{
+  "status": "isolated_batch_prototype_comparison_completed",
+  "scope": "Serial ABBA, two repeats per lane on used synthetic geometry; no fresh-site or field quality inference",
+  "search_runs": [
+    {
+      "lane": "baseline",
+      "elapsed_seconds": 70.20237729999644,
+      "cpu_seconds": 68.5,
+      "counts": {
+        "envelope_requests": 12225,
+        "envelope_builds": 12225
+      },
+      "layout_identity": "3cbd18a3e823ffaed3997cad15c18636b8e6b9d437a683c82b60b5b905cec251",
+      "allocated_road_budget_seconds": 58.510395700002846,
+      "road_proof_excluding_timings_and_allocated_budget_sha256": "2762f33c289d29e7c871fce40aa8cd177762f95289385ee088233af86c096aa1"
+    },
+    {
+      "lane": "prototype",
+      "elapsed_seconds": 59.375741500000004,
+      "cpu_seconds": 58.25,
+      "counts": {
+        "envelope_requests": 12225,
+        "envelope_builds": 12225
+      },
+      "layout_identity": "3cbd18a3e823ffaed3997cad15c18636b8e6b9d437a683c82b60b5b905cec251",
+      "allocated_road_budget_seconds": 58.203829199999745,
+      "road_proof_excluding_timings_and_allocated_budget_sha256": "2762f33c289d29e7c871fce40aa8cd177762f95289385ee088233af86c096aa1"
+    },
+    {
+      "lane": "prototype",
+      "elapsed_seconds": 64.56306469999981,
+      "cpu_seconds": 63.34375,
+      "counts": {
+        "envelope_requests": 12225,
+        "envelope_builds": 12225
+      },
+      "layout_identity": "3cbd18a3e823ffaed3997cad15c18636b8e6b9d437a683c82b60b5b905cec251",
+      "allocated_road_budget_seconds": 58.50076399999671,
+      "road_proof_excluding_timings_and_allocated_budget_sha256": "2762f33c289d29e7c871fce40aa8cd177762f95289385ee088233af86c096aa1"
+    },
+    {
+      "lane": "baseline",
+      "elapsed_seconds": 78.16688319999957,
+      "cpu_seconds": 76.09375,
+      "counts": {
+        "envelope_requests": 12225,
+        "envelope_builds": 12225
+      },
+      "layout_identity": "3cbd18a3e823ffaed3997cad15c18636b8e6b9d437a683c82b60b5b905cec251",
+      "allocated_road_budget_seconds": 58.20803699999669,
+      "road_proof_excluding_timings_and_allocated_budget_sha256": "2762f33c289d29e7c871fce40aa8cd177762f95289385ee088233af86c096aa1"
+    }
+  ],
+  "search_mean_wall_seconds": {
+    "baseline": 74.18463024999801,
+    "prototype": 61.96940309999991
+  },
+  "road_runs": [
+    {
+      "lane": "baseline",
+      "results": [
+        {
+          "geometry": "raw41",
+          "seconds": 18.570876099998713,
+          "cpu_seconds": 17.953125,
+          "calls": {
+            "connect_states": 8846,
+            "try_arc_turn": 11188
+          },
+          "graph_attempts": [
+            12.0,
+            22.0
+          ],
+          "record_without_timings_sha256": "a286a7a85c9310909c886f41cec09c279bd7d41bcaf14e37a181d2100318a8d3"
+        },
+        {
+          "geometry": "retained40",
+          "seconds": 8.499005599995144,
+          "cpu_seconds": 8.296875,
+          "calls": {
+            "connect_states": 3446,
+            "try_arc_turn": 11188
+          },
+          "graph_attempts": [
+            12.0
+          ],
+          "record_without_timings_sha256": "33279f3da2f4c428e76465edb8632056acb086a765af3eca05ee6e741d1f56fc"
+        }
+      ]
+    },
+    {
+      "lane": "prototype",
+      "results": [
+        {
+          "geometry": "raw41",
+          "seconds": 18.6965538000004,
+          "cpu_seconds": 18.328125,
+          "calls": {
+            "connect_states": 8846,
+            "try_arc_turn": 11188
+          },
+          "graph_attempts": [
+            12.0,
+            22.0
+          ],
+          "record_without_timings_sha256": "a286a7a85c9310909c886f41cec09c279bd7d41bcaf14e37a181d2100318a8d3"
+        },
+        {
+          "geometry": "retained40",
+          "seconds": 9.90340159999323,
+          "cpu_seconds": 9.734375,
+          "calls": {
+            "connect_states": 3446,
+            "try_arc_turn": 11188
+          },
+          "graph_attempts": [
+            12.0
+          ],
+          "record_without_timings_sha256": "33279f3da2f4c428e76465edb8632056acb086a765af3eca05ee6e741d1f56fc"
+        }
+      ]
+    },
+    {
+      "lane": "prototype",
+      "results": [
+        {
+          "geometry": "raw41",
+          "seconds": 19.075013199995738,
+          "cpu_seconds": 18.65625,
+          "calls": {
+            "connect_states": 8846,
+            "try_arc_turn": 11188
+          },
+          "graph_attempts": [
+            12.0,
+            22.0
+          ],
+          "record_without_timings_sha256": "a286a7a85c9310909c886f41cec09c279bd7d41bcaf14e37a181d2100318a8d3"
+        },
+        {
+          "geometry": "retained40",
+          "seconds": 9.585063399994397,
+          "cpu_seconds": 9.40625,
+          "calls": {
+            "connect_states": 3446,
+            "try_arc_turn": 11188
+          },
+          "graph_attempts": [
+            12.0
+          ],
+          "record_without_timings_sha256": "33279f3da2f4c428e76465edb8632056acb086a765af3eca05ee6e741d1f56fc"
+        }
+      ]
+    },
+    {
+      "lane": "baseline",
+      "results": [
+        {
+          "geometry": "raw41",
+          "seconds": 22.063931600001524,
+          "cpu_seconds": 21.609375,
+          "calls": {
+            "connect_states": 8846,
+            "try_arc_turn": 11188
+          },
+          "graph_attempts": [
+            12.0,
+            22.0
+          ],
+          "record_without_timings_sha256": "a286a7a85c9310909c886f41cec09c279bd7d41bcaf14e37a181d2100318a8d3"
+        },
+        {
+          "geometry": "retained40",
+          "seconds": 10.076902799999516,
+          "cpu_seconds": 9.765625,
+          "calls": {
+            "connect_states": 3446,
+            "try_arc_turn": 11188
+          },
+          "graph_attempts": [
+            12.0
+          ],
+          "record_without_timings_sha256": "33279f3da2f4c428e76465edb8632056acb086a765af3eca05ee6e741d1f56fc"
+        }
+      ]
+    }
+  ],
+  "road_mean_wall_seconds": {
+    "baseline": {
+      "raw41": 20.31740385000012,
+      "retained40": 9.28795419999733
+    },
+    "prototype": {
+      "raw41": 18.88578349999807,
+      "retained40": 9.744232499993814
+    }
+  },
+  "identical_geometry_road_evidence_equal_excluding_only_elapsed_and_duration_fields": true,
+  "search_road_proof_equal_excluding_elapsed_duration_and_top_level_allocated_time_budget": true,
+  "search_evidence_limit": "Search allocates remaining road time from its outer deadline; that field differs and is recorded separately. Raw reports preserve all fields.",
+  "interpretation": "Rear-notch whole-search mean is lower and all four retain the same fully validated 23-stall identity. Road-validation timing is mixed. This supports a scoped optimization, not a general speed guarantee, capacity gain or resolution of the earlier full-suite failure.",
+  "artifacts": {
+    "output/batched-sweep-geometry-20260929/0-baseline-search.json": "820c97a692af6703c1d33958015d62b9fcff58783e4958527e0cc7e542e4568d",
+    "output/batched-sweep-geometry-20260929/0-baseline-road.json": "e4f409e337f49c0abb294f20ad43112215c62ff8c992231ac9d353a71e637a37",
+    "output/batched-sweep-geometry-20260929/1-prototype-search.json": "6ba20c6a7d85280bae3ba8426ed327c70886339dfb59ea1367857613a22a03ec",
+    "output/batched-sweep-geometry-20260929/1-prototype-road.json": "9968e20b7675bdfd453205b41b99234da9fe4eca0de918481091110402e99c00",
+    "output/batched-sweep-geometry-20260929/2-prototype-search.json": "99a4e1acdf8f609fb2dffe2b9593bbccdba5f363083de30d10669894f3060952",
+    "output/batched-sweep-geometry-20260929/2-prototype-road.json": "1052d6ba1a727c9079491ec47c232f26f8d5a4037ba4b2ad160829ce57073c4e",
+    "output/batched-sweep-geometry-20260929/3-baseline-search.json": "efe8c950ce01329247df297efe3914c94a171db27af556de55f3661075839584",
+    "output/batched-sweep-geometry-20260929/3-baseline-road.json": "19b4b4a9ff6b82fc7f04ff300ec819e99c89ca61418b5f1478166271ee93d352",
+    "output/batched-sweep-geometry-20260929/baseline-hashes.json": "80428d235390cb5b91eb0f00c2e09d7f1592a13826c7acf0a4fa0630399bd8cb",
+    "output/batched-sweep-geometry-20260929/prototype-hashes.json": "f4ac0c38ac2c61ba812bd20299c8dd86091399a5982af198447efd82e827bd04",
+    "output/batched-sweep-geometry-20260929/comparison-state-r2.json": "5357b049d50857bf1cfb6a3d93cb5292da4b6b23071a148fc8db4fa1f6520104",
+    "output/batched-sweep-geometry-20260929/audit_comparison.py": "f3a3a23ab1ff25cb1dbdbb9fad9b84596a3ba717d74e1885a605bf05bc6a72e6"
+  }
+}

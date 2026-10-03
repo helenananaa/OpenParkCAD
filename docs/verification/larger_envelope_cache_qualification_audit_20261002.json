@@ -1,0 +1,254 @@
+{
+  "status": "terminal_qualification_independently_audited",
+  "source_inputs": 268,
+  "tests": 1056,
+  "coverage_percent_combined_lines_branches": 84.81333333333333,
+  "package_files": 61,
+  "schemas": 4,
+  "runtime_assets": 2,
+  "reports": [
+    {
+      "lane": "source",
+      "case_id": "gate_inboard_16",
+      "stalls": 41,
+      "complete_report_gates_verified": true,
+      "report_sha256": "754ff684ae76f3b1a8a5e26c78c91ecfd4341766c0264ace15f430fe211ace45"
+    },
+    {
+      "lane": "source",
+      "case_id": "skinny_deep_wing_24",
+      "stalls": 17,
+      "complete_report_gates_verified": true,
+      "report_sha256": "3b6b5363606f3807853a78937d365abe372e0b77611d555b64f0a8f56a286786"
+    },
+    {
+      "lane": "source",
+      "case_id": "two_obstacles",
+      "stalls": 42,
+      "complete_report_gates_verified": true,
+      "report_sha256": "c9430033367ca26a2f6f3ebe5e508d300e6f777c011ca9d3437d5cfd2c8c98d0"
+    },
+    {
+      "lane": "source",
+      "case_id": "entrance_neck",
+      "stalls": 58,
+      "complete_report_gates_verified": true,
+      "report_sha256": "9c1465068405dc36dad11a3c3b20efd0e6d5c41adf260b8e548593babee5f06f"
+    },
+    {
+      "lane": "source",
+      "case_id": "separate_entry_exit",
+      "stalls": 62,
+      "complete_report_gates_verified": true,
+      "report_sha256": "ab4e180946c0a601e074d496eb73320507d89433a1f0602c70c618815b4d5169"
+    },
+    {
+      "lane": "source",
+      "case_id": "usable_exit_third",
+      "stalls": 62,
+      "complete_report_gates_verified": true,
+      "report_sha256": "6ef23e3af67209dc4ea98cc4b2d53c2a5aedb1338cbd2b8eb77f73f418774bed"
+    },
+    {
+      "lane": "source",
+      "case_id": "shared_side_exit",
+      "stalls": 62,
+      "complete_report_gates_verified": true,
+      "report_sha256": "cb827c777b38fcb8816b9b91503bbb01c393f189a93c9586a6e546f4b86f4373"
+    },
+    {
+      "lane": "source",
+      "case_id": "primary_shared_side_shared",
+      "stalls": 72,
+      "complete_report_gates_verified": true,
+      "report_sha256": "f2a88b74d37b90ea08c82f5877c2e2ba9e05e7c6af8f0eb17ce225b974789922"
+    },
+    {
+      "lane": "source",
+      "case_id": "narrow_wing_shared_low",
+      "stalls": 13,
+      "complete_report_gates_verified": true,
+      "report_sha256": "d35a8c7fe349d526ea65f35e8abed7249964cbf5d7ea7acaf33b8adf9a8c226a"
+    },
+    {
+      "lane": "source",
+      "case_id": "wide_wing_shared_two",
+      "stalls": 42,
+      "complete_report_gates_verified": true,
+      "report_sha256": "8255a1257f37cf5a25415f2752ad1e0c8e329a78d1aab9f2f77a937f600ddb30"
+    },
+    {
+      "lane": "source",
+      "case_id": "wide_wing_entry_only_two",
+      "stalls": 12,
+      "complete_report_gates_verified": true,
+      "report_sha256": "346dffa223f26d0c023b1cca614a2dd679c6186b498f3d2a9f0429f155922370"
+    },
+    {
+      "lane": "source",
+      "case_id": "clipped_corner",
+      "stalls": 80,
+      "complete_report_gates_verified": true,
+      "report_sha256": "5967ab1e8ac4b4b3c35670609b3202ad4bb59c5b071e165201c6533732b81e59"
+    },
+    {
+      "lane": "source",
+      "case_id": "left_deeper_step",
+      "stalls": 86,
+      "complete_report_gates_verified": true,
+      "report_sha256": "b5cefcd96df146472ff7c5e90ded6b8cff6cb9b3b42f8d84ef5bedcddd282779"
+    },
+    {
+      "lane": "source",
+      "case_id": "unseen_narrow_wing_obstacle",
+      "stalls": 17,
+      "complete_report_gates_verified": true,
+      "report_sha256": "299c9b0adac2c9b6d66d765671292a044ff6dea49d79b3c9aa1a8c9afa32df0b"
+    },
+    {
+      "lane": "source",
+      "case_id": "unseen_narrow_wing_obstacle_rotated61",
+      "stalls": 17,
+      "complete_report_gates_verified": true,
+      "report_sha256": "9b8a4e74c4201c7148ac21ec0ae0ad05dac54a8e558beb0823e2c95046838c02"
+    },
+    {
+      "lane": "source",
+      "case_id": "wide_wing_shared_two_rotated134",
+      "stalls": 42,
+      "complete_report_gates_verified": true,
+      "report_sha256": "37b40bf04e8706bc0662d3e96df5d61f27ff4c5f33bfcb11a1ae9a89ceed7387"
+    },
+    {
+      "lane": "installed",
+      "case_id": "gate_inboard_16",
+      "stalls": 41,
+      "complete_report_gates_verified": true,
+      "report_sha256": "510f3ab1c3040f3e94965dd1ff783052d2e9863da611f7443a18aa460268f33a"
+    },
+    {
+      "lane": "installed",
+      "case_id": "skinny_deep_wing_24",
+      "stalls": 17,
+      "complete_report_gates_verified": true,
+      "report_sha256": "ff37aef9db7fedacf673bf13458769894ca84ab660fc63fe0fcc6c0759d1d765"
+    },
+    {
+      "lane": "installed",
+      "case_id": "two_obstacles",
+      "stalls": 42,
+      "complete_report_gates_verified": true,
+      "report_sha256": "81302461503adfa0ba386026a320a779e3a9ec0f5cc0cc94dbc5169f2f065b61"
+    },
+    {
+      "lane": "installed",
+      "case_id": "entrance_neck",
+      "stalls": 58,
+      "complete_report_gates_verified": true,
+      "report_sha256": "a06428f4078a942ce56b5a7ac1d30ed4b8b7e114116884426a87685e9de47378"
+    },
+    {
+      "lane": "installed",
+      "case_id": "separate_entry_exit",
+      "stalls": 62,
+      "complete_report_gates_verified": true,
+      "report_sha256": "905745f93040d55080e4fbef4468cde93c4425911236af3efee1f39abf777d99"
+    },
+    {
+      "lane": "installed",
+      "case_id": "usable_exit_third",
+      "stalls": 62,
+      "complete_report_gates_verified": true,
+      "report_sha256": "cddf03afd86f1430309057f880ffa24e84a83b7bd6da591d8e9be81ba58a09fc"
+    },
+    {
+      "lane": "installed",
+      "case_id": "shared_side_exit",
+      "stalls": 62,
+      "complete_report_gates_verified": true,
+      "report_sha256": "a00ef1d8914fab7c819b6c67134561851f7766f48c8881e7e1031db376cf597c"
+    },
+    {
+      "lane": "installed",
+      "case_id": "primary_shared_side_shared",
+      "stalls": 72,
+      "complete_report_gates_verified": true,
+      "report_sha256": "8808de6076fa6e9bb7098d1abd4df06cf7cf613e866c357424b046bb27fabf9c"
+    },
+    {
+      "lane": "installed",
+      "case_id": "narrow_wing_shared_low",
+      "stalls": 13,
+      "complete_report_gates_verified": true,
+      "report_sha256": "dc306a8cf178eaa2cd6f3371b77d96f5642eb0a4ce2a82fb7203cc747c6463c5"
+    },
+    {
+      "lane": "installed",
+      "case_id": "wide_wing_shared_two",
+      "stalls": 42,
+      "complete_report_gates_verified": true,
+      "report_sha256": "6b6aaf9fb393758280e8f73ba17a8c5b04c8a995e567fd9f5fd29be529049c1d"
+    },
+    {
+      "lane": "installed",
+      "case_id": "wide_wing_entry_only_two",
+      "stalls": 12,
+      "complete_report_gates_verified": true,
+      "report_sha256": "76c3d3a1b3606c410ed0fc3bd2b7771114f340c0183056f00f29e2b1f89e29ee"
+    },
+    {
+      "lane": "installed",
+      "case_id": "clipped_corner",
+      "stalls": 80,
+      "complete_report_gates_verified": true,
+      "report_sha256": "cf98b7d94a393e59576f39f20647fce03c08a55e438a395cc355572670c4e287"
+    },
+    {
+      "lane": "installed",
+      "case_id": "left_deeper_step",
+      "stalls": 86,
+      "complete_report_gates_verified": true,
+      "report_sha256": "9f8e7573a5ac7db56fefbc6ebc8e6a9187963d2b4372d8410bcf3e1f0f3ec36f"
+    },
+    {
+      "lane": "installed",
+      "case_id": "unseen_narrow_wing_obstacle",
+      "stalls": 17,
+      "complete_report_gates_verified": true,
+      "report_sha256": "0ad856b56029e40ca91c7ffbe9c767a42c5edf6717f90488279c20f595f063f5"
+    },
+    {
+      "lane": "installed",
+      "case_id": "unseen_narrow_wing_obstacle_rotated61",
+      "stalls": 17,
+      "complete_report_gates_verified": true,
+      "report_sha256": "401a03c659ce9ab3a3ee16451440e0f880d65b9cd8329b43d1d46efe17f8d390"
+    },
+    {
+      "lane": "installed",
+      "case_id": "wide_wing_shared_two_rotated134",
+      "stalls": 42,
+      "complete_report_gates_verified": true,
+      "report_sha256": "c202db14e40ed754599d5243ef93a92df71473705fb009d1eed172296beb10dd"
+    }
+  ],
+  "artifacts": {
+    "output/larger-envelope-qualified-20261002/full-source-hashes.json": "8059a3b2c4a1617a54c33669257acd35dd8015e54e562921071f11952597c07e",
+    "output/larger-envelope-qualified-20261002/full-source.zip": "43906b74ff4e59e1c72b7d85b80434ad5dcb4b4ed9ed076b02d129958052ee03",
+    "output/larger-envelope-qualified-20261002/runtime-asset-hashes.json": "5fb01485e984a8e55c512216f094df45509d1a793c9ade944ad17afa0e87320d",
+    "output/larger-envelope-qualified-20261002/runtime-assets.zip": "219a49f296f6037a99e5ae9d1946977f88299fae49245789158ffae8b158c54b",
+    "output/larger-envelope-qualified-20261002/full-tests.xml": "19337ee4acfe501607da240681d5dd89c282570759e85ac45fb4f80b7f2d7123",
+    "output/larger-envelope-qualified-20261002/full-coverage.json": "74ea2ea232e9763b4ee3b64e868ee3ebf74128cf211c4797e391a53c79b29fdb",
+    "output/larger-envelope-qualified-20261002/source-delivery-audit.json": "d4b54cfe518c528e58297e44f0f8a7d816ab5c5b617432e2a64d4b8e4bb14d5b",
+    "output/larger-envelope-qualified-20261002/installed-delivery-audit.json": "d4b54cfe518c528e58297e44f0f8a7d816ab5c5b617432e2a64d4b8e4bb14d5b",
+    "docs/verification/larger_envelope_cache_full_regression_20261002.json": "b3c5ee9296848b3f6db9b63efec048059c67ea27a868274f039f79f890a84e51",
+    "docs/verification/larger_envelope_cache_wheel_20261002.json": "0cc9e4856f772489d0b06b606bf5ec9e771eec263fa55c739ec8677b34e43862",
+    "output/larger-envelope-qualified-20261002/audit_qualification.py": "04ba0ec981a0b99e3fde6149efd12265655c0912bc27e467479567fa571ca9f1"
+  },
+  "limits": [
+    "Single local development environment; unpublished wheel with existing dependencies.",
+    "Synthetic cases only; no real-site or human-layout capacity reference.",
+    "Report audit inspects completed pipeline checks, not an independent physics implementation.",
+    "No optimal capacity or general timing claim."
+  ]
+}

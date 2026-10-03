@@ -1,0 +1,31 @@
+{
+  "status": "failed_profiler_smoke_retained_and_text_export_contract_repaired_in_fresh_directory",
+  "prior_protocol_sha256": "fa2fb8ad919dd6da51537beb881f9742081f0b891441388eb4f34caf9e10ec87",
+  "prior_helpers_unchanged": true,
+  "failure": "Raw asset byte equality is not the viewer write_text contract on Windows",
+  "actual_export_contract": "UTF8 read_text/write_text preserves decoded text while normalizing platform newlines",
+  "assets": [
+    {
+      "name": "review.js",
+      "raw_sha256_equal": false,
+      "exported_sha256": "95c87a4b607112c2f62aba4d68f0d6c62776fd573082aa616b6f54f8235bf478",
+      "package_sha256": "34f9449aa9422154a5bd11458a2574e86ea8f82589067eef231d385bf9519915",
+      "decoded_text_equal": true,
+      "exported_crlf_count": 224,
+      "package_crlf_count": 0
+    },
+    {
+      "name": "review.css",
+      "raw_sha256_equal": false,
+      "exported_sha256": "4e2e2f8df2c8378ac9893167fddd77301f1342b910bb89f08ff485dbd9fd0538",
+      "package_sha256": "677e2cbed8d857eb6820261c6db8d9a78b327c31560100fcfa41ee64f6e42663",
+      "decoded_text_equal": true,
+      "exported_crlf_count": 14,
+      "package_crlf_count": 0
+    }
+  ],
+  "repaired_directory": "output/whole-cli-phase-profile-v2-20261002",
+  "changed_helper": "smoke.py",
+  "production_package_changed": false,
+  "new_vehicle_solves": 0
+}

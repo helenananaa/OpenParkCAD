@@ -1,0 +1,20 @@
+{
+  "status": "integrated_pending_current_full_qualification",
+  "changed_or_added_files": [
+    "openparkcad/road_network_search.py",
+    "openparkcad/topology_generators/ladder_spacing.py",
+    "openparkcad/topology_generators/parallel_ladder.py",
+    "tests/test_inboard_entry_stations.py",
+    "tests/fixtures/inboard_entry/entrance_neck.json"
+  ],
+  "current_inputs_matched_to_prototype": 244,
+  "comparison_receipts": [
+    "docs/verification/inboard_entry_station_comparison_20260930.json",
+    "docs/verification/inboard_entry_station_neck_checks_20260930.json"
+  ],
+  "limits": [
+    "Synthetic validation only",
+    "No current integrated full-suite or installed result yet",
+    "No commit, push or publication performed"
+  ]
+}

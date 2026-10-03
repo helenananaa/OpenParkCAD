@@ -1,0 +1,275 @@
+{
+  "status": "actual_cli_cost_summary_and_budget_reasons_independently_recomputed",
+  "actual_cli_calls": 24,
+  "geometric_cases": 12,
+  "summary": {
+    "source": {
+      "actual_cli_call_seconds": {
+        "n": 12,
+        "minimum": 47.47486790000403,
+        "median": 78.70684579999943,
+        "maximum": 160.23877619999985,
+        "sum": 1042.3736355000074
+      },
+      "road_refinement_report_seconds": {
+        "n": 12,
+        "minimum": 34.14237829999911,
+        "median": 45.4336643500028,
+        "maximum": 120.05912850000459,
+        "sum": 592.0028805000111
+      },
+      "cli_outside_road_refinement_seconds": {
+        "n": 12,
+        "minimum": 12.644656700009364,
+        "median": 30.2721309999979,
+        "maximum": 80.12250449999556,
+        "sum": 450.3707549999963
+      },
+      "cases_with_budget_exhaustion": 12,
+      "cases_with_adaptive_schedule_changes": 0
+    },
+    "installed": {
+      "actual_cli_call_seconds": {
+        "n": 12,
+        "minimum": 50.212194600004295,
+        "median": 83.41996319999816,
+        "maximum": 145.9974738000019,
+        "sum": 1058.884103900018
+      },
+      "road_refinement_report_seconds": {
+        "n": 12,
+        "minimum": 33.77762000000075,
+        "median": 45.29977275000056,
+        "maximum": 96.84622940000554,
+        "sum": 590.3629090000104
+      },
+      "cli_outside_road_refinement_seconds": {
+        "n": 12,
+        "minimum": 13.89189140000235,
+        "median": 30.484771200000978,
+        "maximum": 94.46581789999618,
+        "sum": 468.5211949000077
+      },
+      "cases_with_budget_exhaustion": 12,
+      "cases_with_adaptive_schedule_changes": 0
+    }
+  },
+  "budget_observations": {
+    "source": {
+      "actual_cli_calls": 12,
+      "cases_with_any_budget_reason": 12,
+      "per_reason_case_counts": {
+        "full_evaluation_limit": 12,
+        "refinement_time_limit": 1,
+        "repair_time_limit": 1,
+        "road_traversal_incomplete": 1
+      },
+      "calls_using_all_four_evaluations": 12,
+      "calls_reported_refinement_at_or_above_120_seconds": 1,
+      "all_official_layouts_accepted_and_complete": true
+    },
+    "installed": {
+      "actual_cli_calls": 12,
+      "cases_with_any_budget_reason": 12,
+      "per_reason_case_counts": {
+        "full_evaluation_limit": 12
+      },
+      "calls_using_all_four_evaluations": 12,
+      "calls_reported_refinement_at_or_above_120_seconds": 0,
+      "all_official_layouts_accepted_and_complete": true
+    }
+  },
+  "slowest_calls": [
+    {
+      "case_id": "clipped_corner",
+      "lane": "source",
+      "actual_cli_call_seconds": 160.23877619999985,
+      "road_refinement_seconds": 120.05912850000459,
+      "cli_outside_road_refinement_seconds": 40.17964769999526,
+      "attempted_evaluations": 4,
+      "fully_evaluated": 3,
+      "valid_candidate_count": 3,
+      "incomplete_candidate_count": 5,
+      "budget_reasons": [
+        "full_evaluation_limit",
+        "refinement_time_limit",
+        "repair_time_limit",
+        "road_traversal_incomplete"
+      ]
+    },
+    {
+      "case_id": "wide_wing_shared_two",
+      "lane": "installed",
+      "actual_cli_call_seconds": 145.9974738000019,
+      "road_refinement_seconds": 51.53165590000572,
+      "cli_outside_road_refinement_seconds": 94.46581789999618,
+      "attempted_evaluations": 4,
+      "fully_evaluated": 4,
+      "valid_candidate_count": 4,
+      "incomplete_candidate_count": 4,
+      "budget_reasons": [
+        "full_evaluation_limit"
+      ]
+    },
+    {
+      "case_id": "wide_wing_shared_two",
+      "lane": "source",
+      "actual_cli_call_seconds": 134.64763069999753,
+      "road_refinement_seconds": 54.52512620000198,
+      "cli_outside_road_refinement_seconds": 80.12250449999556,
+      "attempted_evaluations": 4,
+      "fully_evaluated": 4,
+      "valid_candidate_count": 4,
+      "incomplete_candidate_count": 4,
+      "budget_reasons": [
+        "full_evaluation_limit"
+      ]
+    },
+    {
+      "case_id": "clipped_corner",
+      "lane": "installed",
+      "actual_cli_call_seconds": 128.73666770000273,
+      "road_refinement_seconds": 96.84622940000554,
+      "cli_outside_road_refinement_seconds": 31.890438299997186,
+      "attempted_evaluations": 4,
+      "fully_evaluated": 4,
+      "valid_candidate_count": 4,
+      "incomplete_candidate_count": 4,
+      "budget_reasons": [
+        "full_evaluation_limit"
+      ]
+    },
+    {
+      "case_id": "wide_wing_entry_only_two",
+      "lane": "source",
+      "actual_cli_call_seconds": 120.89279779999924,
+      "road_refinement_seconds": 45.207250700004806,
+      "cli_outside_road_refinement_seconds": 75.68554709999444,
+      "attempted_evaluations": 4,
+      "fully_evaluated": 4,
+      "valid_candidate_count": 4,
+      "incomplete_candidate_count": 4,
+      "budget_reasons": [
+        "full_evaluation_limit"
+      ]
+    },
+    {
+      "case_id": "wide_wing_entry_only_two",
+      "lane": "installed",
+      "actual_cli_call_seconds": 115.21381510000356,
+      "road_refinement_seconds": 45.34757019999961,
+      "cli_outside_road_refinement_seconds": 69.86624490000395,
+      "attempted_evaluations": 4,
+      "fully_evaluated": 4,
+      "valid_candidate_count": 4,
+      "incomplete_candidate_count": 4,
+      "budget_reasons": [
+        "full_evaluation_limit"
+      ]
+    }
+  ],
+  "largest_outside_refinement_intervals": [
+    {
+      "case_id": "wide_wing_shared_two",
+      "lane": "installed",
+      "actual_cli_call_seconds": 145.9974738000019,
+      "road_refinement_seconds": 51.53165590000572,
+      "cli_outside_road_refinement_seconds": 94.46581789999618,
+      "attempted_evaluations": 4,
+      "fully_evaluated": 4,
+      "valid_candidate_count": 4,
+      "incomplete_candidate_count": 4,
+      "budget_reasons": [
+        "full_evaluation_limit"
+      ]
+    },
+    {
+      "case_id": "wide_wing_shared_two",
+      "lane": "source",
+      "actual_cli_call_seconds": 134.64763069999753,
+      "road_refinement_seconds": 54.52512620000198,
+      "cli_outside_road_refinement_seconds": 80.12250449999556,
+      "attempted_evaluations": 4,
+      "fully_evaluated": 4,
+      "valid_candidate_count": 4,
+      "incomplete_candidate_count": 4,
+      "budget_reasons": [
+        "full_evaluation_limit"
+      ]
+    },
+    {
+      "case_id": "wide_wing_entry_only_two",
+      "lane": "source",
+      "actual_cli_call_seconds": 120.89279779999924,
+      "road_refinement_seconds": 45.207250700004806,
+      "cli_outside_road_refinement_seconds": 75.68554709999444,
+      "attempted_evaluations": 4,
+      "fully_evaluated": 4,
+      "valid_candidate_count": 4,
+      "incomplete_candidate_count": 4,
+      "budget_reasons": [
+        "full_evaluation_limit"
+      ]
+    },
+    {
+      "case_id": "wide_wing_entry_only_two",
+      "lane": "installed",
+      "actual_cli_call_seconds": 115.21381510000356,
+      "road_refinement_seconds": 45.34757019999961,
+      "cli_outside_road_refinement_seconds": 69.86624490000395,
+      "attempted_evaluations": 4,
+      "fully_evaluated": 4,
+      "valid_candidate_count": 4,
+      "incomplete_candidate_count": 4,
+      "budget_reasons": [
+        "full_evaluation_limit"
+      ]
+    },
+    {
+      "case_id": "primary_shared_side_shared",
+      "lane": "installed",
+      "actual_cli_call_seconds": 109.84546989999944,
+      "road_refinement_seconds": 54.06063329999597,
+      "cli_outside_road_refinement_seconds": 55.78483660000347,
+      "attempted_evaluations": 4,
+      "fully_evaluated": 4,
+      "valid_candidate_count": 4,
+      "incomplete_candidate_count": 4,
+      "budget_reasons": [
+        "full_evaluation_limit"
+      ]
+    },
+    {
+      "case_id": "shared_side_exit",
+      "lane": "source",
+      "actual_cli_call_seconds": 102.35898480000469,
+      "road_refinement_seconds": 51.03359430000273,
+      "cli_outside_road_refinement_seconds": 51.32539050000196,
+      "attempted_evaluations": 4,
+      "fully_evaluated": 4,
+      "valid_candidate_count": 4,
+      "incomplete_candidate_count": 4,
+      "budget_reasons": [
+        "full_evaluation_limit"
+      ]
+    }
+  ],
+  "receipt_path": "docs/verification/adaptive_cli_cost_boundary_20261002.json",
+  "receipt_sha256": "0a694a331a373df509d01455d9ca66571b36423dd0a4410bf0475f7e120f6bfa",
+  "auditor_sha256": "99943fb57e1565fdfd5d33ee8ae059a4b597d4f5430407cb1c1f288bdf9f3706",
+  "no_new_vehicle_solve_or_profile": true,
+  "performance_improvement_proven": false,
+  "next_profiling_question": "Attribute baseline generation, base skeleton construction and export/CLI work separately before proposing a validity cache",
+  "limits": [
+    "Twenty-four existing actual CLI calls on twelve previously observed positive synthetic cases, one call per lane/site",
+    "Shared-host descriptive wall time; no randomized repeated experiment and no performance-regression admission",
+    "Actual CLI timer covers cli.main plus its existing read-only layout observer; excludes Python startup/import and independent export verifier",
+    "Road-refinement timer starts after base skeleton construction and after legacy baseline generation",
+    "Outside-refinement difference combines baseline generation, skeleton construction, CLI loading, final checks, exports and observer; cannot attribute a hotspot",
+    "Timed candidate intervals include module selection and validation/repair; they overlap nested vehicle timers and must not be summed with those timers",
+    "Candidate intervals omit _evaluated_skeleton_row snapshot/report work and loop/ranking bookkeeping",
+    "Accepted official layout can coexist with budget-exhausted or incomplete alternative candidates",
+    "Existing report times locate the next profiling question but do not justify removing checks or adding a validity cache",
+    "Budget reason counts overlap; reason totals must not be added as mutually exclusive cases"
+  ]
+}

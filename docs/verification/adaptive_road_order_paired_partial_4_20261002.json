@@ -1,0 +1,78 @@
+{
+  "status": "adaptive_abba_and_partial_pairs_independently_audited_remaining_cells_pending",
+  "cells_verified": 4,
+  "total_cells": 30,
+  "accepted_cells": 4,
+  "rejected_cells": 0,
+  "complete_case_pairs": 1,
+  "abba": {
+    "control": {
+      "wall_seconds": [
+        84.37346329999855,
+        76.17055949999849
+      ],
+      "cpu_seconds": [
+        77.3125,
+        74.703125
+      ],
+      "stall_counts": [
+        39,
+        39
+      ],
+      "mean_wall_seconds": 80.27201139999852
+    },
+    "prototype": {
+      "wall_seconds": [
+        65.60739169999943,
+        65.29587360000005
+      ],
+      "cpu_seconds": [
+        63.578125,
+        63.78125
+      ],
+      "stall_counts": [
+        90,
+        90
+      ],
+      "mean_wall_seconds": 65.45163264999974
+    }
+  },
+  "capacity_comparisons": [
+    {
+      "case_id": "sloping_rear",
+      "control_counts": [
+        39,
+        39
+      ],
+      "prototype_counts": [
+        90,
+        90
+      ],
+      "conservative_capacity_delta": 51
+    }
+  ],
+  "capacity_floor_failures": [],
+  "replication_floor_failures": [],
+  "fresh_pair_regressions": [],
+  "transform_count_differences": [],
+  "admitted_for_further_qualification": false,
+  "protocol_sha256": "1490e9a4a0f93bac3634129c81eff3926683860d1e0dd530e880023c290a42be",
+  "auditor_sha256": "e6790da3e21ae987c13ff83e3fcd625e10b548476aacec30a68bb99e1f9f2a44",
+  "artifacts": {
+    "output/adaptive-road-order-paired-20261002/results/sloping_rear-control-a1.json": "6e02e77ad57b53b7adb4e4e2a6404699aed5d9a6a638b95747f5c9789a277051",
+    "output/adaptive-road-order-paired-20261002/results/sloping_rear-control-a1.log": "5dd02925c7e2deeefd66f89ff3474c2908c4a6b058923b8763890c94145de592",
+    "output/adaptive-road-order-paired-20261002/results/sloping_rear-prototype-b1.json": "d6c9cb66988ca8c0feb6bf52cbe6d2986bcb439650397dbd8dcbd13e96df3715",
+    "output/adaptive-road-order-paired-20261002/results/sloping_rear-prototype-b1.log": "6098a6de158aee5e7fd56e51f65eb03a1a83868207900854b6a50f515840e9b8",
+    "output/adaptive-road-order-paired-20261002/results/sloping_rear-prototype-b2.json": "b93fc1ba38b04458db8bca35ea967e54bc11cc8ee82da08c86f6115821e4191b",
+    "output/adaptive-road-order-paired-20261002/results/sloping_rear-prototype-b2.log": "5d8edf85fc4442ac254560b160cc434e8fa6c0de8b4f30a8ce0177716bd760dc",
+    "output/adaptive-road-order-paired-20261002/results/sloping_rear-control-a2.json": "881538f86fe1860a0e3694b5c13e7d3d04f9c7eea07ff8f2e487f122ba564909",
+    "output/adaptive-road-order-paired-20261002/results/sloping_rear-control-a2.log": "91c42c7d74df1b2046521bf40599d198d49aaa5859ec2cb670b30145cdae02a0"
+  },
+  "limits": [
+    "Algorithm-aware synthetic validation; sloping rear and its rotation are tuning cases",
+    "Original120/60 budgets and four evaluations; original acceptance gates preserved",
+    "Normal capacity/replication losses are retained while all planned cells continue",
+    "Two controls and two prototypes in contiguous ABBA characterize one case only; no broad latency claim",
+    "Main integration, 39-case incumbent corpus, full regression and installed delivery not qualified for this new prototype"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "status": "local_development_wheel_verified",
+  "wheel": "output/motion-obstacle-reuse-20260928/final-dist/openparkcad-0.3.0-py3-none-any.whl",
+  "wheel_sha256": "3e82a6b145d14f60b598ef1f8135c2e168979d48a4f69289bcd5ea0e27dfc59c",
+  "package_files_matched": 61,
+  "schemas_matched": 4,
+  "installed_import_verified": true,
+  "source_inputs_unchanged": 237,
+  "limits": [
+    "Local wheel, not a published release",
+    "Existing venv dependencies reused; clean dependency installation untested",
+    "One used synthetic installed delivery; no real CAD or human approval"
+  ],
+  "installed_solve": {
+    "verified": true,
+    "scope": "delivery_identity_dxf_and_svg_geometry_not_new_feasibility_validation",
+    "stall_count": 65,
+    "road_coverage": 65,
+    "dxf_objects": 73,
+    "dxf_trajectory_stalls": 65,
+    "svg_stalls": 65,
+    "layout_identity": "de1d0f5fa81c199d004f1eb267c86b49b967ef933f97acd5ff1b522bb15299ab",
+    "human_review": "not_reviewed"
+  },
+  "source_layout_identity_matched": true,
+  "full_regression_receipt": "docs/verification/motion_obstacle_reuse_full_regression_20260928.json",
+  "artifacts": {
+    "output/motion-obstacle-reuse-20260928/installed-delivery/delivery-audit.json": "013c3663dac966e3884aff1ce3065f107b0b7010042384b6fe578e9808c6e2ab",
+    "output/motion-obstacle-reuse-20260928/installed-delivery/layout.dxf": "67683d70f4294cf9ff7537e93e306c8454710e7365e73631cee1b47c49da6221",
+    "output/motion-obstacle-reuse-20260928/installed-delivery/layout.svg": "2561274ce8defe1dd267b6e035e5c273b0a69113e2727601661093b57ef55d0b",
+    "output/motion-obstacle-reuse-20260928/installed-delivery/manifest.json": "bf33b3f9f09949f53c29053fcfb2a4c5bdbf7be8aa19ddf8ec17fab687e4e32e",
+    "output/motion-obstacle-reuse-20260928/installed-delivery/report.json": "74bee83dcd3aae1d90ed891ec88a872b0381b582d7e582c28f4bc9144e412775",
+    "output/motion-obstacle-reuse-20260928/installed-delivery/review.json": "f7fa7002e9284e9d0078a2af27d89c8ffff0ff90a21b2366ee81226a09a48247"
+  }
+}

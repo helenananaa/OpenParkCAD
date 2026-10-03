@@ -1,0 +1,81 @@
+{
+  "status": "narrow_exit_paired_candidate_not_admitted",
+  "completed_outcomes": 16,
+  "cases": 8,
+  "accepted_counts": {
+    "control": {
+      "exit_width_2p4_angle_0": 0,
+      "exit_width_3_angle_0": 0,
+      "exit_width_4_angle_0": 0,
+      "exit_width_6_angle_0": 62,
+      "exit_width_4_angle_37": 0,
+      "exit_width_4_angle_134": 0,
+      "exit_width_4_angle_323": 0,
+      "exit_width_6_angle_323": 62
+    },
+    "prototype": {
+      "exit_width_2p4_angle_0": 0,
+      "exit_width_3_angle_0": 0,
+      "exit_width_4_angle_0": 0,
+      "exit_width_6_angle_0": 62,
+      "exit_width_4_angle_37": 0,
+      "exit_width_4_angle_134": 0,
+      "exit_width_4_angle_323": 0,
+      "exit_width_6_angle_323": 62
+    }
+  },
+  "negative_gate_rejected_both_lanes": true,
+  "positive_control_regressions": [],
+  "transform_count_differences": [],
+  "complete_narrow_4m_0_and_323": false,
+  "source_inputs": {
+    "control": 269,
+    "prototype": 270
+  },
+  "artifacts": {
+    "output/narrow-exit-tolerance-20261002/run_pairs.py": "566adea04fff54cdb4914474f7936a70322283203ca6a5500170c1ab7590d58a",
+    "output/narrow-exit-tolerance-20261002/paired-protocol.json": "605b87eb833b5571d30ea7ed8c9fafa9e95a8b97cebc49c2c8470bc9ea1194fc",
+    "docs/verification/narrow_exit_structural_contracts_20261002.json": "9955965330090e07bf830f03e9e65e04998a14158b742cfb89941183cb628e60",
+    "docs/verification/review_budget_viewer_delivery_audit_20261002.json": "694dfb2581cd4f892891225e0a6d564b5a758c0b771195da48b45144de094624",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_2p4_angle_0--control.json": "a176e298b94b961aec1477cdb8afb71b8a9085201635e724df0b46cf48a1c94c",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_2p4_angle_0--control.log": "09bbeb5469b4ae8cbc7d458596ec4bbc290676962cf9d8707576990671ae47d3",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_2p4_angle_0--prototype.json": "258905d3e6b2912f66304137bd0aeaba21ac350167d99a79957f8312cb49f202",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_2p4_angle_0--prototype.log": "175e75cec8687622037317712896deddc67bb4da52bef71f176e29c31d5a0abd",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_3_angle_0--prototype.json": "c914aaae6920691ed88543f7602d2bdbd0f229c26fea4d6fad5bf54013c19084",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_3_angle_0--prototype.log": "a3fcfa66e67b2c6e9c0ea6b7c346c65ea2cd8fe7489d78b011715df33dbea17f",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_3_angle_0--control.json": "a462340bd9ffb2a2f35013f80a3c9d4b6f95ac2582f891fcb298b264191824cb",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_3_angle_0--control.log": "b0700a3b831a5b31b7d7bcef72dccb6bdcfc720a482243a4700bb57480a8beca",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_4_angle_0--control.json": "6f56490a0f346ae33c029d0ec29edf3a44209a4de938af5aa0058df29ce57232",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_4_angle_0--control.log": "b62d57597468c5e5fb9af98df3b081545a62b1d6f282a23dd71042bb754c5bda",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_4_angle_0--prototype.json": "466b0c5772ec07fc8d03e238deee673735a75bf949ce1832ef0469c7c7d036ee",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_4_angle_0--prototype.log": "f41a7de2ee49c17bb1ee237d222228b013c4bc0e7145026694ec1fb4be68757c",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_6_angle_0--prototype.json": "a62a3acfd11ddd2dc05bc997c6304ada0cc66de3d07f9210f84c52e1a08969b4",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_6_angle_0--prototype.log": "b049e38abc0932b618110aeb99d2cc66b8f6d72325676502ce820177a1475ccf",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_6_angle_0--control.json": "bdac24a0bbcb319c71865b99415fe16eba9ce2ad2855f856f42b278f9fc68f90",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_6_angle_0--control.log": "39351b6ff8ac6a0334fabf02adaee50771f2535e86c9b1b375a7b70d23fba315",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_4_angle_37--control.json": "7968b0bc02845468d604c604f7f764ccc3ee7826e685fd187ec98c6123af893b",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_4_angle_37--control.log": "2a2519795791bec6fabff0408ed6046464659e3a702c2a459ba286e4eb5cccb7",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_4_angle_37--prototype.json": "a3c04c470ad1985c8ac80f889df183a0ad6a8f66ef4c17c249234ecc04147814",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_4_angle_37--prototype.log": "0beb33ae4eb1b2e6315fe7b9525a512570de24bccb7e1e98a3e4c159d671285e",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_4_angle_134--prototype.json": "de3a5c152f7b797041f51618fbd5eba14e24f94a9bb369e73eb295d78d00c480",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_4_angle_134--prototype.log": "374f5bbf5ab805a88b27c672b718c4a648b7e3b4db09be29f0fc57fb3177ce35",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_4_angle_134--control.json": "97ce3c794e96a6c4d1cffdc07ba8c391e3015e0fd74d2d6c6dc3580a17448d05",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_4_angle_134--control.log": "af47f59aa97c3482d9924a47d2856b15bd4c8213da827ff50659da8f3a1f081b",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_4_angle_323--control.json": "db396c2176dbe665f59ae30ba4a7b8c0837342754ebf350c1d536a210697a755",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_4_angle_323--control.log": "23b8724beaa73184ff8f11c139a5689161aa42f1e59e1e212a2c1e2543c327c5",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_4_angle_323--prototype.json": "d1a6e3a4f7cea4dd2906de981bcac144de87ba5a2b625e3db5a8ecbf13707c6d",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_4_angle_323--prototype.log": "c52af49555da7805570433a6f3f7b4d47a532cbdef31258cd2e3571817556115",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_6_angle_323--prototype.json": "1703fb72549016a682e4b01b07502ade1c78b636b853cfaab1355b3b39b0ef1d",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_6_angle_323--prototype.log": "13c206471f10dacb313ad5fd7c9f2b65f390f2ff488566cc5e2a26977bb83ee3",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_6_angle_323--control.json": "2dc1ff8310c2a0607d7eab7ec7438fc64d150437eee6b549756858255e6410c9",
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_6_angle_323--control.log": "e04603830a3e1559596a0654f95d9c983bdd14a4dbe5bc14927b93af57c51bad"
+  },
+  "limits": [
+    "Purpose-designed synthetic derivatives of observed development geometry",
+    "Rotated copies are robustness checks, not independent sites",
+    "No independent feasibility or capacity oracle",
+    "Control/proposal source hashes must be frozen separately before the first paired solve",
+    "Purpose-designed synthetic comparison; not field or release qualification",
+    "No integration follows automatically from admission"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "status": "lateral_incumbent_and_full_regression_prepared_not_launched",
+  "logical_cases": 47,
+  "unique_inputs": 46,
+  "source_inputs": {
+    "control": 271,
+    "prototype": 273
+  },
+  "expected_full_tests": 1095,
+  "baseline_test_identities": 1087,
+  "new_lateral_test_identities": 8,
+  "tests_launched": false,
+  "vehicle_solves_launched": false,
+  "root_integrated": false,
+  "incumbent_protocol_sha256": "b3b8b42d34053cdb989b12261d55ec284ed8be3d1c509ace6ddbf62db77009b5",
+  "full_protocol_sha256": "f4fe5c97fc3165651f74b26d0edfc743d3c1f0d786117af7ab3d692ce91c2158",
+  "limits": [
+    "Previously observed 47 logical synthetic inputs contain 46 unique byte sequences; no field qualification",
+    "Every floor is the actually accepted count from qualified source271, never a raw catalog count",
+    "Complete broader30 admission and sealed44 no-loss compatibility are required; new sealed gains are measured separately",
+    "A rejected positive shared case retains its outcome and missing-proof diagnosis and cannot be admitted",
+    "Worker or stricter proof execution errors stop with retained raw records; no automatic retries",
+    "Root271 remains unchanged; lateral273 integration and installed delivery require later independent gates",
+    "All1087 qualified identities plus8 lateral identities must pass; no skips/errors/failures",
+    "Source and support files remain frozen; tests do not establish general capacity, field behavior or CLI delivery"
+  ]
+}

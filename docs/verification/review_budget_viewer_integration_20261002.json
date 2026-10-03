@@ -1,0 +1,28 @@
+{
+  "status": "review_status_integrated_full_regression_and_browser_verified_packaging_pending",
+  "source_inputs": 269,
+  "tests": 1065,
+  "changed_files": [
+    "openparkcad/review_bundle.py",
+    "openparkcad/viewer_assets/review.js"
+  ],
+  "added_files": [
+    "tests/test_review_search_budget.py"
+  ],
+  "coverage_percent_combined_lines_branches": 84.83555555555556,
+  "root_source_matches_tested_isolated_source": true,
+  "root_assets_match_browser_verified_assets": true,
+  "algorithm_source_unchanged_except_review_bundle": true,
+  "artifacts": {
+    "docs/verification/review_budget_viewer_full_regression_20261002.json": "52214322f8b6e2f4ac58c502183c79f3420bba5ff7350f10362b8789cfbbd617",
+    "output/review-budget-complete-20261002/integration-plan.json": "f86c5db66c920942cf2a670945460b8fffcd88e347c2b900ccdf953e6abc9ff0",
+    "output/review-budget-complete-20261002/integrate.py": "e7de273d9f323ea39c205111839c53638c871316e3c3e0a0e1886dcc925a9683",
+    "output/review-budget-complete-20261002/integration-backup/openparkcad/review_bundle.py": "b6aca6b30cb237419af01e267bc16e707ee0ec91264c4f3ec06818a0b2bacaa2",
+    "output/review-budget-complete-20261002/integration-backup/openparkcad/viewer_assets/review.js": "bb4dd0ff7e0b4338ce6530a368626ef7639def7face37cf57ca8c0c640f70c9f"
+  },
+  "limits": [
+    "Updated wheel and installed-viewer delivery not yet qualified",
+    "Previous 16/16 capacity evidence belongs to unchanged algorithm, not a new UX delivery run",
+    "No real-site evidence, commit, push or publication"
+  ]
+}

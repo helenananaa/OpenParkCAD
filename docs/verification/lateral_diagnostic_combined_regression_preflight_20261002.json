@@ -1,0 +1,68 @@
+{
+  "status": "combined_source_runtime_identity_union_and_live_serialization_preflight_verified",
+  "source_inputs": 275,
+  "root_source_inputs_unchanged": 271,
+  "expected_future_tests": 1102,
+  "passed_baseline_runtime_identities": 1087,
+  "passed_view_runtime_identities": 7,
+  "lateral_identities_pending_successful_pilot_confirmation": 8,
+  "combined_tests_executed": 0,
+  "additional_vehicle_solves": 0,
+  "preceding_live_owner_identity_verified": true,
+  "current_cli_job_verified_live": true,
+  "no_self_matching_test_or_waiter_markers": true,
+  "future_admission_not_executed": true,
+  "protocol_sha256": "9bea02c999f55d4123f8d890507c5bec5c794d593d50db50971af1804ad9fd13",
+  "observed_preceding_processes": [
+    {
+      "ProcessId": 42576,
+      "CommandLine": "\"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Scripts\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-delivery-serial-20261002\\run.py\"",
+      "CreationTicks": "639265384005259680"
+    },
+    {
+      "ProcessId": 37444,
+      "CommandLine": "\"D:\\anaconda\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-delivery-serial-20261002\\run.py\"",
+      "CreationTicks": "639265384006182960"
+    },
+    {
+      "ProcessId": 660,
+      "CommandLine": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Scripts\\python.exe -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-road-order-cli-delivery-20261002\\run.py",
+      "CreationTicks": "639265390385286800"
+    },
+    {
+      "ProcessId": 41192,
+      "CommandLine": "\"D:\\anaconda\\python.exe\" -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-road-order-cli-delivery-20261002\\run.py",
+      "CreationTicks": "639265390385582140"
+    },
+    {
+      "ProcessId": 10052,
+      "CommandLine": "\"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Scripts\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\lateral-regression-serial-20261002\\run.py\"",
+      "CreationTicks": "639265413164881530"
+    },
+    {
+      "ProcessId": 45580,
+      "CommandLine": "\"D:\\anaconda\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\lateral-regression-serial-20261002\\run.py\"",
+      "CreationTicks": "639265413166261120"
+    },
+    {
+      "ProcessId": 51056,
+      "CommandLine": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Scripts\\python.exe -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-road-order-cli-delivery-20261002\\run.py source narrow_exit_junction_rotated233",
+      "CreationTicks": "639265456337571680"
+    },
+    {
+      "ProcessId": 38252,
+      "CommandLine": "\"D:\\anaconda\\python.exe\" -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-road-order-cli-delivery-20261002\\run.py source narrow_exit_junction_rotated233",
+      "CreationTicks": "639265456337898360"
+    }
+  ],
+  "artifacts": {
+    "output/lateral-diagnostic-combined-regression-20261002/preflight.py": "86c5321598e5edc4914e2a6af32927212049615f454de1d301290b70680ff8e4",
+    "output/lateral-diagnostic-combined-regression-20261002/protocol.json": "9bea02c999f55d4123f8d890507c5bec5c794d593d50db50971af1804ad9fd13",
+    "output/adaptive-road-order-full-regression-20261002/full-tests.xml": "8279733165cce00419c03f4a04e9e5ac826b9dee13e076538a4124211f56abbb",
+    "output/diagnostic-view-prototype-v4-20261002/view-only-tests.xml": "717e1cffec8880032a17a4ebd27b7e641d68c10a0af0db44a53840bb97d68514"
+  },
+  "limits": [
+    "This preflight executes read-only source guards, syntax compilation and actual process observation only.",
+    "It does not pass future receipt admission, execute combined tests or launch a vehicle solve."
+  ]
+}

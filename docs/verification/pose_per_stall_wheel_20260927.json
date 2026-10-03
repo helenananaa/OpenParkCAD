@@ -1,0 +1,29 @@
+{
+  "status": "local_development_wheel_verified",
+  "wheel": "output/pose-per-stall-20260927/dist/openparkcad-0.3.0-py3-none-any.whl",
+  "wheel_sha256": "6d6c62a3afae8dceedb4fef02278bd52403e62ed53fb2ff03a72a12e307b55c9",
+  "package_modules_and_assets_matched": 61,
+  "schema_files_matched": 4,
+  "installed_import_verified": true,
+  "installed_source": "isolated target directory with existing virtualenv dependencies, --no-deps",
+  "installed_solve": {
+    "stall_count": 18,
+    "complete_journeys": 18,
+    "layout_identity_matches_source_cli": true,
+    "delivery_geometry_verified": true,
+    "human_review": "not_reviewed"
+  },
+  "artifacts": {
+    "output/pose-per-stall-20260927/installed-delivery/layout.dxf": "0d1879accbfde9230f3b6d4ae53a6debad486dbf8abbaabcdfbafa2414c0cfb0",
+    "output/pose-per-stall-20260927/installed-delivery/layout.svg": "b703d6343c7e8e2d502341d5bf2fd8b525e3810314ecca37551c80bb740bb149",
+    "output/pose-per-stall-20260927/installed-delivery/report.json": "7e4d0c922a62e0e30a613d9533c8b65979837684c49c51eb68d4f8ed77129801",
+    "output/pose-per-stall-20260927/installed-delivery/review.json": "2f6dfba9fa56fe0c0e7e06d3a64c0cb432c36b823b7dbb3f6b2984135c4d0f81",
+    "output/pose-per-stall-20260927/installed-delivery/manifest.json": "2c969e49b87f7193061343eb37e1c432f74d767a36ce359930daa24d96ae50cc"
+  },
+  "full_regression_receipt": "docs/verification/pose_per_stall_full_regression_20260927.json",
+  "limits": [
+    "local development wheel, not a published release",
+    "existing development dependencies were reused; this does not test a clean dependency resolution",
+    "one synthetic delivery is not real-site qualification or human approval"
+  ]
+}

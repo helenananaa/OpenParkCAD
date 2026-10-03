@@ -1,0 +1,62 @@
+{
+  "status": "audited_offset_island_candidate_geometry_rendered",
+  "cases": 1,
+  "evaluated_candidates": 4,
+  "official_accepted_stalls": 8,
+  "candidates": [
+    {
+      "candidate_id": "skeleton-road-skeleton-1:f4ee14e4a6572e71c217e790c1d201dbb0cc294ea3b2999069887ce8529737d7",
+      "raw_stalls_before_repair": 17,
+      "returned_stalls": 8,
+      "accepted": true,
+      "complete_road_journeys": 8,
+      "polygon_max_y_m": 40.19316,
+      "site_max_y_m": 65.137,
+      "north_band_without_candidate_polygons_m": 24.94384
+    },
+    {
+      "candidate_id": "spacing-6bab74a8b75095b20aa495a3",
+      "raw_stalls_before_repair": 14,
+      "returned_stalls": 14,
+      "accepted": false,
+      "complete_road_journeys": 0,
+      "polygon_max_y_m": 40.19316,
+      "site_max_y_m": 65.137,
+      "north_band_without_candidate_polygons_m": 24.94384
+    },
+    {
+      "candidate_id": "skeleton-road-skeleton-1:5c22f742b982a3375bbf77944457c8574090af393cb821c28d9bd06f68c9bb66",
+      "raw_stalls_before_repair": 17,
+      "returned_stalls": 8,
+      "accepted": false,
+      "complete_road_journeys": 0,
+      "polygon_max_y_m": 34.45754,
+      "site_max_y_m": 65.137,
+      "north_band_without_candidate_polygons_m": 30.67946
+    },
+    {
+      "candidate_id": "spacing-e1212cefa4345f5eb17f2835",
+      "raw_stalls_before_repair": 14,
+      "returned_stalls": 14,
+      "accepted": false,
+      "complete_road_journeys": 0,
+      "polygon_max_y_m": 34.45754,
+      "site_max_y_m": 65.137,
+      "north_band_without_candidate_polygons_m": 30.67946
+    }
+  ],
+  "artifacts": {
+    "output/adaptive-road-order-diagnostics-20261002/render_offset.py": "ef68b1bda0949990bc0c4d1b0b7dffe1cbf509709ac8b67d29828acdae42f48f",
+    "docs/verification/adaptive_road_order_paired_audit_20261002.json": "4fd53158fbc94aa334dad12a8372775952fd8333b38ad53a37d1e630d73d90d2",
+    "output/adaptive-road-order-paired-20261002/results/offset_island_pair-prototype.json": "da5f4cfb1590138d4455e35e1f5765aab178a093ea9678c82ca38fd4d46a321f",
+    "output/schedule-prospective-inputs-20261002/cases/offset_island_pair.json": "62e6b531d2fe8406081ae08461047e6f364cbbff49bbfa659ab62a3be3836ef4",
+    "output/adaptive-road-order-diagnostics-20261002/offset-islands-candidates.png": "4a863503fd7cfe5fe14f8f591ca2f0a954228bad105c3ee55b65f7fd4ad0dda0",
+    "output/adaptive-road-order-diagnostics-20261002/offset-islands-candidates.svg": "82b9aacf21a8d1be7478eeb943ea269f9191f55c7bae1627785e916012db4d63"
+  },
+  "limits": [
+    "Measured polygons only; plot is not an independent vehicle motion or export validation",
+    "Unoccupied north band in these four candidates is not a feasible-capacity estimate",
+    "No causal inference that parked vehicles, geometric topology or solver limits alone explain rejection",
+    "Synthetic site; no field or whole-site capacity oracle"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "status": "full_regression_passed",
+  "tests": 767,
+  "test_failures": 0,
+  "test_errors": 0,
+  "coverage_percent_combined_lines_branches": 84.47309672422433,
+  "coverage_requirement_percent": 80,
+  "source_files_verified": 235,
+  "source_files_unchanged": true,
+  "artifact_directory": "output/side-wing-loop-final-20260928",
+  "qualification_date": "2026-09-28",
+  "suite_elapsed_seconds": 1342.905,
+  "test_adjustment": "verify same-width side-wing circulation, rotations, hard geometry and complete journeys",
+  "template_revision": "orthogonal-tangents-scoped-exclusions-5",
+  "artifacts": {
+    "full-source-hashes.json": "870dbd91b8a01103b9053e65ab308eb1923639a8c6762ce4b148f66bfd9792b0",
+    "full-source.zip": "11cb9f7ada622ec6d1537623ba73d03a605d77bb9d64eecc0f4922dd01efbda9",
+    "full-tests.xml": "84eeee6bd57374c7c70fd9823aa56d8486d055d481ca51838c8638cd7637b9aa",
+    "full-coverage.json": "4f6b36bdb4e0d38d9d883ee4f71b3ee0623101763dad7a9bdfc4e215167e871e"
+  },
+  "limits": [
+    "single local Windows/Python environment",
+    "full regression is not real-site or human CAD qualification",
+    "installed wheel and live browser interaction were not checked by this suite"
+  ],
+  "repair_version": "ladder-conflict-repair-4",
+  "spacing_version": "ladder-spacing-search-2",
+  "candidate_schedule": "first_three_then_raw_module_priority-1",
+  "module_version": "ladder-modules-2",
+  "connection_search_version": "local_parking_edges_with_full_fallback-1",
+  "obstacle_broad_phase": "conservative_bbox_before_exact_buffer_intersection-1",
+  "default_stall_start_phases": [
+    0.0,
+    0.5,
+    0.75
+  ],
+  "topology_variant_fallback": "paired-side-wing-loops-1"
+}

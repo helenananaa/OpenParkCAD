@@ -1,0 +1,79 @@
+{
+  "status": "unified1102_identity_union_and_unchanged_physical_admission_preflight_verified",
+  "physical_pipeline_steps_unchanged": 3,
+  "physical_cell_count": 121,
+  "pilot_cells_unchanged": 6,
+  "expected_future_tests": 1102,
+  "all1095_algorithm_identities_preserved": true,
+  "added_view_identities": 7,
+  "source_inputs": 275,
+  "root_source_inputs_unchanged": 271,
+  "tests_executed": 0,
+  "new_vehicle_solves": 0,
+  "prior_controller_waiting_only": true,
+  "prior_controller_identity": {
+    "ProcessId": 45580,
+    "CreationTicks": "639265413166261120",
+    "CommandLine": "\"D:\\anaconda\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\lateral-regression-serial-20261002\\run.py\""
+  },
+  "observed_prior_controller": [
+    {
+      "ProcessId": 10052,
+      "CommandLine": "\"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Scripts\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\lateral-regression-serial-20261002\\run.py\"",
+      "CreationTicks": "639265413164881530"
+    },
+    {
+      "ProcessId": 45580,
+      "CommandLine": "\"D:\\anaconda\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\lateral-regression-serial-20261002\\run.py\"",
+      "CreationTicks": "639265413166261120"
+    }
+  ],
+  "observed_upstream_owner": [
+    {
+      "ProcessId": 42576,
+      "CommandLine": "\"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Scripts\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-delivery-serial-20261002\\run.py\"",
+      "CreationTicks": "639265384005259680"
+    },
+    {
+      "ProcessId": 37444,
+      "CommandLine": "\"D:\\anaconda\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-delivery-serial-20261002\\run.py\"",
+      "CreationTicks": "639265384006182960"
+    },
+    {
+      "ProcessId": 660,
+      "CommandLine": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Scripts\\python.exe -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-road-order-cli-delivery-20261002\\run.py",
+      "CreationTicks": "639265390385286800"
+    },
+    {
+      "ProcessId": 41192,
+      "CommandLine": "\"D:\\anaconda\\python.exe\" -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-road-order-cli-delivery-20261002\\run.py",
+      "CreationTicks": "639265390385582140"
+    },
+    {
+      "ProcessId": 41160,
+      "CommandLine": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Scripts\\python.exe -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-road-order-cli-delivery-20261002\\run.py installed asymmetric_shared_rotated307",
+      "CreationTicks": "639265459519000680"
+    },
+    {
+      "ProcessId": 52392,
+      "CommandLine": "\"D:\\anaconda\\python.exe\" -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-road-order-cli-delivery-20261002\\run.py installed asymmetric_shared_rotated307",
+      "CreationTicks": "639265459519325990"
+    }
+  ],
+  "downstream_heavy_processes_absent": true,
+  "full_protocol_sha256": "d0e7b2483be4e58873c36a29e49c4223a0f924b1c3325fe3f453558e7fabdad3",
+  "serial_protocol_sha256": "3c34d4184682e6bf54a75c6afe669e106d8a31c6fd70869cc6472ca7933a1b9c",
+  "artifacts": {
+    "output/combined-regression-consolidation-20261002/preflight.py": "c6ea4ba2684d9d906ddb5559bb567baf628ad59cbb5dad340999949c78bca085",
+    "output/combined-regression-consolidation-20261002/prepare.py": "6273dc7e6746cb413f935f3433d4f58395ba7bf7980fd2822acdbdf07e4fd76f",
+    "output/lateral-diagnostic-combined-regression-v2-20261002/protocol.json": "d0e7b2483be4e58873c36a29e49c4223a0f924b1c3325fe3f453558e7fabdad3",
+    "output/lateral-regression-serial-v2-20261002/protocol.json": "3c34d4184682e6bf54a75c6afe669e106d8a31c6fd70869cc6472ca7933a1b9c",
+    "output/adaptive-road-order-full-regression-20261002/full-tests.xml": "8279733165cce00419c03f4a04e9e5ac826b9dee13e076538a4124211f56abbb",
+    "output/diagnostic-view-prototype-v4-20261002/view-only-tests.xml": "717e1cffec8880032a17a4ebd27b7e641d68c10a0af0db44a53840bb97d68514"
+  },
+  "limits": [
+    "Existing live controller may be intentionally superseded only while waiting with no downstream heavy job.",
+    "Preflight is not future physical/full-regression admission and does not launch or pass tests.",
+    "The new complete1102 run measures combined source275 and keeps every algorithm regression identity."
+  ]
+}

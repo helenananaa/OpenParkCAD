@@ -1,0 +1,869 @@
+{
+  "status": "paired_frozen_synthetic_comparison_audited",
+  "cases": 8,
+  "improved_accepted": 5,
+  "recovered": 1,
+  "unchanged_identities": 2,
+  "regressed": 0,
+  "source_files_verified": {
+    "before": 235,
+    "after": 236
+  },
+  "budget": {
+    "max_full_evaluations": 4,
+    "search_seconds": 120,
+    "repair_seconds": 60,
+    "repair_rounds": 3
+  },
+  "results": [
+    {
+      "case_id": "narrower_52",
+      "classification": "improved_accepted",
+      "before": {
+        "outcome": "valid",
+        "accepted_stalls": 8,
+        "road_coverage": 8,
+        "layout_identity": "08a1620f66622b76f6ec67d843b7307bf768dfe14bcb23f932560bccb62c3ee3",
+        "elapsed_seconds": 12.228238300000157,
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 12.182731800000056,
+          "max_full_evaluations": 4
+        },
+        "incomplete_candidates": [
+          {
+            "candidate_id": "spacing-6fd50c3be010a30322fbfadf",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-e6258ed50a2d478e0ae0b988",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-f7b4672d220c704d8685b23e",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-464a26c2bf9642cdba087497",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "outcome": "valid",
+        "accepted_stalls": 28,
+        "road_coverage": 28,
+        "layout_identity": "50235900e8a8385a32f77f3127d81738e58caad5471a5ae2f959b2e6879168b4",
+        "elapsed_seconds": 19.889980999999807,
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 19.813901100000294,
+          "max_full_evaluations": 4
+        },
+        "incomplete_candidates": [
+          {
+            "candidate_id": "spacing-1a86b003f6063a9e7d623dbf",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-ed12d06d65a9528eeeca7327",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-e72fe2e66e836bd057c53d76",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-e6258ed50a2d478e0ae0b988",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "wider_deeper_72",
+      "classification": "improved_accepted",
+      "before": {
+        "outcome": "valid",
+        "accepted_stalls": 24,
+        "road_coverage": 24,
+        "layout_identity": "57816c0f5ca3ae3d91c54ffa2faf3df88b37aac897230acb98e3eca02fede9ec",
+        "elapsed_seconds": 25.51380569999992,
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 25.461220400000002,
+          "max_full_evaluations": 4
+        },
+        "incomplete_candidates": [
+          {
+            "candidate_id": "spacing-bcad00f79fba2b0b58c0ab2d",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-3396033f324301f870bff531",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-a40bd16195475239032e423c",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-58bfefa82b1b34834ada2484",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "outcome": "valid",
+        "accepted_stalls": 56,
+        "road_coverage": 56,
+        "layout_identity": "564e379450c517b1958ef0c634783ac5f5b20f2be8d058407a2b441202a9b798",
+        "elapsed_seconds": 84.82031770000003,
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 84.71783740000001,
+          "max_full_evaluations": 4
+        },
+        "incomplete_candidates": [
+          {
+            "candidate_id": "spacing-ee30873dae701d5effea36e6",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-4596ff7cb8ee52751c6d75b5",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-0657a555b33b7c39284404fa",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-bcad00f79fba2b0b58c0ab2d",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "shallower_46",
+      "classification": "recovered",
+      "before": {
+        "outcome": "not_accepted",
+        "accepted_stalls": 0,
+        "road_coverage": 0,
+        "layout_identity": null,
+        "elapsed_seconds": 0.5787493000002542,
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 0.5335568000000421,
+          "max_full_evaluations": 4
+        },
+        "incomplete_candidates": [
+          {
+            "candidate_id": "spacing-f9e999c0fa282973f2e9ede3",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-a0f1c9b3930ce3d8911b5151",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-f6415d4952995e45f32587e4",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-28f604f263bfb7683cbc33de",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "outcome": "valid",
+        "accepted_stalls": 22,
+        "road_coverage": 22,
+        "layout_identity": "286e675af723abf09efab5ebb51483c905d260681ee1fd52bbc3bccb09d23978",
+        "elapsed_seconds": 72.43108979999988,
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 72.35954439999978,
+          "max_full_evaluations": 4
+        },
+        "incomplete_candidates": [
+          {
+            "candidate_id": "spacing-6807ad3cb891513a0c36726d",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-139fcf7f679cba1b253f7c1a",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-f9e999c0fa282973f2e9ede3",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-f6415d4952995e45f32587e4",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "deeper_76",
+      "classification": "improved_accepted",
+      "before": {
+        "outcome": "valid",
+        "accepted_stalls": 30,
+        "road_coverage": 30,
+        "layout_identity": "04e360cf5c6eeda4366f7a0a4d0d6f8bc5b652222b5ba30d990be990a5340e2d",
+        "elapsed_seconds": 29.597991000000093,
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 29.549811000000318,
+          "max_full_evaluations": 4
+        },
+        "incomplete_candidates": [
+          {
+            "candidate_id": "spacing-18e5708e94fc7e535899cbae",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-b47932d0508b8809ccc74b87",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-39bd84bf649806eed2f5d94f",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-a73d388302899792009ddec5",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "outcome": "valid",
+        "accepted_stalls": 42,
+        "road_coverage": 42,
+        "layout_identity": "c33fc0a4cc584006170f9b47ecfdc42aed86db6262589d6206909cac7b9ef562",
+        "elapsed_seconds": 118.75064350000002,
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit",
+            "repair_time_limit",
+            "road_traversal_incomplete"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 118.5107339000001,
+          "max_full_evaluations": 4
+        },
+        "incomplete_candidates": [
+          {
+            "candidate_id": "spacing-c8772130ef0adcd32376c4cf",
+            "stall_count": 66,
+            "failure_class": "repair_incomplete",
+            "budget_reasons": [
+              "road_traversal_incomplete",
+              "repair_time_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-99dc4cf1f65ee41b6672ae81",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-a4fcf7805746fface6f62b4f",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-12d67e55adbeb9e77e46ec63",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-18e5708e94fc7e535899cbae",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "gate_inboard_16",
+      "classification": "unchanged_identities",
+      "before": {
+        "outcome": "valid",
+        "accepted_stalls": 31,
+        "road_coverage": 31,
+        "layout_identity": "5f3b630f5670a3ba1c1b2bc6220d311136ca447e254c4eb3573a9ed720697128",
+        "elapsed_seconds": 24.851882699999805,
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 24.813474099999894,
+          "max_full_evaluations": 4
+        },
+        "incomplete_candidates": [
+          {
+            "candidate_id": "spacing-709feee6418f56b5dbed9fa2",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-ef435408d128fa54d5900520",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-74f86d01256392199cf17d60",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-3b221222519e28d6d51ee40c",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "outcome": "valid",
+        "accepted_stalls": 31,
+        "road_coverage": 31,
+        "layout_identity": "5f3b630f5670a3ba1c1b2bc6220d311136ca447e254c4eb3573a9ed720697128",
+        "elapsed_seconds": 70.48478510000041,
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 70.38984140000002,
+          "max_full_evaluations": 4
+        },
+        "incomplete_candidates": [
+          {
+            "candidate_id": "spacing-709feee6418f56b5dbed9fa2",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-ef435408d128fa54d5900520",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-74f86d01256392199cf17d60",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-3b221222519e28d6d51ee40c",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "gate_outboard_26",
+      "classification": "improved_accepted",
+      "before": {
+        "outcome": "valid",
+        "accepted_stalls": 12,
+        "road_coverage": 12,
+        "layout_identity": "beae711378fe1551287c3ed7749441ded53143c3850be3830c4e9735631b1e1d",
+        "elapsed_seconds": 20.90295930000002,
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 20.860162700000274,
+          "max_full_evaluations": 4
+        },
+        "incomplete_candidates": [
+          {
+            "candidate_id": "spacing-7907c1e28f25332052544799",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-002906178b29fdeb66bcafc9",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-d045507ba78a3ff1fd2c9447",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-ab49f4afbfa3df47202ef597",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "outcome": "valid",
+        "accepted_stalls": 41,
+        "road_coverage": 41,
+        "layout_identity": "0d77e798acf75e8d8c14e4a571a1f78acfef904fda3c92151d6c7449e3a81162",
+        "elapsed_seconds": 117.88263070000039,
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 117.66671540000016,
+          "max_full_evaluations": 4
+        },
+        "incomplete_candidates": [
+          {
+            "candidate_id": "spacing-5a81e489fa7d50a6252432f9",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-a98b32dbb9b685afcae1e882",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-74b8c5332dd38253dbcb9ccf",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-7907c1e28f25332052544799",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "deep_strip_obstacle",
+      "classification": "improved_accepted",
+      "before": {
+        "outcome": "valid",
+        "accepted_stalls": 12,
+        "road_coverage": 12,
+        "layout_identity": "017041fd7d06a8e3acb841d8ae22bf31a850959e6c093a434e4be41d3d54d37c",
+        "elapsed_seconds": 20.639451000000008,
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 20.567868200000248,
+          "max_full_evaluations": 4
+        },
+        "incomplete_candidates": [
+          {
+            "candidate_id": "spacing-be85dfaee005034ca5ab3f63",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-7991729ace1625c09c30f107",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-e672a6dc04169a35b588fc8c",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-3bfc19605c8ecb8ae1363124",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "outcome": "valid",
+        "accepted_stalls": 40,
+        "road_coverage": 40,
+        "layout_identity": "f4700f3252caa45f80e6d54552705daa90f4aca9bd69ec94e4fd674a56cb754b",
+        "elapsed_seconds": 70.95301090000021,
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 70.82599030000029,
+          "max_full_evaluations": 4
+        },
+        "incomplete_candidates": [
+          {
+            "candidate_id": "spacing-2c4ef122f08d2bb14f06e4d6",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-88ee6566eb1baefaf28b28e4",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-08a81dc2ed5f956f7f71974d",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          },
+          {
+            "candidate_id": "spacing-be85dfaee005034ca5ab3f63",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "skinny_deep_wing_24",
+      "classification": "unchanged_identities",
+      "before": {
+        "outcome": "valid",
+        "accepted_stalls": 12,
+        "road_coverage": 12,
+        "layout_identity": "802737491904eafcb4906e2d9174ec4d15a94f0cad50d49eb661c26731cb9783",
+        "elapsed_seconds": 31.338785400000233,
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 31.299234699999943,
+          "max_full_evaluations": 4
+        },
+        "incomplete_candidates": [
+          {
+            "candidate_id": "spacing-60b56910f84d79eab6acab16",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "outcome": "valid",
+        "accepted_stalls": 12,
+        "road_coverage": 12,
+        "layout_identity": "802737491904eafcb4906e2d9174ec4d15a94f0cad50d49eb661c26731cb9783",
+        "elapsed_seconds": 34.993816499999866,
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 34.949054799999885,
+          "max_full_evaluations": 4
+        },
+        "incomplete_candidates": [
+          {
+            "candidate_id": "spacing-60b56910f84d79eab6acab16",
+            "stall_count": null,
+            "failure_class": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "harness": "identical added import-isolation script in both snapshots; original benchmark and all original source bytes preserved",
+  "initial_harness_failure": "editable install selected main checkout; guard rejected all eight workers before algorithm execution; excluded from model outcomes",
+  "limits": [
+    "Eight authored correlated synthetic cases; same design vehicle and policy; one run per version",
+    "No real CAD, human baseline, global optimum or statistical population proof",
+    "All after runs reach the four-evaluation limit; unexamined candidates remain",
+    "deeper_76 dense 66-stall proposal was incomplete at repair deadline and rejected; accepted 42-stall result has complete checks",
+    "Observed timings on shared host are descriptive; two cases approached 120 seconds",
+    "skinny_deep_wing_24 remains 12; unchanged count is not a capacity bound"
+  ],
+  "artifacts": {
+    "output/wing-generalization-v2-20260928/manifest.json": "bc3507560be49cbff368b1e6fa6d5824fa6221103e1bd94d805be85fe5a800b8",
+    "output/wing-generalization-v2-20260928/frozen-inputs.zip": "98175d6ece88854f68407274894c38f88b0c8a9a9bb7f5f29efb0bf50605ee1b",
+    "output/wing-generalization-v2-20260928/comparison-isolated-state.json": "2b3609c24573068ac0473933fb1ca422435452b48cf2686ab3e883a2822e9755",
+    "output/wing-generalization-v2-20260928/isolated-harness-receipt.json": "db2819976712df74f8e61708f5f311fd47e777cb1de1b12ba3ce1a1fc1c60ed1",
+    "output/wing-generalization-v2-20260928/previous-source-receipt.json": "29e88bf8abb55695888e6d1d364c01e1628e348f7fcc4af0128e382d40454a09",
+    "output/wing-generalization-v2-20260928/input-validation.json": "7c43a68e323d5b504ffdcaf226ef0fc42f1105942c201bee6ab9bfbe87079b62",
+    "output/wing-generalization-v2-20260928/comparison-isolated.log": "a4290e9c9202f4babbd0e462fe7e603d3a8d77a7a38e91c2ed13880d52d67bc3",
+    "output/wing-generalization-v2-20260928/comparison-isolated.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "output/wing-generalization-v2-20260928/before-isolated/plan.json": "5253e154846c50a1f6bb899342e647ad45f4be0a06b0a6bb0d8b822713bf50f3",
+    "output/wing-generalization-v2-20260928/before-isolated/source.zip": "dafc738fd7e268d89e6c4c65e481de834aa374d0c51936aea36d0b511f4ae5ed",
+    "output/wing-generalization-v2-20260928/before-isolated/summary.json": "eea911bd43eee15a537aa0e9dad3f0d7eb6e23f36536d71dd23b252cf8384d0b",
+    "output/side-wing-loop-final-20260928/full-source-hashes.json": "870dbd91b8a01103b9053e65ab308eb1923639a8c6762ce4b148f66bfd9792b0",
+    "output/side-wing-loop-final-20260928/full-source.zip": "11cb9f7ada622ec6d1537623ba73d03a605d77bb9d64eecc0f4922dd01efbda9",
+    "output/wing-generalization-v2-20260928/after-isolated/plan.json": "45039fac1d8033754409dbca7a974bdafcd595d7d7206d9c46e6786972185dc8",
+    "output/wing-generalization-v2-20260928/after-isolated/source.zip": "c4fb7ca1f3ffcffc7f4621bbfa47be420714a2d9c84b690a9a24e823ab9cf691",
+    "output/wing-generalization-v2-20260928/after-isolated/summary.json": "446641e34f2ca91fc433d76cac9fc8ddfb12f2f3b35522dc7563d420b5fb5b2a",
+    "output/asymmetric-wing-full-20260928/full-source-hashes.json": "14e28b26b9790311c1635652a118daff6ad72441d5b57346e8d402fd321570d1",
+    "output/asymmetric-wing-full-20260928/full-source.zip": "121c750ff5a778ba53d8c75e42c060736532c82fefcb03220c44567ab46f0464",
+    "output/wing-generalization-v2-20260928/before-isolated/narrower_52-1.json": "f5c87793957d7763eeac455854b2ef822f7c36127e1839f646a42f25b9cb23bc",
+    "output/wing-generalization-v2-20260928/after-isolated/narrower_52-1.json": "3d718fac0dad564da79d2c6a3cbf1d3cf9dc4653716feb8601c54b57d2b662a1",
+    "output/wing-generalization-v2-20260928/fixtures/narrower_52.json": "c70d0680162efb56d2f6d2c2ad986955472f23247134a25971a9459f2acaac2a",
+    "output/wing-generalization-v2-20260928/before-isolated/wider_deeper_72-1.json": "56c17d9f439af35d7ffffaa3ff10c99aa7f464e50de6e92a3fd88624ae0d611c",
+    "output/wing-generalization-v2-20260928/after-isolated/wider_deeper_72-1.json": "db473060dbebfc1149c0ae6a58815f8fc4b4a538b818208f2cbfeeeca02d450b",
+    "output/wing-generalization-v2-20260928/fixtures/wider_deeper_72.json": "18f472db5a2a82375c691434c0626dd6f6fcaecd4a159599a322965836f48d0d",
+    "output/wing-generalization-v2-20260928/before-isolated/shallower_46-1.json": "0b6a298d6568bb4086cd1abc41fddbd221f71d66dc736f870fff5d99641ffd1b",
+    "output/wing-generalization-v2-20260928/after-isolated/shallower_46-1.json": "dbead86f6d5395a6819720920fb3c1c3ea6e1a1aac066289322fe964c64782a8",
+    "output/wing-generalization-v2-20260928/fixtures/shallower_46.json": "fbb44c9254cefd04ba2974094c9ce38c4e69a7c6d8e0a35e629c6280e32425c5",
+    "output/wing-generalization-v2-20260928/before-isolated/deeper_76-1.json": "8e303c23f22782dacc560b6f43902adf0bd4ac46ec872001e50d95c44bc72254",
+    "output/wing-generalization-v2-20260928/after-isolated/deeper_76-1.json": "b7de340e9fa72aa225cf76d922e68d41b67b8fead8ea7d676c56bc051ae42a87",
+    "output/wing-generalization-v2-20260928/fixtures/deeper_76.json": "066c75a8dcd14bc4e4bd35263c0824be68328f792f19040d8013b47c90991433",
+    "output/wing-generalization-v2-20260928/before-isolated/gate_inboard_16-1.json": "4967b574cb38ab109ef9c02df3ec71851c5c588e5e7c10cd4a041e8244fbf97e",
+    "output/wing-generalization-v2-20260928/after-isolated/gate_inboard_16-1.json": "38b5d97387551d32306117546b3f1f8200edd076ad766e963fc9d23e9b2db375",
+    "output/wing-generalization-v2-20260928/fixtures/gate_inboard_16.json": "1397f6baacae10f93db4ae9f59ecf6bbbef8fff00c4131acf6d8b0085329c189",
+    "output/wing-generalization-v2-20260928/before-isolated/gate_outboard_26-1.json": "ba68db4cd367e0809b22faae08354bf78b7241cd1a37dd95ec9d926c7aaf61e7",
+    "output/wing-generalization-v2-20260928/after-isolated/gate_outboard_26-1.json": "d3a7070b09c75706fbac86f6fa9b53f3e5368051e9cd764ae33bdd7b384f63d5",
+    "output/wing-generalization-v2-20260928/fixtures/gate_outboard_26.json": "f521096ea8d3604ec1e655f4b2d41a152a49fd6505733d5079082d98913f2f75",
+    "output/wing-generalization-v2-20260928/before-isolated/deep_strip_obstacle-1.json": "eaaa71183fc8c3dcd4a6203c00f3fc816ab411fb16c87c1b51d35acca92acd06",
+    "output/wing-generalization-v2-20260928/after-isolated/deep_strip_obstacle-1.json": "8f8fb243a3d53cb3f47560d22504f0ac943c4d1e7673068d7da12ba37e582a6a",
+    "output/wing-generalization-v2-20260928/fixtures/deep_strip_obstacle.json": "bfeb85a3a057087ffeab266ac88e890dff27d5c985af38207f4e24e5cd693ae5",
+    "output/wing-generalization-v2-20260928/before-isolated/skinny_deep_wing_24-1.json": "40118208e679e1c3733df09eba21e2aea25a201774ab95a2e4ab8e4707a8050f",
+    "output/wing-generalization-v2-20260928/after-isolated/skinny_deep_wing_24-1.json": "fb6adb7791e858a37777e090ec37dff9db6266104127b93d31f57afeb855a182",
+    "output/wing-generalization-v2-20260928/fixtures/skinny_deep_wing_24.json": "8e3fd13f88d52357ab5f804e5c71cfab2698125814f2892d25810b167e8e4a40"
+  }
+}

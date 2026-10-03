@@ -1,0 +1,408 @@
+{
+  "status": "isolated_portfolio_initial_cases_audited_not_integrated",
+  "main_inputs_unchanged": 250,
+  "prototype_inputs": 255,
+  "contracts_passed": 65,
+  "full_solve_tests_deselected_from_targeted_run": 5,
+  "pairs": [
+    {
+      "case_id": "primary_shared_side_shared",
+      "qualified_main_reference": {
+        "valid": true,
+        "accepted_stall_count": 72,
+        "seconds": 78.50649940000221,
+        "layout_identity": "11270c334c9623b1cb37cf201d08235e0ed30d2d343daa241c69869d5b46f2ce",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "rejected_ancestor_reference": {
+        "valid": true,
+        "accepted_stall_count": 62,
+        "seconds": 78.98705209999753,
+        "layout_identity": "475d4c0cbf487ba4a03286a8094e78bd8bb67d6b83e971e3dd222ccdc81fae9b",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "portfolio": {
+        "valid": true,
+        "accepted_stall_count": 72,
+        "seconds": 74.42954680000184,
+        "layout_identity": "11270c334c9623b1cb37cf201d08235e0ed30d2d343daa241c69869d5b46f2ce",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "qualified_main_identity_equal": true,
+      "accepted_stall_delta_vs_main": 0
+    },
+    {
+      "case_id": "shared_side_exit",
+      "qualified_main_reference": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 58.62839080000049,
+        "layout_identity": "c0ac9b2b1227e90b82607a762de28e11c92bb4473cfa56051ba8bfb06e6754f9",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "rejected_ancestor_reference": {
+        "valid": true,
+        "accepted_stall_count": 62,
+        "seconds": 46.93236579999939,
+        "layout_identity": "b057deca90df428dda8ffe1f93c8e1fa920272429f179b420383871869d67935",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "portfolio": {
+        "valid": true,
+        "accepted_stall_count": 62,
+        "seconds": 78.60055239999929,
+        "layout_identity": "b057deca90df428dda8ffe1f93c8e1fa920272429f179b420383871869d67935",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "secondary_only_proof": {
+        "active_gate_ids": [
+          "east-exit"
+        ],
+        "scope": "standalone_road_validation_with_only_shared_secondary_gate_active",
+        "stall_count": 62,
+        "time_cap_seconds": 60
+      },
+      "qualified_main_identity_equal": false,
+      "accepted_stall_delta_vs_main": 62
+    },
+    {
+      "case_id": "shared_side_exit_rotated37",
+      "qualified_main_reference": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 56.896197900001425,
+        "layout_identity": "462059ebc4b05add3a712d35926450e317651797e4c7f30059da57ed25ef2cdb",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "rejected_ancestor_reference": {
+        "valid": true,
+        "accepted_stall_count": 62,
+        "seconds": 45.91032239999913,
+        "layout_identity": "93bb644088d394c18e358045a1a19d9d4eb46b4ef944e739938b20b3052bd7f5",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "portfolio": {
+        "valid": true,
+        "accepted_stall_count": 62,
+        "seconds": 107.69423970000207,
+        "layout_identity": "93bb644088d394c18e358045a1a19d9d4eb46b4ef944e739938b20b3052bd7f5",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "secondary_only_proof": {
+        "active_gate_ids": [
+          "east-exit"
+        ],
+        "scope": "standalone_road_validation_with_only_shared_secondary_gate_active",
+        "stall_count": 62,
+        "time_cap_seconds": 60
+      },
+      "qualified_main_identity_equal": false,
+      "accepted_stall_delta_vs_main": 62
+    },
+    {
+      "case_id": "three_shared_gates",
+      "qualified_main_reference": {
+        "valid": true,
+        "accepted_stall_count": 72,
+        "seconds": 91.2857499999991,
+        "layout_identity": "f98c43d90787ab92d149c9fec4bcdf4a3c125cfa1f3c80b8e3f66eef0e67ac5c",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "rejected_ancestor_reference": {
+        "valid": true,
+        "accepted_stall_count": 52,
+        "seconds": 76.20024769999873,
+        "layout_identity": "c34a50a2f741e669f3b03f7ead23a0858a8c03adca006c4dd65278c2d8ffb66c",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "portfolio": {
+        "valid": true,
+        "accepted_stall_count": 72,
+        "seconds": 101.66240840000319,
+        "layout_identity": "f98c43d90787ab92d149c9fec4bcdf4a3c125cfa1f3c80b8e3f66eef0e67ac5c",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "qualified_main_identity_equal": true,
+      "accepted_stall_delta_vs_main": 0
+    },
+    {
+      "case_id": "three_shared_gates_rotated217",
+      "qualified_main_reference": {
+        "valid": true,
+        "accepted_stall_count": 72,
+        "seconds": 80.18358889999945,
+        "layout_identity": "8c88cd52cd40d3beaedabba14c174c435763c22aab8a413c93353ff36d635859",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "rejected_ancestor_reference": {
+        "valid": true,
+        "accepted_stall_count": 52,
+        "seconds": 80.39970709999761,
+        "layout_identity": "99f3b0b3391b864e4388b3ae72c4d3ecdabe1d5d47378d8239b16886f0f823c0",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "portfolio": {
+        "valid": true,
+        "accepted_stall_count": 72,
+        "seconds": 110.17606599999999,
+        "layout_identity": "8c88cd52cd40d3beaedabba14c174c435763c22aab8a413c93353ff36d635859",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "qualified_main_identity_equal": true,
+      "accepted_stall_delta_vs_main": 0
+    },
+    {
+      "case_id": "blocked_shared_side_exit",
+      "qualified_main_reference": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 0.02969190000294475,
+        "layout_identity": "cfefd409b5adc02315d677383baa8ff888b1f72159ec68cdb63a0a74bbb6a4f5",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "rejected_ancestor_reference": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 0.0371324999978242,
+        "layout_identity": "cfefd409b5adc02315d677383baa8ff888b1f72159ec68cdb63a0a74bbb6a4f5",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "portfolio": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 0.12448829999993904,
+        "layout_identity": "cfefd409b5adc02315d677383baa8ff888b1f72159ec68cdb63a0a74bbb6a4f5",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "qualified_main_identity_equal": true,
+      "accepted_stall_delta_vs_main": 0
+    }
+  ],
+  "artifacts": {
+    "docs/verification/shared_exit_characterization_20260930.json": "46b65f8f13d51320ab18d06bf9428f8202ad528b96eeb04e801bd2d73d5a8e07",
+    "docs/verification/shared_gate_initial_20260930.json": "e0152f427590f17c7399a3d592fd99fe96ecf635f5e4c1323b8bd0af6c45c662",
+    "docs/verification/shared_gate_supplemental_20260930.json": "9201cacb0ede5c8e10578f406b7d5d0a385bc64cc28db2a6abdb0e9973d20079",
+    "output/shared-gate-prototype-20260930/gate-check-results/primary_shared_side_shared-baseline.json": "14e31c6497db5cc6050bdec68e87d36b4c49d869939275eb330a7583201f801e",
+    "output/shared-gate-prototype-20260930/gate-check-results/primary_shared_side_shared-baseline.log": "7269619c8c0ef38061029d0f6328d19273b83bbcd667fec129cc51ebd2fa5291",
+    "output/shared-gate-prototype-20260930/gate-check-results/primary_shared_side_shared-prototype.json": "05d3ea069b132b59577343782d21130c68d73a7d85cbcf522b8043ed2106d640",
+    "output/shared-gate-prototype-20260930/gate-check-results/primary_shared_side_shared-prototype.log": "4961ef5090d8cb921bc72908fa4cac899f25512c21958912d38fb7b2804efffe",
+    "output/shared-gate-portfolio-20260930/site-results/primary_shared_side_shared.json": "5db528d9933f376d916dd8bdeefd8f270bbea3e01984a364121df27b35ce6ec3",
+    "output/shared-gate-portfolio-20260930/site-results/primary_shared_side_shared.log": "7feb359f7c62ab93a40bd51d6488ecd27b6e3328e7a9d2f4650a762055c10818",
+    "output/shared-gate-prototype-20260930/gate-checks/primary_shared_side_shared.json": "733c835b3207b0838af6ee6679847959d08cdda39a365a88b67897d545de003b",
+    "output/shared-exit-inputs-20260930/baseline-results/shared_side_exit.json": "0ff73cb8aa27f3db3c202cac5de6b9a566151215c8c7ad54ccaf63fa82ea1f48",
+    "output/shared-exit-inputs-20260930/baseline-results/shared_side_exit.log": "881f69b32dbfade2512f78f3b83e10f06ce38cd879ec8277444de440682762d5",
+    "output/shared-gate-prototype-20260930/site-results/shared_side_exit.json": "f4e0930dcab0452e706b5fbe03b8c940182d824790ea5bc40b0834c2375aba17",
+    "output/shared-gate-prototype-20260930/site-results/shared_side_exit.log": "c1812daffe762011c028ee8d37745af8e387e9288138e3c89f509de23e674c11",
+    "output/shared-gate-portfolio-20260930/site-results/shared_side_exit.json": "99e3ae6cd489a1a3433a74a8de36db56fc57c01bfdc7471ed630ecb5cc18f9fa",
+    "output/shared-gate-portfolio-20260930/site-results/shared_side_exit.log": "3fbe77fa1f9f0d3ced1894133ae87f6947563991515defb8af3198af33473218",
+    "output/shared-gate-portfolio-20260930/site-results/shared-only-proofs/shared_side_exit.json": "4f28929b292c6e6d2dd98ba210744779ebf129cd4beb6774ecd18d622890c19f",
+    "output/shared-exit-inputs-20260930/shared_side_exit.json": "decde08a29aa5b92fe1828e923501124971918c94f2fba7754b282608a725018",
+    "output/shared-exit-inputs-20260930/baseline-results/shared_side_exit_rotated37.json": "9aef218ac8b83f087ebafd489c83f07a9c9fd723cc255a1905c79064f89f1e8f",
+    "output/shared-exit-inputs-20260930/baseline-results/shared_side_exit_rotated37.log": "0b38385c9ffe332568c73afec4a4c053b5ab18aa96b31973aaa0282cf62caf30",
+    "output/shared-gate-prototype-20260930/site-results/shared_side_exit_rotated37.json": "247405ca2d062e939afcffcaa67fb6f634f491bbd03abb92b385a5b71c6e5fdd",
+    "output/shared-gate-prototype-20260930/site-results/shared_side_exit_rotated37.log": "0fe001fb1728ef0ceeeab9966bfaf6cfa953079b88bc536519e72846f72ed8e8",
+    "output/shared-gate-portfolio-20260930/site-results/shared_side_exit_rotated37.json": "8a083725499b33e1ef41968977a9e18dda37d158f91afbf65d33cbfcb16c112d",
+    "output/shared-gate-portfolio-20260930/site-results/shared_side_exit_rotated37.log": "59bb71fd14ffc41bc18dce5e3a22814a138bb2c61675ff8ccc8df017807ed779",
+    "output/shared-gate-portfolio-20260930/site-results/shared-only-proofs/shared_side_exit_rotated37.json": "14ecb1b5a1ea55293a6cb3a300ba1d341e7187f9edb1545aab629321ca71affd",
+    "output/shared-exit-inputs-20260930/shared_side_exit_rotated37.json": "8d52eb6f228cefc7c586395f3ae3caa35159a8788a4677e80039b9bd5480cec1",
+    "output/shared-gate-prototype-20260930/gate-check-results/three_shared_gates-baseline.json": "49608e3ce1a8f57b266234b96795c60db4e9021517d7d62a4a9eb4f025821d14",
+    "output/shared-gate-prototype-20260930/gate-check-results/three_shared_gates-baseline.log": "71f6ac5626fef0245f94007a65a6e4d747d2f95ce7dd3bce461e71e52031ac2a",
+    "output/shared-gate-prototype-20260930/gate-check-results/three_shared_gates-prototype.json": "5e63660e6f887ea538a394b4adb35eee4807729b21df920eca1fcc9be324ac00",
+    "output/shared-gate-prototype-20260930/gate-check-results/three_shared_gates-prototype.log": "a7eadec95048a6c1db537083fc61214623ec928088bce8d83d78a88d5d4397e5",
+    "output/shared-gate-portfolio-20260930/site-results/three_shared_gates.json": "7c142f8625007609113fe08c233cda08fca694c937683d58bbc198a91e44e6f1",
+    "output/shared-gate-portfolio-20260930/site-results/three_shared_gates.log": "4145119eb15a360171b7ad58427c06206b820a646a953806e4bed301ee7bd640",
+    "output/shared-gate-prototype-20260930/gate-checks/three_shared_gates.json": "155024eadd3573dcceaf2f89a6e99f9b01a74dc849d5a68ec65fe6589d3cdda5",
+    "output/shared-gate-prototype-20260930/gate-check-results/three_shared_gates_rotated217-baseline.json": "5db9078b7a2f12564b362d5e954ad43b9b17ace0de42b04b41873cad34ec2150",
+    "output/shared-gate-prototype-20260930/gate-check-results/three_shared_gates_rotated217-baseline.log": "278cda4f9af745446830cd3f9571f22dc0ef5536c1965b273f058709c8ae164a",
+    "output/shared-gate-prototype-20260930/gate-check-results/three_shared_gates_rotated217-prototype.json": "e452dfb4a32f15bde24d2d8d860c0a3a6f43b1cd574ec730e0e8f20d14fe6ebb",
+    "output/shared-gate-prototype-20260930/gate-check-results/three_shared_gates_rotated217-prototype.log": "a8e49d9290f326c580d905a7fa6848092fec8e5792efb06fe9253cf34aa21e9f",
+    "output/shared-gate-portfolio-20260930/site-results/three_shared_gates_rotated217.json": "a0cf05d048194ea601e3be2952c05c5dd3abe5258fce0c51d8e0fbe48db82d3b",
+    "output/shared-gate-portfolio-20260930/site-results/three_shared_gates_rotated217.log": "09438bf16e83f21ff4c4b4a8a823e501290684207af6b4b809141161861770f0",
+    "output/shared-gate-prototype-20260930/gate-checks/three_shared_gates_rotated217.json": "7b1e7525c896ea24472808e0acc42f63f99ea2af6bf08215c11e15060df7586a",
+    "output/shared-exit-inputs-20260930/baseline-results/blocked_shared_side_exit.json": "115f836c7472f993a2a12e94891f560a216e07fa16edc891982516c60ffb0055",
+    "output/shared-exit-inputs-20260930/baseline-results/blocked_shared_side_exit.log": "9101adc51d843b7f5635a4d6cdd7a0c3b9a58eb4a8bdef4a292a3df842991a54",
+    "output/shared-gate-prototype-20260930/site-results/blocked_shared_side_exit.json": "5c8f2fd7d97e2944709b41a8aff14a5356f85b5725eb9fcc5e962a5f3cdf3cd8",
+    "output/shared-gate-prototype-20260930/site-results/blocked_shared_side_exit.log": "de2587d46e236d91bed1b15ea9b895b6184b7a07a68319831acfb03e374c0dec",
+    "output/shared-gate-portfolio-20260930/site-results/blocked_shared_side_exit.json": "d82bb0171fd83a1a646e05ce872db6625c6b7e66f4b79dccb33a38232c1fb1ee",
+    "output/shared-gate-portfolio-20260930/site-results/blocked_shared_side_exit.log": "ff2f15cc4675567dbe5faed359c758e2e62ddd9446278f8008e54ff103df2484",
+    "output/shared-exit-inputs-20260930/blocked_shared_side_exit.json": "f9a6ec7163c13c40b67d4978c7f527b4799dfc5abfeab91fc8ba6456fd5b20b2",
+    "output/shared-gate-portfolio-20260930/baseline-hashes.json": "76947ab5c6fb4b96c034a59c13b9f4b475ba8b8e974c816189c4500d262ee286",
+    "output/shared-gate-portfolio-20260930/ancestor-hashes.json": "9e29c106fac5ff2489cbd72679ec14f98e889d17a1f5ea5fd684110774466099",
+    "output/shared-gate-portfolio-20260930/prototype-hashes.json": "360b56f48237118bb11c94be23091ec5617743b5212fc4c3fe5a9561bf2e56c7",
+    "output/shared-gate-portfolio-20260930/prototype-source.zip": "641a43647f3f4944d3044ceaae8df4095e7f6140e6cd8a59e31fc85849f7583d",
+    "output/shared-gate-portfolio-20260930/contracts-first.xml": "03e5b152ce4a93b224070a78ffbda52a59b986d60a1081871751ae049c0296b6",
+    "output/shared-gate-portfolio-20260930/contracts-final.xml": "e93e0a804aa4e7bd8938fe524d7f2202aa9467efbf97aae0b3359ce5bbbfce4d",
+    "output/shared-gate-portfolio-20260930/state.json": "8f60d9f62a037714215dbcabb471392e95255cd220ceaa8d6380ed4ac710977b",
+    "output/shared-gate-portfolio-20260930/cases-manifest.json": "3d0c65a440d720559ac112bd81cdebb0d8c2d654e4bbf2a5da58a737e2bbd9f8",
+    "output/shared-gate-portfolio-20260930/qualify.py": "21e50f76ba657ca9cd17f7dd4c97998ca65d77b184fc8133e1d017400c8ef34e",
+    "output/shared-gate-portfolio-20260930/audit_initial.py": "cbf8e4c7968f476f3d63f1a15481bc3545742e7635de88000946a28d3cd2d7be"
+  },
+  "limits": [
+    "Purpose-designed synthetic development cases; no human or real-site capacity oracle.",
+    "Preceding references reused; no paired timing improvement claim.",
+    "Secondary-only validation is a separate gate-restricted road check, not whole-layout qualification.",
+    "Broad regression, full suite, CLI and installed portfolio delivery still pending."
+  ]
+}

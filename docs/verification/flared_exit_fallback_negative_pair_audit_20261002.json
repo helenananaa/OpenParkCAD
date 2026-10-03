@@ -1,0 +1,45 @@
+{
+  "status": "fallback_below_vehicle_width_pair_independently_verified_partial_comparison",
+  "case": "exit_width_2p4_angle_0",
+  "gate_width_m": 2.4,
+  "vehicle_width_plus_margins_m": 2.5,
+  "planned_outcomes": 16,
+  "audited_outcomes": 2,
+  "other_outcomes_not_audited_in_this_receipt": 14,
+  "negative_control_rejected_both_lanes": true,
+  "outputs": [
+    {
+      "lane": "control",
+      "accepted_stall_count": 0,
+      "outcome": "rejected_no_complete_layout",
+      "budget_exhaustion_reasons": [
+        "full_evaluation_limit"
+      ]
+    },
+    {
+      "lane": "prototype",
+      "accepted_stall_count": 0,
+      "outcome": "rejected_no_complete_layout",
+      "budget_exhaustion_reasons": [
+        "full_evaluation_limit"
+      ]
+    }
+  ],
+  "artifacts": {
+    "output/flared-exit-fallback-review-20261002/audit_negative_pair.py": "d849cf3f7d778b36fbdc1d74d6c2fbba772b3c656b5bfe72f5f25e8cfaa723be",
+    "output/flared-exit-fallback-20261002/paired-protocol.json": "d85db1913af4055c703114856ba3a637050d3dd239ce0d736daa8222c7100dbc",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_2p4_angle_0.json": "b9755de8bf05e599975eae5cb8a729ecc9b4d6810e12420df41aad8cba9dda11",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_2p4_angle_0--control.json": "e8c45bd383fc3edfb1a112a1a9b08ff1929d38190dfc3ec85b783be778fea2b0",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_2p4_angle_0--control.log": "eb4e0848378f8ee194081e1db8a51f679fedbb33e908d009fbf14e7a718d6547",
+    "output/flared-exit-fallback-20261002/control-source-hashes.json": "79fac47aefb3e1ebee04a05f83c1b85346e531f927afabada74ff6c799860630",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_2p4_angle_0--prototype.json": "b03a158418699229dcd10ab489591de00a016d008451adeb0c299dec7a29116c",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_2p4_angle_0--prototype.log": "30320341dc5ce78993aeae3962484bfd809b3dc7d1b45f61192b10fa0d9afb62",
+    "output/flared-exit-fallback-20261002/prototype-source-hashes.json": "b90a2c5ba5c0f69baf168665549874fdca7e7b4460c30ec4896c856bacbb2f2f",
+    "docs/verification/flared_exit_fallback_full_regression_audit_20261002.json": "b34201e0731ed0a59600b236402e7b9b296c48e088448312dc75c08f672d7b03"
+  },
+  "limits": [
+    "No accepted layout in either lane; not an exhaustive physical infeasibility proof",
+    "Two-outcome subset only; positive gains, floors and transformed consistency still require terminal paired audit",
+    "No integration, broad corpus or installed delivery evidence"
+  ]
+}

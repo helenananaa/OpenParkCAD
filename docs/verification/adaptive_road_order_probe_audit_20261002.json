@@ -1,0 +1,36 @@
+{
+  "status": "isolated_adaptive_capacity_probe_full_construction_and_physics_audited_broader_pairs_pending",
+  "baseline_stalls": 39,
+  "prototype_stalls": 90,
+  "capacity_gain": 51,
+  "complete_road_legs": 90,
+  "full_original_proposal_objects_identical": 8,
+  "attempted_evaluations_each": 4,
+  "targeted_tests": 28,
+  "control_inputs": 270,
+  "prototype_inputs": 271,
+  "changed_production_files": [
+    "openparkcad/road_network_search.py"
+  ],
+  "main_source_unchanged": true,
+  "artifacts": {
+    "output/adaptive-road-order-20261002/probe-protocol.json": "63f3a1bad3ac0bc0210448ddbe85204e91f92a48cc15b82e87622b2f2c4f0843",
+    "output/adaptive-road-order-20261002/probe-result.json": "f59c48c8c16ba3e7aba26db6fa6b53787e6a1bdddb0102436f8970593ab6fc5d",
+    "output/adaptive-road-order-20261002/sloping-rear-probe.json": "b7bbf66cc1ab578864ec33d8a4db645f16140dab224897fdf0d69138255bc200",
+    "output/adaptive-road-order-20261002/targeted-tests.xml": "9e616dc640f7c7f82f90dc2a707bfacce227ccb6f901c4dd25d8770b702d98b4",
+    "output/adaptive-road-order-20261002/sloping-rear-probe.log": "325d8179507aaf87e5f3f75afa9d46e00cb61e4771bc5fdaa6d8fc36e4de6607",
+    "output/adaptive-road-order-review-20261002/audit_probe.py": "844a74d30ae3859a20def88690d032dc4ba2ee025a06c919085602cbf7bac11b",
+    "output/adaptive-road-order-review-20261002/construction-protocol.json": "89016bab62b297e8d6cbde433c5d501da1c0df75dfd2934f0b758b747e12d6f5",
+    "output/adaptive-road-order-review-20261002/control-candidates.json": "3442d94be59c58e83198513d6bef83ef71aa4b392f5f45a7f79db912921d9523",
+    "output/adaptive-road-order-review-20261002/prototype-candidates.json": "d8c3bc6d4aa434d203e1ab76937222d824393ba47f7dae2e1775fd1f625210a9",
+    "output/adaptive-road-order-review-20261002/reconstruct_candidates.py": "fd6915f9b353a17baf3c7c462f591356448376b41454c522ef28d977619eed8c",
+    "output/adaptive-road-order-review-20261002/initial-audit-failure.json": "58c0b9a1f8c85e516015be6065aff78e5a91ed3ea7f3b83a336c15d51fed8de9"
+  },
+  "limits": [
+    "One prospective synthetic diagnostic input; not broad qualification or source integration",
+    "Original120/60 budgets and four evaluations; all original acceptance gates retained",
+    "Historical baseline timing is not a controlled current performance comparison",
+    "Reorder retains all proposals; observed bounded failure is not an infeasibility proof",
+    "Initial report-projection comparison failure retained; full source-bound proposals reconstructed independently"
+  ]
+}

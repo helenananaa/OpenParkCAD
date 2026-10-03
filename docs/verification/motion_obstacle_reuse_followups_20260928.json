@@ -1,0 +1,125 @@
+{
+  "status": "repeated_frozen_case_and_manual_journeys_audited",
+  "repeated_deeper_case": {
+    "before": [
+      {
+        "order": 1,
+        "accepted_stalls": 65,
+        "road_coverage": 65,
+        "layout_identity": "de1d0f5fa81c199d004f1eb267c86b49b967ef933f97acd5ff1b522bb15299ab",
+        "elapsed_seconds": 84.35271920000014,
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 84.22630590000063,
+          "max_full_evaluations": 4
+        }
+      },
+      {
+        "order": 4,
+        "accepted_stalls": 65,
+        "road_coverage": 65,
+        "layout_identity": "de1d0f5fa81c199d004f1eb267c86b49b967ef933f97acd5ff1b522bb15299ab",
+        "elapsed_seconds": 81.13586189999933,
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 81.04132109999955,
+          "max_full_evaluations": 4
+        }
+      }
+    ],
+    "after": [
+      {
+        "order": 2,
+        "accepted_stalls": 65,
+        "road_coverage": 65,
+        "layout_identity": "de1d0f5fa81c199d004f1eb267c86b49b967ef933f97acd5ff1b522bb15299ab",
+        "elapsed_seconds": 63.121553799999674,
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 63.01912020000054,
+          "max_full_evaluations": 4
+        }
+      },
+      {
+        "order": 3,
+        "accepted_stalls": 65,
+        "road_coverage": 65,
+        "layout_identity": "de1d0f5fa81c199d004f1eb267c86b49b967ef933f97acd5ff1b522bb15299ab",
+        "elapsed_seconds": 62.12696059999962,
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 62.03310580000016,
+          "max_full_evaluations": 4
+        }
+      }
+    ]
+  },
+  "descriptive_mean_elapsed_seconds": {
+    "before": 82.74429054999973,
+    "after": 62.62425719999965
+  },
+  "manual_skinny_proposals": [
+    {
+      "stall_gap_m": 0.65,
+      "stall_start_phase": 0.75,
+      "raw_stalls": 17,
+      "fully_valid": true,
+      "accepted_stalls": 17,
+      "layout_identity": "dbbb62b34aee0ef474d473dca0b721bf25ebde4408601321f735df8039413533",
+      "elapsed_seconds": 14.221789100000024
+    },
+    {
+      "stall_gap_m": 0,
+      "stall_start_phase": 0,
+      "raw_stalls": 21,
+      "fully_valid": true,
+      "accepted_stalls": 10,
+      "layout_identity": "58b4803a3ad1a18b3a24afac00abfb664a9778dfd185ce5a7488826bdc8766e7",
+      "elapsed_seconds": 21.948223500000495
+    }
+  ],
+  "limits": [
+    "Two repeats per source, one used correlated synthetic geometry; no population or latency guarantee",
+    "Manual skinny proposals are excluded prototypes, not integrated product output or capacity bounds",
+    "Requested product budgets and complete journey gates remain unchanged",
+    "No real CAD, independent human baseline or global optimum proof"
+  ],
+  "artifacts": {
+    "output/motion-obstacle-reuse-20260928/paired-deeper/results.json": "fdc78f0d9068da00722c7fb4a6684aace498d872761a7b27dbdad4b7b003a4e6",
+    "output/motion-obstacle-reuse-20260928/skinny-journey-probe.json": "d36da192fca05a401a480a6642951a71e35325793040ddf0c75a03b8e9eb2dbd",
+    "output/motion-obstacle-reuse-20260928/full-source.zip": "c07a0e8439692c2ea56ee8fc4ab5f0b74d1ecb803340f1fef5664b24f02c6f21",
+    "output/motion-obstacle-reuse-20260928/full-source-hashes.json": "d537424751c52ae95237fafa658d9bce05f16e6bb752d723039197ab422761e5",
+    "output/motion-obstacle-reuse-20260928/paired-deeper/1-before/source.zip": "1a444344815c056ce59dc479c3a6f3dc903af9c1a724dbb478a9eb61b92be1f8",
+    "output/motion-obstacle-reuse-20260928/paired-deeper/1-before/plan.json": "4cc911d7c3efb0a16fc101a161e3153edd0e3dcd09fe0896a3c42445b87ce668",
+    "output/motion-obstacle-reuse-20260928/paired-deeper/1-before/summary.json": "b2b5f3d5b350dfc111c9df0d19dfae4af7a437fbbceef85cacbd6c0a4b0c2644",
+    "output/motion-obstacle-reuse-20260928/paired-deeper/1-before/deeper_76-1.json": "31ce7c6a8a5c661848929d42e2272e6dcd98b6f9172988e5cbca7e209ec75b4e",
+    "output/motion-obstacle-reuse-20260928/paired-deeper/2-after/source.zip": "67158fb2f8101b94b22a180c14cb81dfadefdd40da6f3cbaf36268538ec8e38c",
+    "output/motion-obstacle-reuse-20260928/paired-deeper/2-after/plan.json": "3f518014c643386d0ce21b7c27e217bb429009251c687dc7b34ad7ba9a393d09",
+    "output/motion-obstacle-reuse-20260928/paired-deeper/2-after/summary.json": "bbff3155a82f63b2ba51cc57baceff56213e4748d95ef6862b954a2bc382aa95",
+    "output/motion-obstacle-reuse-20260928/paired-deeper/2-after/deeper_76-1.json": "4f9ec4266778b1a72a0c242b1a694ecd05b7decaa33bc73f4e0ec9368d7878ee",
+    "output/motion-obstacle-reuse-20260928/paired-deeper/3-after/source.zip": "c3db9599de319e6da538f9b3fb450a025dcec93e3df30e31edb34433bfd09118",
+    "output/motion-obstacle-reuse-20260928/paired-deeper/3-after/plan.json": "bb261974700efdaa3dab440edcceb9292de7f1931cd1f8200d8f46c562ae3dfe",
+    "output/motion-obstacle-reuse-20260928/paired-deeper/3-after/summary.json": "45a35de3a2632f4f0774caeddba85c1ed36bed53f1d351e459032bd604f84633",
+    "output/motion-obstacle-reuse-20260928/paired-deeper/3-after/deeper_76-1.json": "8abac4ed2b89478291efbb6382fa9962c72489a1eb9748716da8b8a07c7071ae",
+    "output/motion-obstacle-reuse-20260928/paired-deeper/4-before/source.zip": "5c4336f1b3c162186018cc490e50a94222f04c5afc1416728548def1d12d3fa4",
+    "output/motion-obstacle-reuse-20260928/paired-deeper/4-before/plan.json": "cf247ef793b4b32907e546ee2f3356039d515dd9208ca7623e0e7d3e9bfb6813",
+    "output/motion-obstacle-reuse-20260928/paired-deeper/4-before/summary.json": "5fa4786d37b3daed6332863ae3346c08c2ee6b186c6a8f35998e7d4036138452",
+    "output/motion-obstacle-reuse-20260928/paired-deeper/4-before/deeper_76-1.json": "b75f68573d7a2c20ad077a90601d0c3e6a53323e9be637b21f2a3ad97e2b5908"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "status": "isolated_prototype_contracts_passed",
+  "tests": 92,
+  "new_cache_contracts": 16,
+  "baseline_inputs": 241,
+  "prototype_inputs": 242,
+  "main_inputs_verified_unchanged": 241,
+  "changed_production_files": [
+    "openparkcad/road_traversal.py",
+    "openparkcad/swept_path.py"
+  ],
+  "scope": "prototype only; no main integration or full-product qualification",
+  "memo_bounds": {
+    "max_entries": 2048,
+    "max_sampled_poses": 131072
+  },
+  "semantics": "Exact pose IEEE bytes and rear overhang, strongly held single vehicle object; fresh ContextVar scope for each road validation; collision and full-journey checks always execute.",
+  "preserved_harness_failures": [
+    "contracts.xml: first invocation imported main source, private prototype attributes absent",
+    "comparison-state.json: incorrect pose graph test filename; no tests ran"
+  ],
+  "artifacts": {
+    "output/sweep-envelope-reuse-20260929/extended-contracts.xml": "7745ab3913f88dbae4fcd36c391954388773d9f6488f5a51aa947df1f346f681",
+    "output/sweep-envelope-reuse-20260929/contracts-extended.log": "4a72647a6fbde0f2ff49d1410f85cd5bef3432c22a5844264e49b46aaf605555",
+    "output/sweep-envelope-reuse-20260929/baseline-hashes.json": "80428d235390cb5b91eb0f00c2e09d7f1592a13826c7acf0a4fa0630399bd8cb",
+    "output/sweep-envelope-reuse-20260929/prototype-hashes.json": "2d9302d3dc110fc72c09b52f5b87623b4bb14a0fc60edd5398d842a3cae3e8c0",
+    "output/sweep-envelope-reuse-20260929/contracts-isolated.xml": "aa2daf5ee81a382a18683ee04e4cf7bfcfa44b597d04b2e0cfed886687896dab"
+  }
+}

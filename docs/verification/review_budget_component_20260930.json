@@ -1,0 +1,89 @@
+{
+  "status": "isolated_report_component_contracts_passed_not_integrated",
+  "saved_rows_verified": 8,
+  "additional_status_controls": 2,
+  "schema_validated": true,
+  "observations": [
+    {
+      "candidate_id": "skeleton-road-skeleton-1:983be9b24672b30e31d6ad0d974cd9e954cfcdfc623ea0d3ca290cca797a3bbb",
+      "status": "preview",
+      "attempted": true,
+      "budget_reasons": []
+    },
+    {
+      "candidate_id": "spacing-76363323ff8eb81744e82868",
+      "status": "preview",
+      "attempted": true,
+      "budget_reasons": []
+    },
+    {
+      "candidate_id": "skeleton-road-skeleton-1:1f07a33b5fbfb1275a81d73f4f1c4f8296dafe16847318368f0b3d0d6755e217",
+      "status": "over_budget",
+      "attempted": true,
+      "budget_reasons": [
+        "road_traversal_incomplete",
+        "repair_time_limit"
+      ]
+    },
+    {
+      "candidate_id": "spacing-bea314e89d4e71f0756b6f1e",
+      "status": "over_budget",
+      "attempted": true,
+      "budget_reasons": [
+        "road_traversal_incomplete",
+        "repair_time_limit",
+        "refinement_time_limit"
+      ]
+    },
+    {
+      "candidate_id": "spacing-59be8528162a86e8a675533f",
+      "status": "not_solved",
+      "attempted": false,
+      "budget_reasons": [
+        "full_evaluation_limit",
+        "refinement_time_limit"
+      ]
+    },
+    {
+      "candidate_id": "spacing-87cd9079babe28c0681cd5b4",
+      "status": "not_solved",
+      "attempted": false,
+      "budget_reasons": [
+        "full_evaluation_limit",
+        "refinement_time_limit"
+      ]
+    },
+    {
+      "candidate_id": "spacing-ff718333289b9f0b69c03ff6",
+      "status": "not_solved",
+      "attempted": false,
+      "budget_reasons": [
+        "full_evaluation_limit",
+        "refinement_time_limit"
+      ]
+    },
+    {
+      "candidate_id": "spacing-98cefd3b21b2a03423afd676",
+      "status": "not_solved",
+      "attempted": false,
+      "budget_reasons": [
+        "full_evaluation_limit",
+        "refinement_time_limit"
+      ]
+    }
+  ],
+  "main_250_inputs_unchanged": true,
+  "artifacts": {
+    "output/review-budget-20260930/prototype/review_bundle.py": "d09a4b9cabafa78ac9b5ed61239a734fbb285206dbce59c9cbd91bc85a0bc3ed",
+    "output/review-budget-20260930/component-hashes.json": "b16b02efa8370e9b265dd19eb08d0cbbf41ee47f76cf6207fb29a073253b428b",
+    "output/review-budget-20260930/validate.py": "ac11bf53d83bab807d2ab7e98f33f19ee398ad0f7db9c326606a10e07fb09339",
+    "output/spacing-window-20260930/probe-results/07-clipped_corner-prototype.json": "dd3cf4afd0dab680df4ca770b3632917657c348e0ba2cd055a7d5fad3af4e791",
+    "output/synthetic-characterization-next-20260929/cases/clipped_corner.json": "25e4d30b57085ff8d106f8e106a85e64782bf2c238049cb227cc8ee44ac4ec39",
+    "schema/openparkcad-review.schema.json": "a98e339b3ea9f1b32f4e56bb9a1011cfcd020addedd85ea7d5a61c17a6987cf9"
+  },
+  "limits": [
+    "Saved synthetic search rows on an empty official shell; no generated-layout qualification",
+    "Single isolated Python component with qualified main dependencies",
+    "No main integration, full product regression or rendered browser interaction tested"
+  ]
+}

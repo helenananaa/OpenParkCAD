@@ -1,0 +1,58 @@
+{
+  "status": "isolated_prototype_initial_pair_audited_not_integrated",
+  "baseline_inputs": 244,
+  "prototype_inputs": 246,
+  "targeted_contracts_passed": 35,
+  "case_sha256": "8061b0f1c9a53cb0351fbcbcdd37f024ddf6a1b6ac839c6be582e6b51edcf6f4",
+  "case_id": "separate_entry_exit",
+  "baseline": {
+    "valid": false,
+    "accepted_stall_count": 0,
+    "seconds": 44.417848900000536,
+    "layout_identity": "903b255a37f75f69b81919bc2b85bd7cbab2c47f991101a01812e77b2015e204",
+    "gates": {
+      "graph": false,
+      "maneuver": false,
+      "site_constraints": false,
+      "engineering": false,
+      "operational": false,
+      "road_complete": false,
+      "vehicle_stall_and_site_preserved": true,
+      "locks": true
+    }
+  },
+  "prototype": {
+    "valid": true,
+    "accepted_stall_count": 62,
+    "seconds": 27.532340000001568,
+    "layout_identity": "69e3e72bec63cedc48de941120d0cb087263af19d56bc83327bf02fb10531479",
+    "gates": {
+      "graph": true,
+      "maneuver": true,
+      "site_constraints": true,
+      "engineering": true,
+      "operational": true,
+      "road_complete": true,
+      "vehicle_stall_and_site_preserved": true,
+      "locks": true
+    }
+  },
+  "road_stall_coverage": 62,
+  "artifacts": {
+    "output/separate-exit-connection-20260930/baseline-hashes.json": "2215d65de1d52cd8369fbd86c9b392d81173e9a4edaf77381bc40a2538a1edfb",
+    "output/separate-exit-connection-20260930/prototype-hashes.json": "a725567de2c1e0091642172b52bbd781663a92baae67e7e1b6973a05011ddfde",
+    "output/separate-exit-connection-20260930/prototype-source.zip": "bba0795c466a5197960d669d6a8fa86f917d644c7e4bb18b8cad1e46e4f50099",
+    "output/separate-exit-connection-20260930/contracts-final.xml": "41457fe7938b198f751f8b9697726b6223f28ae8d3d2d6ac36e52af023d4ee3a",
+    "output/separate-exit-connection-20260930/separate-entry-exit-baseline.json": "e4f90d28dc81c5239946181d76ddf724f3e43ec508671316b15eb61dbc74aca1",
+    "output/separate-exit-connection-20260930/separate-entry-exit-baseline.log": "00d94d03d319a7f02e4ed405f124ce969d6b997b1adc5f0d8954fe701e99b3bf",
+    "output/separate-exit-connection-20260930/separate-entry-exit-prototype.json": "c29045b6d10fe9ce7bd6f5ee3bd49aecfd719250fe94d3d9caad9a8f4aed84a5",
+    "output/separate-exit-connection-20260930/separate-entry-exit-prototype.log": "c3868f7f4d5b0f7c46430549b885b1578f9eb9a10ed1389f3d040b0f444fa9f0"
+  },
+  "limitations": [
+    "Synthetic case already used for algorithm development.",
+    "Bounded road-network search from an empty layout, not full CLI delivery.",
+    "One serial pair does not establish general speed or capacity optimality.",
+    "No real-site or human-layout reference; broader comparison is pending.",
+    "No full regression or installed delivery qualifies this 246-input prototype."
+  ]
+}

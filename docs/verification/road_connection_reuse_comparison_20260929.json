@@ -1,0 +1,55 @@
+{
+  "status": "three_case_product_budget_comparison_audited",
+  "cases": [
+    {
+      "case": "stepped_left",
+      "same_layout_identity": "2e1cb5af5494ae5acd2dde7a3e0a6b3c1cea17ecaf4c29bdfb42f23203106c18",
+      "same_stall_count": 40,
+      "baseline_seconds": 104.81141609999759,
+      "prototype_seconds": 120.26315539999632,
+      "selected_full_coverage_and_both_legs": true
+    },
+    {
+      "case": "deep_rear_court",
+      "same_layout_identity": "6d6e7c969eb09278de5ba07b086326f93e344ce7cf5a37001655eebd77428922",
+      "same_stall_count": 17,
+      "baseline_seconds": 93.27905699999974,
+      "prototype_seconds": 79.06398049999552,
+      "selected_full_coverage_and_both_legs": true
+    },
+    {
+      "case": "skinny_deep_wing_24",
+      "same_layout_identity": "dbbb62b34aee0ef474d473dca0b721bf25ebde4408601321f735df8039413533",
+      "same_stall_count": 17,
+      "baseline_seconds": 89.3189124000055,
+      "prototype_seconds": 95.73211730000185,
+      "selected_full_coverage_and_both_legs": true
+    }
+  ],
+  "capacity_improvements": 0,
+  "capacity_regressions": 0,
+  "identities_unchanged": 3,
+  "integration": "held_pending_repeat_evidence",
+  "limits": [
+    "used synthetic cases, one pair each",
+    "mixed timing directions; no general performance gain proved",
+    "source guards do not make wall-clock outcomes deterministic"
+  ],
+  "artifacts": {
+    "output\\road-connection-reuse-20260929\\comparison-state.json": "94c5d41dc9722969055f25b8b3db569dbc5d690bdc1d31c6c01e7a17973b5cf4",
+    "output\\road-connection-reuse-20260929\\compare_worker.py": "450cf6e37f0979910d8a27d174cebaaa3b79d020fe15b37d7671d1263b82ad20",
+    "output\\road-connection-reuse-20260929\\compare_manager.py": "0f506eb4605d9cb5188033504ebffacfcb4ac24b8fd5f47969fa9ea2b8bb665d",
+    "output\\road-connection-reuse-20260929\\stepped_left-baseline.json": "5468c79fde472bbfc1353dc9fde16bb17b02ea9a5ceaa1882c496e9f18be9f13",
+    "output\\road-connection-reuse-20260929\\stepped_left-baseline.log": "d89f892b96e9b600ce2c29d554a6aa909c91ee39337d954f0f80f3802a2ec57e",
+    "output\\road-connection-reuse-20260929\\stepped_left-prototype.json": "7673e768d12d0d67e5440db9e114854ec6c7cb414a02d2567030d14b2d329e17",
+    "output\\road-connection-reuse-20260929\\stepped_left-prototype.log": "f7499067863b08884c9199ebebc468da947ea987ede5d98dc844ed247a5bb644",
+    "output\\road-connection-reuse-20260929\\deep_rear_court-baseline.json": "14a3e2072d9b08e5d7afc6772d98c2e6bf993bee466e405c274504a4cc3d0d5c",
+    "output\\road-connection-reuse-20260929\\deep_rear_court-baseline.log": "63ecf627f293492f6aa1dad7305fc9291139d33da99c5d6b8389fc2a4597ecac",
+    "output\\road-connection-reuse-20260929\\deep_rear_court-prototype.json": "c8f7f8ad3169eb2600f532546d4619f8d887544ff9c0253f3c5174dcb4c30fec",
+    "output\\road-connection-reuse-20260929\\deep_rear_court-prototype.log": "3bcb328e1bcc72b1bc90c8bcba867bc1cc504f8926b11fcb92c652bb12cc3e12",
+    "output\\road-connection-reuse-20260929\\skinny_deep_wing_24-baseline.json": "643d5c8da08efcccd1ed7bf4f532f27ee8227d520c6aa4914d97023820e0ec40",
+    "output\\road-connection-reuse-20260929\\skinny_deep_wing_24-baseline.log": "a433c2aa2e5a7dbcc52cb16eb47ea41cdd18003d3f43e673b0a6747ddeaa604c",
+    "output\\road-connection-reuse-20260929\\skinny_deep_wing_24-prototype.json": "0ff7fdffff08a409b015a8b4b25203806bba1ce098e0234b5a41f0740ffa9e50",
+    "output\\road-connection-reuse-20260929\\skinny_deep_wing_24-prototype.log": "ea272d003520963a9abb7931ad2ebd1986a2663a11b9cee8832e353772ddb993"
+  }
+}

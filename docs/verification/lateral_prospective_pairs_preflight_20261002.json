@@ -1,0 +1,26 @@
+{
+  "status": "lateral_broader_physical_pairs_frozen_before_solves",
+  "cells": 30,
+  "input_cases": 14,
+  "geometric_bases": 10,
+  "source_inputs": {
+    "control": 271,
+    "prototype": 273
+  },
+  "solves_launched": false,
+  "long_island_frozen_accepted_floor": 34,
+  "sloping_rear_frozen_accepted_floor": 90,
+  "protocol_sha256": "53b4b6460d16a80dc3c1ae5458dd762ff1da1e8db08a5f1f7abebcaf723cba6e",
+  "limits": [
+    "Observed synthetic development cases, not field qualification or an unbiased holdout",
+    "Fourteen input bytes, ten geometric bases including eight positive bases; transformed copies are not independent sites",
+    "Long-island first seed produces four accepted stalls; old second seed and its refinement produce twenty-one and thirty-four",
+    "Replacing the old second seed can lose accepted capacity despite preserving the first seed; original floor34 cannot be lowered",
+    "Long-island contiguous ABBA plus thirteen fresh pairs; original120/60 budgets and max4 complete evaluations",
+    "All thirty cells and ordinary capacity losses are retained; no early success, replacement runs or expectation changes",
+    "Pilot receipt completeness is required; its neutral or negative result may still permit broader diagnosis, never root integration",
+    "Broader admission requires no frozen floor losses, no fresh pair losses, repeat/transform agreement and at least one improved geometric base",
+    "Historical47/46 corpus, full1095 tests, integration, installed delivery and field validation remain separate gates",
+    "No heavy work starts until qualified adaptive installed delivery and all preceding processes are absent"
+  ]
+}

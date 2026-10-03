@@ -1,0 +1,15 @@
+{
+  "status": "integrated_targeted_tests_passed",
+  "tests": 106,
+  "branch_coverage_instrumented": true,
+  "coverage_percent": 32.98415135232763,
+  "scope": "targeted functional tests; whole-suite 80 percent threshold is enforced separately",
+  "frozen_inputs_unchanged": 242,
+  "artifacts": {
+    "output/batch-geometry-qualified-20260929/targeted-tests.xml": "a4f85886e14fed52aff5b7ad841fd04d43c8ee398665c719dc8ae7c2753f93f8",
+    "output/batch-geometry-qualified-20260929/targeted-tests.log": "274af00bef49faa0927a1a94a50305ee49f7293d9678e7e3ef514310269a9d15",
+    "output/batch-geometry-qualified-20260929/targeted-coverage.json": "bea595e36c4f4c0f66a45aa68de8b2845a9a920c50ec9c5ecb49938edb439f48",
+    "output/batch-geometry-qualified-20260929/full-source.zip": "b55fb1fb6bc01eac81ab9251aafa87b76efdd4d1361f1ea732957349da873021",
+    "output/batch-geometry-qualified-20260929/full-source-hashes.json": "04e3d1b45f56a0ee85b7aa16a9080532ba3763fbf2b37bf23501b23820bdf2e2"
+  }
+}

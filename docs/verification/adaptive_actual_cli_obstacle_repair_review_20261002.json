@@ -1,0 +1,1089 @@
+{
+  "status": "actual_cli_obstacle_repair_causes_independently_bound_to_completed_deliveries",
+  "completed_actual_cli_calls": 4,
+  "geometric_bases": 2,
+  "source_and_installed_repair_traces_equal": true,
+  "observations": [
+    {
+      "case_id": "long_island",
+      "lane": "installed",
+      "accepted_stall_count": 34,
+      "layout_identity": "70053f6d4a9e6e2181c5d8f415b85accefb8dcc66875e1f26658cee482ed3222",
+      "candidates": [
+        {
+          "candidate_id": "skeleton-road-skeleton-1:918751947e8177e6863abe8ccfd4585d7c3e1ce7c7241677b30f1e3be472a4e2",
+          "skeleton_id": "road-skeleton-1:918751947e8177e6863abe8ccfd4585d7c3e1ce7c7241677b30f1e3be472a4e2",
+          "valid": true,
+          "incomplete": false,
+          "input_stall_count": 5,
+          "returned_stall_count": 4,
+          "output_stall_count": 4,
+          "removed_stalls_by_reason": {
+            "occupied_stall_motion_conflict": 1
+          },
+          "road_pruning": [],
+          "rounds": [
+            {
+              "round": 0,
+              "stall_count": 5,
+              "parking_passed": 3,
+              "failure_reasons": {
+                "swept_path_intersects_obstacle": 2
+              },
+              "hard_obstacle_failure_count": 0,
+              "road_validation": null,
+              "selector": {
+                "requested": "cpsat",
+                "actual": "cpsat",
+                "status": "optimal",
+                "objective": 4.0,
+                "objective_bound": 4.0
+              }
+            },
+            {
+              "round": 1,
+              "stall_count": 4,
+              "parking_passed": 4,
+              "failure_reasons": {},
+              "hard_obstacle_failure_count": 0,
+              "road_validation": {
+                "geometry_preserved": true,
+                "road_status": "passed",
+                "stall_coverage": 4,
+                "stall_count": 4,
+                "pose_graph_entry_to_exit_reachable": true,
+                "pose_graph_entry_reachable_parking_start_count": 4,
+                "pose_graph_exit_reachable_parking_exit_count": 4,
+                "pose_graph_stall_count_with_both_road_legs": 4,
+                "engineering_valid": true
+              },
+              "selector": null
+            }
+          ],
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "passed",
+            "stall_coverage": 4,
+            "stall_count": 4,
+            "pose_graph_entry_to_exit_reachable": true,
+            "pose_graph_entry_reachable_parking_start_count": 4,
+            "pose_graph_exit_reachable_parking_exit_count": 4,
+            "pose_graph_stall_count_with_both_road_legs": 4,
+            "engineering_valid": true
+          },
+          "reason": null,
+          "solver_scope": "learned_pair_conflicts_and_bounded_road_pruning_not_site_global_optimum"
+        },
+        {
+          "candidate_id": "spacing-b5fe8a141ac61c25aa7d378e",
+          "skeleton_id": "road-skeleton-1:3bb361f95dffda98931794932c59e8ea0e7f143a3f6ccbc3b2a2d7615465304c",
+          "valid": false,
+          "incomplete": false,
+          "input_stall_count": 0,
+          "returned_stall_count": 0,
+          "output_stall_count": 0,
+          "removed_stalls_by_reason": {},
+          "road_pruning": [],
+          "rounds": [],
+          "final_validation": null,
+          "reason": "invalid_or_insufficient_stall_catalog",
+          "solver_scope": "learned_pair_conflicts_and_bounded_road_pruning_not_site_global_optimum"
+        },
+        {
+          "candidate_id": "skeleton-road-skeleton-1:3598911acc064cea931a87d0335c4305aa59ba21af1cdfdeb17f4a33f7d2c2fb",
+          "skeleton_id": "road-skeleton-1:3598911acc064cea931a87d0335c4305aa59ba21af1cdfdeb17f4a33f7d2c2fb",
+          "valid": true,
+          "incomplete": false,
+          "input_stall_count": 44,
+          "returned_stall_count": 21,
+          "output_stall_count": 21,
+          "removed_stalls_by_reason": {
+            "occupied_stall_motion_conflict": 22,
+            "road_journey_unreachable": 1
+          },
+          "road_pruning": [
+            {
+              "round": 1,
+              "stall_id": "S-PARK-1-P-047",
+              "reason": "pose_graph_stall_road_leg_unreachable",
+              "prior_road_coverage": 21,
+              "prior_stall_count": 22
+            }
+          ],
+          "rounds": [
+            {
+              "round": 0,
+              "stall_count": 44,
+              "parking_passed": 0,
+              "failure_reasons": {
+                "swept_path_intersects_obstacle": 44
+              },
+              "hard_obstacle_failure_count": 0,
+              "road_validation": null,
+              "selector": {
+                "requested": "cpsat",
+                "actual": "cpsat",
+                "status": "optimal",
+                "objective": 22.0,
+                "objective_bound": 22.0
+              }
+            },
+            {
+              "round": 1,
+              "stall_count": 22,
+              "parking_passed": 22,
+              "failure_reasons": {},
+              "hard_obstacle_failure_count": 0,
+              "road_validation": {
+                "geometry_preserved": true,
+                "road_status": "failed",
+                "stall_coverage": 21,
+                "stall_count": 22,
+                "pose_graph_entry_to_exit_reachable": true,
+                "pose_graph_entry_reachable_parking_start_count": 22,
+                "pose_graph_exit_reachable_parking_exit_count": 21,
+                "pose_graph_stall_count_with_both_road_legs": 21,
+                "engineering_valid": false
+              },
+              "selector": null
+            },
+            {
+              "round": 2,
+              "stall_count": 21,
+              "parking_passed": 21,
+              "failure_reasons": {},
+              "hard_obstacle_failure_count": 0,
+              "road_validation": {
+                "geometry_preserved": true,
+                "road_status": "passed",
+                "stall_coverage": 21,
+                "stall_count": 21,
+                "pose_graph_entry_to_exit_reachable": true,
+                "pose_graph_entry_reachable_parking_start_count": 21,
+                "pose_graph_exit_reachable_parking_exit_count": 21,
+                "pose_graph_stall_count_with_both_road_legs": 21,
+                "engineering_valid": true
+              },
+              "selector": null
+            }
+          ],
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "passed",
+            "stall_coverage": 21,
+            "stall_count": 21,
+            "pose_graph_entry_to_exit_reachable": true,
+            "pose_graph_entry_reachable_parking_start_count": 21,
+            "pose_graph_exit_reachable_parking_exit_count": 21,
+            "pose_graph_stall_count_with_both_road_legs": 21,
+            "engineering_valid": true
+          },
+          "reason": null,
+          "solver_scope": "learned_pair_conflicts_and_bounded_road_pruning_not_site_global_optimum"
+        },
+        {
+          "candidate_id": "spacing-6ff5a3f1ab07f2b449416085",
+          "skeleton_id": "road-skeleton-1:bb363b2a6838a18d00556403da83fef1a4feebe0ccd55f8851248f412149895a",
+          "valid": true,
+          "incomplete": false,
+          "input_stall_count": 36,
+          "returned_stall_count": 34,
+          "output_stall_count": 34,
+          "removed_stalls_by_reason": {
+            "road_journey_unreachable": 2
+          },
+          "road_pruning": [
+            {
+              "round": 0,
+              "stall_id": "S-PARK-0-P-038",
+              "reason": "pose_graph_stall_road_leg_unreachable",
+              "prior_road_coverage": 34,
+              "prior_stall_count": 36
+            },
+            {
+              "round": 1,
+              "stall_id": "S-PARK-1-P-037",
+              "reason": "pose_graph_stall_road_leg_unreachable",
+              "prior_road_coverage": 34,
+              "prior_stall_count": 35
+            }
+          ],
+          "rounds": [
+            {
+              "round": 0,
+              "stall_count": 36,
+              "parking_passed": 36,
+              "failure_reasons": {},
+              "hard_obstacle_failure_count": 0,
+              "road_validation": {
+                "geometry_preserved": true,
+                "road_status": "failed",
+                "stall_coverage": 34,
+                "stall_count": 36,
+                "pose_graph_entry_to_exit_reachable": true,
+                "pose_graph_entry_reachable_parking_start_count": 36,
+                "pose_graph_exit_reachable_parking_exit_count": 34,
+                "pose_graph_stall_count_with_both_road_legs": 34,
+                "engineering_valid": false
+              },
+              "selector": null
+            },
+            {
+              "round": 1,
+              "stall_count": 35,
+              "parking_passed": 35,
+              "failure_reasons": {},
+              "hard_obstacle_failure_count": 0,
+              "road_validation": {
+                "geometry_preserved": true,
+                "road_status": "failed",
+                "stall_coverage": 34,
+                "stall_count": 35,
+                "pose_graph_entry_to_exit_reachable": true,
+                "pose_graph_entry_reachable_parking_start_count": 35,
+                "pose_graph_exit_reachable_parking_exit_count": 34,
+                "pose_graph_stall_count_with_both_road_legs": 34,
+                "engineering_valid": false
+              },
+              "selector": null
+            },
+            {
+              "round": 2,
+              "stall_count": 34,
+              "parking_passed": 34,
+              "failure_reasons": {},
+              "hard_obstacle_failure_count": 0,
+              "road_validation": {
+                "geometry_preserved": true,
+                "road_status": "passed",
+                "stall_coverage": 34,
+                "stall_count": 34,
+                "pose_graph_entry_to_exit_reachable": true,
+                "pose_graph_entry_reachable_parking_start_count": 34,
+                "pose_graph_exit_reachable_parking_exit_count": 34,
+                "pose_graph_stall_count_with_both_road_legs": 34,
+                "engineering_valid": true
+              },
+              "selector": null
+            }
+          ],
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "passed",
+            "stall_coverage": 34,
+            "stall_count": 34,
+            "pose_graph_entry_to_exit_reachable": true,
+            "pose_graph_entry_reachable_parking_start_count": 34,
+            "pose_graph_exit_reachable_parking_exit_count": 34,
+            "pose_graph_stall_count_with_both_road_legs": 34,
+            "engineering_valid": true
+          },
+          "reason": null,
+          "solver_scope": "learned_pair_conflicts_and_bounded_road_pruning_not_site_global_optimum"
+        }
+      ],
+      "interpretation": "Spacing avoids the measured occupied-stall motion conflicts; two exit-leg failures remain and are pruned. A larger lateral seed must improve on the accepted34-stall spacing result, not merely the4-stall first seed."
+    },
+    {
+      "case_id": "long_island",
+      "lane": "source",
+      "accepted_stall_count": 34,
+      "layout_identity": "70053f6d4a9e6e2181c5d8f415b85accefb8dcc66875e1f26658cee482ed3222",
+      "candidates": [
+        {
+          "candidate_id": "skeleton-road-skeleton-1:918751947e8177e6863abe8ccfd4585d7c3e1ce7c7241677b30f1e3be472a4e2",
+          "skeleton_id": "road-skeleton-1:918751947e8177e6863abe8ccfd4585d7c3e1ce7c7241677b30f1e3be472a4e2",
+          "valid": true,
+          "incomplete": false,
+          "input_stall_count": 5,
+          "returned_stall_count": 4,
+          "output_stall_count": 4,
+          "removed_stalls_by_reason": {
+            "occupied_stall_motion_conflict": 1
+          },
+          "road_pruning": [],
+          "rounds": [
+            {
+              "round": 0,
+              "stall_count": 5,
+              "parking_passed": 3,
+              "failure_reasons": {
+                "swept_path_intersects_obstacle": 2
+              },
+              "hard_obstacle_failure_count": 0,
+              "road_validation": null,
+              "selector": {
+                "requested": "cpsat",
+                "actual": "cpsat",
+                "status": "optimal",
+                "objective": 4.0,
+                "objective_bound": 4.0
+              }
+            },
+            {
+              "round": 1,
+              "stall_count": 4,
+              "parking_passed": 4,
+              "failure_reasons": {},
+              "hard_obstacle_failure_count": 0,
+              "road_validation": {
+                "geometry_preserved": true,
+                "road_status": "passed",
+                "stall_coverage": 4,
+                "stall_count": 4,
+                "pose_graph_entry_to_exit_reachable": true,
+                "pose_graph_entry_reachable_parking_start_count": 4,
+                "pose_graph_exit_reachable_parking_exit_count": 4,
+                "pose_graph_stall_count_with_both_road_legs": 4,
+                "engineering_valid": true
+              },
+              "selector": null
+            }
+          ],
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "passed",
+            "stall_coverage": 4,
+            "stall_count": 4,
+            "pose_graph_entry_to_exit_reachable": true,
+            "pose_graph_entry_reachable_parking_start_count": 4,
+            "pose_graph_exit_reachable_parking_exit_count": 4,
+            "pose_graph_stall_count_with_both_road_legs": 4,
+            "engineering_valid": true
+          },
+          "reason": null,
+          "solver_scope": "learned_pair_conflicts_and_bounded_road_pruning_not_site_global_optimum"
+        },
+        {
+          "candidate_id": "spacing-b5fe8a141ac61c25aa7d378e",
+          "skeleton_id": "road-skeleton-1:3bb361f95dffda98931794932c59e8ea0e7f143a3f6ccbc3b2a2d7615465304c",
+          "valid": false,
+          "incomplete": false,
+          "input_stall_count": 0,
+          "returned_stall_count": 0,
+          "output_stall_count": 0,
+          "removed_stalls_by_reason": {},
+          "road_pruning": [],
+          "rounds": [],
+          "final_validation": null,
+          "reason": "invalid_or_insufficient_stall_catalog",
+          "solver_scope": "learned_pair_conflicts_and_bounded_road_pruning_not_site_global_optimum"
+        },
+        {
+          "candidate_id": "skeleton-road-skeleton-1:3598911acc064cea931a87d0335c4305aa59ba21af1cdfdeb17f4a33f7d2c2fb",
+          "skeleton_id": "road-skeleton-1:3598911acc064cea931a87d0335c4305aa59ba21af1cdfdeb17f4a33f7d2c2fb",
+          "valid": true,
+          "incomplete": false,
+          "input_stall_count": 44,
+          "returned_stall_count": 21,
+          "output_stall_count": 21,
+          "removed_stalls_by_reason": {
+            "occupied_stall_motion_conflict": 22,
+            "road_journey_unreachable": 1
+          },
+          "road_pruning": [
+            {
+              "round": 1,
+              "stall_id": "S-PARK-1-P-047",
+              "reason": "pose_graph_stall_road_leg_unreachable",
+              "prior_road_coverage": 21,
+              "prior_stall_count": 22
+            }
+          ],
+          "rounds": [
+            {
+              "round": 0,
+              "stall_count": 44,
+              "parking_passed": 0,
+              "failure_reasons": {
+                "swept_path_intersects_obstacle": 44
+              },
+              "hard_obstacle_failure_count": 0,
+              "road_validation": null,
+              "selector": {
+                "requested": "cpsat",
+                "actual": "cpsat",
+                "status": "optimal",
+                "objective": 22.0,
+                "objective_bound": 22.0
+              }
+            },
+            {
+              "round": 1,
+              "stall_count": 22,
+              "parking_passed": 22,
+              "failure_reasons": {},
+              "hard_obstacle_failure_count": 0,
+              "road_validation": {
+                "geometry_preserved": true,
+                "road_status": "failed",
+                "stall_coverage": 21,
+                "stall_count": 22,
+                "pose_graph_entry_to_exit_reachable": true,
+                "pose_graph_entry_reachable_parking_start_count": 22,
+                "pose_graph_exit_reachable_parking_exit_count": 21,
+                "pose_graph_stall_count_with_both_road_legs": 21,
+                "engineering_valid": false
+              },
+              "selector": null
+            },
+            {
+              "round": 2,
+              "stall_count": 21,
+              "parking_passed": 21,
+              "failure_reasons": {},
+              "hard_obstacle_failure_count": 0,
+              "road_validation": {
+                "geometry_preserved": true,
+                "road_status": "passed",
+                "stall_coverage": 21,
+                "stall_count": 21,
+                "pose_graph_entry_to_exit_reachable": true,
+                "pose_graph_entry_reachable_parking_start_count": 21,
+                "pose_graph_exit_reachable_parking_exit_count": 21,
+                "pose_graph_stall_count_with_both_road_legs": 21,
+                "engineering_valid": true
+              },
+              "selector": null
+            }
+          ],
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "passed",
+            "stall_coverage": 21,
+            "stall_count": 21,
+            "pose_graph_entry_to_exit_reachable": true,
+            "pose_graph_entry_reachable_parking_start_count": 21,
+            "pose_graph_exit_reachable_parking_exit_count": 21,
+            "pose_graph_stall_count_with_both_road_legs": 21,
+            "engineering_valid": true
+          },
+          "reason": null,
+          "solver_scope": "learned_pair_conflicts_and_bounded_road_pruning_not_site_global_optimum"
+        },
+        {
+          "candidate_id": "spacing-6ff5a3f1ab07f2b449416085",
+          "skeleton_id": "road-skeleton-1:bb363b2a6838a18d00556403da83fef1a4feebe0ccd55f8851248f412149895a",
+          "valid": true,
+          "incomplete": false,
+          "input_stall_count": 36,
+          "returned_stall_count": 34,
+          "output_stall_count": 34,
+          "removed_stalls_by_reason": {
+            "road_journey_unreachable": 2
+          },
+          "road_pruning": [
+            {
+              "round": 0,
+              "stall_id": "S-PARK-0-P-038",
+              "reason": "pose_graph_stall_road_leg_unreachable",
+              "prior_road_coverage": 34,
+              "prior_stall_count": 36
+            },
+            {
+              "round": 1,
+              "stall_id": "S-PARK-1-P-037",
+              "reason": "pose_graph_stall_road_leg_unreachable",
+              "prior_road_coverage": 34,
+              "prior_stall_count": 35
+            }
+          ],
+          "rounds": [
+            {
+              "round": 0,
+              "stall_count": 36,
+              "parking_passed": 36,
+              "failure_reasons": {},
+              "hard_obstacle_failure_count": 0,
+              "road_validation": {
+                "geometry_preserved": true,
+                "road_status": "failed",
+                "stall_coverage": 34,
+                "stall_count": 36,
+                "pose_graph_entry_to_exit_reachable": true,
+                "pose_graph_entry_reachable_parking_start_count": 36,
+                "pose_graph_exit_reachable_parking_exit_count": 34,
+                "pose_graph_stall_count_with_both_road_legs": 34,
+                "engineering_valid": false
+              },
+              "selector": null
+            },
+            {
+              "round": 1,
+              "stall_count": 35,
+              "parking_passed": 35,
+              "failure_reasons": {},
+              "hard_obstacle_failure_count": 0,
+              "road_validation": {
+                "geometry_preserved": true,
+                "road_status": "failed",
+                "stall_coverage": 34,
+                "stall_count": 35,
+                "pose_graph_entry_to_exit_reachable": true,
+                "pose_graph_entry_reachable_parking_start_count": 35,
+                "pose_graph_exit_reachable_parking_exit_count": 34,
+                "pose_graph_stall_count_with_both_road_legs": 34,
+                "engineering_valid": false
+              },
+              "selector": null
+            },
+            {
+              "round": 2,
+              "stall_count": 34,
+              "parking_passed": 34,
+              "failure_reasons": {},
+              "hard_obstacle_failure_count": 0,
+              "road_validation": {
+                "geometry_preserved": true,
+                "road_status": "passed",
+                "stall_coverage": 34,
+                "stall_count": 34,
+                "pose_graph_entry_to_exit_reachable": true,
+                "pose_graph_entry_reachable_parking_start_count": 34,
+                "pose_graph_exit_reachable_parking_exit_count": 34,
+                "pose_graph_stall_count_with_both_road_legs": 34,
+                "engineering_valid": true
+              },
+              "selector": null
+            }
+          ],
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "passed",
+            "stall_coverage": 34,
+            "stall_count": 34,
+            "pose_graph_entry_to_exit_reachable": true,
+            "pose_graph_entry_reachable_parking_start_count": 34,
+            "pose_graph_exit_reachable_parking_exit_count": 34,
+            "pose_graph_stall_count_with_both_road_legs": 34,
+            "engineering_valid": true
+          },
+          "reason": null,
+          "solver_scope": "learned_pair_conflicts_and_bounded_road_pruning_not_site_global_optimum"
+        }
+      ],
+      "interpretation": "Spacing avoids the measured occupied-stall motion conflicts; two exit-leg failures remain and are pruned. A larger lateral seed must improve on the accepted34-stall spacing result, not merely the4-stall first seed."
+    },
+    {
+      "case_id": "offset_island_pair",
+      "lane": "source",
+      "accepted_stall_count": 8,
+      "layout_identity": "7cd29888e99ae576a83ced46555d7e51cf74112134b8b5b2d574d3860e332624",
+      "candidates": [
+        {
+          "candidate_id": "skeleton-road-skeleton-1:f4ee14e4a6572e71c217e790c1d201dbb0cc294ea3b2999069887ce8529737d7",
+          "skeleton_id": "road-skeleton-1:f4ee14e4a6572e71c217e790c1d201dbb0cc294ea3b2999069887ce8529737d7",
+          "valid": true,
+          "incomplete": false,
+          "input_stall_count": 17,
+          "returned_stall_count": 8,
+          "output_stall_count": 8,
+          "removed_stalls_by_reason": {
+            "occupied_stall_motion_conflict": 9
+          },
+          "road_pruning": [],
+          "rounds": [
+            {
+              "round": 0,
+              "stall_count": 17,
+              "parking_passed": 0,
+              "failure_reasons": {
+                "swept_path_intersects_obstacle": 17
+              },
+              "hard_obstacle_failure_count": 0,
+              "road_validation": null,
+              "selector": {
+                "requested": "cpsat",
+                "actual": "cpsat",
+                "status": "optimal",
+                "objective": 8.0,
+                "objective_bound": 8.0
+              }
+            },
+            {
+              "round": 1,
+              "stall_count": 8,
+              "parking_passed": 8,
+              "failure_reasons": {},
+              "hard_obstacle_failure_count": 0,
+              "road_validation": {
+                "geometry_preserved": true,
+                "road_status": "passed",
+                "stall_coverage": 8,
+                "stall_count": 8,
+                "pose_graph_entry_to_exit_reachable": true,
+                "pose_graph_entry_reachable_parking_start_count": 8,
+                "pose_graph_exit_reachable_parking_exit_count": 8,
+                "pose_graph_stall_count_with_both_road_legs": 8,
+                "engineering_valid": true
+              },
+              "selector": null
+            }
+          ],
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "passed",
+            "stall_coverage": 8,
+            "stall_count": 8,
+            "pose_graph_entry_to_exit_reachable": true,
+            "pose_graph_entry_reachable_parking_start_count": 8,
+            "pose_graph_exit_reachable_parking_exit_count": 8,
+            "pose_graph_stall_count_with_both_road_legs": 8,
+            "engineering_valid": true
+          },
+          "reason": null,
+          "solver_scope": "learned_pair_conflicts_and_bounded_road_pruning_not_site_global_optimum"
+        },
+        {
+          "candidate_id": "spacing-6bab74a8b75095b20aa495a3",
+          "skeleton_id": "road-skeleton-1:05914260eb2a89798846d05b27f0c896d711541799e731b6ff70ac84c181618c",
+          "valid": false,
+          "incomplete": false,
+          "input_stall_count": 14,
+          "returned_stall_count": 14,
+          "output_stall_count": 14,
+          "removed_stalls_by_reason": {},
+          "road_pruning": [],
+          "rounds": [
+            {
+              "round": 0,
+              "stall_count": 14,
+              "parking_passed": 14,
+              "failure_reasons": {},
+              "hard_obstacle_failure_count": 0,
+              "road_validation": {
+                "geometry_preserved": true,
+                "road_status": "failed",
+                "stall_coverage": 0,
+                "stall_count": 14,
+                "pose_graph_entry_to_exit_reachable": false,
+                "pose_graph_entry_reachable_parking_start_count": 8,
+                "pose_graph_exit_reachable_parking_exit_count": 6,
+                "pose_graph_stall_count_with_both_road_legs": 0,
+                "engineering_valid": false
+              },
+              "selector": null
+            }
+          ],
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "failed",
+            "stall_coverage": 0,
+            "stall_count": 14,
+            "pose_graph_entry_to_exit_reachable": false,
+            "pose_graph_entry_reachable_parking_start_count": 8,
+            "pose_graph_exit_reachable_parking_exit_count": 6,
+            "pose_graph_stall_count_with_both_road_legs": 0,
+            "engineering_valid": false
+          },
+          "reason": "full_layout_validation_failed",
+          "solver_scope": "learned_pair_conflicts_and_bounded_road_pruning_not_site_global_optimum"
+        },
+        {
+          "candidate_id": "skeleton-road-skeleton-1:5c22f742b982a3375bbf77944457c8574090af393cb821c28d9bd06f68c9bb66",
+          "skeleton_id": "road-skeleton-1:5c22f742b982a3375bbf77944457c8574090af393cb821c28d9bd06f68c9bb66",
+          "valid": false,
+          "incomplete": false,
+          "input_stall_count": 17,
+          "returned_stall_count": 8,
+          "output_stall_count": 8,
+          "removed_stalls_by_reason": {
+            "occupied_stall_motion_conflict": 9
+          },
+          "road_pruning": [],
+          "rounds": [
+            {
+              "round": 0,
+              "stall_count": 17,
+              "parking_passed": 0,
+              "failure_reasons": {
+                "swept_path_intersects_obstacle": 17
+              },
+              "hard_obstacle_failure_count": 0,
+              "road_validation": null,
+              "selector": {
+                "requested": "cpsat",
+                "actual": "cpsat",
+                "status": "optimal",
+                "objective": 8.0,
+                "objective_bound": 8.0
+              }
+            },
+            {
+              "round": 1,
+              "stall_count": 8,
+              "parking_passed": 8,
+              "failure_reasons": {},
+              "hard_obstacle_failure_count": 0,
+              "road_validation": {
+                "geometry_preserved": true,
+                "road_status": "failed",
+                "stall_coverage": 0,
+                "stall_count": 8,
+                "pose_graph_entry_to_exit_reachable": false,
+                "pose_graph_entry_reachable_parking_start_count": 3,
+                "pose_graph_exit_reachable_parking_exit_count": 5,
+                "pose_graph_stall_count_with_both_road_legs": 0,
+                "engineering_valid": false
+              },
+              "selector": null
+            }
+          ],
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "failed",
+            "stall_coverage": 0,
+            "stall_count": 8,
+            "pose_graph_entry_to_exit_reachable": false,
+            "pose_graph_entry_reachable_parking_start_count": 3,
+            "pose_graph_exit_reachable_parking_exit_count": 5,
+            "pose_graph_stall_count_with_both_road_legs": 0,
+            "engineering_valid": false
+          },
+          "reason": "full_layout_validation_failed",
+          "solver_scope": "learned_pair_conflicts_and_bounded_road_pruning_not_site_global_optimum"
+        },
+        {
+          "candidate_id": "spacing-e1212cefa4345f5eb17f2835",
+          "skeleton_id": "road-skeleton-1:bb55a0293c3928ee1d12ce46441681fc27f1afb02e3d26f7930fd158322cca75",
+          "valid": false,
+          "incomplete": false,
+          "input_stall_count": 14,
+          "returned_stall_count": 14,
+          "output_stall_count": 14,
+          "removed_stalls_by_reason": {},
+          "road_pruning": [],
+          "rounds": [
+            {
+              "round": 0,
+              "stall_count": 14,
+              "parking_passed": 14,
+              "failure_reasons": {},
+              "hard_obstacle_failure_count": 0,
+              "road_validation": {
+                "geometry_preserved": true,
+                "road_status": "failed",
+                "stall_coverage": 0,
+                "stall_count": 14,
+                "pose_graph_entry_to_exit_reachable": false,
+                "pose_graph_entry_reachable_parking_start_count": 3,
+                "pose_graph_exit_reachable_parking_exit_count": 5,
+                "pose_graph_stall_count_with_both_road_legs": 0,
+                "engineering_valid": false
+              },
+              "selector": null
+            }
+          ],
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "failed",
+            "stall_coverage": 0,
+            "stall_count": 14,
+            "pose_graph_entry_to_exit_reachable": false,
+            "pose_graph_entry_reachable_parking_start_count": 3,
+            "pose_graph_exit_reachable_parking_exit_count": 5,
+            "pose_graph_stall_count_with_both_road_legs": 0,
+            "engineering_valid": false
+          },
+          "reason": "full_layout_validation_failed",
+          "solver_scope": "learned_pair_conflicts_and_bounded_road_pruning_not_site_global_optimum"
+        }
+      ],
+      "interpretation": "The accepted seed loses9 of17 selected stalls to occupied-stall motion conflicts. The other three attempts have passing parking actions but failed entry-to-exit connectivity and zero complete road journeys; rejected14-stall snapshots are not accepted capacity."
+    },
+    {
+      "case_id": "offset_island_pair",
+      "lane": "installed",
+      "accepted_stall_count": 8,
+      "layout_identity": "7cd29888e99ae576a83ced46555d7e51cf74112134b8b5b2d574d3860e332624",
+      "candidates": [
+        {
+          "candidate_id": "skeleton-road-skeleton-1:f4ee14e4a6572e71c217e790c1d201dbb0cc294ea3b2999069887ce8529737d7",
+          "skeleton_id": "road-skeleton-1:f4ee14e4a6572e71c217e790c1d201dbb0cc294ea3b2999069887ce8529737d7",
+          "valid": true,
+          "incomplete": false,
+          "input_stall_count": 17,
+          "returned_stall_count": 8,
+          "output_stall_count": 8,
+          "removed_stalls_by_reason": {
+            "occupied_stall_motion_conflict": 9
+          },
+          "road_pruning": [],
+          "rounds": [
+            {
+              "round": 0,
+              "stall_count": 17,
+              "parking_passed": 0,
+              "failure_reasons": {
+                "swept_path_intersects_obstacle": 17
+              },
+              "hard_obstacle_failure_count": 0,
+              "road_validation": null,
+              "selector": {
+                "requested": "cpsat",
+                "actual": "cpsat",
+                "status": "optimal",
+                "objective": 8.0,
+                "objective_bound": 8.0
+              }
+            },
+            {
+              "round": 1,
+              "stall_count": 8,
+              "parking_passed": 8,
+              "failure_reasons": {},
+              "hard_obstacle_failure_count": 0,
+              "road_validation": {
+                "geometry_preserved": true,
+                "road_status": "passed",
+                "stall_coverage": 8,
+                "stall_count": 8,
+                "pose_graph_entry_to_exit_reachable": true,
+                "pose_graph_entry_reachable_parking_start_count": 8,
+                "pose_graph_exit_reachable_parking_exit_count": 8,
+                "pose_graph_stall_count_with_both_road_legs": 8,
+                "engineering_valid": true
+              },
+              "selector": null
+            }
+          ],
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "passed",
+            "stall_coverage": 8,
+            "stall_count": 8,
+            "pose_graph_entry_to_exit_reachable": true,
+            "pose_graph_entry_reachable_parking_start_count": 8,
+            "pose_graph_exit_reachable_parking_exit_count": 8,
+            "pose_graph_stall_count_with_both_road_legs": 8,
+            "engineering_valid": true
+          },
+          "reason": null,
+          "solver_scope": "learned_pair_conflicts_and_bounded_road_pruning_not_site_global_optimum"
+        },
+        {
+          "candidate_id": "spacing-6bab74a8b75095b20aa495a3",
+          "skeleton_id": "road-skeleton-1:05914260eb2a89798846d05b27f0c896d711541799e731b6ff70ac84c181618c",
+          "valid": false,
+          "incomplete": false,
+          "input_stall_count": 14,
+          "returned_stall_count": 14,
+          "output_stall_count": 14,
+          "removed_stalls_by_reason": {},
+          "road_pruning": [],
+          "rounds": [
+            {
+              "round": 0,
+              "stall_count": 14,
+              "parking_passed": 14,
+              "failure_reasons": {},
+              "hard_obstacle_failure_count": 0,
+              "road_validation": {
+                "geometry_preserved": true,
+                "road_status": "failed",
+                "stall_coverage": 0,
+                "stall_count": 14,
+                "pose_graph_entry_to_exit_reachable": false,
+                "pose_graph_entry_reachable_parking_start_count": 8,
+                "pose_graph_exit_reachable_parking_exit_count": 6,
+                "pose_graph_stall_count_with_both_road_legs": 0,
+                "engineering_valid": false
+              },
+              "selector": null
+            }
+          ],
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "failed",
+            "stall_coverage": 0,
+            "stall_count": 14,
+            "pose_graph_entry_to_exit_reachable": false,
+            "pose_graph_entry_reachable_parking_start_count": 8,
+            "pose_graph_exit_reachable_parking_exit_count": 6,
+            "pose_graph_stall_count_with_both_road_legs": 0,
+            "engineering_valid": false
+          },
+          "reason": "full_layout_validation_failed",
+          "solver_scope": "learned_pair_conflicts_and_bounded_road_pruning_not_site_global_optimum"
+        },
+        {
+          "candidate_id": "skeleton-road-skeleton-1:5c22f742b982a3375bbf77944457c8574090af393cb821c28d9bd06f68c9bb66",
+          "skeleton_id": "road-skeleton-1:5c22f742b982a3375bbf77944457c8574090af393cb821c28d9bd06f68c9bb66",
+          "valid": false,
+          "incomplete": false,
+          "input_stall_count": 17,
+          "returned_stall_count": 8,
+          "output_stall_count": 8,
+          "removed_stalls_by_reason": {
+            "occupied_stall_motion_conflict": 9
+          },
+          "road_pruning": [],
+          "rounds": [
+            {
+              "round": 0,
+              "stall_count": 17,
+              "parking_passed": 0,
+              "failure_reasons": {
+                "swept_path_intersects_obstacle": 17
+              },
+              "hard_obstacle_failure_count": 0,
+              "road_validation": null,
+              "selector": {
+                "requested": "cpsat",
+                "actual": "cpsat",
+                "status": "optimal",
+                "objective": 8.0,
+                "objective_bound": 8.0
+              }
+            },
+            {
+              "round": 1,
+              "stall_count": 8,
+              "parking_passed": 8,
+              "failure_reasons": {},
+              "hard_obstacle_failure_count": 0,
+              "road_validation": {
+                "geometry_preserved": true,
+                "road_status": "failed",
+                "stall_coverage": 0,
+                "stall_count": 8,
+                "pose_graph_entry_to_exit_reachable": false,
+                "pose_graph_entry_reachable_parking_start_count": 3,
+                "pose_graph_exit_reachable_parking_exit_count": 5,
+                "pose_graph_stall_count_with_both_road_legs": 0,
+                "engineering_valid": false
+              },
+              "selector": null
+            }
+          ],
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "failed",
+            "stall_coverage": 0,
+            "stall_count": 8,
+            "pose_graph_entry_to_exit_reachable": false,
+            "pose_graph_entry_reachable_parking_start_count": 3,
+            "pose_graph_exit_reachable_parking_exit_count": 5,
+            "pose_graph_stall_count_with_both_road_legs": 0,
+            "engineering_valid": false
+          },
+          "reason": "full_layout_validation_failed",
+          "solver_scope": "learned_pair_conflicts_and_bounded_road_pruning_not_site_global_optimum"
+        },
+        {
+          "candidate_id": "spacing-e1212cefa4345f5eb17f2835",
+          "skeleton_id": "road-skeleton-1:bb55a0293c3928ee1d12ce46441681fc27f1afb02e3d26f7930fd158322cca75",
+          "valid": false,
+          "incomplete": false,
+          "input_stall_count": 14,
+          "returned_stall_count": 14,
+          "output_stall_count": 14,
+          "removed_stalls_by_reason": {},
+          "road_pruning": [],
+          "rounds": [
+            {
+              "round": 0,
+              "stall_count": 14,
+              "parking_passed": 14,
+              "failure_reasons": {},
+              "hard_obstacle_failure_count": 0,
+              "road_validation": {
+                "geometry_preserved": true,
+                "road_status": "failed",
+                "stall_coverage": 0,
+                "stall_count": 14,
+                "pose_graph_entry_to_exit_reachable": false,
+                "pose_graph_entry_reachable_parking_start_count": 3,
+                "pose_graph_exit_reachable_parking_exit_count": 5,
+                "pose_graph_stall_count_with_both_road_legs": 0,
+                "engineering_valid": false
+              },
+              "selector": null
+            }
+          ],
+          "final_validation": {
+            "geometry_preserved": true,
+            "road_status": "failed",
+            "stall_coverage": 0,
+            "stall_count": 14,
+            "pose_graph_entry_to_exit_reachable": false,
+            "pose_graph_entry_reachable_parking_start_count": 3,
+            "pose_graph_exit_reachable_parking_exit_count": 5,
+            "pose_graph_stall_count_with_both_road_legs": 0,
+            "engineering_valid": false
+          },
+          "reason": "full_layout_validation_failed",
+          "solver_scope": "learned_pair_conflicts_and_bounded_road_pruning_not_site_global_optimum"
+        }
+      ],
+      "interpretation": "The accepted seed loses9 of17 selected stalls to occupied-stall motion conflicts. The other three attempts have passing parking actions but failed entry-to-exit connectivity and zero complete road journeys; rejected14-stall snapshots are not accepted capacity."
+    }
+  ],
+  "lateral_static_proposals": [
+    {
+      "case_id": "long_island",
+      "replacement_skeleton_id": "road-skeleton-1:1b5d7abd3c7004d08e9776b8a504f6f90063f7c6c3c570113cfae47767fa9a5f",
+      "raw_catalog_stalls": 97,
+      "lateral_shift_m": 4.46485,
+      "accepted_stall_count": null
+    },
+    {
+      "case_id": "offset_island_pair",
+      "replacement_skeleton_id": "road-skeleton-1:eb1405d0ef158d0ece97fcf030b8b35107de1f0447a6d9e2be080ce045e7473e",
+      "raw_catalog_stalls": 50,
+      "lateral_shift_m": 0.887385,
+      "accepted_stall_count": null
+    }
+  ],
+  "additional_vehicle_solves": 0,
+  "export_geometry_verification_repeated": false,
+  "full76_delivery_qualified": false,
+  "lateral_physical_gain_demonstrated": false,
+  "artifacts": {
+    "output/adaptive-cli-obstacle-repair-review-20261002/audit.py": "ef38cddb7b29bb5170b7c4457c432ab3635e42231069dfb3955c0c648ffe8ed6",
+    "output/adaptive-cli-obstacle-repair-review-20261002/completed-obstacle-pairs.json": "e1e20e31f9369aba8a9ff4be3f47e6f64a5ef0fe95e8fb97fa42cdd2231b78b9",
+    "output/adaptive-road-order-cli-delivery-20261002/protocol.json": "95c0c766785fa9b190f380bf82c0109bb6aa4ccc562d2d39907ee1c775c00146",
+    "output/adaptive-road-order-cli-delivery-20261002/admission.json": "d3e37642803dc70cba849e1867fd9bfb6054607a11b365d13726f22ee22bb3bc",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/long_island/installed/layout.dxf": "19d92f3fd6f6ff16042f6c83c60654f3a33348b0b092261d585cbb36faef6165",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/long_island/installed/layout.svg": "2cb0d350e73385ac2253814e44a0ed0e06026fbc5af186f2631a78a249313c39",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/long_island/installed/report.json": "282f2b92cef66d36c684aa180fe52267f2b5ed27a859399b91f41fc83099edc3",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/long_island/installed/review.json": "d4f722dce5f6e571162d516d2f7f2e54b529b29870a3a1621e1fc314b233586f",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/long_island/installed/manifest.json": "0375f7a951ebbf9724eb657cac0b34d790075d9274619574cf827835f0777016",
+    "output/schedule-prospective-inputs-20261002/cases/long_island.json": "4cbd8816dcf250106a43b91dab14fbe78ef820422f5ca8375e29ccb906c9c90e",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/long_island/installed/result.json": "a8a45973ccedc4d05fa3aab98fe5c3cb6cbbf5f5d4c6e0ba9e9280f9a19dc724",
+    "output/adaptive-road-order-cli-delivery-20261002/logs/long_island-installed.log": "1d7d0038190c79d66addfab735caebd3cd33470ec19be40511df1e738c83ba27",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/long_island/source/layout.dxf": "a3d591c7eaf988b9a0530109c5ab9ddbdf6919a9a87eb80a87c842ae6d3af27c",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/long_island/source/layout.svg": "2cb0d350e73385ac2253814e44a0ed0e06026fbc5af186f2631a78a249313c39",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/long_island/source/report.json": "fe6f59088b7eee9efbdb173d75f8f486171ed41cd0f4d01c2f9b238f8306dda5",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/long_island/source/review.json": "d8c4050c5d1145bd02a17863be3e6ce85c2921f064eacecdc290f8cb74754eb2",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/long_island/source/manifest.json": "c2c18395c6ad19a33d7d4d91251d2a14917f7f3005b82b175123c7a1000733cf",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/long_island/source/result.json": "d201135a56b14d7839ef63eae581e96d9358fa73c48f0a305e35198107da7a52",
+    "output/adaptive-road-order-cli-delivery-20261002/logs/long_island-source.log": "80b171929c4b7590aa9a7444d79fed8847f6100bb9132cca0f84a7dcb4687a72",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/offset_island_pair/source/layout.dxf": "bb9ed08a056457715a31564afbd8fa3f2295ca308712a50efb3f63ef09f2124b",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/offset_island_pair/source/layout.svg": "8609c296bf6c8e9ff23697f98d013b097602086d6106221acf924df8e24dbfe1",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/offset_island_pair/source/report.json": "7d6f1a15f6449d2b1703a4415c3949dee34b375285f30b3990c6219bdd0ed0a4",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/offset_island_pair/source/review.json": "b5a4e42fd68225de2830365d26daaf8d54eb167c89a8bf5459373e28e89ecb66",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/offset_island_pair/source/manifest.json": "8aff037ed0fa0c141a5b4d45bebc4edf5039c4ce45123098cbe93d25d0fea38a",
+    "output/schedule-prospective-inputs-20261002/cases/offset_island_pair.json": "62e6b531d2fe8406081ae08461047e6f364cbbff49bbfa659ab62a3be3836ef4",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/offset_island_pair/source/result.json": "82ee9cd250e701b25373a8f8f42dec4f42414bfd26d91b3091cee76f4ed398e0",
+    "output/adaptive-road-order-cli-delivery-20261002/logs/offset_island_pair-source.log": "ad02e6d87d217f58dc70940c2119d9920da08a1d3b669adac376a215c916156c",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/offset_island_pair/installed/layout.dxf": "836b30bc01644ac8225ad4888207951973a6e03bca7bae3a7f6c894aebb651db",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/offset_island_pair/installed/layout.svg": "8609c296bf6c8e9ff23697f98d013b097602086d6106221acf924df8e24dbfe1",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/offset_island_pair/installed/report.json": "88d8577e2539b8ac6f21e4e23c25623b08002879945d13b9ec65f53b42ec23ba",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/offset_island_pair/installed/review.json": "0a6592ba2351f02efaed7f643bc1da56ec2158554c48125318ecf514f6aa34ae",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/offset_island_pair/installed/manifest.json": "0975e8dc22c75836279173fda515b81c2b9e4651cee401ccc4dd1286c5e393b0",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/offset_island_pair/installed/result.json": "cf21b6ce3d6fa71c14f34c70d2afd867af791b7f653a85c1c63ec0e4e58ef2f0",
+    "output/adaptive-road-order-cli-delivery-20261002/logs/offset_island_pair-installed.log": "be9be7bc914a89761d8ec18bd889ac0b5eb7feeb9e286511ca1d4b524f444542",
+    "output/lateral-geometric-scope-20261002/results/long_island-prototype.json": "d93de4f7f21299874f80b00805513239271eba357ec1db9cb449e52b73054036",
+    "output/lateral-geometric-scope-20261002/results/offset_island_pair-prototype.json": "5292b31208af4dec05cd69d8ca294879fc1630451ca7582dd36015190f5bf694",
+    "docs/verification/lateral_geometric_scope_20261002.json": "40eaf371d4a2748af18cb4aee6886960abc3b6907a7449731e6dd88a22d12a12"
+  },
+  "limits": [
+    "Attribution applies to recorded repair rounds and selected catalogs, not all feasible site layouts.",
+    "The generic swept_path_intersects_obstacle reason is separated using blocking-stall IDs and hard_obstacle_collision; occupied parked vehicles count as obstacles in this diagnostic.",
+    "CP-SAT optimal status concerns the learned fixed-catalog conflict problem; it does not certify site-wide parking capacity.",
+    "Zero observed complete journeys under bounded road search is not a mathematical infeasibility proof.",
+    "Lateral raw97/raw50 capacities remain construction-only; fresh physical comparisons and incumbent regressions are pending.",
+    "Existing DXF/SVG verification is bound to unchanged bytes; no new export simulation, field reference or optimality evidence is added."
+  ]
+}

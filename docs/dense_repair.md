@@ -16,10 +16,11 @@ refer only to these fixed-template conflicts.
 
 The loop does not shrink vehicles, reduce margins, change road or stall geometry,
 ignore occupied neighbors, or turn a failed check into a pass. Every removed
-stall is listed with retained conflicting objects. The caller's minimum count,
+stall is listed with its reason and any retained conflicting objects. The caller's minimum count,
 locks, quotas and all other active hard checks still apply. Static-obstacle,
-unsupported-motion and remaining full-journey failures are not automatically
-"fixed" by deleting arbitrary failed stalls.
+unsupported-motion and shared road failures are not automatically "fixed" by
+deleting arbitrary failed stalls. The narrow road-access rule below requires
+graph evidence and complete revalidation.
 
 The initial development rectangle keeps the original 2.5 × 5 m bays. All 30
 generated stalls fail their parking motions when neighbors are occupied, while
@@ -87,6 +88,50 @@ validation budget. The fixture manifest includes source hashes. "Accepted
 stalls" means the count of a layout that passes all checks; a rejected layout
 can still contain drawn stalls. Per-stall road coverage is reported separately.
 These comparisons do not replace a whole-site search benchmark.
+
+### 2026-09-27 bounded road-access pruning
+
+Repair revision `ladder-conflict-repair-2` adds a narrow fallback after parking
+motions pass but final road validation fails. It applies only when some stalls
+already have complete journeys, every failed journey is proven by the sampled
+pose graph to lack an entrance-side or exit-side road leg, and all other final
+gates pass. It removes one such unlocked stall per round, respects the minimum
+retained count, and reruns parking, road, engineering, lock and other final
+checks on the remaining layout. A time or round limit cannot turn an
+unvalidated subset into an accepted design. The CP-SAT optimum still describes
+only the learned parking-conflict graph; road pruning is a separate bounded
+heuristic, recorded in `repair.road_pruning` and each removed stall's reason.
+
+A hand-built three-stall development layout had two fully reachable stalls and
+one with no supported road approach. The prior repair rejected all three as a
+layout; revision 2 retains two after complete revalidation. A frozen prior
+source comparison over ten closely related two-stall variants checks the
+behavior and its passing controls. These are development constructions, not
+independent surveyed sites or evidence of global maximum capacity. See the
+[repair receipt](verification/road_subset_repair_20260927.json).
+
+Revision `ladder-conflict-repair-3` limits that fallback to layouts where the
+number of already complete journeys is at least the number of failed
+journeys. When most stalls lack a road leg, the failure is more likely shared
+road geometry than an isolated bad stall. The repair report now gives the
+entrance-side reachable count, exit-side reachable count and same-stall
+intersection, plus `road_pruning_not_attempted` when failed stalls outnumber
+complete journeys. It does not accept the candidate in that case.
+
+Revision `ladder-conflict-repair-4` removes that numerical cutoff: it could
+reject a valid subset simply because two failed stalls surrounded one fully
+reachable stall. Each failed journey must still have a pose-graph-proven
+missing road leg, all other final gates must pass, and locked stalls and the
+retention floor remain binding. Repair deletes one failed stall per round to
+allow other paths to recover. On the last available recheck opportunity, if
+multiple such failed stalls remain and the already passing subset satisfies
+the retention floor, it removes those failed stalls together and runs every
+final check again. The report identifies these bulk removals and preserves
+each round's road-validation counts. An exhausted budget or a failed recheck
+never produces an accepted layout. The fixed-skeleton subset is not a proof
+of maximum site capacity. The [revision 4 receipt](verification/road_bulk_repair_20260927.json)
+compares archived v3 and current source on constructed and historical
+experimental cases, then checks the full twelve-case synthetic search corpus.
 
 ### 2026-09-12 qualification
 

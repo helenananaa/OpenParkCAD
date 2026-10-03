@@ -1,0 +1,53 @@
+{
+  "status": "isolated_adaptive_order_full_regression_independently_audited",
+  "tests": 1087,
+  "existing_test_identities_preserved": 1075,
+  "new_ordering_tests": 12,
+  "flared_exit_tests": 10,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "source_inputs": 271,
+  "root_source_inputs_unchanged": 270,
+  "covered_lines_and_branches": 19159,
+  "total_lines_and_branches": 22572,
+  "coverage_percent_combined_lines_branches": 84.87949672160198,
+  "road_network_search_coverage": {
+    "covered_lines": 168,
+    "num_statements": 183,
+    "percent_covered": 90.6614785992218,
+    "percent_covered_display": "91",
+    "missing_lines": 15,
+    "excluded_lines": 0,
+    "percent_statements_covered": 91.80327868852459,
+    "percent_statements_covered_display": "92",
+    "num_branches": 74,
+    "num_partial_branches": 7,
+    "covered_branches": 65,
+    "missing_branches": 9,
+    "percent_branches_covered": 87.83783783783784,
+    "percent_branches_covered_display": "88"
+  },
+  "admitted_for_root_integration": true,
+  "protocol_sha256": "17d1e1d08b1a53559104aee5abaf9fece8f623f355121ea0faf22628cd459933",
+  "artifacts": {
+    "output/flared-exit-fallback-20261002/full-tests.xml": "8876f5eea292bbb564205fceafc762e1558c565cf18746fb894cc9c1d5ba8151",
+    "output/adaptive-road-order-20261002/targeted-tests.xml": "9e616dc640f7c7f82f90dc2a707bfacce227ccb6f901c4dd25d8770b702d98b4",
+    "output/adaptive-road-order-paired-20261002/protocol.json": "1490e9a4a0f93bac3634129c81eff3926683860d1e0dd530e880023c290a42be",
+    "output/adaptive-road-order-incumbent-ready-20261002/protocol.json": "dbf56c808c943c6e58033f6fe1a2a8406def85137a863983c0eb5284b435a412",
+    "output/adaptive-road-order-full-regression-20261002/run.py": "2c9dc6e585e8a84c3e03eb23d2626ad335a36ad695f0de77f6d6eb7a1f36d486",
+    "output/adaptive-road-order-full-regression-20261002/audit.py": "da007cd72020af6eb5a0617589442c4e56e72f4f7f4a9006d775c6bc93e9251f",
+    "output/adaptive-road-order-full-regression-20261002/freeze.py": "66b298b89b0c913795272eac41aadfcd3c6ba26da73da08710a13387b9ad7ff7",
+    "output/adaptive-road-order-full-regression-20261002/protocol.json": "17d1e1d08b1a53559104aee5abaf9fece8f623f355121ea0faf22628cd459933",
+    "output/adaptive-road-order-full-regression-20261002/state.json": "da39717bf4538f68b29182973044bff00c1204972781b776ccb2111fa6c0d992",
+    "output/adaptive-road-order-full-regression-20261002/prerequisite-admission.json": "df3ada7a50c916d04b7145f59933ff9d4b098c110933551a59d23a75641b6e63",
+    "output/adaptive-road-order-full-regression-20261002/full-tests.xml": "8279733165cce00419c03f4a04e9e5ac826b9dee13e076538a4124211f56abbb",
+    "output/adaptive-road-order-full-regression-20261002/full-coverage.json": "161a1305ec0d108810b1df404be54e7872e3510da9173be5459b12f17185498b",
+    "output/adaptive-road-order-full-regression-20261002/full-tests.log": "97f0dd65bf31294440e7764d2fe6fd0914ed593158ece7b4b8544a428c2572e1"
+  },
+  "limits": [
+    "Frozen isolated prototype; main integration and installed delivery remain pending",
+    "Every existing test identity plus the 12 new ordering tests is required; count alone is insufficient",
+    "Unit and controlled fixtures do not establish field quality, optimal capacity or general solve latency"
+  ]
+}

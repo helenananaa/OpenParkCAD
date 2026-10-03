@@ -1,0 +1,141 @@
+{
+  "status": "two_completed_pairs_audited_broader_batch_running",
+  "baseline_source_inputs_identical": 250,
+  "cases": [
+    {
+      "case_id": "clipped_corner",
+      "current_candidate_ids_equal": true,
+      "secondary_shared_gate_count": 0,
+      "records": {
+        "preceding_same_source_baseline": {
+          "accepted_stall_count": 72,
+          "layout_identity": "5f7ac96baaa912123faf15db7f2569027f4b63fb9ee018877374caf5dba2af20",
+          "seconds": 120.47429069999998,
+          "budget": {
+            "exhausted": true,
+            "exhaustion_reasons": [
+              "full_evaluation_limit",
+              "refinement_time_limit",
+              "repair_time_limit",
+              "road_traversal_incomplete"
+            ],
+            "configured_seconds": 120.0,
+            "elapsed_seconds": 120.21906669999953,
+            "max_full_evaluations": 4
+          },
+          "verified_candidates": 2
+        },
+        "current_same_source_baseline": {
+          "accepted_stall_count": 72,
+          "layout_identity": "5f7ac96baaa912123faf15db7f2569027f4b63fb9ee018877374caf5dba2af20",
+          "seconds": 120.40659919999962,
+          "budget": {
+            "exhausted": true,
+            "exhaustion_reasons": [
+              "full_evaluation_limit",
+              "refinement_time_limit",
+              "repair_time_limit",
+              "road_traversal_incomplete"
+            ],
+            "configured_seconds": 120.0,
+            "elapsed_seconds": 120.02389850000327,
+            "max_full_evaluations": 4
+          },
+          "verified_candidates": 2
+        },
+        "current_portfolio": {
+          "accepted_stall_count": 80,
+          "layout_identity": "baa6e3459f47e0c172c98535a71b78371b170cd0db7dc78e069eba4c9d9773d1",
+          "seconds": 118.57096219999949,
+          "budget": {
+            "exhausted": true,
+            "exhaustion_reasons": [
+              "full_evaluation_limit"
+            ],
+            "configured_seconds": 120.0,
+            "elapsed_seconds": 118.30006660000072,
+            "max_full_evaluations": 4
+          },
+          "verified_candidates": 4
+        }
+      }
+    },
+    {
+      "case_id": "left_deeper_step",
+      "current_candidate_ids_equal": true,
+      "secondary_shared_gate_count": 0,
+      "records": {
+        "preceding_same_source_baseline": {
+          "accepted_stall_count": 86,
+          "layout_identity": "84a51e61e9ad1699467bad55bbcb009a27449442c6691ea050475603f4769286",
+          "seconds": 120.23193540000284,
+          "budget": {
+            "exhausted": true,
+            "exhaustion_reasons": [
+              "full_evaluation_limit",
+              "refinement_time_limit",
+              "repair_time_limit",
+              "road_traversal_incomplete"
+            ],
+            "configured_seconds": 120.0,
+            "elapsed_seconds": 120.00922970000101,
+            "max_full_evaluations": 4
+          },
+          "verified_candidates": 3
+        },
+        "current_same_source_baseline": {
+          "accepted_stall_count": 60,
+          "layout_identity": "bc0e64aeff1b041a46ece3cec7317bae1ae10318625b89fd62c7e203ca76b053",
+          "seconds": 120.24098690000028,
+          "budget": {
+            "exhausted": true,
+            "exhaustion_reasons": [
+              "full_evaluation_limit",
+              "refinement_time_limit",
+              "repair_time_limit",
+              "road_traversal_incomplete"
+            ],
+            "configured_seconds": 120.0,
+            "elapsed_seconds": 120.02925780000078,
+            "max_full_evaluations": 4
+          },
+          "verified_candidates": 2
+        },
+        "current_portfolio": {
+          "accepted_stall_count": 86,
+          "layout_identity": "84a51e61e9ad1699467bad55bbcb009a27449442c6691ea050475603f4769286",
+          "seconds": 114.91515680000157,
+          "budget": {
+            "exhausted": true,
+            "exhaustion_reasons": [
+              "full_evaluation_limit"
+            ],
+            "configured_seconds": 120.0,
+            "elapsed_seconds": 114.7106406999992,
+            "max_full_evaluations": 4
+          },
+          "verified_candidates": 4
+        }
+      }
+    }
+  ],
+  "artifacts": {
+    "output/shared-gate-prototype-20260930/comparison-results/clipped_corner-baseline.json": "6c234034c637bccf09400f92debc35d1acfe1030e2ddf5525cf2443833cb25dc",
+    "output/shared-gate-portfolio-20260930/comparison-results/clipped_corner-baseline.json": "8a036910a22d3ce980d1f30b9c3d1cd5540cb0a1d47704ccdd3753647d427925",
+    "output/shared-gate-portfolio-20260930/comparison-results/clipped_corner-prototype.json": "fa582bc503dbbdb7c5ed10a4877c3fa6eb3ffc7ee6368f795c638f7dcb1b626f",
+    "output/synthetic-characterization-next-20260929/cases/clipped_corner.json": "25e4d30b57085ff8d106f8e106a85e64782bf2c238049cb227cc8ee44ac4ec39",
+    "output/shared-gate-prototype-20260930/comparison-results/left_deeper_step-baseline.json": "7369fd89278e9d8b385d421fa00d852811f754d89e5428da4fb66be894c78639",
+    "output/shared-gate-portfolio-20260930/comparison-results/left_deeper_step-baseline.json": "d93db5b2a1bff1e8fc7dc710b5a50674a2caf8baae41a0f6309d2078b3d6dc6a",
+    "output/shared-gate-portfolio-20260930/comparison-results/left_deeper_step-prototype.json": "a8884ef55fef5a2bf27c17a7fb8a574717587d474cee895d0ad7ad71f6531c55",
+    "output/synthetic-characterization-next-20260929/cases/left_deeper_step.json": "fab5ae6076eb7343f62bef79fa33716cf870a799b06d3fe848401c6c0100617b",
+    "output/shared-gate-portfolio-20260930/baseline-hashes.json": "76947ab5c6fb4b96c034a59c13b9f4b475ba8b8e974c816189c4500d262ee286",
+    "output/shared-gate-prototype-20260930/baseline-hashes.json": "76947ab5c6fb4b96c034a59c13b9f4b475ba8b8e974c816189c4500d262ee286",
+    "output/shared-gate-portfolio-20260930/prototype-hashes.json": "360b56f48237118bb11c94be23091ec5617743b5212fc4c3fe5a9561bf2e56c7"
+  },
+  "finding": "The unchanged baseline source previously accepted 86 stalls at left_deeper_step and now accepts 60 near the deadline. Current portfolios are identical at both sites; acceptance differences are not attributed to optional gate admission.",
+  "limits": [
+    "Two purpose-designed cases; no prevalence estimate or controlled timing-causality claim.",
+    "No general speed benefit or product stability qualification.",
+    "Source regression and whole-product stability are separate requirements."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "status": "prospective_search_runner_preflight_passed_not_launched",
+  "cases": 14,
+  "source_inputs": 270,
+  "runner_syntax_passed": true,
+  "worker_syntax_passed": true,
+  "protocol_sha256": "f8dd0ca06117fd65cb35b36c5439fca8fcf191067ed04058dbb90eee0f458288",
+  "runner_sha256": "732aef00502bdb87f9a0e6ec9f9388765918462db19c4a642034eceb6893afac",
+  "source_manifest_sha256": "b90a2c5ba5c0f69baf168665549874fdca7e7b4460c30ec4896c856bacbb2f2f",
+  "required_cli_invocations": 48,
+  "prerequisite_terminal_audit_present": false,
+  "scope": [
+    "No generated capacity or accepted-layout claim before evaluation",
+    "Algorithm-aware synthetic stress inputs, not an independent field/population benchmark",
+    "Transformed copies test representation robustness, not independent geometric bases",
+    "No real site, human reference, global capacity oracle or release qualification",
+    "Search-only baseline using empty incumbent, not current CLI timing or installed delivery",
+    "No hypothetical candidate schedule change; freeze baseline before tuning"
+  ]
+}

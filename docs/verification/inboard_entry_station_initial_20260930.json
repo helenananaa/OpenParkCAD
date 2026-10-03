@@ -1,0 +1,63 @@
+{
+  "status": "isolated_prototype_initial_validation_not_integrated",
+  "source_inputs_verified": {
+    "baseline": 242,
+    "prototype": 244
+  },
+  "main_source_unchanged": true,
+  "contracts_passed": 27,
+  "contracts_deselected": 3,
+  "geometry_inventory_sites": 34,
+  "all_previous_candidate_ids_preserved": true,
+  "candidate_changes": [
+    {
+      "path": "output/synthetic-characterization-next-20260929/cases/entrance_neck.json",
+      "added_candidate_ids": [
+        "road-skeleton-1:acd740d6111080d443577668980c17774404467818b347161de6f8bbd2008725",
+        "road-skeleton-1:ddbb20a7adf5ec7ca5865652c23f452e0643ef90f14b275bbd73180cf945c2a6"
+      ]
+    }
+  ],
+  "entry_neck": {
+    "baseline_accepted_stalls": 0,
+    "prototype_accepted_stalls": 58,
+    "prototype_seconds": 34.95784829999866,
+    "prototype_layout_identity": "f7721fe3e694d7de0251eeb5b98a620a5d371a7b062be08d10f4d6d30e656453",
+    "prototype_complete_gates": {
+      "graph": true,
+      "maneuver": true,
+      "site_constraints": true,
+      "engineering": true,
+      "operational": true,
+      "road_complete": true,
+      "vehicle_stall_and_site_preserved": true,
+      "locks": true
+    }
+  },
+  "limits": [
+    "Synthetic, now used for tuning; no independent field or human capacity oracle",
+    "Geometry inventory is not full feasibility qualification",
+    "Wider equal-budget layout comparison running; no full-suite or installed prototype qualification yet",
+    "Three original long-running terminal-search tests excluded only from this targeted selection; assertions unchanged"
+  ],
+  "artifacts": {
+    "output/inboard-entry-cross-20260930/diagnose.py": "dc7598171312eaf5204ce6581bcfbd90a2561ef80075ef5ad3908022cca7843f",
+    "output/inboard-entry-cross-20260930/entry-neck-construction.json": "2049822e277298bfcf5d72486deabc7c343eaf0f3e2c4d7c2c9448709d4f85e5",
+    "output/inboard-entry-cross-20260930/prepare.py": "d446bb2b0e1012da6765177e17c1c6d766da8e81cdff5bdeaa045a03ce686d46",
+    "output/inboard-entry-cross-20260930/qualify.py": "5148be23bdd5b9fa96d8b8ba172504d24bf4ce96465d75378d78965e4e80e15e",
+    "output/inboard-entry-cross-20260930/state.json": "44650a7a4602f1a9530d544be7f49b215fc2f1eb5dd3767053e6df33fcacee19",
+    "output/inboard-entry-cross-20260930/baseline-hashes.json": "04e3d1b45f56a0ee85b7aa16a9080532ba3763fbf2b37bf23501b23820bdf2e2",
+    "output/inboard-entry-cross-20260930/prototype-hashes.json": "1c3fe27f770bc5bdc754f64cfb3a29cbcf87efa2f2a400a4fb67fa5f59eea616",
+    "output/inboard-entry-cross-20260930/contracts.xml": "b175ae019354df32730d81f56fc2627e4c54a1470c14bb778b8be53a360097bd",
+    "output/inboard-entry-cross-20260930/contracts.log": "c3b33d763ca54e8e58b278db03c2d7914e44a22cefb83ec626a138077b53c7a5",
+    "output/inboard-entry-cross-20260930/baseline-inventory.json": "089abe748c1483f2bd56ee9c097c3689e99ddd05658cb6be1e140c14c6e20f7d",
+    "output/inboard-entry-cross-20260930/prototype-inventory.json": "ebe38c924d92d0ae416ac8a98cac627b523e63f36b708eba3ffaa3250d71954b",
+    "output/inboard-entry-cross-20260930/inventory.py": "56bfbd867a3ad827f2e75f58eaff33899e6ff914bbf6cc02984c963731c92e66",
+    "output/inboard-entry-cross-20260930/entry-neck-baseline.json": "e18b576ac68ab7f1b7959a3e457dff2f44aa30e33995ac16888ffe663e47cab4",
+    "output/inboard-entry-cross-20260930/entry-neck-baseline.log": "9f8798a2a2b03586efd4df560508c05ed2ce9cab0ef1bd1055799897f8f7e17e",
+    "output/inboard-entry-cross-20260930/entry-neck-prototype.json": "6aaa4a26e088f41e1d4d349c0f9a20fffcf0e281556e9c65829f11f0cf085b30",
+    "output/inboard-entry-cross-20260930/entry-neck-prototype.log": "50cf11f69ec1cf4d3984a8a3ab179605e76e31d3b4583946882b8f8c55927f97",
+    "output/inboard-entry-cross-20260930/compare.py": "77813044945d8c05afdd9fdeae9604952efa7a8a2c94ce7e20076bb9c2d72180",
+    "output/inboard-entry-cross-20260930/audit_initial.py": "7ce9c166cb0f0c7d305ac0e2c5196cf7b9f7b1beb324611735477f59a8e2c3ab"
+  }
+}

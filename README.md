@@ -26,6 +26,14 @@ spacing and repack unchanged-size stalls, then revalidate the result. It improve
 the three fixed synthetic cases from 12/20/27 to 24/40/56 verified stalls; this is
 a bounded best-found search, not a real-site or global-optimality claim.
 
+The latest [generation-quality iteration](docs/generation_quality.md) adds bounded
+shorter-road fallback, entrance/exit connections, geometry reuse and adaptive
+candidate ordering. The [local closeout](docs/verification/generation_quality_closeout_20261003.json)
+binds the current source to 1087 passing tests and 76 source/installed CLI calls
+with independently checked exports. The linked evidence retains failures and
+search limits; incomplete lateral/viewer experiments remain outside the current
+algorithm. These are bounded synthetic checks, not field or release acceptance.
+
 The solver can currently:
 
 - read the documented JSON site model and separate active fields from parsed,

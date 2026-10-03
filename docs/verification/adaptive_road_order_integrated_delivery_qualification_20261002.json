@@ -1,0 +1,67 @@
+{
+  "status": "integrated_adaptive_order_synthetic_generation_and_installed_delivery_qualified",
+  "source_inputs": 271,
+  "full_tests": 1087,
+  "new_ordering_tests": 12,
+  "installed_tests": 37,
+  "prospective_cells": 30,
+  "prospective_input_cases": 14,
+  "incumbent_logical_cases": 47,
+  "incumbent_unique_inputs": 46,
+  "actual_cli_invocations": 76,
+  "actual_cli_case_pairs": 38,
+  "accepted_exports": 70,
+  "rejected_without_official_outputs": 6,
+  "sloping_rear_old_search_counts": [
+    39,
+    39
+  ],
+  "sloping_rear_new_search_counts": [
+    90,
+    90
+  ],
+  "sloping_rear_cli_floor": 90,
+  "root_bytes_match_qualified_prototype": true,
+  "wheel_sha256": "f2c62738e0d1804b3afc5286fa88f8678a1543f2462cfe5ab04631c17665b1a9",
+  "evidence": {
+    "paired": {
+      "path": "docs/verification/adaptive_road_order_paired_audit_20261002.json",
+      "sha256": "4fd53158fbc94aa334dad12a8372775952fd8333b38ad53a37d1e630d73d90d2"
+    },
+    "incumbent": {
+      "path": "docs/verification/adaptive_road_order_incumbent_audit_20261002.json",
+      "sha256": "6459f5883b6cbb1a6cd354e11f876de61e20ae922840e67a8cc7acd8264875cd"
+    },
+    "full": {
+      "path": "docs/verification/adaptive_road_order_full_regression_20261002.json",
+      "sha256": "c3f44ebbbe98847914a4262780af9ddeccda5b4d1bdbd8795e9c868f1a7f18f9"
+    },
+    "integration": {
+      "path": "docs/verification/adaptive_road_order_integration_20261002.json",
+      "sha256": "2d7b4e7856fc5a8588d3626ef42e44240188fbca9699f88cc30858610c2a2792"
+    },
+    "wheel": {
+      "path": "docs/verification/adaptive_road_order_wheel_20261002.json",
+      "sha256": "c59a524f7d93546ab2b45737c1e661761faded259bbc074f3a4d6a11038a703b"
+    },
+    "cli": {
+      "path": "docs/verification/adaptive_road_order_actual_cli_delivery_audit_20261002.json",
+      "sha256": "fa46fc9ea3dbc0cd1b71bc8ef6dc84b3d8c93bd8755cabdee3ace987daa4d55f"
+    }
+  },
+  "artifacts": {
+    "output/adaptive-road-order-cli-delivery-20261002/qualify.py": "0690c291097217ae51b1cdac8792097f60d23e7212cb7a52a1b72cad066f35e8",
+    "output/adaptive-road-order-cli-delivery-20261002/protocol.json": "95c0c766785fa9b190f380bf82c0109bb6aa4ccc562d2d39907ee1c775c00146",
+    "output/adaptive-road-order-cli-delivery-20261002/terminal-process-absence.json": "48bf62b5fde16853fa96761d58475c00b0a2ec144fb55a5cea221d6ad3701fa3"
+  },
+  "limits": [
+    "38 synthetic cases, including transformed copies and three declared controls; no field CAD or human layout oracle",
+    "76 actual CLI main invocations compare integrated source271 against installed wheel271; search-only receipts do not substitute for exports",
+    "Read-only wrapper observes the original generator once; no replaced generation, geometry mutation, gate weakening or budget change",
+    "Original vehicle, rules, locks and 120/60-second budgets with at most four full candidate evaluations",
+    "Accepted exports require complete physical report gates plus verified DXF/SVG/review/manifest identity and geometry",
+    "CLI floors are frozen from previous qualified delivery and new prototype search; CLI failures remain receipts, not silently lowered expectations",
+    "No general performance, global optimum, historical-version compatibility or release claim",
+    "Isolated lateral road-placement prototype is separate and is not integrated by this qualification"
+  ]
+}

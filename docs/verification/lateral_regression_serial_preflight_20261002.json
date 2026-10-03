@@ -1,0 +1,14 @@
+{
+  "status": "serial_lateral_downstream_qualification_frozen_before_dispatch",
+  "protocol_sha256": "4b073d418272feef2e2bd1c9ef325ae1bf357fa0ccfc22d046eec073b31faf54",
+  "predecessor_identity": {
+    "ProcessId": 37444,
+    "CommandLine": "\"D:\\anaconda\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-delivery-serial-20261002\\run.py\"",
+    "CreationTicks": "639265384006182960"
+  },
+  "expected_physical_cells": 121,
+  "expected_full_tests": 1095,
+  "root_source_inputs": 271,
+  "heavy_jobs_launched": false,
+  "root_integration_authorized_by_this_pipeline": false
+}

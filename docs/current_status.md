@@ -1,5 +1,17 @@
 # Current status
 
+The [2026-10-03 local closeout](verification/generation_quality_closeout_20261003.json)
+binds the current source to the completed adaptive-order qualification: 1087
+passing full-regression tests, 84.88% combined line/branch coverage, 37 installed
+contracts and 76 source/installed CLI calls on 38 synthetic input pairs. Accepted
+outputs retain complete vehicle checks and matching exported geometry. The
+full-suite result is retained evidence with freshly checked source hashes and
+test identities. Isolated lateral/viewer proposals and whole-CLI profiling remain
+unfinished; they are not part of the qualified current algorithm. This is a
+local development checkpoint, with field validation and release work still open.
+
+Earlier qualification milestones follow.
+
 The [spacing-search qualification](spacing_search.md) adds opt-in road-gap changes and stall repacking, with 592 passing tests and a 24-cell synthetic comparison. Verified stalls improved from 12/20/27 to 24/40/56 on the three fixed positive cases. This is bounded search, not field validation or a global optimum.
 
 The 2026-09-12 local integration adds the main road-network Schema, persisted

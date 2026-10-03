@@ -1,0 +1,27 @@
+{
+  "status": "lateral_long_island_displaced_seed_risk_bound_to_audited_vehicle_outcomes",
+  "preserved_first_seed_accepted_stalls": 4,
+  "displaced_second_seed_accepted_stalls": 21,
+  "displaced_second_seed_refinement_accepted_stalls": 34,
+  "replacement_raw_catalog_stalls": 97,
+  "replacement_lateral_shift_m": 4.46485,
+  "replacement_accepted_capacity": null,
+  "new_vehicle_solves": 0,
+  "required_control_and_prototype_floor": 34,
+  "risk": "Keeping the first seed does not preserve the verified34-stall incumbent or its refinement; replacement must pass fresh complete vehicle comparisons",
+  "action": "Frozen broader thirty-cell matrix starts with long-island ABBA and retains all ordinary losses; integration remains forbidden",
+  "artifacts": {
+    "output/lateral-geometric-scope-20261002/review_long_island.py": "ea37e3f187fc83c118983315e010ab87d5653db186d5ed8e493ebb7d29b887a6",
+    "docs/verification/adaptive_road_order_paired_audit_20261002.json": "4fd53158fbc94aa334dad12a8372775952fd8333b38ad53a37d1e630d73d90d2",
+    "output/adaptive-road-order-paired-20261002/results/long_island-prototype.json": "2248cd572447f87a6fef660450c7db21e7e792f461cd0f5cab1a5f0eaf973f2c",
+    "docs/verification/lateral_geometric_scope_20261002.json": "40eaf371d4a2748af18cb4aee6886960abc3b6907a7449731e6dd88a22d12a12",
+    "output/lateral-geometric-scope-20261002/results/long_island-control.json": "41d141d9fcb65d909f43eb4c0debd4a1895cf9df6e52fcb6c34abe5f060417aa",
+    "output/lateral-geometric-scope-20261002/results/long_island-prototype.json": "d93de4f7f21299874f80b00805513239271eba357ec1db9cb449e52b73054036",
+    "docs/verification/lateral_prospective_pairs_preflight_20261002.json": "5eb886ef7ede065ba131381664fe5f113f9818aad76067e12faf40b4b6e8bbc1"
+  },
+  "limits": [
+    "No physical regression is claimed before measuring the replacement",
+    "Raw97 is not accepted capacity, feasibility, an upper bound or optimality",
+    "All reported accepted counts come from a previously independently audited source271 run"
+  ]
+}

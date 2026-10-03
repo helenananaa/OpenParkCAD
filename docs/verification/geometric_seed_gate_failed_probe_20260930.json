@@ -1,0 +1,135 @@
+{
+  "status": "geometric_seed_repair_admission_failed_not_integrated",
+  "main_unchanged_inputs": 250,
+  "prototype_inputs": 261,
+  "contracts_passed": 59,
+  "completed_probes": [
+    {
+      "case": "narrow_wing_shared_low",
+      "returncode": 0,
+      "accepted_stall_count": 13,
+      "floor": 13,
+      "floor_passed": true,
+      "seconds": 55.787745699999505,
+      "cpu_seconds": 54.171875
+    },
+    {
+      "case": "narrow_wing_shared_mid",
+      "returncode": 0,
+      "accepted_stall_count": 13,
+      "floor": 13,
+      "floor_passed": true,
+      "seconds": 58.495854099994176,
+      "cpu_seconds": 57.25
+    },
+    {
+      "case": "wide_wing_shared_two",
+      "returncode": 0,
+      "accepted_stall_count": 42,
+      "floor": 42,
+      "floor_passed": true,
+      "seconds": 86.07874680000532,
+      "cpu_seconds": 83.296875
+    },
+    {
+      "case": "wide_wing_entry_only_two",
+      "returncode": 0,
+      "accepted_stall_count": 12,
+      "floor": 12,
+      "floor_passed": true,
+      "seconds": 40.882586300002004,
+      "cpu_seconds": 39.890625
+    },
+    {
+      "case": "narrow_wing_shared_low_rotated29",
+      "returncode": 0,
+      "accepted_stall_count": 13,
+      "floor": 13,
+      "floor_passed": true,
+      "seconds": 71.30906349999714,
+      "cpu_seconds": 69.4375
+    },
+    {
+      "case": "wide_wing_shared_two_rotated134",
+      "returncode": 0,
+      "accepted_stall_count": 42,
+      "floor": 42,
+      "floor_passed": true,
+      "seconds": 70.42904049999925,
+      "cpu_seconds": 68.109375
+    },
+    {
+      "case": "shared_side_exit",
+      "returncode": 0,
+      "accepted_stall_count": 62,
+      "floor": 62,
+      "floor_passed": true,
+      "seconds": 63.87694360000023,
+      "cpu_seconds": 62.25
+    },
+    {
+      "case": "shared_side_exit_rotated37",
+      "returncode": 0,
+      "accepted_stall_count": 62,
+      "floor": 62,
+      "floor_passed": true,
+      "seconds": 57.73694200000318,
+      "cpu_seconds": 56.234375
+    },
+    {
+      "case": "clipped_corner",
+      "returncode": 0,
+      "accepted_stall_count": 72,
+      "floor": 80,
+      "floor_passed": false,
+      "seconds": 120.30816789999517,
+      "cpu_seconds": 117.28125
+    }
+  ],
+  "unrun_original_probes": [
+    "left_deeper_step",
+    "dual_exit_rotated113"
+  ],
+  "clipped_corner": {
+    "accepted_before": 80,
+    "accepted_now": 72,
+    "candidate_order_unchanged": true,
+    "third_trial": {
+      "candidate_id": "spacing-bea314e89d4e71f0756b6f1e",
+      "returned_stalls": 80,
+      "accepted": false,
+      "incomplete": true,
+      "reasons": [
+        "road_traversal_incomplete",
+        "repair_time_limit"
+      ],
+      "prior_seconds": 39.022019800002454,
+      "current_seconds": 60.0981890999974
+    },
+    "cause_boundary": "Repair deadline observed; performance cause not established by historical comparison"
+  },
+  "artifacts": {
+    "output/geometry-seed-gates-20260930/state.json": "267a39ed23098253c7d3a9cd744d522eb5cf3f030c4166cd74daff6486ca0848",
+    "output/geometry-seed-gates-20260930/prototype-hashes.json": "33b0828c4d4cb7ee8d231796db3456faa450fbafaba7e9c403563b6a45e2b3a8",
+    "output/shared-gate-portfolio-20260930/baseline-hashes.json": "76947ab5c6fb4b96c034a59c13b9f4b475ba8b8e974c816189c4500d262ee286",
+    "output/geometry-seed-gates-20260930/prototype-source.zip": "f3a3a8c8184670937d78d8e9b562f5558bb79337493d35aad4a60694dd71632b",
+    "output/geometry-seed-gates-20260930/contracts-final.xml": "6656dbe37c9d94d31636d34cbe1befbb133a8542119425d7f0a6a9073259641e",
+    "output/geometry-seed-gates-20260930/probe-results/narrow_wing_shared_low.json": "39b7c30bbc50fadfcc28945d54c11a3074b32686de5c070e42636db70cc63c41",
+    "output/geometry-seed-gates-20260930/probe-results/narrow_wing_shared_mid.json": "14d8ff950df2d77bb3b5c40aba4f16514df4343208bc7e227abebb7e1160eb89",
+    "output/geometry-seed-gates-20260930/probe-results/wide_wing_shared_two.json": "88f9a0b8c9fef35c7f739a39e5f3667bf1ea91db2bd3b56c8e88d1d493e91697",
+    "output/geometry-seed-gates-20260930/probe-results/wide_wing_entry_only_two.json": "aab9130849e8c3088015105fd0bdc6ed165bc316f743d95e4fc37264b75f8881",
+    "output/geometry-seed-gates-20260930/probe-results/narrow_wing_shared_low_rotated29.json": "8f7e3f63b888ff771c95901709f109517ff56845f7803cb4da24f217635d4237",
+    "output/geometry-seed-gates-20260930/probe-results/wide_wing_shared_two_rotated134.json": "6e4b95310d342950cb30814d3150c4817d8ce0208d2274c812e774a63f75748f",
+    "output/geometry-seed-gates-20260930/probe-results/shared_side_exit.json": "3ead310ca174bfefa900b9f3be37d51450d8d09a65810d9bc6928b7458d0469f",
+    "output/geometry-seed-gates-20260930/probe-results/shared-only-proofs/shared_side_exit.json": "4269a6d05c8ef85bd142bc6731ab9001fb189dceef0278335c3abb983d21b0ce",
+    "output/geometry-seed-gates-20260930/probe-results/shared_side_exit_rotated37.json": "ee55c1e15eec7ea7af48babdbdf4f4f5fb06e57ac20012a30ccb9eabaf311031",
+    "output/geometry-seed-gates-20260930/probe-results/shared-only-proofs/shared_side_exit_rotated37.json": "dbd6a6d11400e67dea0f5b631801afbe8dd3bcefff067918fa6ea2e951af9429",
+    "output/geometry-seed-gates-20260930/probe-results/clipped_corner.json": "c5b88bf22002355149c74a35ac8114721711b31ba8502e3a2a91c628398c7831",
+    "output/spacing-dense-seed-20260930/comparison-results/clipped_corner-prototype.json": "ce036de0b18ae038df3d908bb44a0d8ebe9b7de8770d31ea6e9739964d947b7d"
+  },
+  "limits": [
+    "Synthetic reused development cases, not real-site or human benchmarks",
+    "59 contracts and eight successful probes do not override the failed admission",
+    "Fresh diagnostics cannot erase this failed run; full suite and installed qualification not started"
+  ]
+}

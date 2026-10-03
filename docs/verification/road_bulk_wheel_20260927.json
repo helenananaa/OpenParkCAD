@@ -1,0 +1,29 @@
+{
+  "status": "local_development_wheel_verified",
+  "wheel": "output/road-bulk-full-20260927/dist/openparkcad-0.3.0-py3-none-any.whl",
+  "wheel_sha256": "4aafab71f104c1c97a7b5c733a37de864d1993a176e3aab0455b7f641302cb01",
+  "package_modules_and_assets_matched": 61,
+  "schema_files_matched": 4,
+  "installed_import_verified": true,
+  "installed_source": "isolated target directory with existing virtualenv dependencies, --no-deps",
+  "installed_solve": {
+    "stall_count": 18,
+    "complete_journeys": 18,
+    "layout_identity_matches_current_source_corpus": true,
+    "delivery_geometry_verified": true,
+    "human_review": "not_reviewed"
+  },
+  "artifacts": {
+    "output/road-bulk-full-20260927/installed-delivery/layout.dxf": "99db1e8a07e8f6f5f8e3e8a55259abc9afb94d834b7fb3a5ebcf33386f2f34c0",
+    "output/road-bulk-full-20260927/installed-delivery/layout.svg": "b703d6343c7e8e2d502341d5bf2fd8b525e3810314ecca37551c80bb740bb149",
+    "output/road-bulk-full-20260927/installed-delivery/report.json": "4425bbad1c5dec5195deba7c27332109f132d33b092d75236657a45abf6a705b",
+    "output/road-bulk-full-20260927/installed-delivery/review.json": "0e8b6c31b0beb93dd28834fd7f2b84e5b90dc6375c2194dd1905643ed3885b68",
+    "output/road-bulk-full-20260927/installed-delivery/manifest.json": "4b48b5a963b5c190b68b88c8ceaa2258f42efb72479b098898ce25e528a9da1c"
+  },
+  "full_regression_receipt": "docs/verification/road_bulk_full_regression_20260927.json",
+  "limits": [
+    "local development wheel, not a published release",
+    "existing development dependencies were reused; this does not test a clean dependency resolution",
+    "one synthetic delivery is not real-site qualification or human approval"
+  ]
+}

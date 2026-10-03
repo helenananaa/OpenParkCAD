@@ -1,0 +1,53 @@
+{
+  "status": "adaptive_actual_cli_first_pair_independently_audited_remaining_pairs_pending",
+  "completed_invocations_verified": 2,
+  "total_invocations": 76,
+  "complete_pairs_verified": 1,
+  "total_pairs": 38,
+  "synthetic_case_id": "gate_inboard_16",
+  "observations": [
+    {
+      "lane": "source",
+      "accepted_stalls": 41,
+      "complete_road_journeys": 41,
+      "layout_identity": "cfebc09517600dca97d3f044484b43e32d01035c4cc699cae218605cd6364a13",
+      "dxf_svg_and_manifest_geometry_verified": true,
+      "metadata_and_locks_preserved": true
+    },
+    {
+      "lane": "installed",
+      "accepted_stalls": 41,
+      "complete_road_journeys": 41,
+      "layout_identity": "cfebc09517600dca97d3f044484b43e32d01035c4cc699cae218605cd6364a13",
+      "dxf_svg_and_manifest_geometry_verified": true,
+      "metadata_and_locks_preserved": true
+    }
+  ],
+  "source_installed_capacity_and_identity_agree": true,
+  "full_cli_delivery_admitted": false,
+  "artifacts": {
+    "output/adaptive-road-order-cli-delivery-20261002/logs/gate_inboard_16-source.log": "af5b325a0b4e5eae4bb63b1cf7ea80939e2f3b5c0714b635b248eccb9c40588e",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/gate_inboard_16/source/layout.dxf": "6420896e155833e800522a84b309362d62c32e5ccedc6b703fbd58437c23a2b1",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/gate_inboard_16/source/layout.svg": "74034b5e3ac36004506ad2d81fd3b89ddc02f92ee7778e23dda01319653f8f16",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/gate_inboard_16/source/manifest.json": "cc1f469c5c9f1169bb50244516e3721a887130f2abbb6e44bab0932e20d76c66",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/gate_inboard_16/source/report.json": "c145d06992e98f6a513e45c42933a8ccb09e335f120c0d4c73227b70cb892c5f",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/gate_inboard_16/source/result.json": "a00f37bbd7828a03a4bd6047a66146fd378241281943d1f4b03b40a08a1962dd",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/gate_inboard_16/source/review.json": "417c75335d12f58cc523f2dd9497289a9805a20475109e34f7c008db52614bd6",
+    "output/adaptive-road-order-cli-delivery-20261002/logs/gate_inboard_16-installed.log": "45d04cbeb349ead54b491984dcbb1bbbc60da278c4eb62bef1c9d7e7fcbe1b69",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/gate_inboard_16/installed/layout.dxf": "1a20dc44e171d1df3321a001b60b754e26575950f3551ac760b3e63e73cb44a6",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/gate_inboard_16/installed/layout.svg": "74034b5e3ac36004506ad2d81fd3b89ddc02f92ee7778e23dda01319653f8f16",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/gate_inboard_16/installed/manifest.json": "790f5a1d8a735a0aac09f2efc474674f04095d5d092867cddf3d75aaf5ee055b",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/gate_inboard_16/installed/report.json": "885ec9f581e0866b00e6caffac7996d0e9a610c21f8cbae566719ac6e544a746",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/gate_inboard_16/installed/result.json": "3e26b6714cde6d47c71b2cc2f5fa251bbc2c41487bf57769737d2074e63aae9f",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/gate_inboard_16/installed/review.json": "9433b3abfdb3ea387c462c75e19f04368e3d7c0fbe6e9f5b955570c9ecbdc0e5",
+    "output/adaptive-integrated-review-20261002/audit_cli_first_pair.py": "99da42374d2b76168a783550e77484e40a19b7ec991244502d459f9fcc4e2c44",
+    "output/adaptive-integrated-review-20261002/cli-first-pair-prefix.json": "2a040989b18d47c5b25ff062ce6d9c00df8faea15be4a21cc0c652c01b5b1825",
+    "output/adaptive-road-order-cli-delivery-20261002/protocol.json": "95c0c766785fa9b190f380bf82c0109bb6aa4ccc562d2d39907ee1c775c00146",
+    "output/adaptive-road-order-cli-delivery-20261002/admission.json": "d3e37642803dc70cba849e1867fd9bfb6054607a11b365d13726f22ee22bb3bc"
+  },
+  "limits": [
+    "Immutable two-row prefix snapshot, not a hash claim about the live growing ledger",
+    "One previously qualified synthetic case is not the remaining37 pairs, new90-stall gain or field qualification",
+    "Full report gate receipts and independently verified export geometry; no new vehicle solve by this auditor"
+  ]
+}

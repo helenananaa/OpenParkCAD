@@ -1,0 +1,15 @@
+{
+  "status": "integrated_targeted_tests_passed",
+  "tests": 42,
+  "branch_coverage_instrumented": true,
+  "coverage_percent": 31.51334507519306,
+  "scope": "targeted functional tests; whole-suite 80 percent threshold is enforced separately",
+  "frozen_inputs_unchanged": 241,
+  "artifacts": {
+    "output/road-connection-qualified-20260929/targeted-tests.xml": "1a9834c176f9017b620028c271b173a9af63b326529539f16511dedff867955b",
+    "output/road-connection-qualified-20260929/targeted-tests.log": "ff1a73644572089187c4f52cff74178b49acedd8f91c3e77bbbdb0ca3f012406",
+    "output/road-connection-qualified-20260929/targeted-coverage.json": "35827368e3597b40b59bd1101cbf565a51c5ca13ff227586b36835bd58571ad5",
+    "output/road-connection-qualified-20260929/full-source.zip": "5c4a3005e4f2aa06796ca0ef496b02abd96cad43d6a9c94f378a4f53b715cf3e",
+    "output/road-connection-qualified-20260929/full-source-hashes.json": "80428d235390cb5b91eb0f00c2e09d7f1592a13826c7acf0a4fa0630399bd8cb"
+  }
+}

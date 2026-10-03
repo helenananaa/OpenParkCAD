@@ -1,0 +1,54 @@
+{
+  "status": "completed_raw_outcomes_diagnosed_not_admission",
+  "case": "clipped_corner",
+  "source_inputs": 266,
+  "candidate_id": "spacing-bea314e89d4e71f0756b6f1e",
+  "same_candidate_order_and_geometry": true,
+  "same_pruned_stall": true,
+  "observations": [
+    {
+      "accepted_site_count": 80,
+      "candidate_valid": true,
+      "candidate_incomplete": false,
+      "candidate_count_not_site_acceptance": 80,
+      "repair_elapsed_seconds": 58.97391330000028,
+      "repair_status": "passed",
+      "repair_reason": null,
+      "last_round_road_status": "passed",
+      "pruned_stall_ids": [
+        "S-PARK-1-P-031"
+      ]
+    },
+    {
+      "accepted_site_count": 72,
+      "candidate_valid": false,
+      "candidate_incomplete": true,
+      "candidate_count_not_site_acceptance": 80,
+      "repair_elapsed_seconds": 60.02359340000112,
+      "repair_status": "incomplete",
+      "repair_reason": "repair_time_budget_exhausted",
+      "last_round_road_status": "incomplete",
+      "pruned_stall_ids": [
+        "S-PARK-1-P-031"
+      ]
+    }
+  ],
+  "finding": "Both runs reach the same 81-to-80 road pruning; the later run exhausts the 60-second repair budget during final full validation of the retained 80 stalls.",
+  "next_action": "Measure exact geometry reuse within repair, including the repeated full validation after pruning, while retaining all acceptance gates and original budgets.",
+  "limitations": [
+    "Two observed same-source runs; timing variation cause not established",
+    "No paired performance or stability claim",
+    "An incomplete 80-stall candidate is not an accepted 80-stall layout",
+    "Synthetic development case; no human benchmark or global optimum"
+  ],
+  "artifacts": {
+    "output/straight-sweep-contract-review-20260930/probe-results/clipped_corner.json": "5f360866cf37861201b3a5b9de0be55e251befd2bdcc0e929017a6e4e66e46a0",
+    "output/straight-sweep-corpus-20261001/results/clipped_corner.json": "7317caaf4fffa8e16167e267599f829cd41481ef72ead7d2ecbcdb0ac343dba8",
+    "output/straight-sweep-contract-review-20260930/probe-results/clipped_corner.log": "ffcd4d4d055483837568b4c346f2a0dc92a919986e2d08f6e235f36a2a028f2a",
+    "output/straight-sweep-corpus-20261001/results/clipped_corner.log": "328284fc50fff440235d75d2c6ac8ec6f5a25a56d2723b27e282df2cdd99f525",
+    "output/straight-sweep-contract-review-20260930/prototype-hashes.json": "cf391056149383a478d11b4e1ac692165ad1b5daf0d87e2445a1bfa816fe131a",
+    "output/synthetic-characterization-next-20260929/cases/clipped_corner.json": "25e4d30b57085ff8d106f8e106a85e64782bf2c238049cb227cc8ee44ac4ec39",
+    "output/straight-sweep-corpus-20261001/manifest.json": "3df2c24dda67f37769d99123098620dcf6164c658a104974cba6aead332087da",
+    "output/repair-envelope-reuse-20261001/compare_observed_clipped.py": "827e46820f09752775fe969179cc02c62293b76f73417549dd370c1d6a1a7cf9"
+  }
+}

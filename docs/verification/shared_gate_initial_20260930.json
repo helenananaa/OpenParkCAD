@@ -1,0 +1,167 @@
+{
+  "status": "isolated_prototype_initial_cases_audited_not_integrated",
+  "main_inputs_unchanged": 250,
+  "prototype_inputs": 254,
+  "contracts_passed": 23,
+  "pairs": [
+    {
+      "case_id": "shared_side_exit",
+      "baseline": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 58.62839080000049,
+        "layout_identity": "c0ac9b2b1227e90b82607a762de28e11c92bb4473cfa56051ba8bfb06e6754f9",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 62,
+        "seconds": 46.93236579999939,
+        "layout_identity": "b057deca90df428dda8ffe1f93c8e1fa920272429f179b420383871869d67935",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "secondary_only_validation": {
+        "active_gate_ids": [
+          "east-exit"
+        ],
+        "scope": "standalone_road_validation_with_only_shared_secondary_gate_active",
+        "stall_count": 62,
+        "time_cap_seconds": 60
+      }
+    },
+    {
+      "case_id": "shared_side_exit_rotated37",
+      "baseline": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 56.896197900001425,
+        "layout_identity": "462059ebc4b05add3a712d35926450e317651797e4c7f30059da57ed25ef2cdb",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 62,
+        "seconds": 45.91032239999913,
+        "layout_identity": "93bb644088d394c18e358045a1a19d9d4eb46b4ef944e739938b20b3052bd7f5",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "secondary_only_validation": {
+        "active_gate_ids": [
+          "east-exit"
+        ],
+        "scope": "standalone_road_validation_with_only_shared_secondary_gate_active",
+        "stall_count": 62,
+        "time_cap_seconds": 60
+      }
+    },
+    {
+      "case_id": "blocked_shared_side_exit",
+      "baseline": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 0.02969190000294475,
+        "layout_identity": "cfefd409b5adc02315d677383baa8ff888b1f72159ec68cdb63a0a74bbb6a4f5",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "prototype": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 0.0371324999978242,
+        "layout_identity": "cfefd409b5adc02315d677383baa8ff888b1f72159ec68cdb63a0a74bbb6a4f5",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      }
+    }
+  ],
+  "artifacts": {
+    "output/shared-exit-inputs-20260930/baseline-results/shared_side_exit.json": "0ff73cb8aa27f3db3c202cac5de6b9a566151215c8c7ad54ccaf63fa82ea1f48",
+    "output/shared-exit-inputs-20260930/baseline-results/shared_side_exit.log": "881f69b32dbfade2512f78f3b83e10f06ce38cd879ec8277444de440682762d5",
+    "output/shared-gate-prototype-20260930/site-results/shared_side_exit.json": "f4e0930dcab0452e706b5fbe03b8c940182d824790ea5bc40b0834c2375aba17",
+    "output/shared-gate-prototype-20260930/site-results/shared_side_exit.log": "c1812daffe762011c028ee8d37745af8e387e9288138e3c89f509de23e674c11",
+    "output/shared-gate-prototype-20260930/site-results/shared-only-proofs/shared_side_exit.json": "c2133f03f441a0784f13a50a2793b31cc2e67a26e98ee5dce5a0343fd610d26d",
+    "output/shared-exit-inputs-20260930/shared_side_exit.json": "decde08a29aa5b92fe1828e923501124971918c94f2fba7754b282608a725018",
+    "output/shared-exit-inputs-20260930/baseline-results/shared_side_exit_rotated37.json": "9aef218ac8b83f087ebafd489c83f07a9c9fd723cc255a1905c79064f89f1e8f",
+    "output/shared-exit-inputs-20260930/baseline-results/shared_side_exit_rotated37.log": "0b38385c9ffe332568c73afec4a4c053b5ab18aa96b31973aaa0282cf62caf30",
+    "output/shared-gate-prototype-20260930/site-results/shared_side_exit_rotated37.json": "247405ca2d062e939afcffcaa67fb6f634f491bbd03abb92b385a5b71c6e5fdd",
+    "output/shared-gate-prototype-20260930/site-results/shared_side_exit_rotated37.log": "0fe001fb1728ef0ceeeab9966bfaf6cfa953079b88bc536519e72846f72ed8e8",
+    "output/shared-gate-prototype-20260930/site-results/shared-only-proofs/shared_side_exit_rotated37.json": "42d14e675f2daf6d42ca349c2fe439d183622e9d958e8169d25edc820d2d0b5b",
+    "output/shared-exit-inputs-20260930/shared_side_exit_rotated37.json": "8d52eb6f228cefc7c586395f3ae3caa35159a8788a4677e80039b9bd5480cec1",
+    "output/shared-exit-inputs-20260930/baseline-results/blocked_shared_side_exit.json": "115f836c7472f993a2a12e94891f560a216e07fa16edc891982516c60ffb0055",
+    "output/shared-exit-inputs-20260930/baseline-results/blocked_shared_side_exit.log": "9101adc51d843b7f5635a4d6cdd7a0c3b9a58eb4a8bdef4a292a3df842991a54",
+    "output/shared-gate-prototype-20260930/site-results/blocked_shared_side_exit.json": "5c8f2fd7d97e2944709b41a8aff14a5356f85b5725eb9fcc5e962a5f3cdf3cd8",
+    "output/shared-gate-prototype-20260930/site-results/blocked_shared_side_exit.log": "de2587d46e236d91bed1b15ea9b895b6184b7a07a68319831acfb03e374c0dec",
+    "output/shared-exit-inputs-20260930/blocked_shared_side_exit.json": "f9a6ec7163c13c40b67d4978c7f527b4799dfc5abfeab91fc8ba6456fd5b20b2",
+    "output/shared-gate-prototype-20260930/contracts-final.xml": "16be01c1fa7288207418ab6688085f8c38ecde4a85543927e1a64147eed973c4",
+    "output/shared-gate-prototype-20260930/contracts-first.xml": "0b88bcf251d4ea54442b87a9086180a49678cb44a48e6b54331bbb9808604444",
+    "output/shared-gate-prototype-20260930/contracts-command-failure.xml": "adb025da42a02e39c092488a827dcad5e4ede942d7b022161ac591c25ee8bcaa",
+    "output/shared-gate-prototype-20260930/contracts-port-rounding.xml": "0f6eb086cbe95688c530fb08d9f04ae935bcf38fa7973e458af435b56f2b037f",
+    "output/shared-gate-prototype-20260930/prototype-source.zip": "fb52ac6a711423c749b45ac73e024aaa4fb427507745da4ead71db3ee55c28b5",
+    "output/shared-gate-prototype-20260930/baseline-hashes.json": "76947ab5c6fb4b96c034a59c13b9f4b475ba8b8e974c816189c4500d262ee286",
+    "output/shared-gate-prototype-20260930/prototype-hashes.json": "9e29c106fac5ff2489cbd72679ec14f98e889d17a1f5ea5fd684110774466099",
+    "output/shared-gate-prototype-20260930/qualify.py": "a82971af188d32f4e796e5e2d34c9ea27d9252407db6bc3ccc4f2367914487d0",
+    "output/shared-gate-prototype-20260930/evaluate_shared_worker.py": "af907c571e70c5d6e4ea6c7726e15980fb07a6c32d3665f2a2edba21059338f4",
+    "output/shared-gate-prototype-20260930/audit_initial.py": "ad285b7533310749c1281ecc3d010e86284e0a8361712bb0533492c0be6152fb",
+    "output/shared-gate-prototype-20260930/state.json": "a20f5cac7610181d69c98ebb55f6d90638c93aa6bf58daaac2adbbe26bd52edb",
+    "output/shared-exit-inputs-20260930/manifest.json": "008d10cac529a47808280549c3abe0284979934d719e7c9109e9171aa011aeaf"
+  },
+  "limits": [
+    "Synthetic development cases; no real-site or human-layout capacity reference.",
+    "Reused baseline characterization; no paired timing claim.",
+    "Secondary-only proof narrows active gates for standalone road validation; it is separate from original whole-layout gates.",
+    "Earlier contract failures retained; unsupported movement kind and new test canonical-port rounding were corrected.",
+    "No prototype broad regression, full CLI or installed delivery qualification yet."
+  ]
+}

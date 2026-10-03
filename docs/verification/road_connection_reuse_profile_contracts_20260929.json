@@ -1,0 +1,71 @@
+{
+  "status": "profile_and_isolated_contracts_audited",
+  "profile_instrumented_seconds": 120.5311342999994,
+  "source_inputs_verified_unchanged": 240,
+  "profile_functions": [
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\openparkcad\\road_traversal.py",
+      "line": 57,
+      "name": "validate_road_traversal",
+      "calls": 5,
+      "own_seconds": 0.0239754,
+      "cumulative_seconds": 89.9343005
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\openparkcad\\road_traversal.py",
+      "line": 318,
+      "name": "_build_pose_graph",
+      "calls": 6,
+      "own_seconds": 0.3557846,
+      "cumulative_seconds": 62.70065030000001
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\openparkcad\\road_traversal.py",
+      "line": 482,
+      "name": "_try_add_connection",
+      "calls": 82731,
+      "own_seconds": 0.18548,
+      "cumulative_seconds": 57.458126400000005
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\openparkcad\\road_transitions.py",
+      "line": 577,
+      "name": "connect_states",
+      "calls": 22559,
+      "own_seconds": 0.2560056,
+      "cumulative_seconds": 53.804669000000004
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\openparkcad\\parking_motion_adapter.py",
+      "line": 107,
+      "name": "parking_motion_for_stall",
+      "calls": 289,
+      "own_seconds": 0.06378890000000001,
+      "cumulative_seconds": 38.741332400000005
+    }
+  ],
+  "contract_tests": 41,
+  "contract_seconds": 27.29,
+  "production_integrated": false,
+  "prototype_scope": "exact state and connection-option results within one concrete occupancy validation; shared local/full attempts only",
+  "prototype_production_changes": [
+    "openparkcad/road_traversal.py"
+  ],
+  "comparison": "running_three_used_synthetic_cases_same_120_60_product_budgets",
+  "limits": [
+    "profile overhead affects deadline and timings",
+    "contracts do not qualify full product or installed package",
+    "no real field or global-optimum evidence"
+  ],
+  "artifacts": {
+    "output\\unequal-wing-admission-final-20260929\\stepped-product-profile.json": "6c7144ece71d863c61cff1bc2c567fbb2a4679cb6d37252e0ede6b4e6b8e7daa",
+    "output\\unequal-wing-admission-final-20260929\\stepped-product.prof": "245255652073b79b818d6a4f774c7a82e7b7492e9d62ae21996ed6d2b4f6c9c1",
+    "output\\unequal-wing-admission-final-20260929\\profile_stepped.py": "50494c92d5179238cfe3be0849fe70c4ab4ca8fbcafe0e63c55e6f56edad8233",
+    "output\\road-connection-reuse-20260929\\contracts.stdout.log": "ff609c64772d62111e6f833ab6386a56f19d541144c943cacd5bad609ce9de5c",
+    "output\\road-connection-reuse-20260929\\contracts.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "output\\road-connection-reuse-20260929\\prototype-hashes.json": "72dabfdf86bee88e0a84acaf5ad21bd9b61443365cac273af83dc8620c901a0e",
+    "output\\road-connection-reuse-20260929\\baseline-hashes.json": "fa61301eeec9c96e78304f1a86ec9ee1837e7290de2ca218ce9883ab389fab19",
+    "output\\road-connection-reuse-20260929\\compare_worker.py": "450cf6e37f0979910d8a27d174cebaaa3b79d020fe15b37d7671d1263b82ad20",
+    "output\\road-connection-reuse-20260929\\compare_manager.py": "0f506eb4605d9cb5188033504ebffacfcb4ac24b8fd5f47969fa9ea2b8bb665d"
+  }
+}

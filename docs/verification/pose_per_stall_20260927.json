@@ -1,0 +1,93 @@
+{
+  "status": "targeted_regressions_and_frozen_synthetic_corpus_passed",
+  "change": "skip per-stall shortest paths when the validated pose graph proves a missing road leg",
+  "template_revision": "orthogonal-tangents-scoped-exclusions-5",
+  "regressions": [
+    {
+      "file": "output/pose-per-stall-20260927/tests.xml",
+      "tests": 117,
+      "sha256": "3666e4a256d44b490e421b26d0fdb7ab4ba644370eb643a704e054abe08d7be0"
+    }
+  ],
+  "regression_total": 117,
+  "source_cli_delivery": {
+    "site": "rear_notch",
+    "verified": true,
+    "verification_scope": "delivery_identity_dxf_and_svg_geometry_not_new_feasibility_validation",
+    "stall_count": 18,
+    "road_coverage": 18,
+    "dxf_objects": 24,
+    "dxf_trajectory_stalls": 18,
+    "svg_stalls": 18,
+    "layout_identity_matches_corpus": true,
+    "human_review": "not_reviewed",
+    "artifacts": {
+      "output/pose-per-stall-20260927/delivery/layout.dxf": "ccbb8b5a0052519487cdb6165b27cbcf1d4935d444cd2113aa69f4cedd080da3",
+      "output/pose-per-stall-20260927/delivery/layout.svg": "b703d6343c7e8e2d502341d5bf2fd8b525e3810314ecca37551c80bb740bb149",
+      "output/pose-per-stall-20260927/delivery/report.json": "292b710ee0b89aa2b5e40b31b7f099b16b39e2975afa9f6b463f532d30222523",
+      "output/pose-per-stall-20260927/delivery/review.json": "f2a389f2746a4011ededcbaf4f17fdc6e9e7deca9c796d9d46e07926112c4cdd",
+      "output/pose-per-stall-20260927/delivery/manifest.json": "7f9cbc34f3bab028a449ac317e0ed5055af4a345938c2975dbaf5f44711199ff"
+    }
+  },
+  "corpus": {
+    "scope": "parallel_ladder_search_with_complete_vehicle_checks",
+    "source": "synthetic",
+    "human_reference": "not_available",
+    "cells": 4,
+    "execution_errors": 0,
+    "negative_control_failures": 0,
+    "passing_cases": {
+      "rear_notch": {
+        "accepted_stalls": 18,
+        "complete_journeys": 18,
+        "official_mapping_matches_pre_revision_run": true,
+        "new_layout_identity": "7846b6eba59ec560785a56d1ab892e2cca19fa877bb66ac8bee8493b968f9237",
+        "old_layout_identity": "53b96a244a2e8546d8bf371324b634bed425e6239bd68ce88731db30f077bf52"
+      },
+      "oblique_parcel": {
+        "accepted_stalls": 54,
+        "complete_journeys": 54,
+        "official_mapping_matches_pre_revision_run": true,
+        "new_layout_identity": "098556b6e278674a2f96a791e1ee228a9d7621430c9bd0971eec0902a5bb4888",
+        "old_layout_identity": "7cd66685628e0e3cbd12088a5e0d7edf644524130191b7b17fd7a89576642c32"
+      },
+      "fresh_taper113": {
+        "accepted_stalls": 60,
+        "complete_journeys": 60,
+        "official_mapping_matches_pre_revision_run": true,
+        "new_layout_identity": "ed13ee152d3a695eedabdd881f54b8963772f0d4a17672653fec9c6d518b1b05",
+        "old_layout_identity": "d9c0ad910da334adfd9f35d08cf93e06e6163408055117e9807061c27496063f"
+      }
+    },
+    "gate_barrier": "not_accepted"
+  },
+  "source_hashes": {
+    "openparkcad/road_traversal.py": "dbc90f8da18ee26ad4053c1b393d8a1693236b88a66258a18aa74259c1c61a63",
+    "openparkcad/road_traversal_models.py": "2213ac804b11fe28b8f8b2d2ab8642511c97cb5cb48781bad3e03439a8f12bed",
+    "openparkcad/ladder_repair.py": "ba9806d335e4fe90e2ab3a38e208c03ac67e02fba863c9906b87d4170a4e6fb9",
+    "openparkcad/road_network_search.py": "9642f60651686b68d6b6def42ee39ab4bce77b526e19bcf6b2a3a71ef2df79a9"
+  },
+  "test_hashes": {
+    "tests/test_pose_graph_reachability.py": "7a3d7f5dcd9dc06bafdcabb8c4ffaeb839d352e61e26eeef8fda4c176aecdb30",
+    "tests/test_ladder_journey_closure.py": "d4a8391fa94a1da33a80284b6f6755ca800212f58f3abc8c8fef50aba7de522c"
+  },
+  "artifacts": {
+    "output/pose-per-stall-20260927/corpus/plan.json": "47d733168adc48225d1d6adef7aaa6787786f42830fa8a3d5b03db465097e862",
+    "output/pose-per-stall-20260927/corpus/progress.json": "5852ddc5926d03326f4828bf591b1d4eb57f51a03f847cb8ddb52d77ccd072c1",
+    "output/pose-per-stall-20260927/corpus/summary.json": "7ee3a356d049a4f1e9047ee9581e04846f0a3f813163d5774c6e5b36fc658fe1",
+    "output/pose-per-stall-20260927/corpus/source.zip": "8a7d3da355bd89faeb8a64fccd5ccb8923735350356bd54a97be3ad14a4d3fa4",
+    "output/pose-per-stall-20260927/corpus/rear_notch-1.json": "4d6235ced56f4a23cde976e15160fc6a35c480c5d53d811114d94e74ccdf2e2f",
+    "output/pose-per-stall-20260927/corpus/oblique_parcel-1.json": "bc99487b608063583c9910932140761aceaacf2a776def5c6340a92ffc2989f5",
+    "output/pose-per-stall-20260927/corpus/gate_barrier-1.json": "1fcd1fe44fe7b9d4f713798008330563966cfd726b20880aa6da64f559d597e3",
+    "output/pose-per-stall-20260927/corpus/fresh_taper113-1.json": "49b25cbedfe14c3c3889fd00658c5e725c53ec6fe41b83ace2782e40bfe8eef1"
+  },
+  "limits": [
+    "all four corpus cases are synthetic and have been used in prior development",
+    "official mapping equality compares candidate and object IDs, not complete output geometry bytes",
+    "graph reachability is necessary but not sufficient for complete vehicle feasibility",
+    "the two-stall regression verifies avoided search calls, not end-to-end speedup",
+    "shared-host timing and budget exhaustion are descriptive, not a performance improvement claim",
+    "full-suite coverage and wheel qualification are recorded in separate subsequent receipts",
+    "real-site trials and live browser review have not been completed"
+  ]
+}

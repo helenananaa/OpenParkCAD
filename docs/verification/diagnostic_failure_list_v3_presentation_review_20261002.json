@@ -1,0 +1,18 @@
+{
+  "status": "failure_list_v3_measured_presentation_limitation_retained",
+  "view_only_tests_passed": 7,
+  "browser_checkpoints": 15,
+  "limitation": "Selected stall gets the fail class, but earlier CSS .fail is overridden by later .stall; DOM selection succeeds while the stall keeps its normal blue styling.",
+  "finding_basis": "Selected-object DOM checkpoint and visually inspected multiple-failure-selected.jpg; CSS rules confirm precedence.",
+  "action": "Preserve v3 files and evidence; use a fresh v4 CSS selector with greater specificity for selected stalls, roads and trajectories.",
+  "additional_vehicle_solves": 0,
+  "root_integrated": false,
+  "artifacts": {
+    "output/diagnostic-view-prototype-v3-20261002/protocol.json": "5c720784c2cfb3a48a9df146622a56988a14fde1ba82a4728e6f74331a6151ff",
+    "output/diagnostic-view-prototype-v3-20261002/checks.json": "f91f285a48db54cd62b46429208859040cf033186bb8d2ecd6395712a454ea4d",
+    "output/diagnostic-view-prototype-v3-20261002/browser-checks.json": "9fd887e66469bf9b0845571b2f3179671ed34aa2918b330f897fd11c5da9a65e",
+    "output/diagnostic-view-prototype-v3-20261002/multiple-failure-selected.jpg": "9d217f8d4c775e1380800fc26aedaf822b8da6846ad67f5f73899621d64feb97",
+    "output/diagnostic-view-prototype-v3-20261002/prototype-source/openparkcad/viewer_assets/review.css": "fd9d07be7029cde6e6eaa2141cda74d755e120b4c3c326372525df5dac503afd",
+    "output/diagnostic-view-prototype-v3-20261002/server-terminal-absence.json": "4a71f8ccbb424202d1ad55bccc82365f0b37d2141bdd1e9f136742836911d155"
+  }
+}

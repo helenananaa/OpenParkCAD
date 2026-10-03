@@ -1,0 +1,56 @@
+{
+  "status": "prospective_diagnostic_geometry_visual_review_passed",
+  "canonical_input_count": 14,
+  "positive_geometric_bases": 8,
+  "positive_completed_unreachable_evaluations": 10,
+  "negative_control_completed_unreachable_evaluations": 4,
+  "visual_review": {
+    "all_four_titles_counts_and_verdicts_legible": true,
+    "all_panels_same_coordinate_limits_and_scale": true,
+    "legend_and_provenance_footer_separated": true,
+    "initial_render_retained": true
+  },
+  "offset_case_retained_stalls": 8,
+  "evaluated_proposal_aisle_extents": [
+    {
+      "candidate_id": "skeleton-road-skeleton-1:f4ee14e4a6572e71c217e790c1d201dbb0cc294ea3b2999069887ce8529737d7",
+      "max_aisle_y_m": 40.19316
+    },
+    {
+      "candidate_id": "spacing-6bab74a8b75095b20aa495a3",
+      "max_aisle_y_m": 40.19316
+    },
+    {
+      "candidate_id": "skeleton-road-skeleton-1:5c22f742b982a3375bbf77944457c8574090af393cb821c28d9bd06f68c9bb66",
+      "max_aisle_y_m": 34.45754
+    },
+    {
+      "candidate_id": "spacing-e1212cefa4345f5eb17f2835",
+      "max_aisle_y_m": 34.45754
+    }
+  ],
+  "unevaluated_proposals_without_report_geometry": 4,
+  "next_investigation": "Bounded lateral placement of the aisle group around obstacles, preserving incumbent candidates and original caps before full vehicle-path comparison",
+  "original_caps": {
+    "max_skeletons": 2,
+    "max_parallel_aisles": 3,
+    "max_full_evaluations": 4,
+    "search_seconds": 120,
+    "repair_seconds": 60
+  },
+  "artifacts": {
+    "docs/verification/adaptive_prospective_bottleneck_inventory_20261002.json": "5b551d709bc439365db3331971fa26fcbb1c007bc6155a1cee47fef892b05bf7",
+    "docs/verification/adaptive_offset_island_geometry_reviewed_20261002.json": "401b1ea197921b8c4798cd441cbeade30e191e2e75eac099ab86a2e8f6603e5c",
+    "openparkcad/topology_generators/parallel_ladder.py": "8213cd506b3ad9a519b68be1615bde6b4e7c104bc3baced9110b0b9a051bfa77",
+    "output/adaptive-road-order-diagnostics-20261002/initial-render-review.json": "722e5f00fcfa9e6ac948e27f4eaba4622172ee5f36a1fa70e731c91c219b4073",
+    "output/adaptive-road-order-diagnostics-20261002/diagnostic-review-failure.json": "06ad670fe6a37e2d68993333827ff5e76612b1eaa8c9a26e3025bb449d7cfefb",
+    "output/adaptive-road-order-diagnostics-20261002/offset-islands-candidates-reviewed.png": "f2e0b1552e2fc7c0d3bf4909a1a2eeb4e63b32432fc63213ce867293d2d33968",
+    "output/adaptive-road-order-diagnostics-20261002/offset-islands-candidates-reviewed.svg": "00c6690db36303def895c7dc65bc965a5a95aa26531e196bb9863228f87cb3e8"
+  },
+  "limits": [
+    "Lateral-placement direction is a hypothesis from construction code and geometry; no new candidate or solve claimed",
+    "Extent claims cover the four evaluated candidates; unevaluated proposal geometry is absent from the report",
+    "Observed empty north area is not an estimate of feasible extra parking",
+    "Current qualification source remains frozen and unchanged; no real-site evidence"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "status": "lateral_static_proposal_and_accepted_incumbent_geometry_rendered_pending_visual_review",
+  "synthetic_geometric_bases": 1,
+  "incumbent_accepted_stalls": 8,
+  "proposal_raw_stalls": 50,
+  "proposal_accepted_capacity": null,
+  "proposal_vehicle_checks_in_this_render": 0,
+  "road_display_clipped_to_site_only": true,
+  "geometry_or_validation_modified": false,
+  "artifacts": {
+    "output/lateral-road-placement-20261002/render_comparison.py": "3855be6016a56f89e0875b52222dfa0f343ba5ab67da48c546cb83ed2a3698b5",
+    "output/lateral-road-placement-20261002/prototype-source-hashes.json": "c05e4f77fe67903a0e17e6c7b6c7e7ea98d50f3aeb8140bfc51cbc375f00ea58",
+    "output/lateral-road-placement-20261002/construction-result.json": "037199b429e33b8fa5d0ba0e428c70ad50e54dd45ba1f6189f98f719023dca08",
+    "output/lateral-road-placement-20261002/prototype-source/tests/fixtures/lateral_road_placement/offset_islands.json": "62e6b531d2fe8406081ae08461047e6f364cbbff49bbfa659ab62a3be3836ef4",
+    "output/adaptive-road-order-paired-20261002/results/offset_island_pair-prototype.json": "da5f4cfb1590138d4455e35e1f5765aab178a093ea9678c82ca38fd4d46a321f",
+    "docs/verification/lateral_road_placement_geometry_audit_20261002.json": "74414dfaf9f309764c02a0ee25a829a80a2817b7517b6ade69b98197c3b941ea",
+    "docs/verification/adaptive_road_order_paired_audit_20261002.json": "4fd53158fbc94aa334dad12a8372775952fd8333b38ad53a37d1e630d73d90d2",
+    "output/lateral-road-placement-20261002/lateral-placement-comparison.png": "1eb914778f0b4ebf5a5548553c7088ee91818c134389a734a503dc40ad0c1a82",
+    "output/lateral-road-placement-20261002/lateral-placement-comparison.svg": "f3019ef2fdac3978dbab1f95ccd265b4b605f6ef4083d4f17dfcb65a821721a8"
+  },
+  "limits": [
+    "Chart displays different evidence levels with separate colours and explicit labels",
+    "No complete vehicle solve, test or integration is performed by this plot",
+    "A static proposal is not qualified accepted capacity or evidence of optimality"
+  ]
+}

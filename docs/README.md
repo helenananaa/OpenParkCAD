@@ -7,11 +7,14 @@ Start with the [project README](../README.md) for setup and a first solve.
 | Question | Document |
 | --- | --- |
 | What works today, and which checks can I rely on? | [Current status and capability matrix](current_status.md) |
+| Which source and evidence were preserved at the latest local closeout? | [2026-10-03 closeout receipt](verification/generation_quality_closeout_20261003.json) |
 | What input fields are supported? | [Input model](input_model.md) and [JSON Schema](../schema/openparkcad-input.schema.json) |
+| How do the latest generation improvements work, and how can I reproduce them? | [Generation quality and delivery checks](generation_quality.md) |
 | Which demo exercises a feature? | [Examples catalog](examples_catalog.md) |
 | What does vehicle and constraint validation mean? | [v0.3 vehicle and constraint contract](v0.3_vehicle_and_constraints.md) |
 | How do candidate selection and stall modules work? | [v0.4 discrete candidate contract](v0_4_discrete_candidates.md) |
 | What remains to be built? | [Roadmap](roadmap.md) |
+| What is the active product-quality goal and latest verified iteration? | [Product quality goal](product_quality_goal.md) |
 | How do I execute the next development stages step by step? | [Next five stages execution plan](next_stages_execution_plan.md) (planned; start with road traversal R1–R4) |
 | How was the multi-spine iteration implemented? | [v0.4 benchmark and multi-spine execution plan](v0_4_multi_spine_execution_plan.md) (E0–E9 implemented) |
 | What evidence closes the multi-spine iteration? | [v0.4 acceptance results](v0_4_multi_spine_acceptance.md) and [benchmark statistics](verification/v0_4_20260903.json) |

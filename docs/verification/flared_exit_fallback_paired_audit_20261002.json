@@ -1,0 +1,193 @@
+{
+  "status": "flared_exit_paired_results_independently_audited",
+  "admitted": true,
+  "outcomes_verified": 16,
+  "inputs_verified": 8,
+  "source_inputs": {
+    "control": 269,
+    "prototype": 270
+  },
+  "full_physical_passes": 9,
+  "accepted_counts": {
+    "control": {
+      "exit_width_2p4_angle_0": 0,
+      "exit_width_3_angle_0": 0,
+      "exit_width_4_angle_0": 0,
+      "exit_width_6_angle_0": 62,
+      "exit_width_4_angle_37": 0,
+      "exit_width_4_angle_134": 0,
+      "exit_width_4_angle_323": 0,
+      "exit_width_6_angle_323": 62
+    },
+    "prototype": {
+      "exit_width_2p4_angle_0": 0,
+      "exit_width_3_angle_0": 19,
+      "exit_width_4_angle_0": 19,
+      "exit_width_6_angle_0": 62,
+      "exit_width_4_angle_37": 19,
+      "exit_width_4_angle_134": 19,
+      "exit_width_4_angle_323": 19,
+      "exit_width_6_angle_323": 62
+    }
+  },
+  "positive_control_regressions": [],
+  "transform_count_differences": [],
+  "positive_floor_failures": [],
+  "matching_accepted_layout_identity_cases": [
+    "exit_width_6_angle_0",
+    "exit_width_6_angle_323"
+  ],
+  "outcomes": [
+    {
+      "case": "exit_width_2p4_angle_0",
+      "lane": "control",
+      "accepted_stalls": 0,
+      "full_physical_pass": false
+    },
+    {
+      "case": "exit_width_2p4_angle_0",
+      "lane": "prototype",
+      "accepted_stalls": 0,
+      "full_physical_pass": false
+    },
+    {
+      "case": "exit_width_3_angle_0",
+      "lane": "control",
+      "accepted_stalls": 0,
+      "full_physical_pass": false
+    },
+    {
+      "case": "exit_width_3_angle_0",
+      "lane": "prototype",
+      "accepted_stalls": 19,
+      "full_physical_pass": true
+    },
+    {
+      "case": "exit_width_4_angle_0",
+      "lane": "control",
+      "accepted_stalls": 0,
+      "full_physical_pass": false
+    },
+    {
+      "case": "exit_width_4_angle_0",
+      "lane": "prototype",
+      "accepted_stalls": 19,
+      "full_physical_pass": true
+    },
+    {
+      "case": "exit_width_6_angle_0",
+      "lane": "control",
+      "accepted_stalls": 62,
+      "full_physical_pass": true
+    },
+    {
+      "case": "exit_width_6_angle_0",
+      "lane": "prototype",
+      "accepted_stalls": 62,
+      "full_physical_pass": true
+    },
+    {
+      "case": "exit_width_4_angle_37",
+      "lane": "control",
+      "accepted_stalls": 0,
+      "full_physical_pass": false
+    },
+    {
+      "case": "exit_width_4_angle_37",
+      "lane": "prototype",
+      "accepted_stalls": 19,
+      "full_physical_pass": true
+    },
+    {
+      "case": "exit_width_4_angle_134",
+      "lane": "control",
+      "accepted_stalls": 0,
+      "full_physical_pass": false
+    },
+    {
+      "case": "exit_width_4_angle_134",
+      "lane": "prototype",
+      "accepted_stalls": 19,
+      "full_physical_pass": true
+    },
+    {
+      "case": "exit_width_4_angle_323",
+      "lane": "control",
+      "accepted_stalls": 0,
+      "full_physical_pass": false
+    },
+    {
+      "case": "exit_width_4_angle_323",
+      "lane": "prototype",
+      "accepted_stalls": 19,
+      "full_physical_pass": true
+    },
+    {
+      "case": "exit_width_6_angle_323",
+      "lane": "control",
+      "accepted_stalls": 62,
+      "full_physical_pass": true
+    },
+    {
+      "case": "exit_width_6_angle_323",
+      "lane": "prototype",
+      "accepted_stalls": 62,
+      "full_physical_pass": true
+    }
+  ],
+  "artifacts": {
+    "output/flared-exit-fallback-20261002/audit_pairs.py": "c77fc992b7154b81c5e6d5160749a91d86d0625aef1b33e037d8965e072bea67",
+    "docs/verification/flared_exit_fallback_paired_20261002.json": "d830c89138499af90e3239dae3d218aca9299ee65ce34a3067557620db356c1c",
+    "output/flared-exit-fallback-20261002/paired-protocol.json": "d85db1913af4055c703114856ba3a637050d3dd239ce0d736daa8222c7100dbc",
+    "output/flared-exit-fallback-20261002/control-source-hashes.json": "79fac47aefb3e1ebee04a05f83c1b85346e531f927afabada74ff6c799860630",
+    "output/flared-exit-fallback-20261002/prototype-source-hashes.json": "b90a2c5ba5c0f69baf168665549874fdca7e7b4460c30ec4896c856bacbb2f2f",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_2p4_angle_0.json": "b9755de8bf05e599975eae5cb8a729ecc9b4d6810e12420df41aad8cba9dda11",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_2p4_angle_0--control.json": "e8c45bd383fc3edfb1a112a1a9b08ff1929d38190dfc3ec85b783be778fea2b0",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_2p4_angle_0--control.log": "eb4e0848378f8ee194081e1db8a51f679fedbb33e908d009fbf14e7a718d6547",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_2p4_angle_0--prototype.json": "b03a158418699229dcd10ab489591de00a016d008451adeb0c299dec7a29116c",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_2p4_angle_0--prototype.log": "30320341dc5ce78993aeae3962484bfd809b3dc7d1b45f61192b10fa0d9afb62",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_3_angle_0.json": "c49ddcf84637442f5e4e9803532222228c03e0ad4ad6790f15c1e6395a7d1f45",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_3_angle_0--control.json": "019078d12ad74ed619b2ddf5092e3e36cf0c968f731a0fe2145051ecb5c848c0",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_3_angle_0--control.log": "54d1ffd27eec3fc0ec0a588d7b5d93c0060dbd4d2d1f8b47855f236ca39c0762",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_3_angle_0--prototype.json": "c1447431521d01d334d1606ba41be8bdb66037a0e55a292dbadfe5e78198f11c",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_3_angle_0--prototype.log": "a24d85bb3c9da8ad82a4cc8c089824bb0fa099cb00729750fe8bb53c754f661b",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_4_angle_0.json": "88114e34049ab8d089eb2df30721cb706b60a3ec3a7b5814b99268232e96c0cb",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_4_angle_0--control.json": "f77c1a24bc4b58b37e90dcf454983c7d3c6bc215c354e9971e8dca31d4151761",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_4_angle_0--control.log": "5e4399fa251ae38c23668fcf7c21a56c638979b1508d9f5bd6fac44f7313985c",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_4_angle_0--prototype.json": "b1e427386eee33a92e884de4ec6ffaad7aa2b330f0a99226bfaa306ba0e18110",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_4_angle_0--prototype.log": "ef9ad2c4a02e6c650ddb14d2625f3d4a4052187333f3a561854d82764ae00825",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_6_angle_0.json": "629f002bfadb043dabdaa62fac6d23622a7f1945214a781409c3c48cd003dcf7",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_6_angle_0--control.json": "fcd6b72b1c7bca9444f583c7c4b4651afd6a0759962ffdb2df4a4e225e83edb5",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_6_angle_0--control.log": "552ee8ccf3aa659d9c5348861f6099cadee4f6db8ec07f7b958d62aa281da112",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_6_angle_0--prototype.json": "fc1272f365764a98fe975f91bc99b180fabc5894e530e66a66201598e4705781",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_6_angle_0--prototype.log": "63583df3c194ecf9369bd7a2387736758815d87fc87a436bd7b997e93c4e224f",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_4_angle_37.json": "1a12df1e945350d087405200156b535e622b13b98ab118ab04d1a64358ef9420",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_4_angle_37--control.json": "f5eda124acba2a0af0d9b06a37c38edc7b2650d14133734047b9bf5e550bde2a",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_4_angle_37--control.log": "87d3b2b2a7d5e707a3864113eb17867323d26789a122864ffbb555e903575213",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_4_angle_37--prototype.json": "6ff5ebce8288ed11f3ea04aeb1f83e209d1a0b02f1f2db3681982b5c1acf7768",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_4_angle_37--prototype.log": "2804ad4f14025aff53ac8dc83ca0a4b2fec6f5a2f2c2aa9a490f940e60660d9f",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_4_angle_134.json": "8f512cffaf2555dc541fd3ccf92455de1afa7f257c5c4ee972eb6c9b20082b1a",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_4_angle_134--control.json": "5b99fbfff7fd661d120ebbbb87b4515003958c3738703101485c0dbb86c55faf",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_4_angle_134--control.log": "4a22c79caa02bce5fe6cd5e31bf6a888eae93d24ee379cebe54e14c7607af1e6",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_4_angle_134--prototype.json": "ab2c2fa05445ad32cc2eeeeb2317bae5c330ef416a6d971a37ed85f0c24e290d",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_4_angle_134--prototype.log": "364d49a989fbcc059737a813f45fa1c2cf67264b6e7805f65cd83dc0918728be",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_4_angle_323.json": "07f3f6d096bd2998f34637cb23203b4dfda7eeee4493391b737426f8feb75f11",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_4_angle_323--control.json": "4ad66662906926ad9a323c3039d4baa3c4a753226383710b6d6094664c6a6f35",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_4_angle_323--control.log": "195c6f725799bb212fd6c962e8bc18140277b54ef8500bec257b3e412bda6f4e",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_4_angle_323--prototype.json": "4b07f4f896fbb50eb480b3376e842cfb1fbdead62956092d9c0317fc3ec5140e",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_4_angle_323--prototype.log": "f93598476bfb56b72d309de817875434f54b9a8897fa9cd20c1e32b5c3efa92c",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_6_angle_323.json": "e923938cc82c7a7bef60bfb418381448f79e489d5608f32619a677167bf8f533",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_6_angle_323--control.json": "5d50283d19d96e3830caf5d3f33aa0253574f54d81b566a1929d62ad4719f504",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_6_angle_323--control.log": "6063d028be458e100ceb1de892f313d70c2c8c0ca7e6f7243d2be25a8988a18a",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_6_angle_323--prototype.json": "719ae1ecf835a08118ea961a45183832d705de8cf1fe01325030225fa8439c68",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_6_angle_323--prototype.log": "6bf0baababf3a5e124d960ab339045c53318d6273447343e93746a0172584735"
+  },
+  "limits": [
+    "Purpose-designed synthetic derivatives of observed development geometry",
+    "Rotated copies are robustness checks, not independent sites",
+    "No independent feasibility or capacity oracle",
+    "Control/proposal source hashes must be frozen separately before the first paired solve",
+    "Independent raw-output/source/hash audit, not an independent capacity oracle",
+    "No integration, field or release qualification"
+  ]
+}

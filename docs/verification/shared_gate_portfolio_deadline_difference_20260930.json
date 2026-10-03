@@ -1,0 +1,80 @@
+{
+  "status": "completed_single_pair_deadline_difference_broader_batch_running",
+  "case_id": "clipped_corner",
+  "candidate_ids_equal": true,
+  "gate_count": 1,
+  "optional_secondary_shared_gate_count": 0,
+  "outcomes": {
+    "baseline": {
+      "accepted_stall_count": 72,
+      "seconds": 120.40659919999962,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit",
+          "refinement_time_limit",
+          "repair_time_limit",
+          "road_traversal_incomplete"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 120.02389850000327,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 14,
+        "deduplicated": 0,
+        "prefilter_passed": 11,
+        "retained": 8,
+        "terminal_attempts": 3,
+        "terminal_fallback_retained": 1,
+        "entry_station_attempts": 0,
+        "entry_station_retained": 0,
+        "fully_evaluated": 2,
+        "attempted_evaluations": 4,
+        "verified": 2,
+        "incomplete": 6,
+        "not_evaluated": 0
+      }
+    },
+    "prototype": {
+      "accepted_stall_count": 80,
+      "seconds": 118.57096219999949,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 118.30006660000072,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 14,
+        "deduplicated": 0,
+        "prefilter_passed": 11,
+        "retained": 8,
+        "terminal_attempts": 3,
+        "terminal_fallback_retained": 1,
+        "entry_station_attempts": 0,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      }
+    }
+  },
+  "artifacts": {
+    "output/shared-gate-portfolio-20260930/comparison-results/clipped_corner-baseline.json": "8a036910a22d3ce980d1f30b9c3d1cd5540cb0a1d47704ccdd3753647d427925",
+    "output/shared-gate-portfolio-20260930/comparison-results/clipped_corner-prototype.json": "fa582bc503dbbdb7c5ed10a4877c3fa6eb3ffc7ee6368f795c638f7dcb1b626f",
+    "output/synthetic-characterization-next-20260929/cases/clipped_corner.json": "25e4d30b57085ff8d106f8e106a85e64782bf2c238049cb227cc8ee44ac4ec39",
+    "output/shared-gate-portfolio-20260930/baseline-hashes.json": "76947ab5c6fb4b96c034a59c13b9f4b475ba8b8e974c816189c4500d262ee286",
+    "output/shared-gate-portfolio-20260930/prototype-hashes.json": "360b56f48237118bb11c94be23091ec5617743b5212fc4c3fe5a9561bf2e56c7"
+  },
+  "interpretation": "The same candidate portfolio contains an 80-stall candidate; baseline validation is incomplete near the deadline, while prototype completes it. The observed eight-stall difference is not attributed to shared-gate portfolio expansion.",
+  "limits": [
+    "Single serial comparison; no general speed claim or controlled timing causality proof.",
+    "Whole comparison audit and qualification remain pending."
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "status": "local_connection_search_validated_on_synthetic_corpus",
+  "algorithm": "local_parking_edges_with_full_fallback-1",
+  "local_parking_distance_m": 12.0,
+  "full_parking_distance_m": 22.0,
+  "default_corpus": {
+    "cases": 12,
+    "valid": 10,
+    "rejected_controls": 2,
+    "same_accepted_capacity_and_identity_as_prior_verified_results": true,
+    "results": {
+      "offset_left": {
+        "accepted_stalls": 42,
+        "road_coverage": 42,
+        "outcome": "valid",
+        "official_identity_equal_to_prior_verified_result": true,
+        "reference": "prior_default_corpus",
+        "elapsed_seconds": 51.8778561999934
+      },
+      "clipped_corner": {
+        "accepted_stalls": 36,
+        "road_coverage": 36,
+        "outcome": "valid",
+        "official_identity_equal_to_prior_verified_result": true,
+        "reference": "prior_default_corpus",
+        "elapsed_seconds": 51.782328599998436
+      },
+      "tapered": {
+        "accepted_stalls": 50,
+        "road_coverage": 50,
+        "outcome": "valid",
+        "official_identity_equal_to_prior_verified_result": true,
+        "reference": "prior_default_corpus",
+        "elapsed_seconds": 68.98330859999987
+      },
+      "interior_obstacle": {
+        "accepted_stalls": 48,
+        "road_coverage": 48,
+        "outcome": "valid",
+        "official_identity_equal_to_prior_verified_result": true,
+        "reference": "prior_default_corpus",
+        "elapsed_seconds": 84.29437049999979
+      },
+      "offset_right": {
+        "accepted_stalls": 48,
+        "road_coverage": 48,
+        "outcome": "valid",
+        "official_identity_equal_to_prior_verified_result": true,
+        "reference": "paired_recheck",
+        "elapsed_seconds": 79.07901330000459
+      },
+      "rear_notch": {
+        "accepted_stalls": 18,
+        "road_coverage": 18,
+        "outcome": "valid",
+        "official_identity_equal_to_prior_verified_result": true,
+        "reference": "prior_default_corpus",
+        "elapsed_seconds": 44.93452080000134
+      },
+      "two_obstacles": {
+        "accepted_stalls": 39,
+        "road_coverage": 39,
+        "outcome": "valid",
+        "official_identity_equal_to_prior_verified_result": true,
+        "reference": "prior_default_corpus",
+        "elapsed_seconds": 39.06319390000135
+      },
+      "oblique_parcel": {
+        "accepted_stalls": 54,
+        "road_coverage": 54,
+        "outcome": "valid",
+        "official_identity_equal_to_prior_verified_result": true,
+        "reference": "prior_default_corpus",
+        "elapsed_seconds": 86.28291190000164
+      },
+      "too_narrow": {
+        "accepted_stalls": 0,
+        "road_coverage": 0,
+        "outcome": "not_accepted",
+        "official_identity_equal_to_prior_verified_result": true,
+        "reference": "prior_default_corpus",
+        "elapsed_seconds": 0.0033962000015890226
+      },
+      "gate_barrier": {
+        "accepted_stalls": 0,
+        "road_coverage": 0,
+        "outcome": "not_accepted",
+        "official_identity_equal_to_prior_verified_result": true,
+        "reference": "prior_default_corpus",
+        "elapsed_seconds": 0.012805699996533804
+      },
+      "fresh_oblique47": {
+        "accepted_stalls": 36,
+        "road_coverage": 36,
+        "outcome": "valid",
+        "official_identity_equal_to_prior_verified_result": true,
+        "reference": "prior_default_corpus",
+        "elapsed_seconds": 78.63499379999848
+      },
+      "fresh_taper113": {
+        "accepted_stalls": 60,
+        "road_coverage": 60,
+        "outcome": "valid",
+        "official_identity_equal_to_prior_verified_result": true,
+        "reference": "paired_recheck",
+        "elapsed_seconds": 120.053533600003
+      }
+    }
+  },
+  "paired_same_budget_abba": {
+    "order": [
+      "old",
+      "current",
+      "current",
+      "old"
+    ],
+    "max_full_evaluations": 4,
+    "refinement_budget_seconds": 120,
+    "results": {
+      "offset_right": {
+        "old": {
+          "accepted_stalls": [
+            48,
+            48
+          ],
+          "road_coverage": [
+            48,
+            48
+          ],
+          "elapsed_seconds": [
+            106.72605140000087,
+            100.01143189999857
+          ],
+          "median_elapsed_seconds": 103.36874164999972,
+          "layout_identities": [
+            "a254ff45a6196954ab41f719b173747b3dadafd6ef5713da328676f0d5e3754c",
+            "a254ff45a6196954ab41f719b173747b3dadafd6ef5713da328676f0d5e3754c"
+          ]
+        },
+        "current": {
+          "accepted_stalls": [
+            48,
+            48
+          ],
+          "road_coverage": [
+            48,
+            48
+          ],
+          "elapsed_seconds": [
+            75.21975509999902,
+            77.07730209999863
+          ],
+          "median_elapsed_seconds": 76.14852859999883,
+          "layout_identities": [
+            "a254ff45a6196954ab41f719b173747b3dadafd6ef5713da328676f0d5e3754c",
+            "a254ff45a6196954ab41f719b173747b3dadafd6ef5713da328676f0d5e3754c"
+          ]
+        }
+      },
+      "fresh_taper113": {
+        "old": {
+          "accepted_stalls": [
+            28,
+            60
+          ],
+          "road_coverage": [
+            28,
+            60
+          ],
+          "elapsed_seconds": [
+            120.04825159999746,
+            120.05872939999972
+          ],
+          "median_elapsed_seconds": 120.05349049999859,
+          "layout_identities": [
+            "9a4a2da028f72fab6b539f0a457204e5f7e9fd5bb182aac4a8a4e975ded83e14",
+            "ed13ee152d3a695eedabdd881f54b8963772f0d4a17672653fec9c6d518b1b05"
+          ]
+        },
+        "current": {
+          "accepted_stalls": [
+            60,
+            60
+          ],
+          "road_coverage": [
+            60,
+            60
+          ],
+          "elapsed_seconds": [
+            112.70610099999612,
+            113.62403550000454
+          ],
+          "median_elapsed_seconds": 113.16506825000033,
+          "layout_identities": [
+            "ed13ee152d3a695eedabdd881f54b8963772f0d4a17672653fec9c6d518b1b05",
+            "ed13ee152d3a695eedabdd881f54b8963772f0d4a17672653fec9c6d518b1b05"
+          ]
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "output/road-local-20260927/default-corpus/summary.json": "1ef19c7e6d9e32b05a4308dd1a66380b73b77c68cbde111ee0e25e89809f632e",
+    "output/module-side-20260927/final-default-corpus/summary.json": "57aa9f94330a937a7f3112841579c3178f79249c8ad1b68fad2a4cb10746427e",
+    "output/module-side-20260927/paired-new/summary.json": "8d73ffbcf5d4fde94e1d5461ab5bf6522c43456f60526c555c4a4d6e8090e70d",
+    "output/road-local-20260927/paired-budget/summary.json": "37319094f8b78c786961edbd8fb35671812811225471c3ed03e675a277f2ec2a",
+    "output/road-local-20260927/default-corpus/source.zip": "fbd00ca4dd030a8266a836c8b9ff3acd060d15620544a667b608d0965ec210a1",
+    "output/road-local-20260927/paired-budget/plan.json": "37bcd15cc1f825f6fb5229f18b07bfcf0aef7fc588a308ec4f035aa754c5242c"
+  },
+  "limits": [
+    "twelve previously used synthetic fixtures; no independent surveyed parcel or human CAD reference",
+    "one default-corpus run per case and two ABBA repeats per mode/case on a shared Windows host",
+    "wall-clock timings are descriptive and do not establish general speedup",
+    "full fallback may consume the remaining time budget when local connections do not pass"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "status": "saved_synthetic_failure_characterized_no_new_solve",
+  "source_inputs": 268,
+  "attempted_candidates": [
+    {
+      "stall_count": 30,
+      "entry_reachable": 30,
+      "exit_reachable": 0,
+      "both_legs": 0,
+      "failure_class": "repair_failed"
+    },
+    {
+      "stall_count": 72,
+      "entry_reachable": 72,
+      "exit_reachable": 0,
+      "both_legs": 0,
+      "failure_class": "repair_failed"
+    },
+    {
+      "stall_count": 72,
+      "entry_reachable": 72,
+      "exit_reachable": 0,
+      "both_legs": 0,
+      "failure_class": "repair_failed"
+    },
+    {
+      "stall_count": 23,
+      "entry_reachable": 23,
+      "exit_reachable": 0,
+      "both_legs": 0,
+      "failure_class": "repair_failed"
+    }
+  ],
+  "unstarted_candidates": 4,
+  "wall_seconds_one_observation": 78.60146540000278,
+  "artifacts": {
+    "output/larger-envelope-corpus-20261001/results/narrow_exit_rotated323.json": "b4f81bf046a69b480a976ef98aa40ef0ce395851d893a432b0dc37115f5d1431",
+    "output/shared-gate-portfolio-20260930/gate-checks/narrow_exit_rotated323.json": "07f3f6d096bd2998f34637cb23203b4dfda7eeee4493391b737426f8feb75f11",
+    "output/larger-envelope-corpus-20261001/manifest.json": "7f991799309e05f6a057a8509145ca4a76f26261407e7bb7c84ee3183a6ce2cc"
+  },
+  "limits": [
+    "Observed development case, not fresh holdout or real-site evidence",
+    "No independent proof of site infeasibility",
+    "No new solve, source modification or performance comparison"
+  ]
+}

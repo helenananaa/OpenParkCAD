@@ -1,0 +1,182 @@
+{
+  "status": "abba_exact_geometry_repeat_audited",
+  "runs": [
+    {
+      "index": 0,
+      "lane": "baseline",
+      "geometry": "raw41",
+      "layout_identity": "218f6df479fd559cbaaf21f994de676288821bc013589269344ba4614d7e72ba",
+      "seconds": 42.63370610000129,
+      "cpu_seconds": 41.6875,
+      "calls": {
+        "connect_states": 12352,
+        "try_arc_turn": 22376
+      },
+      "graph_attempts": [
+        12.0,
+        22.0
+      ],
+      "record_without_timings_sha256": "a286a7a85c9310909c886f41cec09c279bd7d41bcaf14e37a181d2100318a8d3"
+    },
+    {
+      "index": 0,
+      "lane": "baseline",
+      "geometry": "retained40",
+      "layout_identity": "2e1cb5af5494ae5acd2dde7a3e0a6b3c1cea17ecaf4c29bdfb42f23203106c18",
+      "seconds": 13.778391799998644,
+      "cpu_seconds": 13.546875,
+      "calls": {
+        "connect_states": 3446,
+        "try_arc_turn": 11188
+      },
+      "graph_attempts": [
+        12.0
+      ],
+      "record_without_timings_sha256": "33279f3da2f4c428e76465edb8632056acb086a765af3eca05ee6e741d1f56fc"
+    },
+    {
+      "index": 1,
+      "lane": "prototype",
+      "geometry": "raw41",
+      "layout_identity": "218f6df479fd559cbaaf21f994de676288821bc013589269344ba4614d7e72ba",
+      "seconds": 26.327662199997576,
+      "cpu_seconds": 25.875,
+      "calls": {
+        "connect_states": 8846,
+        "try_arc_turn": 11188
+      },
+      "graph_attempts": [
+        12.0,
+        22.0
+      ],
+      "record_without_timings_sha256": "a286a7a85c9310909c886f41cec09c279bd7d41bcaf14e37a181d2100318a8d3"
+    },
+    {
+      "index": 1,
+      "lane": "prototype",
+      "geometry": "retained40",
+      "layout_identity": "2e1cb5af5494ae5acd2dde7a3e0a6b3c1cea17ecaf4c29bdfb42f23203106c18",
+      "seconds": 13.606551600001694,
+      "cpu_seconds": 13.359375,
+      "calls": {
+        "connect_states": 3446,
+        "try_arc_turn": 11188
+      },
+      "graph_attempts": [
+        12.0
+      ],
+      "record_without_timings_sha256": "33279f3da2f4c428e76465edb8632056acb086a765af3eca05ee6e741d1f56fc"
+    },
+    {
+      "index": 2,
+      "lane": "prototype",
+      "geometry": "raw41",
+      "layout_identity": "218f6df479fd559cbaaf21f994de676288821bc013589269344ba4614d7e72ba",
+      "seconds": 27.844591000000946,
+      "cpu_seconds": 27.34375,
+      "calls": {
+        "connect_states": 8846,
+        "try_arc_turn": 11188
+      },
+      "graph_attempts": [
+        12.0,
+        22.0
+      ],
+      "record_without_timings_sha256": "a286a7a85c9310909c886f41cec09c279bd7d41bcaf14e37a181d2100318a8d3"
+    },
+    {
+      "index": 2,
+      "lane": "prototype",
+      "geometry": "retained40",
+      "layout_identity": "2e1cb5af5494ae5acd2dde7a3e0a6b3c1cea17ecaf4c29bdfb42f23203106c18",
+      "seconds": 13.09301879999839,
+      "cpu_seconds": 12.859375,
+      "calls": {
+        "connect_states": 3446,
+        "try_arc_turn": 11188
+      },
+      "graph_attempts": [
+        12.0
+      ],
+      "record_without_timings_sha256": "33279f3da2f4c428e76465edb8632056acb086a765af3eca05ee6e741d1f56fc"
+    },
+    {
+      "index": 3,
+      "lane": "baseline",
+      "geometry": "raw41",
+      "layout_identity": "218f6df479fd559cbaaf21f994de676288821bc013589269344ba4614d7e72ba",
+      "seconds": 34.438938600003894,
+      "cpu_seconds": 33.921875,
+      "calls": {
+        "connect_states": 12352,
+        "try_arc_turn": 22376
+      },
+      "graph_attempts": [
+        12.0,
+        22.0
+      ],
+      "record_without_timings_sha256": "a286a7a85c9310909c886f41cec09c279bd7d41bcaf14e37a181d2100318a8d3"
+    },
+    {
+      "index": 3,
+      "lane": "baseline",
+      "geometry": "retained40",
+      "layout_identity": "2e1cb5af5494ae5acd2dde7a3e0a6b3c1cea17ecaf4c29bdfb42f23203106c18",
+      "seconds": 12.581323300000804,
+      "cpu_seconds": 12.359375,
+      "calls": {
+        "connect_states": 3446,
+        "try_arc_turn": 11188
+      },
+      "graph_attempts": [
+        12.0
+      ],
+      "record_without_timings_sha256": "33279f3da2f4c428e76465edb8632056acb086a765af3eca05ee6e741d1f56fc"
+    }
+  ],
+  "means": {
+    "raw41": {
+      "baseline": {
+        "wall_mean_seconds": 38.53632235000259,
+        "cpu_mean_seconds": 37.8046875
+      },
+      "prototype": {
+        "wall_mean_seconds": 27.08612659999926,
+        "cpu_mean_seconds": 26.609375
+      }
+    },
+    "retained40": {
+      "baseline": {
+        "wall_mean_seconds": 13.179857549999724,
+        "cpu_mean_seconds": 12.953125
+      },
+      "prototype": {
+        "wall_mean_seconds": 13.349785200000042,
+        "cpu_mean_seconds": 13.109375
+      }
+    }
+  },
+  "complete_road_evidence_equal_excluding_only_elapsed_and_duration_fields": true,
+  "integration_basis": "repeatably reduced fallback connection work with identical complete road evidence; no whole-search speed guarantee",
+  "limits": [
+    "used synthetic geometry only",
+    "two repeats per lane",
+    "low-overhead counting instrumentation",
+    "shared local host",
+    "single-attempt retained geometry has roughly unchanged timing",
+    "three whole-search pairs previously had mixed timing directions"
+  ],
+  "artifacts": {
+    "output\\road-connection-reuse-20260929\\repeat_worker.py": "99d38722d546e060caa8892764cad3a3293072364c8cded1bc43fa644ec16852",
+    "output\\road-connection-reuse-20260929\\repeat_manager.py": "9556cf5345033a50973b5c7e7d81e412ec3936c3523da4c8486618a5c4331673",
+    "output\\road-connection-reuse-20260929\\repeat-state.json": "c7d5f1a9203241857cdc5528ac6876e7163dda393d18bb19c78854b3dce59c7a",
+    "output\\road-connection-reuse-20260929\\repeat-0-baseline.json": "048af815a19d7ccaee547dadcdac059cbedca6fb6919c04f001d76317ed9060b",
+    "output\\road-connection-reuse-20260929\\repeat-0-baseline.log": "257a217c97f2cc8b50e7a2ec7e663373cc8abb6cdddc9f83acdc1f7711ed84cf",
+    "output\\road-connection-reuse-20260929\\repeat-1-prototype.json": "1db784be6124fb9764ff187d8bfd335a623e0a5621122a8fbd098d3571beb314",
+    "output\\road-connection-reuse-20260929\\repeat-1-prototype.log": "60f6069a3696f5a94a5684a2abab7729b2c5822671e9c758bf7f4dde77afa43d",
+    "output\\road-connection-reuse-20260929\\repeat-2-prototype.json": "273765117ffada05d17d2c1b1aca926074f7183cc03e02b8933c095f90d1a749",
+    "output\\road-connection-reuse-20260929\\repeat-2-prototype.log": "b9b2a20f582ff66d75455408e7930c464651bd6ad4742e3e93d3b31893a11895",
+    "output\\road-connection-reuse-20260929\\repeat-3-baseline.json": "fcd426351f04a0360444bedfe0e4211334794a27b97599159089625406c4d672",
+    "output\\road-connection-reuse-20260929\\repeat-3-baseline.log": "a16852a0b83888aaa3796d9ee9500125c9bb25f580281ba4c7cb5946c6d0eecd"
+  }
+}

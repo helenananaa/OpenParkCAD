@@ -1,0 +1,25 @@
+{
+  "status": "lateral_six_cell_physical_probe_preflight_prepared_not_launched",
+  "control_source_inputs": 271,
+  "prototype_source_inputs": 273,
+  "required_integrated_root_source_inputs": 271,
+  "cells": 6,
+  "geometric_bases": 1,
+  "rotation_copies": 1,
+  "targeted_tests": 46,
+  "new_lateral_tests": 8,
+  "absolute_capacity_floor": 8,
+  "raw_catalog_count_is_not_capacity": true,
+  "full_physical_checks_required": true,
+  "tests_launched": false,
+  "vehicle_solves_launched": false,
+  "protocol_sha256": "0a0a9f26a5a718cb14d99a955326a705b8b9633db910cd0376b466b9dd3b279e",
+  "limits": [
+    "One observed geometric base plus a rotation, not two independent sites",
+    "Fresh ABBA uses original 120/60 budgets and maximum four full evaluations; no dimensions or physical-gate changes",
+    "Raw 50-slot catalog is not accepted capacity; all capacities come from complete worker validations",
+    "Six complete cells are retained even if capacity is unchanged or regresses; strict improvement and repeat/rotation agreement required for broader admission",
+    "Do not start while previous qualification, wheel tests or CLI solves run; qualified root271 integration is required",
+    "Broader corpus, full regression, integration, installed delivery and field qualification remain separate requirements for this lateral prototype"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "status": "integrated_pending_current_full_qualification",
+  "changed_or_added_files": [
+    "openparkcad/road_network_search.py",
+    "openparkcad/topology_generators/ladder_layout.py",
+    "openparkcad/topology_generators/parallel_ladder.py",
+    "tests/test_dedicated_exit_connections.py",
+    "tests/fixtures/dedicated_exit/separate_entry_exit.json"
+  ],
+  "current_inputs_matched_to_prototype": 246,
+  "comparison_receipts": [
+    "docs/verification/dedicated_exit_connection_initial_20260930.json",
+    "docs/verification/dedicated_exit_connection_comparison_20260930.json",
+    "docs/verification/dedicated_exit_connection_supplemental_20260930.json",
+    "docs/verification/dedicated_exit_connection_inventory_20260930.json"
+  ],
+  "limits": [
+    "Synthetic evidence only; no human or real-site capacity oracle",
+    "No current integrated full-suite or installed qualification yet",
+    "No commit, push or publication performed"
+  ]
+}

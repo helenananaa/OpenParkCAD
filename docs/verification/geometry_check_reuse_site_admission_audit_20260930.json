@@ -1,0 +1,38 @@
+{
+  "status": "site_admission_independently_audited_passed",
+  "pairs": 31,
+  "runs": 62,
+  "source_inputs": {
+    "baseline": 250,
+    "prototype": 262
+  },
+  "summary": {
+    "pairs": 31,
+    "transform_count_differences": [],
+    "capacity_regressions": [],
+    "observed_capacity_floor_failures": [],
+    "capacity_gains": [
+      "clipped_corner",
+      "left_deeper_step",
+      "shared_side_exit",
+      "shared_side_exit_rotated37",
+      "wide_wing_entry_only_two"
+    ],
+    "accepted_cases": {
+      "baseline": 23,
+      "prototype": 26
+    }
+  },
+  "receipt": "docs/verification/geometry_check_reuse_site_comparison_20260930.json",
+  "receipt_sha256": "e484b37cb6e4b506f0021016576d4dc792636d82d5cc4800e2d31a61b5946592",
+  "artifacts": {
+    "docs/verification/geometry_check_reuse_site_comparison_20260930.json": "e484b37cb6e4b506f0021016576d4dc792636d82d5cc4800e2d31a61b5946592",
+    "output/geometry-check-reuse-20260930/audit_sites.py": "23cb1da8f30e30910245f86d8a4072c6c0926fb9bff5cbabf1e9a33191642297",
+    "output/geometry-check-reuse-20260930/site-comparison-manifest.json": "1d015cf442d69b7c3ea1d25b2a9cf5b32ff6739aa96fc55cee26430191b9fd26"
+  },
+  "limits": [
+    "Reused synthetic development corpus; no independent real-site/human capacity benchmark",
+    "Audit inspects original physical checks; not an independent physics implementation",
+    "Product integration, full regression and installed delivery remain separate gates"
+  ]
+}

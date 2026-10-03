@@ -1,0 +1,22 @@
+{
+  "status": "full_regression_passed",
+  "tests": 721,
+  "test_failures": 0,
+  "test_errors": 0,
+  "coverage_percent_combined_lines_branches": 84.44864640501775,
+  "coverage_requirement_percent": 80,
+  "source_files_verified": 220,
+  "source_files_unchanged": true,
+  "template_revision": "orthogonal-tangents-scoped-exclusions-5",
+  "artifacts": {
+    "full-source-hashes.json": "56f52b46624870b72c0c7a7c17634e08ca64559bbd491f9190eefae2d5f958aa",
+    "full-source.zip": "25713d52eb577eec397b4277b8f5f9d0392286fd365c0bf5b44ee9c6fbcfba26",
+    "full-tests.xml": "ad8d3f48ea2fd276d968885d649530f434acb5427bed145c8538aa3558850d39",
+    "coverage.json": "12c5a38dbede191052983b8a4487dc785e98a3553ce005f5b279da7866f1bbcc"
+  },
+  "limits": [
+    "single local Windows/Python environment",
+    "full regression is not real-site or human CAD qualification",
+    "installed wheel and live browser interaction were not checked by this suite"
+  ]
+}

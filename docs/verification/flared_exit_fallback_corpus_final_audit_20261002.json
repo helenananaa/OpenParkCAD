@@ -1,0 +1,22 @@
+{
+  "status": "flared_exit_corpus_independently_audited_passed_not_integrated",
+  "source_inputs": 270,
+  "cases": 39,
+  "accepted_cases": 35,
+  "floor_failures": [],
+  "transform_count_differences": [],
+  "secondary_only_proofs": [
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/shared-only-proofs/shared_side_exit.json",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/shared-only-proofs/shared_side_exit_rotated37.json"
+  ],
+  "artifacts": {
+    "output/flared-exit-fallback-corpus-final-resume-20261002/audit.py": "66eb75ba1cbc422edb5ea52c7ae7c578503b362c9fa89b1aaceb14c16a672b72",
+    "docs/verification/flared_exit_fallback_corpus_final_20261002.json": "0c149b54f2675e56f2c400c3c95c7e63fdad9c5b6b02aa0243c319e877cb6b26",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/manifest.json": "e2f00c7bef8426d42abfb12502a4603c4a783f3d2d6aeba21ce3599acdef2da1"
+  },
+  "limits": [
+    "Observed synthetic development corpus; no independent site/capacity oracle",
+    "Production physical check audit, not an independent physics implementation",
+    "No root integration, installed qualification, field or release evidence"
+  ]
+}

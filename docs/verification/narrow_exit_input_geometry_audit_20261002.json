@@ -1,0 +1,80 @@
+{
+  "status": "eight_frozen_synthetic_inputs_geometry_and_policy_audited_no_solves",
+  "cases": [
+    {
+      "case_id": "exit_width_2p4_angle_0",
+      "exit_width_m": 2.4,
+      "heading_degrees": 3.634919635958305e-15,
+      "max_local_coordinate_difference_m": 7.944109290391274e-15,
+      "other_fields_unchanged": true
+    },
+    {
+      "case_id": "exit_width_3_angle_0",
+      "exit_width_m": 3,
+      "heading_degrees": 3.634919635958305e-15,
+      "max_local_coordinate_difference_m": 7.944109290391274e-15,
+      "other_fields_unchanged": true
+    },
+    {
+      "case_id": "exit_width_4_angle_0",
+      "exit_width_m": 4,
+      "heading_degrees": 3.634919635958305e-15,
+      "max_local_coordinate_difference_m": 7.944109290391274e-15,
+      "other_fields_unchanged": true
+    },
+    {
+      "case_id": "exit_width_6_angle_0",
+      "exit_width_m": 6,
+      "heading_degrees": 3.634919635958305e-15,
+      "max_local_coordinate_difference_m": 7.944109290391274e-15,
+      "other_fields_unchanged": true
+    },
+    {
+      "case_id": "exit_width_4_angle_37",
+      "exit_width_m": 4,
+      "heading_degrees": 36.99999999999999,
+      "max_local_coordinate_difference_m": 1.4210854715202004e-14,
+      "other_fields_unchanged": true
+    },
+    {
+      "case_id": "exit_width_4_angle_134",
+      "exit_width_m": 4,
+      "heading_degrees": 134.0,
+      "max_local_coordinate_difference_m": 1.2809491335957507e-14,
+      "other_fields_unchanged": true
+    },
+    {
+      "case_id": "exit_width_4_angle_323",
+      "exit_width_m": 4,
+      "heading_degrees": 323.0,
+      "max_local_coordinate_difference_m": 0.0,
+      "other_fields_unchanged": true
+    },
+    {
+      "case_id": "exit_width_6_angle_323",
+      "exit_width_m": 6,
+      "heading_degrees": 323.0,
+      "max_local_coordinate_difference_m": 0.0,
+      "other_fields_unchanged": true
+    }
+  ],
+  "solves_run": 0,
+  "artifacts": {
+    "output/narrow-exit-inputs-20261002/manifest.json": "225f8795534cd88a853b2570c008a28b5f1be56fd5ae2c2f95d0d866d6520e29",
+    "output/narrow-exit-inputs-20261002/audit_inputs.py": "f5fa62661231e9aba37d5ea9f0faa0abcab146cab765c05386218a4515d5840f",
+    "output/shared-gate-portfolio-20260930/gate-checks/narrow_exit_rotated323.json": "07f3f6d096bd2998f34637cb23203b4dfda7eeee4493391b737426f8feb75f11",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_2p4_angle_0.json": "b9755de8bf05e599975eae5cb8a729ecc9b4d6810e12420df41aad8cba9dda11",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_3_angle_0.json": "c49ddcf84637442f5e4e9803532222228c03e0ad4ad6790f15c1e6395a7d1f45",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_4_angle_0.json": "88114e34049ab8d089eb2df30721cb706b60a3ec3a7b5814b99268232e96c0cb",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_6_angle_0.json": "629f002bfadb043dabdaa62fac6d23622a7f1945214a781409c3c48cd003dcf7",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_4_angle_37.json": "1a12df1e945350d087405200156b535e622b13b98ab118ab04d1a64358ef9420",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_4_angle_134.json": "8f512cffaf2555dc541fd3ccf92455de1afa7f257c5c4ee972eb6c9b20082b1a",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_4_angle_323.json": "07f3f6d096bd2998f34637cb23203b4dfda7eeee4493391b737426f8feb75f11",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_6_angle_323.json": "e923938cc82c7a7bef60bfb418381448f79e489d5608f32619a677167bf8f533"
+  },
+  "limits": [
+    "Boundary-frame identity check only; not a physical feasibility proof",
+    "Synthetic derivatives of observed geometry; no independent field benchmark",
+    "Candidate implementation and paired comparisons pending"
+  ]
+}

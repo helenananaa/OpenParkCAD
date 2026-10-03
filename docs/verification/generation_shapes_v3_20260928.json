@@ -1,0 +1,178 @@
+{
+  "status": "new_synthetic_shapes_characterized_with_current_runtime",
+  "source": "synthetic",
+  "human_reference": "not_available",
+  "budget": {
+    "max_full_evaluations": 4,
+    "refinement_budget_seconds": 120
+  },
+  "cases": [
+    {
+      "case_id": "stepped_left",
+      "split": "development_v3",
+      "outcome": "valid",
+      "accepted_stalls": 12,
+      "road_coverage": 12,
+      "layout_identity": "801d3258f1d18ff6470f79b286a2019480662b82666d8151c3dccaf9775dfa84",
+      "elapsed_seconds": 21.304397799998696,
+      "failures": {
+        "budget_exhausted": 4
+      }
+    },
+    {
+      "case_id": "stepped_right",
+      "split": "development_v3",
+      "outcome": "valid",
+      "accepted_stalls": 12,
+      "road_coverage": 12,
+      "layout_identity": "1320a1a972d3e98f3d286f3d1dc6262e329d45cb12e65e5e9503c04d1103943d",
+      "elapsed_seconds": 24.379825599997275,
+      "failures": {
+        "budget_exhausted": 4
+      }
+    },
+    {
+      "case_id": "deep_rear_court",
+      "split": "development_v3",
+      "outcome": "not_accepted",
+      "accepted_stalls": 0,
+      "road_coverage": 0,
+      "layout_identity": null,
+      "elapsed_seconds": 0.5615409999991243,
+      "failures": {
+        "invalid_or_insufficient_stall_catalog": 4,
+        "budget_exhausted": 4
+      }
+    },
+    {
+      "case_id": "central_pillar",
+      "split": "development_v3",
+      "outcome": "valid",
+      "accepted_stalls": 22,
+      "road_coverage": 22,
+      "layout_identity": "94bb237d7f4c68916a4852468d5fdf41b73c208c0cc822c9199ab085a459f56a",
+      "elapsed_seconds": 14.360653499999898,
+      "failures": {
+        "invalid_or_insufficient_stall_catalog": 1,
+        "budget_exhausted": 4
+      }
+    },
+    {
+      "case_id": "offset_neck",
+      "split": "holdout_v3",
+      "outcome": "valid",
+      "accepted_stalls": 36,
+      "road_coverage": 36,
+      "layout_identity": "171ed54ea2fda3b89841194b507de5ca20cfed7a13890044c1391ce4ac5730de",
+      "elapsed_seconds": 19.69337540000197,
+      "failures": {
+        "invalid_or_insufficient_stall_catalog": 1,
+        "budget_exhausted": 4
+      }
+    },
+    {
+      "case_id": "rotated_taper",
+      "split": "holdout_v3",
+      "outcome": "valid",
+      "accepted_stalls": 50,
+      "road_coverage": 50,
+      "layout_identity": "3f8d29f28fd50060294bf1a17e662dc8e68906ae2e6569bf8a6030eaeb05962c",
+      "elapsed_seconds": 45.37378819999867,
+      "failures": {
+        "budget_exhausted": 4
+      }
+    },
+    {
+      "case_id": "narrow_strip",
+      "split": "negative",
+      "outcome": "not_accepted",
+      "accepted_stalls": 0,
+      "road_coverage": 0,
+      "layout_identity": null,
+      "elapsed_seconds": 0.0016114999998535495,
+      "failures": {}
+    },
+    {
+      "case_id": "gate_blocked",
+      "split": "negative",
+      "outcome": "not_accepted",
+      "accepted_stalls": 0,
+      "road_coverage": 0,
+      "layout_identity": null,
+      "elapsed_seconds": 0.006454500002291752,
+      "failures": {}
+    }
+  ],
+  "totals": {
+    "accepted_cases": 5,
+    "unaccepted_characterization_cases": 1,
+    "rejected_negative_controls": 2
+  },
+  "repeated_cases": {
+    "cases": [
+      "deep_rear_court",
+      "rotated_taper"
+    ],
+    "outcomes_counts_identities_matched": true
+  },
+  "diagnostic_probe": {
+    "case": "deep_rear_court",
+    "manually_proposed_layouts": 6,
+    "inter_aisle_gaps_m": [
+      6,
+      8
+    ],
+    "stall_start_phases": [
+      0,
+      0.5,
+      0.75
+    ],
+    "stall_gap_m": 0.65,
+    "policy": "entry_end",
+    "terminal_u": 46,
+    "raw_stalls_range": [
+      22,
+      24
+    ],
+    "parking_motion_all_passed": true,
+    "accepted_layouts": 0,
+    "complete_road_coverage": 0,
+    "conclusion": "Longer side-wing aisles require supported turnaround/directional connectivity; raw capacity is not feasible capacity",
+    "not_integrated_into_runtime": true
+  },
+  "runtime_inputs_unchanged_since_prior_full_regression": 64,
+  "prior_runtime_full_regression": "docs/verification/phase_default_full_regression_20260927.json",
+  "current_tool_and_fixture_targeted_tests_passed": 24,
+  "current_runtime_full_suite_rerun": false,
+  "artifacts": {
+    "output/new-shapes-20260928/baseline/plan.json": "23b6999bb63f2cbf4476ec797915d32dbe90414d17f5c81bd395d742183b0163",
+    "output/new-shapes-20260928/baseline/source.zip": "d580066682218b05b4f75035dbe32a65036e6c399efc47ab815cb7f2f34cd73f",
+    "output/new-shapes-20260928/baseline/summary.json": "28722d7c6571b903b59ecbcb56c419d79b616ce1d55351d9f102489fa22a2d56",
+    "output/new-shapes-20260928/repeats/plan.json": "9e13e7168ae0f1d2935b2084e563c67ddc57f3df9d434f7b2f98cc4cb5fa918c",
+    "output/new-shapes-20260928/repeats/source.zip": "4da5f7612a05a18d2fc2043e92a4fb55fc66f581b3f7f44609758fd00bcb6dc0",
+    "output/new-shapes-20260928/repeats/summary.json": "13caa4ed5aca14ca2f78b092fec8291e504f32e58c9f51e47a432337c1360f6b",
+    "output/new-shapes-20260928/full-depth-probe.json": "8bcc89b795644d5039a13eec7ff2c2609314cd5d63de515f44524546c6a239d6",
+    "output/new-shapes-20260928/probe_full_depth.py": "fb21fd72dfddbeb9e0c84024bad40cae4e3911ce9e71fcb14c145ff86d82cec7",
+    "output/new-shapes-20260928/create_corpus.py": "d545e1b96a16d0a878d73715fe658d7d4fd81425f3c4b3c40b9b955a126ed7e0",
+    "output/new-shapes-20260928/targeted-tests.xml": "c8e9c6de4d1c2f648dd57147c9f9582914cf97fe267a4a669424bcad2fd56a39",
+    "tests/fixtures/generation_shapes_v3/manifest.json": "ff4d846da0e12bbc42358b16ebf1c1ffd70250df0334575d62e6378a63aa6df7",
+    "output/new-shapes-20260928/baseline/central_pillar-1.json": "87aa54248e7043e4330c52531fa56a6d775c1c147f962e76d91ad44cdc1f42d8",
+    "output/new-shapes-20260928/baseline/deep_rear_court-1.json": "70e3471987f811f56f0ccaa054db458b04301950640d3750cdc4d0f87bd7dc4a",
+    "output/new-shapes-20260928/baseline/gate_blocked-1.json": "5576f7f51a9b0976cb8b45f8cd79dc3fe98028b7b8306b3dd52c579d7691d1e7",
+    "output/new-shapes-20260928/baseline/narrow_strip-1.json": "cfb83c3db60dfbbb7e76b12bf266758bf77539d5710cad0c262059a2bf7638bf",
+    "output/new-shapes-20260928/baseline/offset_neck-1.json": "abb9aab6a0cb30f7c4b96328bf499291d869dc1d9e583253a003cd711e4f6cde",
+    "output/new-shapes-20260928/baseline/rotated_taper-1.json": "5292a413d988d5db586427179e24bb608b01d49cebb687ca1807cf525278025b",
+    "output/new-shapes-20260928/baseline/stepped_left-1.json": "a9e918bd4edfbe561a555c20518fab33ad8a754b386b0b95ffc57d55f28198ca",
+    "output/new-shapes-20260928/baseline/stepped_right-1.json": "ef04d22d9d912893e967745c06fa5bcfdcf94773e071fc617a81485515c2f6d4",
+    "output/new-shapes-20260928/repeats/deep_rear_court-1.json": "24a8ca26d3b9f06761ef3f46bd30debd934b03cf144394bcbd95a3c43f8496c6",
+    "output/new-shapes-20260928/repeats/rotated_taper-1.json": "3376c4430209d78306a6d8ef76e2d26e6b04121cd25075c03dcefa5a5bfd214c"
+  },
+  "limits": [
+    "New synthetic cases expand shape coverage but reuse vehicle/dimension/budget settings; no surveyed site or human CAD reference",
+    "Step cases are mirrored; reserved cases have now been measured and are no longer untouched holdout evidence",
+    "One corpus run per case and one additional repeat on two selected cases, on one shared Windows host",
+    "Diagnostic pitches/terminal were manually proposed after observing failure and do not measure an automatic search improvement",
+    "No runtime algorithm or wheel change in this iteration; targeted checks validate the new corpus/tool, not a fresh full suite",
+    "Rejection means no accepted layout was found within this search/model; it does not prove physical site infeasibility or optimality"
+  ]
+}

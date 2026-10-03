@@ -1,0 +1,34 @@
+{
+  "status": "full_regression_passed",
+  "tests": 904,
+  "preceding_tests": 804,
+  "new_admission_tests": 28,
+  "new_connection_reuse_tests": 11,
+  "new_batch_geometry_tests": 61,
+  "test_failures": 0,
+  "test_errors": 0,
+  "skipped": 0,
+  "coverage_percent_combined_lines_branches": 84.58933489863188,
+  "source_files_verified": 242,
+  "source_files_unchanged": true,
+  "audited_prototype_algorithm_ast_matched": true,
+  "functional_test_headroom": {
+    "refinement_seconds": 300,
+    "repair_seconds": 180,
+    "scope": "existing courtyard and asymmetric functional headroom; all product budgets unchanged",
+    "diagnostic_receipt": "docs/verification/unequal_wing_admission_courtyard_deadline_20260929.json"
+  },
+  "comparison_receipt": "docs/verification/unequal_wing_admission_search_20260928.json",
+  "connection_repeat_receipt": "docs/verification/road_connection_reuse_repeat_20260929.json",
+  "batch_geometry_comparison_receipt": "docs/verification/batched_sweep_geometry_comparison_20260929.json",
+  "limits": [
+    "Used synthetic cases only; no real-site or human qualification",
+    "Single local environment"
+  ],
+  "artifacts": {
+    "output/batch-geometry-qualified-20260930/full-source.zip": "e75b7b66fb996e94a4e499eb3096c871d20c13b3c989015b0a12865e949eec9c",
+    "output/batch-geometry-qualified-20260930/full-source-hashes.json": "04e3d1b45f56a0ee85b7aa16a9080532ba3763fbf2b37bf23501b23820bdf2e2",
+    "output/batch-geometry-qualified-20260930/full-tests.xml": "c2ec7d97e2ed3e20fdab4dd2bb2a1a90e3a3c45e07497877af33ab116d3fea79",
+    "output/batch-geometry-qualified-20260930/full-coverage.json": "5475d858a3acd540065463535eb9de28aaa0ab9add0466e4c9864c085de5b0da"
+  }
+}

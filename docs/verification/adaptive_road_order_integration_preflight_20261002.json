@@ -1,0 +1,23 @@
+{
+  "status": "adaptive_order_integration_patch_preflight_verified_not_applied",
+  "changed_production_files": [
+    "openparkcad/road_network_search.py"
+  ],
+  "added_test_files": [
+    "tests/test_adaptive_road_order.py"
+  ],
+  "root_source_files": 270,
+  "prototype_source_files": 271,
+  "backup_sha256_verified": true,
+  "complete_prerequisite_admission_and_process_absence_required": true,
+  "root_modified": false,
+  "apply_helper_syntax_checked": true,
+  "patch_sha256": "c04c583ffa56e45fc4d9b10443d6a563cd37876b5b8cb5c43943027a6c50b236",
+  "protocol_sha256": "c33279ade32c0d8bc8805211bf2090c754392d342618a3ae51273f039f79a440",
+  "limits": [
+    "Not applied until complete prospective, incumbent and full-regression admission and all qualification processes absent",
+    "Exact qualified two-file transfer; preserve unrelated working tree without commit, push or publication",
+    "Installed package and actual CLI delivery remain pending after integration",
+    "Synthetic evidence only; no field capacity, human-CAD parity or optimality claim"
+  ]
+}

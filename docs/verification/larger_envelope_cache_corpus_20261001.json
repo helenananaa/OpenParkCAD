@@ -1,0 +1,417 @@
+{
+  "status": "larger_cache_corpus_capacity_gates_passed_pending_audit_not_integrated",
+  "source_inputs": 268,
+  "rows": [
+    {
+      "case": "offset_rectangle",
+      "returncode": 0,
+      "count": 66,
+      "floor": 66,
+      "seconds": 47.570887399997446
+    },
+    {
+      "case": "clipped_corner",
+      "returncode": 0,
+      "count": 80,
+      "floor": 80,
+      "seconds": 101.0110593999998
+    },
+    {
+      "case": "tapered_boundary",
+      "returncode": 0,
+      "count": 99,
+      "floor": 99,
+      "seconds": 59.888553000000684
+    },
+    {
+      "case": "left_deeper_step",
+      "returncode": 0,
+      "count": 86,
+      "floor": 86,
+      "seconds": 98.99620839999989
+    },
+    {
+      "case": "right_deeper_step",
+      "returncode": 0,
+      "count": 48,
+      "floor": 48,
+      "seconds": 60.568405599999096
+    },
+    {
+      "case": "rear_central_notch",
+      "returncode": 0,
+      "count": 46,
+      "floor": 46,
+      "seconds": 54.69372700000167
+    },
+    {
+      "case": "entrance_neck",
+      "returncode": 0,
+      "count": 58,
+      "floor": 58,
+      "seconds": 47.72294450000118
+    },
+    {
+      "case": "oblique_side_bite",
+      "returncode": 0,
+      "count": 60,
+      "floor": 60,
+      "seconds": 68.06742229999873
+    },
+    {
+      "case": "central_island",
+      "returncode": 0,
+      "count": 42,
+      "floor": 42,
+      "seconds": 30.627878999999666
+    },
+    {
+      "case": "oblique_two_islands",
+      "returncode": 0,
+      "count": 24,
+      "floor": 24,
+      "seconds": 25.535941600002843
+    },
+    {
+      "case": "separate_entry_exit",
+      "returncode": 0,
+      "count": 62,
+      "floor": 62,
+      "seconds": 47.5256251000028
+    },
+    {
+      "case": "blocked_gate_control",
+      "returncode": 0,
+      "count": 0,
+      "floor": 0,
+      "seconds": 0.03436819999842555
+    },
+    {
+      "case": "primary_shared_side_shared",
+      "returncode": 0,
+      "count": 72,
+      "floor": 72,
+      "seconds": 49.149620099997264
+    },
+    {
+      "case": "primary_shared_narrow_side",
+      "returncode": 0,
+      "count": 72,
+      "floor": 72,
+      "seconds": 48.22126169999683
+    },
+    {
+      "case": "primary_shared_blocked_side",
+      "returncode": 0,
+      "count": 0,
+      "floor": 0,
+      "seconds": 0.05206550000002608
+    },
+    {
+      "case": "three_shared_gates",
+      "returncode": 0,
+      "count": 72,
+      "floor": 72,
+      "seconds": 54.44067030000224
+    },
+    {
+      "case": "three_shared_gates_rotated217",
+      "returncode": 0,
+      "count": 72,
+      "floor": 72,
+      "seconds": 54.19392809999772
+    },
+    {
+      "case": "separate_exit_rotated37",
+      "returncode": 0,
+      "count": 62,
+      "floor": 62,
+      "seconds": 45.750941800000874
+    },
+    {
+      "case": "exit_first_rotated217",
+      "returncode": 0,
+      "count": 62,
+      "floor": 62,
+      "seconds": 48.1156418999999
+    },
+    {
+      "case": "dual_exit_rotated113",
+      "returncode": 0,
+      "count": 74,
+      "floor": 74,
+      "seconds": 44.94473529999959
+    },
+    {
+      "case": "blocked_exit_rotated17",
+      "returncode": 0,
+      "count": 0,
+      "floor": 0,
+      "seconds": 0.05078730000241194
+    },
+    {
+      "case": "narrow_exit_rotated323",
+      "returncode": 0,
+      "count": 0,
+      "floor": 0,
+      "seconds": 78.60146540000278
+    },
+    {
+      "case": "shared_side_exit",
+      "returncode": 0,
+      "count": 62,
+      "floor": 62,
+      "seconds": 43.190438300000096
+    },
+    {
+      "case": "shared_side_exit_rotated37",
+      "returncode": 0,
+      "count": 62,
+      "floor": 62,
+      "seconds": 48.1623116999981
+    },
+    {
+      "case": "blocked_shared_side_exit",
+      "returncode": 0,
+      "count": 0,
+      "floor": 0,
+      "seconds": 0.0999919999994745
+    },
+    {
+      "case": "narrow_wing_shared_low",
+      "returncode": 0,
+      "count": 13,
+      "floor": 13,
+      "seconds": 48.60963660000198
+    },
+    {
+      "case": "narrow_wing_shared_mid",
+      "returncode": 0,
+      "count": 13,
+      "floor": 13,
+      "seconds": 49.10194760000013
+    },
+    {
+      "case": "wide_wing_shared_two",
+      "returncode": 0,
+      "count": 42,
+      "floor": 42,
+      "seconds": 59.43757669999832
+    },
+    {
+      "case": "wide_wing_entry_only_two",
+      "returncode": 0,
+      "count": 12,
+      "floor": 12,
+      "seconds": 53.998166699999274
+    },
+    {
+      "case": "narrow_wing_shared_low_rotated29",
+      "returncode": 0,
+      "count": 13,
+      "floor": 13,
+      "seconds": 50.316306599997915
+    },
+    {
+      "case": "wide_wing_shared_two_rotated134",
+      "returncode": 0,
+      "count": 42,
+      "floor": 42,
+      "seconds": 62.482807199998206
+    },
+    {
+      "case": "unseen_narrow_shared",
+      "returncode": 0,
+      "count": 30,
+      "floor": 30,
+      "seconds": 34.38535989999946
+    },
+    {
+      "case": "unseen_wide_two_shared",
+      "returncode": 0,
+      "count": 55,
+      "floor": 55,
+      "seconds": 70.22896889999902
+    },
+    {
+      "case": "unseen_wide_entry_only",
+      "returncode": 0,
+      "count": 17,
+      "floor": 17,
+      "seconds": 47.44988860000012
+    },
+    {
+      "case": "unseen_narrow_wing_obstacle",
+      "returncode": 0,
+      "count": 17,
+      "floor": 17,
+      "seconds": 32.82613459999993
+    },
+    {
+      "case": "unseen_wide_two_obstacles",
+      "returncode": 0,
+      "count": 56,
+      "floor": 56,
+      "seconds": 55.74157049999849
+    },
+    {
+      "case": "unseen_offset_entry_only",
+      "returncode": 0,
+      "count": 8,
+      "floor": 8,
+      "seconds": 34.870956800001295
+    },
+    {
+      "case": "unseen_narrow_wing_obstacle_rotated61",
+      "returncode": 0,
+      "count": 17,
+      "floor": 17,
+      "seconds": 31.527990099999442
+    },
+    {
+      "case": "unseen_wide_entry_only_rotated147",
+      "returncode": 0,
+      "count": 17,
+      "floor": 17,
+      "seconds": 39.578745900002104
+    }
+  ],
+  "floor_failures": [],
+  "transform_count_differences": [],
+  "artifacts": {
+    "output/larger-envelope-corpus-20261001/manifest.json": "7f991799309e05f6a057a8509145ca4a76f26261407e7bb7c84ee3183a6ce2cc",
+    "output/larger-envelope-corpus-20261001/run_after_probe_audit.py": "c7213f54133636dd654db1517e79ce153080507cbe368b3dc156f38c609218ee",
+    "output/larger-envelope-corpus-20261001/audit.py": "42dd6187fb06ca5e5639892dd7f469ca464926e607fbd11cf4a7e0005ab6c751",
+    "output/larger-envelope-corpus-20261001/queue-hashes.json": "23ceaa80ace2465f5f970fb834cba0ecb932918e49f35d9313872c07ba396e2a",
+    "output/synthetic-characterization-next-20260929/evaluate_worker_v2.py": "26ed9cd6eb4039f3cf9dbe9ee71bb8e1ff7a1450406f0c6751cd0b3c3ae27075",
+    "output/shared-gate-prototype-20260930/evaluate_shared_worker.py": "af907c571e70c5d6e4ea6c7726e15980fb07a6c32d3665f2a2edba21059338f4",
+    "output/larger-envelope-cache-20261001/prototype-hashes.json": "7d64ea1d05121945678b665c65488477bb776d2f894d6377deb5a56060453075",
+    "output/shared-gate-portfolio-20260930/baseline-hashes.json": "76947ab5c6fb4b96c034a59c13b9f4b475ba8b8e974c816189c4500d262ee286",
+    "docs/verification/straight_sweep_union_corpus_20261001.json": "c1a73fbef746eab96d2bdfe695cf6b84eabae02c595249e76d1b9f932b9ebed5",
+    "docs/verification/larger_envelope_cache_repeat_probes_20261001.json": "fccf21faac37aca45199cf6536ac98e247d2e7ed5318e64cac1abc9d62bedca4",
+    "output/larger-envelope-corpus-20261001/results/blocked_exit_rotated17.json": "8edc88451391df6abf9304eaedb3a9fc30ced4bb8a0499ac52de0e48d874267c",
+    "output/larger-envelope-corpus-20261001/results/blocked_exit_rotated17.log": "c7e95f6d8dd1d55ee8f2e08d4f388e3178af72cfd70d0b4f9d53706ee9b61af7",
+    "output/larger-envelope-corpus-20261001/results/blocked_gate_control.json": "e1b559a51e8e5acbf9988d4c56408478e4548445876922cce0b3c3a3f54204d0",
+    "output/larger-envelope-corpus-20261001/results/blocked_gate_control.log": "e3c94fb301225ff513feeb2290f03e79f631c6442a3394d4af593a83fa51147f",
+    "output/larger-envelope-corpus-20261001/results/blocked_shared_side_exit.json": "63204652aa73fd6a30b8d2f2cf28c0f3cc827a4fdaa4aa9b6ddee3b5a414d085",
+    "output/larger-envelope-corpus-20261001/results/blocked_shared_side_exit.log": "02969141b42b0a728fef3214ea514daeb8adfbb380d45672ea706776402a3650",
+    "output/larger-envelope-corpus-20261001/results/central_island.json": "4bdddc21cfb6ce5fc8a936cfb6669124eecf7b1168d1870b884e768cee9be3b2",
+    "output/larger-envelope-corpus-20261001/results/central_island.log": "00510640cd395765c93c13411b104b44ea86945d3ccdf6f5dd642fb1514b56df",
+    "output/larger-envelope-corpus-20261001/results/clipped_corner.json": "766a9f1a273b42b8be80622aec23475ce793a6866f6bd117b1997ba47b134e96",
+    "output/larger-envelope-corpus-20261001/results/clipped_corner.log": "57b6d22abafa2b5c519c1b43ca75d53d9a60a59634ec418cbb34b2012f3c925e",
+    "output/larger-envelope-corpus-20261001/results/dual_exit_rotated113.json": "fcb31e65d9f5255f55dc6ac4631e12e091aa9009665f1a85fdd9bdce4d5590ac",
+    "output/larger-envelope-corpus-20261001/results/dual_exit_rotated113.log": "afb7317ce425bc25c202149f4b105c3231a59ff99c010e26fdad1c3d93bda4f0",
+    "output/larger-envelope-corpus-20261001/results/entrance_neck.json": "68a226fdff8ea139be814cc9bcf993d9412bdfa159ed780e4bf63dc2272e559c",
+    "output/larger-envelope-corpus-20261001/results/entrance_neck.log": "fd60cb136cfaaa4a89e071650bf2c63a359bec875e5b29100bf5c4cfd0dd8e5a",
+    "output/larger-envelope-corpus-20261001/results/exit_first_rotated217.json": "d1c681bd7ee3ddd45fcc75b042768744fe54def70e8e255f421c12283f0023ff",
+    "output/larger-envelope-corpus-20261001/results/exit_first_rotated217.log": "8bffc4d2b952b45bd51d72eb2f771b687675726d2b745687e9bf80bce49721fd",
+    "output/larger-envelope-corpus-20261001/results/left_deeper_step.json": "e9b61cb13cad4302d2d395e622b5a5d1dcbe420ec4a04d344431240eca32f765",
+    "output/larger-envelope-corpus-20261001/results/left_deeper_step.log": "94977f1d2cc0abcba1adfd088b984f48d5aac6d5f17ff5ccb294bd98e4f2b9e8",
+    "output/larger-envelope-corpus-20261001/results/narrow_exit_rotated323.json": "b4f81bf046a69b480a976ef98aa40ef0ce395851d893a432b0dc37115f5d1431",
+    "output/larger-envelope-corpus-20261001/results/narrow_exit_rotated323.log": "5beb4067c7ed6f4912466739dfa6cc240a3a6f55990a1729755969dd92cfdb48",
+    "output/larger-envelope-corpus-20261001/results/narrow_wing_shared_low.json": "73502a65b1bb762270c7a4e55d690e2a8b9e690bb64b144c47fe1dcac36b5ee5",
+    "output/larger-envelope-corpus-20261001/results/narrow_wing_shared_low.log": "b7c06591ba654b1fc29b3fd4496fd3a0cd437b854660876ccdc131acd31d3c0e",
+    "output/larger-envelope-corpus-20261001/results/narrow_wing_shared_low_rotated29.json": "3f3806f0442c23b48dc1c611967b71e8bca31ed98a4b77bf544afe9ba35159f5",
+    "output/larger-envelope-corpus-20261001/results/narrow_wing_shared_low_rotated29.log": "9bc5178e8847021074297f5f388e333f0de0b17d88f442365d40779ba1214844",
+    "output/larger-envelope-corpus-20261001/results/narrow_wing_shared_mid.json": "541fdb9a6ab437f9f1cc44b0992cdee8137ea043383b0f159848c1d3b2b8e239",
+    "output/larger-envelope-corpus-20261001/results/narrow_wing_shared_mid.log": "ebed133e63befebe35be189f959f98c7887eb299485cf383edbc2edc838c32e5",
+    "output/larger-envelope-corpus-20261001/results/oblique_side_bite.json": "53e72163aaaf6c1c1165ed8eea4b0a30308914b2597008b998d5b2432c3767bc",
+    "output/larger-envelope-corpus-20261001/results/oblique_side_bite.log": "17ed175739df5531b9e31c963298b069b889e6f0f8cb34ada9f9c1b2d1bee8d1",
+    "output/larger-envelope-corpus-20261001/results/oblique_two_islands.json": "c44b9ea75f21026add2b87a569475481ebfcf8a9a6697dfd9d9a7702e7a677ac",
+    "output/larger-envelope-corpus-20261001/results/oblique_two_islands.log": "2a7993378b86da2c080bb32b8f0fbc7f7c6b5db3a3f6d07a1e8a5be58bb77146",
+    "output/larger-envelope-corpus-20261001/results/offset_rectangle.json": "4e86f7accc722b3073088f26c92c889fff36828e3f2030b50cd0aecd1edf17f1",
+    "output/larger-envelope-corpus-20261001/results/offset_rectangle.log": "74b3cbdec50ac8f63749604558261399bf998c9ca6746050fe8b94291f766e99",
+    "output/larger-envelope-corpus-20261001/results/primary_shared_blocked_side.json": "36ddc7e56cb860ed6aac5c540a32b4c7eeb48641141f586db1bf3cd4f8435d9e",
+    "output/larger-envelope-corpus-20261001/results/primary_shared_blocked_side.log": "0b2f47e05d390d774e0f1314a9d4f440f8d778567ab55a7fc91b9a335cb308ce",
+    "output/larger-envelope-corpus-20261001/results/primary_shared_narrow_side.json": "502b24dbe8284b5aff23cfeae5953bbbe21fb2424f25c649ee47b86b4241a762",
+    "output/larger-envelope-corpus-20261001/results/primary_shared_narrow_side.log": "c2f75870a0a3370b51a81c3e3f1fae8e65dc47b8ab3ee33755a9a9f0dd501ced",
+    "output/larger-envelope-corpus-20261001/results/primary_shared_side_shared.json": "1563509868d863cfd68ba4ff5c9fccb3665adf7dc7e29283ff9a5d906ac1b634",
+    "output/larger-envelope-corpus-20261001/results/primary_shared_side_shared.log": "4d580d1f1167418a06c23ec95532548d9af9426a244dfe1d3c6ee3d0d001e721",
+    "output/larger-envelope-corpus-20261001/results/rear_central_notch.json": "f262cb791b009746e2e044f79e497d76d5c09aeee3c43cca84a6fc8aa8151c5d",
+    "output/larger-envelope-corpus-20261001/results/rear_central_notch.log": "f15c6d7c381e8c184149b0aec3c9261b5f6c8292de10c157021fbc01fcca225e",
+    "output/larger-envelope-corpus-20261001/results/right_deeper_step.json": "7316e267934d9257db4e29297c312d017cedd8bdc05c564228a1866bf5f6d5f2",
+    "output/larger-envelope-corpus-20261001/results/right_deeper_step.log": "c66b831f2ca39e2b3a60fb6192746e1f5b322e4d2fa9a6f97a144b523b0cca58",
+    "output/larger-envelope-corpus-20261001/results/separate_entry_exit.json": "4dc712caeff505ab1edf86aaa476d6163a539e9c83ed63a2c38753c537abcdb6",
+    "output/larger-envelope-corpus-20261001/results/separate_entry_exit.log": "03fb520a0db73724f00a55654e2439bc4e5df1e1fe4ff257e27cebe03daf9635",
+    "output/larger-envelope-corpus-20261001/results/separate_exit_rotated37.json": "f383935cd6a64eda7af948d35152c84a18104bfd8fbd281e2da73bb6611d4d47",
+    "output/larger-envelope-corpus-20261001/results/separate_exit_rotated37.log": "ddf947314c8e198c78db5920c571ada4dee9fa898bcb7040e4d13da3eafdc435",
+    "output/larger-envelope-corpus-20261001/results/shared_side_exit.json": "89ed43b2e689ee6b60876838199e9241f9fdb125495525d95fae67de4fb25b51",
+    "output/larger-envelope-corpus-20261001/results/shared_side_exit.log": "5aebf0a3ac2da115cb43ff77b09b782e93122f16c463cd4a646b633c70ae1b5f",
+    "output/larger-envelope-corpus-20261001/results/shared_side_exit_rotated37.json": "64127d16eb5757989ca1e3900b58bcf0a03556372f8354178e1bfda67b42ebbb",
+    "output/larger-envelope-corpus-20261001/results/shared_side_exit_rotated37.log": "9b5689058b0e179d493ba82b4eb9dae81c69c28c727f49aaa0d389b7c89ea9c4",
+    "output/larger-envelope-corpus-20261001/results/tapered_boundary.json": "181c6ec502cd343f4217ba9e8fe57ca71b06751de63d77b875235137fb3c01e7",
+    "output/larger-envelope-corpus-20261001/results/tapered_boundary.log": "34be79852271fe192e8b89cafbc55b8668976fffb785974a6ffe21922953e880",
+    "output/larger-envelope-corpus-20261001/results/three_shared_gates.json": "a0f4f9ed784b4e16bfe7df54b6e12d252f4a49fb84916d8bc20bef6ef3988c0e",
+    "output/larger-envelope-corpus-20261001/results/three_shared_gates.log": "d513b05484722e669beb2b0ad7fd32b9012586b2f8c420e830fee42e06e89e8d",
+    "output/larger-envelope-corpus-20261001/results/three_shared_gates_rotated217.json": "a12fa02903df706ac14248d3d2fc5330b4db2b47dac90999da08a0424a84bce8",
+    "output/larger-envelope-corpus-20261001/results/three_shared_gates_rotated217.log": "2188392114fdeb7751d49a6d49792e380a03fe43cdbeb58892b7160d201bee0c",
+    "output/larger-envelope-corpus-20261001/results/unseen_narrow_shared.json": "e823275b78965de0bdff3a68580a882d2fba372c9f8d93dffcb98981a6369883",
+    "output/larger-envelope-corpus-20261001/results/unseen_narrow_shared.log": "36b603b6abfd3d3fecd33a2426b04a4c75a25c172918ce3873e10b03febb1a55",
+    "output/larger-envelope-corpus-20261001/results/unseen_narrow_wing_obstacle.json": "83c8d37232efb3563433a7602068b540da16590235aed1a1fde4b482a3826404",
+    "output/larger-envelope-corpus-20261001/results/unseen_narrow_wing_obstacle.log": "f7807c1a2c39d98020e656b4ae52065a594dac5832700fbfdd06b285977c6539",
+    "output/larger-envelope-corpus-20261001/results/unseen_narrow_wing_obstacle_rotated61.json": "8dc6c24e4f1c165f1a69c0ef83d4fa5de8350c7cbcc53163063731c286fc1810",
+    "output/larger-envelope-corpus-20261001/results/unseen_narrow_wing_obstacle_rotated61.log": "6f02e42df8d8e42ee4c1df8c19d60b811f5e2177da59e2566c0bab72c3d57098",
+    "output/larger-envelope-corpus-20261001/results/unseen_offset_entry_only.json": "18105bfca006d9cf2bc33b42c2f49057a5f62e473aed629da2eac1009317ce55",
+    "output/larger-envelope-corpus-20261001/results/unseen_offset_entry_only.log": "865a42a1594538beac8ba866f9a76515e2aba335ad8e97ec79acffc9898dbd70",
+    "output/larger-envelope-corpus-20261001/results/unseen_wide_entry_only.json": "dd70a188aeeff4192499d4d5430b3232ddf3a9e911dd1a3cab00d747f1334dcd",
+    "output/larger-envelope-corpus-20261001/results/unseen_wide_entry_only.log": "c0b9127086be645ba0aec01f9edf0c4f9a2061e5d15a5d831704386116024da2",
+    "output/larger-envelope-corpus-20261001/results/unseen_wide_entry_only_rotated147.json": "ff03cb13570b3a3743303e6c87cdfba737528b1e3a2b7971ba20b74105cfed65",
+    "output/larger-envelope-corpus-20261001/results/unseen_wide_entry_only_rotated147.log": "979f3e5f723b43310034014b2c61ab3838387811c68244ada7bdcec39b2a6767",
+    "output/larger-envelope-corpus-20261001/results/unseen_wide_two_obstacles.json": "6fbe3d3b903f0eaf73f856375f0beec47fec3c4d3a75ff0ecc4e8b66432034a1",
+    "output/larger-envelope-corpus-20261001/results/unseen_wide_two_obstacles.log": "b7bf96ca986fcb07f753fb7a99bd514aa08424e12dd54f8f8e1ddad4704bb65c",
+    "output/larger-envelope-corpus-20261001/results/unseen_wide_two_shared.json": "202b28043302052fe806c697d209dfb29f40c190cca099cf4081b23ba8b55f87",
+    "output/larger-envelope-corpus-20261001/results/unseen_wide_two_shared.log": "59014037f3446ecf9c587654e14169eb0a2b14c21a0b8b2cd9dfd2a254e77f2d",
+    "output/larger-envelope-corpus-20261001/results/wide_wing_entry_only_two.json": "0de31ab747dcf680771f95d3364ba21407c10dec83ee9f487d37f22fe0d39d11",
+    "output/larger-envelope-corpus-20261001/results/wide_wing_entry_only_two.log": "997fbe876a91d8b33453ce7dc22c152d0c3458565e176f3138ccfbd1d0005a15",
+    "output/larger-envelope-corpus-20261001/results/wide_wing_shared_two.json": "839f1560aa6c0533b4fb526ca11d23666ff5c69ee70b69199d5eeedddceb52d3",
+    "output/larger-envelope-corpus-20261001/results/wide_wing_shared_two.log": "efd6cf7ca8c22bd510801a9f3986e0a086dfabcf26658460a02745c3e66c56cd",
+    "output/larger-envelope-corpus-20261001/results/wide_wing_shared_two_rotated134.json": "deb8aaea1910abdb2616ecf0becfe3b2611d769585673a18d385568621c38943",
+    "output/larger-envelope-corpus-20261001/results/wide_wing_shared_two_rotated134.log": "3634967927ac612879b4e64e7458c43808db11ee2b6f39040ee4b2d0cd2c6890",
+    "output/larger-envelope-corpus-20261001/results/shared-only-proofs/shared_side_exit.json": "4e97039166d69211d35fb550b5387953be2e39d2321d96136df2247417db3873",
+    "output/larger-envelope-corpus-20261001/results/shared-only-proofs/shared_side_exit_rotated37.json": "6f4544a01960f5ae7e05cd4f9f39bb929987299d0406fc3ef494cddff6eecbc1",
+    "output/synthetic-characterization-next-20260929/cases/offset_rectangle.json": "82e66e136a9e69d4ac41cbfaa8643e2523408ebd86b9ea03ea9dc6a41085faa6",
+    "output/synthetic-characterization-next-20260929/cases/clipped_corner.json": "25e4d30b57085ff8d106f8e106a85e64782bf2c238049cb227cc8ee44ac4ec39",
+    "output/synthetic-characterization-next-20260929/cases/tapered_boundary.json": "fd11b80cd80f3a6ca7ea1b452be174ddde06eab3c8d1f9f253c6f9fded6c4fc9",
+    "output/synthetic-characterization-next-20260929/cases/left_deeper_step.json": "fab5ae6076eb7343f62bef79fa33716cf870a799b06d3fe848401c6c0100617b",
+    "output/synthetic-characterization-next-20260929/cases/right_deeper_step.json": "406f571201abd215aa449b24b2081271678e0ac717492ccb39f93cf486abca55",
+    "output/synthetic-characterization-next-20260929/cases/rear_central_notch.json": "9aa49ab8b2ae8c597742301ee4da49108aabb58fa5459f0c745e9aac402ac3a9",
+    "output/synthetic-characterization-next-20260929/cases/entrance_neck.json": "a764f6b5c7568f30e72f1d96da0ba24edff34e6f8bead1f3557d5a08c9e401c7",
+    "output/synthetic-characterization-next-20260929/cases/oblique_side_bite.json": "600dae916c61f643a6ece145435541d2b3ede4ffe426e5351b83484b26a64028",
+    "output/synthetic-characterization-next-20260929/cases/central_island.json": "85f511cea8104d46355557ce5fd04e10b6b012ca3b4c242e2746c738b5864d48",
+    "output/synthetic-characterization-next-20260929/cases/oblique_two_islands.json": "713f3f596fff681e758ce5b07d63a5e589c7569969bf8ddb63e4482ade1e712f",
+    "output/synthetic-characterization-next-20260929/cases/separate_entry_exit.json": "8061b0f1c9a53cb0351fbcbcdd37f024ddf6a1b6ac839c6be582e6b51edcf6f4",
+    "output/synthetic-characterization-next-20260929/cases/blocked_gate_control.json": "51378fbb3576b9e7e3cbac786cf214fe9e1e35577dfa75dcd9bb7791aca7f437",
+    "output/shared-gate-portfolio-20260930/gate-checks/primary_shared_side_shared.json": "733c835b3207b0838af6ee6679847959d08cdda39a365a88b67897d545de003b",
+    "output/shared-gate-portfolio-20260930/gate-checks/primary_shared_narrow_side.json": "5d3886a5a82630c8a90e7c39126b14b931c24415cb6c7dc6006447ae68ea571e",
+    "output/shared-gate-portfolio-20260930/gate-checks/primary_shared_blocked_side.json": "f612f60c7736c4fcdd93f3c1092b0fea45df275a5aa1ba6adc5805b1cbbbc006",
+    "output/shared-gate-portfolio-20260930/gate-checks/three_shared_gates.json": "155024eadd3573dcceaf2f89a6e99f9b01a74dc849d5a68ec65fe6589d3cdda5",
+    "output/shared-gate-portfolio-20260930/gate-checks/three_shared_gates_rotated217.json": "7b1e7525c896ea24472808e0acc42f63f99ea2af6bf08215c11e15060df7586a",
+    "output/shared-gate-portfolio-20260930/gate-checks/separate_exit_rotated37.json": "8f8e53bca4fcd018be4b3228a06d51ee7d20edd8175ed716ea14c7115a3337ad",
+    "output/shared-gate-portfolio-20260930/gate-checks/exit_first_rotated217.json": "7dcf04e9d31fcf971fd115140bda107c0253cc150f3ef51f478f94d38d268bbb",
+    "output/shared-gate-portfolio-20260930/gate-checks/dual_exit_rotated113.json": "31b15efff99a7ae61653681ddeda10f2c5764f96af740d46da2e5c77490cbbfd",
+    "output/shared-gate-portfolio-20260930/gate-checks/blocked_exit_rotated17.json": "92e694b5b6c3a0c4b76673618a4f2b88186ef256822166b8548102a823109e6a",
+    "output/shared-gate-portfolio-20260930/gate-checks/narrow_exit_rotated323.json": "07f3f6d096bd2998f34637cb23203b4dfda7eeee4493391b737426f8feb75f11",
+    "output/shared-exit-inputs-20260930/shared_side_exit.json": "decde08a29aa5b92fe1828e923501124971918c94f2fba7754b282608a725018",
+    "output/shared-exit-inputs-20260930/shared_side_exit_rotated37.json": "8d52eb6f228cefc7c586395f3ae3caa35159a8788a4677e80039b9bd5480cec1",
+    "output/shared-exit-inputs-20260930/blocked_shared_side_exit.json": "f9a6ec7163c13c40b67d4978c7f527b4799dfc5abfeab91fc8ba6456fd5b20b2",
+    "output/prospective-wing-shared-20260930/cases/narrow_wing_shared_low.json": "028c666105dfe01e58c4b2f769c4f74ceb17aac123c7980587876f08335db09c",
+    "output/prospective-wing-shared-20260930/cases/narrow_wing_shared_mid.json": "7177989519ceaddebeed0623fff8d80df17d266f3678074056a9b5fed1c2ea88",
+    "output/prospective-wing-shared-20260930/cases/wide_wing_shared_two.json": "f4ac4f5763a0d621b79ca623d749045f9c2acb34930b0786890645c89223260e",
+    "output/prospective-wing-shared-20260930/cases/wide_wing_entry_only_two.json": "cfc55b3f3f310655121a75d7ab561d90d11de771535d05581230450afddfc62c",
+    "output/prospective-wing-shared-20260930/cases/narrow_wing_shared_low_rotated29.json": "ba6236831a2c6144372423dc5ae3b2667f2d3d21284009e6e02bc0c7fcddaf4c",
+    "output/prospective-wing-shared-20260930/cases/wide_wing_shared_two_rotated134.json": "937b30d9c63624ba99850ec4ae8620f8c92b4deec08d1f067cee25b454261d18",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_narrow_shared.json": "4d4e49915ebb45e4ae74c637f8e57701218c4a2e2baf507901182081fceeaed5",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_wide_two_shared.json": "593a6bee02397cf366fd6c42b3eaeea27df3d6df014f8072ff16cbc577616d03",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_wide_entry_only.json": "4f3dae3fdf133cb36ad9f906022c21bc9aef1404764c49d2203d5fd753f4556c",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_narrow_wing_obstacle.json": "6fc25583c92a9cd6676eb53ffd3e663b1c1d7503aeb13092cf6ca28a92548706",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_wide_two_obstacles.json": "1804d667fe5d38c1506d0d650b71c272822409032ef1f756420a048251ada77c",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_offset_entry_only.json": "6990f333c8a27df935521de3973f07bd54771d6842ed3a03e8d8db492809d67e",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_narrow_wing_obstacle_rotated61.json": "95bd7d15576559ae7b8443ccad8c2bcdf9c75ad3159a8e41a457f9802d433ba2",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_wide_entry_only_rotated147.json": "d5d98c8c5650cd70f8b72c72995fb2f54171be047bf8349cf0fc478d6e3f0489"
+  },
+  "limits": [
+    "Observed synthetic development cases",
+    "No paired timing, human layout benchmark or global optimum",
+    "No integration or delivery qualification"
+  ]
+}

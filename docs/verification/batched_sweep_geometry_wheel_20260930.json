@@ -1,0 +1,75 @@
+{
+  "status": "local_development_wheel_verified",
+  "package_files_matched": 61,
+  "schemas_matched": 4,
+  "wheel": "output/batch-geometry-qualified-20260930/dist/openparkcad-0.3.0-py3-none-any.whl",
+  "wheel_sha256": "2ebf8c188a8ede96ea4bbf60aa6c9c17047792b9fb6daee06b1125ddae5ef9af",
+  "source_inputs_unchanged": 242,
+  "installed_deliveries": [
+    {
+      "verified": true,
+      "scope": "delivery_identity_dxf_and_svg_geometry_not_new_feasibility_validation",
+      "stall_count": 41,
+      "road_coverage": 41,
+      "dxf_objects": 49,
+      "dxf_trajectory_stalls": 41,
+      "svg_stalls": 41,
+      "layout_identity": "cfebc09517600dca97d3f044484b43e32d01035c4cc699cae218605cd6364a13",
+      "human_review": "not_reviewed",
+      "case_id": "gate_inboard_16",
+      "installed_import_verified": true
+    },
+    {
+      "verified": true,
+      "scope": "delivery_identity_dxf_and_svg_geometry_not_new_feasibility_validation",
+      "stall_count": 17,
+      "road_coverage": 17,
+      "dxf_objects": 25,
+      "dxf_trajectory_stalls": 17,
+      "svg_stalls": 17,
+      "layout_identity": "dbbb62b34aee0ef474d473dca0b721bf25ebde4408601321f735df8039413533",
+      "human_review": "not_reviewed",
+      "case_id": "skinny_deep_wing_24",
+      "installed_import_verified": true
+    },
+    {
+      "verified": true,
+      "scope": "delivery_identity_dxf_and_svg_geometry_not_new_feasibility_validation",
+      "stall_count": 42,
+      "road_coverage": 42,
+      "dxf_objects": 50,
+      "dxf_trajectory_stalls": 42,
+      "svg_stalls": 42,
+      "layout_identity": "fb6ee5357fb8c7fda599a4e94c5d002d924eedeb907610bfae228aadfe6ce3da",
+      "human_review": "not_reviewed",
+      "case_id": "two_obstacles",
+      "installed_import_verified": true
+    }
+  ],
+  "full_regression_receipt": "docs/verification/batched_sweep_geometry_full_regression_20260930.json",
+  "limits": [
+    "Existing development dependencies reused via no-deps target installation",
+    "Local unpublished artifact",
+    "Used synthetic cases; human approval unavailable"
+  ],
+  "artifacts": {
+    "output/batch-geometry-qualified-20260930/deliveries/gate_inboard_16/delivery-audit.json": "fd44885b48b68e8664ac9fb7249bb62b8f6db55b0aea88417e9831036aa05f74",
+    "output/batch-geometry-qualified-20260930/deliveries/gate_inboard_16/layout.dxf": "545c029979bf6df8491ce5c99e1f787674ea08a4af6913b21c4d213378472839",
+    "output/batch-geometry-qualified-20260930/deliveries/gate_inboard_16/layout.svg": "74034b5e3ac36004506ad2d81fd3b89ddc02f92ee7778e23dda01319653f8f16",
+    "output/batch-geometry-qualified-20260930/deliveries/gate_inboard_16/manifest.json": "359c0243f6a3278b64fe23b7821a7854fc3ab00fb98f207947e3e3152604bd15",
+    "output/batch-geometry-qualified-20260930/deliveries/gate_inboard_16/report.json": "f9520780d0dd8c32814cb6353c99008a99155ff2c900a7910b897c8de2be6362",
+    "output/batch-geometry-qualified-20260930/deliveries/gate_inboard_16/review.json": "aa990ff2d97de61e68fb297e32f20616618b44f9ca7cf48a6fc5346d77feeb89",
+    "output/batch-geometry-qualified-20260930/deliveries/skinny_deep_wing_24/delivery-audit.json": "d5463dade7c8735a270b7a328ddec8241cb392a37680c5ae961297f298175b48",
+    "output/batch-geometry-qualified-20260930/deliveries/skinny_deep_wing_24/layout.dxf": "deb57459aab7afc04be1efb869e9ee500326e8ce6eb6928c45bc328328150aae",
+    "output/batch-geometry-qualified-20260930/deliveries/skinny_deep_wing_24/layout.svg": "81370618b5d266277d0eb2906db5c8197a52d14a0ef7ee470b702b7994a4fb18",
+    "output/batch-geometry-qualified-20260930/deliveries/skinny_deep_wing_24/manifest.json": "bb66bf2428a52a3ac3e0f37951d9adbf4b3cd75636128cb9b6193f1cbee1ed72",
+    "output/batch-geometry-qualified-20260930/deliveries/skinny_deep_wing_24/report.json": "57d377b514ee917e4aa4e296a7e09138a284d3b1c0e4c5fee12ad317228b1c9d",
+    "output/batch-geometry-qualified-20260930/deliveries/skinny_deep_wing_24/review.json": "e8154d7c4a67dd5e87d795809a41afd69eb78ec4e381d22a375901b68a5d88f3",
+    "output/batch-geometry-qualified-20260930/deliveries/two_obstacles/delivery-audit.json": "afa538b57409d184ad9423a57102f9bc138aba7c5b2769881e0706f3511a70f7",
+    "output/batch-geometry-qualified-20260930/deliveries/two_obstacles/layout.dxf": "4d81da7809033cc435f64c720d04352426c292ab6edc5953bc355c45be785426",
+    "output/batch-geometry-qualified-20260930/deliveries/two_obstacles/layout.svg": "89a38b0934d600b6efa56e6e56fc3db8e15f424a67d0446185a945aa92d76af4",
+    "output/batch-geometry-qualified-20260930/deliveries/two_obstacles/manifest.json": "070839b540df3cd1f2e15c32bffcd0d49d5bf1d431deccb5e33ad8cf8eda03f9",
+    "output/batch-geometry-qualified-20260930/deliveries/two_obstacles/report.json": "58201c5153673e3ddbc5238b78319f925c986376ba4a557e77ef4eaf6d9cd58a",
+    "output/batch-geometry-qualified-20260930/deliveries/two_obstacles/review.json": "c37399b0ef98e957d70fdb7251d1828d2fceee2863ab67a01f9458138edfc1dd"
+  }
+}

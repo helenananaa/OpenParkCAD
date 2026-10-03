@@ -1,0 +1,22 @@
+{
+  "status": "isolated_batch_prototype_contracts_passed",
+  "tests": 137,
+  "new_batch_geometry_contracts": 61,
+  "initial_contracts": 89,
+  "baseline_inputs": 241,
+  "prototype_inputs": 242,
+  "main_inputs_verified_unchanged": 241,
+  "changed_production_files": [
+    "openparkcad/swept_path.py"
+  ],
+  "scalar_vertex_arithmetic_and_validation_body_ast_equal_except_polygon_constructor": true,
+  "scope": "Isolated prototype only. Complete-layout ABBA and whole-search timing comparisons are pending; no main integration or product qualification.",
+  "implementation": "Batch polygon/geometry-collection construction and independent hull operations. Exact original scalar vertices, identical pose samples and union order. No cache or collision decision reuse.",
+  "artifacts": {
+    "output/batched-sweep-geometry-20260929/extended-contracts.xml": "fd0b306156d3df805f2469eb61e9da063053ff18f2a444250ebbcca9252bed60",
+    "output/batched-sweep-geometry-20260929/contracts-extended.log": "5638da31f3db3eafd2a01c0a48728ccbf3b809f4bf8e9fda9571738a98233079",
+    "output/batched-sweep-geometry-20260929/initial-contracts.xml": "c43a2f59f5612ca5d8286db56841c1a16b2eca84c0a698f8f5fe27b5b729d80e",
+    "output/batched-sweep-geometry-20260929/baseline-hashes.json": "80428d235390cb5b91eb0f00c2e09d7f1592a13826c7acf0a4fa0630399bd8cb",
+    "output/batched-sweep-geometry-20260929/prototype-hashes.json": "f4ac0c38ac2c61ba812bd20299c8dd86091399a5982af198447efd82e827bd04"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "status": "negative_synthetic_investigation_experimental_source_restored",
+  "question": "Do boundary-derived terminal stations or lateral aisle translations raise fully verified capacity?",
+  "terminal_scan": {
+    "rear_notch_valid_terminal_m": [
+      35.0
+    ],
+    "two_obstacles_has_multiple_valid_stations": true,
+    "evidence_directory": "output/terminal-diversity-20260927"
+  },
+  "lateral_method": "translate aisle pack in local coordinates by fixed metres; validate exact skeleton, then run configured spacing, CP-SAT repair and complete final checks",
+  "lateral_results": [
+    {
+      "case": "two_obstacles",
+      "shift_m": 4,
+      "raw_selected_stalls": [
+        52,
+        42
+      ],
+      "verified_stalls": [
+        0,
+        0
+      ],
+      "statuses": [
+        "failed",
+        null
+      ],
+      "best_verified_stalls": 0,
+      "artifact": "output/lateral-shift-20260927/two_obstacles-spacing-shift4.json",
+      "sha256": "2ff6243fdb3e1852320cb7e06091af697c95ff6d4d9c8de552ba3b08f7f931b8"
+    },
+    {
+      "case": "oblique_parcel",
+      "shift_m": -2,
+      "raw_selected_stalls": [
+        70,
+        54,
+        54,
+        69
+      ],
+      "verified_stalls": [
+        24,
+        54,
+        36,
+        36
+      ],
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "best_verified_stalls": 54,
+      "artifact": "output/lateral-shift-20260927/oblique_parcel-spacing-shift-2.json",
+      "sha256": "e970d9f79f57e347280a7eef464e77eea10232853f633bb2161f9f4e335ea93f"
+    },
+    {
+      "case": "rear_notch",
+      "shift_m": -2,
+      "raw_selected_stalls": [
+        22,
+        18,
+        18,
+        22
+      ],
+      "verified_stalls": [
+        8,
+        18,
+        12,
+        12
+      ],
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "best_verified_stalls": 18,
+      "artifact": "output/lateral-shift-20260927/rear_notch-spacing-shift-2.json",
+      "sha256": "59f4e4baec3b0f1d9b4ad6fd0e6741c24b5d1dd09e7b0c5d8c7dd19ee4a83378"
+    },
+    {
+      "case": "offset_left",
+      "shift_m": 2,
+      "raw_selected_stalls": [
+        59,
+        42,
+        42,
+        58
+      ],
+      "verified_stalls": [
+        20,
+        42,
+        28,
+        30
+      ],
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "best_verified_stalls": 42,
+      "artifact": "output/lateral-shift-20260927/offset_left-spacing-shift2.json",
+      "sha256": "cf79d55fea6bd309be322066add0f656ed92f1a9f4526d76ef4b04b08d70b510"
+    },
+    {
+      "case": "clipped_corner",
+      "shift_m": 8,
+      "raw_selected_stalls": [
+        48,
+        36,
+        36,
+        47
+      ],
+      "verified_stalls": [
+        18,
+        36,
+        27,
+        24
+      ],
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "best_verified_stalls": 36,
+      "artifact": "output/lateral-shift-20260927/clipped_corner-spacing-shift8.json",
+      "sha256": "05922778084aa6fd6e6e71b61400da8ae979dea5f02022664037fe29cb91f939"
+    }
+  ],
+  "comparison_baselines_from_prior_corpus": {
+    "two_obstacles": 39,
+    "oblique_parcel": 54,
+    "rear_notch": 18,
+    "offset_left": 42,
+    "clipped_corner": 36
+  },
+  "decision": "no improvement in these five synthetic cases; experimental production-source hooks removed",
+  "restored_source_hashes": {
+    "openparkcad/topology_generators/parallel_ladder.py": "da715bb9fd37371a6b9fd66e48fe53175bef01acc4aeda19f7b851340e3c69d3",
+    "openparkcad/topology_generators/ladder_spacing.py": "62978daff32c193e440727d367104e5198d20f7b2a7d9af2758c10a70795bb19"
+  },
+  "experimental_source_archive": {
+    "path": "output/lateral-shift-20260927/experimental-source.zip",
+    "sha256": "650cd931125f722b0a0aac6bf2b94c2ca348557aa8c9218896de69e05a912d57",
+    "file_count": 76
+  },
+  "limits": [
+    "fixed shift and terminal grids; not a proof over all positions or sites",
+    "raw selected counts are not accepted capacity",
+    "one run per candidate family; no real-site evidence",
+    "timings were not compared due to different workload and validation paths"
+  ]
+}

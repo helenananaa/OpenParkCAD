@@ -13,6 +13,13 @@ version alone, show whether a requested rule actually ran.
 
 ### Added
 
+- Bounded ladder rotation, terminal/spacing/phase and asymmetric-wing search,
+  shared and dedicated exit connections, adaptive road-candidate ordering,
+  scoped road exclusions, geometry reuse and explicit search-budget reporting.
+  The [2026-10-03 closeout](docs/verification/generation_quality_closeout_20261003.json)
+  binds current source to the frozen 1087-test, 76-CLI-call synthetic qualification;
+  it preserves incomplete isolated experiments and does not declare a release.
+
 - Opt-in `optimization.road_network` (`enabled`, `families`, `max_skeletons`,
   `cross_aisle_policy`) generates a `parallel_ladder` RoadSkeleton family after
   the current official baseline. Default remains off. Unknown families fail
