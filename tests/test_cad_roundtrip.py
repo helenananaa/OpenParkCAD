@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+from copy import deepcopy
+from dataclasses import replace
 from pathlib import Path
 
 import ezdxf
@@ -13,6 +15,60 @@ from openparkcad.exporter_svg import write_svg
 from openparkcad.generator import generate_layout
 from openparkcad.models import site_from_dict
 from tests.cad_support import write_mapping, write_rectangle_dxf
+from tests.road_traversal_support import through_layout
+
+
+@pytest.mark.parametrize("units,scale", [("m", 1.0), ("mm", 0.001)])
+def test_source_writeback_transforms_every_exported_entity(tmp_path: Path, units: str, scale: float) -> None:
+    base = through_layout(enabled=False)
+    features = [
+        {"id": "column", "geometry": {"type": "polygon", "points": [[1, 1], [2, 1], [2, 2], [1, 2]]}},
+        {"id": "circle", "geometry": {"type": "circle", "center": [3, 3], "radius": 0.5}},
+        {"id": "rotated", "geometry": {"type": "rectangle", "origin": [6, 4], "width": 2, "height": 3,
+                                      "rotation_degrees": 30}},
+    ]
+    routes = {
+        key: [{"id": key, "geometry": {"type": "polyline_buffer", "points": [[1, 6], [2, 7]], "width": 0.75}}]
+        for key in ("pedestrian_routes", "accessible_routes", "fire_lanes")
+    }
+    validation = {"layout_identity": "local-layout", "journeys": [{"stall_id": "P-001", "details": {
+        "trajectory": [{"x": 1, "y": 5, "heading_degrees": 30}, {"x": 2, "y": 5}],
+    }}]}
+    metadata = {"cad_import": {"transform": {"source_units": units, "scale": scale, "origin_m": [100, 200]}}}
+    layout = replace(base, site=replace(base.site, metadata=metadata, site_features=features,
+                                       pedestrian_and_emergency=routes), road_traversal_validation=validation)
+    original = deepcopy(layout)
+    local_path = tmp_path / "local.dxf"
+    source_path = tmp_path / "source.dxf"
+    write_dxf(layout, local_path)
+    write_dxf(layout, source_path, restore_source_coordinates=True)
+    assert layout == original
+    restored = layout_in_source_coordinates(layout)
+    assert restored.site.entrances[0].width == pytest.approx(base.site.entrances[0].width / scale)
+    local_entities = list(ezdxf.readfile(local_path).modelspace())
+    source_doc = ezdxf.readfile(source_path)
+    source_entities = list(source_doc.modelspace())
+    assert len(source_entities) == len(local_entities)
+    assert int(source_doc.units) == (4 if units == "mm" else 6)
+
+    def source_point(point):
+        return ((point[0] + 100) / scale, (point[1] + 200) / scale)
+
+    for local, source in zip(local_entities, source_entities, strict=True):
+        assert source.dxftype() == local.dxftype()
+        assert source.dxf.layer == local.dxf.layer
+        if local.dxftype() == "LWPOLYLINE":
+            local_points = list(local.get_points())
+            source_points = list(source.get_points())
+            assert len(source_points) == len(local_points)
+            for point, converted in zip(local_points, source_points, strict=True):
+                assert converted[:2] == pytest.approx(source_point(point), abs=1e-6)
+        elif local.dxftype() == "LINE":
+            assert tuple(source.dxf.start)[:2] == pytest.approx(source_point(local.dxf.start))
+            assert tuple(source.dxf.end)[:2] == pytest.approx(source_point(local.dxf.end))
+        elif local.dxftype() == "TEXT":
+            assert tuple(source.dxf.insert)[:2] == pytest.approx(source_point(local.dxf.insert))
+            assert source.dxf.height == pytest.approx(local.dxf.height / scale)
 
 
 def test_ct07_import_solve_writeback_keeps_source_hash(tmp_path: Path) -> None:
@@ -62,8 +118,12 @@ def test_ct08_import_success_solve_invalid_keeps_import_separate(tmp_path: Path)
     )
     assert code in {0, 3}
     if code == 3:
-        assert not report_out.exists() or report_out.stat().st_size == 0 or True
+        assert not dxf_out.exists()
+        assert not svg_out.exists()
+        assert not report_out.exists()
         assert diagnostics["complete_valid_site"] is True
+    else:
+        assert dxf_out.is_file() and svg_out.is_file() and report_out.is_file()
 
 
 def test_ct09_reopened_dxf_has_layers_units_and_position(tmp_path: Path) -> None:

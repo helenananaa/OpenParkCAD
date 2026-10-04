@@ -13,7 +13,7 @@ from openparkcad.models import LayoutResult, ParkingAisle, ParkingStall, SiteSpe
 from openparkcad.road_skeleton import RoadSkeleton
 from openparkcad.road_skeleton_geometry import derive_segment_polygon
 from openparkcad.road_traversal import validate_road_traversal
-from openparkcad.road_traversal_models import parse_traversal_policy
+from openparkcad.road_traversal_models import ALGORITHM_VERSION, parse_traversal_policy
 
 ROLE_MAP = {
     "parking_aisle": "branch",
@@ -145,6 +145,6 @@ def validate_skeleton_road_traversal(site: SiteSpec, skeleton: RoadSkeleton, sta
         f"{vehicle.id}:{vehicle.min_turning_radius}:{vehicle.length}" if vehicle is not None else "none"
     )
     report["layout_identity"] = (
-        f"{report.get('layout_identity')}|skeleton:{skeleton.skeleton_id}|vehicle:{vehicle_key}|algo:road-traversal-1"
+        f"{report.get('layout_identity')}|skeleton:{skeleton.skeleton_id}|vehicle:{vehicle_key}|algo:{ALGORITHM_VERSION}"
     )
     return report

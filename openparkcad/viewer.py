@@ -14,11 +14,20 @@ def write_review_html(bundle: dict[str, Any], path: str | Path) -> None:
     if bundle.get("version") != "review-bundle-1":
         raise ValueError("review bundle version must be review-bundle-1")
     target = Path(path)
+    js_name = "review.js"
+    css_name = "review.css"
+    for asset_name in (js_name, css_name):
+        asset_target = target.parent / asset_name
+        if (target.name.casefold() == asset_name or target.resolve() == asset_target.resolve()
+                or (target.exists() and asset_target.exists() and target.samefile(asset_target))):
+            raise ValueError(f"review HTML output conflicts with viewer asset {asset_name}")
+    js_source = ASSETS_DIR / js_name
+    css_source = ASSETS_DIR / css_name
+    if not js_source.is_file() or not css_source.is_file():
+        raise FileNotFoundError("viewer assets are missing from the installed package")
     target.parent.mkdir(parents=True, exist_ok=True)
     encoded = json.dumps(bundle, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e")
     title = escape(str((bundle.get("site") or {}).get("name") or "OpenParkCAD review"))
-    js_name = "review.js"
-    css_name = "review.css"
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -53,9 +62,5 @@ def write_review_html(bundle: dict[str, Any], path: str | Path) -> None:
 </html>
 """
     target.write_text(html, encoding="utf-8")
-    js_source = ASSETS_DIR / "review.js"
-    css_source = ASSETS_DIR / "review.css"
-    if not js_source.is_file() or not css_source.is_file():
-        raise FileNotFoundError("viewer assets are missing from the installed package")
     (target.parent / js_name).write_text(js_source.read_text(encoding="utf-8"), encoding="utf-8")
     (target.parent / css_name).write_text(css_source.read_text(encoding="utf-8"), encoding="utf-8")

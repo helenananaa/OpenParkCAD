@@ -37,7 +37,7 @@ def test_footprints_match_original_transforms_across_poses(include_margin, rear_
 
 
 @pytest.mark.parametrize("seed", range(20))
-def test_between_sample_envelopes_match_original_union_and_hull(seed):
+def test_continuous_envelopes_contain_original_sampled_union_and_hull(seed):
     rng = random.Random(seed)
     vehicle = design_vehicle(swept_path_margin=rng.choice([0, 0.15, 0.3, 0.5]))
     poses = [VehiclePose(i * 0.2, 0.1 * i * i, 17 + 2 * i) for i in range(1 + seed % 9)]
@@ -45,13 +45,14 @@ def test_between_sample_envelopes_match_original_union_and_hull(seed):
     expected = footprints[0] if len(footprints) == 1 else unary_union([
         unary_union((a, b)).convex_hull for a, b in zip(footprints, footprints[1:])])
     actual = conservative_swept_envelope(vehicle, poses)
-    assert actual.hausdorff_distance(expected) < 1e-10
-    assert actual.symmetric_difference(expected).area < 1e-10
-    # Compare collision decisions across independently placed small obstacles.
+    assert expected.difference(actual.buffer(1e-10)).area < 1e-10
+    # The stronger continuous envelope must retain every previously detected
+    # sampled collision; it can additionally detect between-sample bulges.
     for _ in range(20):
         x, y = rng.uniform(-3, 8), rng.uniform(-3, 12)
         obstacle = box(x, y, x + 0.15, y + 0.15)
-        assert actual.intersects(obstacle) == expected.intersects(obstacle)
+        if expected.intersects(obstacle):
+            assert actual.intersects(obstacle)
 
 
 def test_contact_with_footprint_boundary_is_preserved():

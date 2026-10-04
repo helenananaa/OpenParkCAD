@@ -25,6 +25,7 @@ from openparkcad.road_traversal_models import (
     wrap_heading_delta,
 )
 from openparkcad.swept_path import (
+    SWEPT_ENVELOPE_MODEL,
     _GeometryValidationMemo,
     resolve_vehicle_overhangs,
     validate_swept_path,
@@ -259,15 +260,16 @@ def evaluate_motion(
     family: str,
 ) -> TransitionEvidence:
     started = time.perf_counter()
-    sagitta = heading_step_sagitta(farthest_body_radius(vehicle), policy.max_heading_step_degrees)
-    grown_obstacles = (obstacles.grown(sagitta) if isinstance(obstacles, _MotionObstacles)
-                       else [item.buffer(sagitta) if sagitta > 0.0 else item for item in obstacles if not item.is_empty])
+    # The continuous body envelope includes its interpolation error on every
+    # side. Inflating obstacles again would duplicate that allowance and still
+    # leave allowed-area boundaries unprotected in the old sampled model.
+    active_obstacles = [item for item in obstacles if not item.is_empty]
     result = validate_swept_path(
         vehicle,
         start,
         segments,
         boundary=allowed,
-        obstacles=grown_obstacles,
+        obstacles=active_obstacles,
         sample_step=policy.sample_step_m,
         max_heading_step_degrees=policy.max_heading_step_degrees,
         _geometry_cache=(obstacles.buffers.geometry_checks if isinstance(obstacles, _MotionObstacles) else None),
@@ -290,7 +292,7 @@ def evaluate_motion(
         envelope_area=float(result.envelope.area) if result.envelope is not None else None,
         details={
             "family": family,
-            "sagitta_buffer_m": sagitta,
+            "swept_envelope_model": SWEPT_ENVELOPE_MODEL,
             "sample_step_m": policy.sample_step_m,
             "max_heading_step_degrees": policy.max_heading_step_degrees,
             "swept_path_margin": vehicle.swept_path_margin,

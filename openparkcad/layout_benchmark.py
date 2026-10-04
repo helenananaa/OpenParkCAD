@@ -13,6 +13,7 @@ import subprocess
 import sys
 import time
 import traceback
+import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -20,7 +21,8 @@ from typing import Any
 
 from openparkcad import __version__
 from openparkcad.candidate_catalog import requested_selector_backend
-from openparkcad.cli import _final_layout_errors, _write_output_set
+from openparkcad.cli import _write_output_set
+from openparkcad.publication import official_layout_errors
 from openparkcad.generator import generate_layout
 from openparkcad.models import LayoutResult, site_from_dict
 from openparkcad.scoring import score_total
@@ -577,7 +579,7 @@ def build_result_payload(
         "cost": cost_fields(layout, duration_seconds),
         "search": search_fields(layout),
         "error": error,
-        "publication_errors": _final_layout_errors(layout) if layout is not None and outcome != "valid" else [],
+        "publication_errors": official_layout_errors(layout) if layout is not None and outcome != "valid" else [],
     }
     payload["expectation_met"] = classify_expectation(case, outcome, payload)
     payload["cpsat_success_sample"] = (
@@ -688,7 +690,7 @@ def worker_main(argv: list[str] | None = None) -> int:
             return 0
 
         layout = generate_layout(site)
-        publication_errors = _final_layout_errors(layout)
+        publication_errors = official_layout_errors(layout)
         duration = time.perf_counter() - started
         if publication_errors:
             payload = build_result_payload(
@@ -750,6 +752,26 @@ def default_worker_script(repo_root: Path) -> Path:
     return repo_root / "tools" / "benchmark_case.py"
 
 
+def _read_worker_result(
+    path: Path, *, case_id: str, variant_id: str, repeat: int,
+) -> tuple[dict[str, Any] | None, str]:
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        return None, f"invalid worker result.json: {exc}"
+    if not isinstance(payload, dict):
+        return None, "invalid worker result.json: expected a JSON object"
+    if (payload.get("version") != RESULT_VERSION or payload.get("outcome") not in OUTCOMES
+            or not isinstance(payload.get("expectation_met"), bool)
+            or not isinstance(payload.get("identity"), dict)
+            or not isinstance(payload.get("backend"), dict)):
+        return None, "invalid worker result.json: missing or invalid result fields"
+    if (payload.get("case_id") != case_id or payload.get("variant_id") != variant_id
+            or payload.get("repeat") != repeat):
+        return None, "invalid worker result.json: case, variant, or repeat does not match this run"
+    return payload, ""
+
+
 def run_benchmark(
     *,
     manifest_path: Path,
@@ -795,6 +817,9 @@ def run_benchmark(
             for repeat in range(1, repeats + 1):
                 case_dir = out_dir / "cases" / case["case_id"] / variant.variant_id / str(repeat)
                 case_dir.mkdir(parents=True, exist_ok=True)
+                result_path = case_dir / "result.json"
+                if result_path.exists():
+                    result_path.replace(case_dir / f"previous-result-{uuid.uuid4().hex}.json")
                 overlay_path = case_dir / "overlay.json"
                 write_json(overlay_path, variant.optimization_overlay)
                 command = [
@@ -839,10 +864,19 @@ def run_benchmark(
                     )
                     (case_dir / "stdout.txt").write_text(completed.stdout or "", encoding="utf-8")
                     (case_dir / "stderr.txt").write_text(completed.stderr or "", encoding="utf-8")
-                    result_path = case_dir / "result.json"
+                    worker_payload = None
+                    worker_error = "missing result.json"
                     if result_path.is_file():
-                        payload = json.loads(result_path.read_text(encoding="utf-8"))
+                        worker_payload, worker_error = _read_worker_result(
+                            result_path, case_id=case["case_id"], variant_id=variant.variant_id, repeat=repeat
+                        )
+                    if completed.returncode == 0 and worker_payload is not None:
+                        payload = worker_payload
                     else:
+                        if result_path.is_file():
+                            if worker_payload is not None:
+                                worker_error = str(worker_payload.get("error") or "")
+                            result_path.replace(case_dir / f"failed-worker-result-{uuid.uuid4().hex}.json")
                         payload = build_result_payload(
                             case=case,
                             variant=variant,
@@ -851,7 +885,8 @@ def run_benchmark(
                             original_sha256=original_sha256,
                             effective_sha256=None,
                             layout=None,
-                            error=f"worker exit {completed.returncode} without result.json\n{completed.stderr}",
+                            error=f"worker exit {completed.returncode} without a successful fresh result\n"
+                                  f"{worker_error}\n{completed.stderr}",
                             duration_seconds=time.perf_counter() - started,
                             result_scope="benchmark_diagnostic",
                             identity=identity,

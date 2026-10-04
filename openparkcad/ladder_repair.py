@@ -18,6 +18,7 @@ from openparkcad.parking_motion_adapter import parking_motion_for_stall
 from openparkcad.road_network_config import RepairConfig
 from openparkcad.road_transitions import build_occupancy
 from openparkcad.road_traversal_models import layout_traversal_identity, parse_traversal_policy, vehicle_support_reason
+from openparkcad.search_budget import RefinementDeadlineExceeded
 
 from openparkcad.swept_path import _swept_envelope_scope
 
@@ -97,7 +98,12 @@ def repair_ladder_layout(
                                 "parking_passed": current.stall_count - len(failures), "failures": failures}
         report["rounds"].append(step)
         if not failures:
-            current = _finalize_candidate(deepcopy(current), deadline=stop_at)
+            finalization_expired = False
+            try:
+                current = _finalize_candidate(deepcopy(current), deadline=stop_at)
+            except RefinementDeadlineExceeded as exc:
+                current = getattr(exc, "partial_layout", current)
+                finalization_expired = True
             road = current.road_traversal_validation or {}
             exact_geometry = (current.aisles == layout.aisles and all(s == original.get(s.id) for s in current.stalls)
                               and len(current.stalls) == step["stall_count"])
@@ -111,10 +117,20 @@ def repair_ladder_layout(
                 "engineering_valid": (current.engineering_validation or {}).get("valid"),
             }
             step["road_validation"] = dict(report["final_validation"])
-            if time.perf_counter() >= stop_at or road.get("status") == "incomplete":
+            if finalization_expired or time.perf_counter() >= stop_at or road.get("status") == "incomplete":
                 return finish("incomplete", "repair_time_budget_exhausted")
-            if (not exact_geometry or current.stall_count < config.min_retained_stalls or not _layout_valid(current)
-                    or not locks_satisfied(current, locks)[0] or lock_site_conflicts(current, locks)):
+            final_valid = exact_geometry and current.stall_count >= config.min_retained_stalls and _layout_valid(current)
+            if time.perf_counter() >= stop_at:
+                return finish("incomplete", "repair_time_budget_exhausted")
+            if final_valid:
+                final_valid = locks_satisfied(current, locks)[0]
+                if time.perf_counter() >= stop_at:
+                    return finish("incomplete", "repair_time_budget_exhausted")
+            if final_valid:
+                final_valid = not lock_site_conflicts(current, locks)
+                if time.perf_counter() >= stop_at:
+                    return finish("incomplete", "repair_time_budget_exhausted")
+            if not final_valid:
                 failed_road_ids = _road_prune_candidates(current, road, pinned, config.min_retained_stalls)
                 rounds_left = config.max_rounds - round_number - 1
                 bulk = (rounds_left == 1 and len(failed_road_ids) > 1

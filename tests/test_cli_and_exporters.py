@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from types import SimpleNamespace
+from dataclasses import replace
 from xml.etree import ElementTree
 
 import ezdxf
@@ -10,6 +10,20 @@ import ezdxf
 from openparkcad import cli
 from openparkcad.exporter_svg import write_svg
 from openparkcad.models import EntranceSpec, LayoutResult, ParkingAisle, ParkingStall, SiteSpec
+from tests.road_traversal_support import through_layout
+
+
+def _validated_stub() -> LayoutResult:
+    """Complete evidence for tests that simulate a later output failure."""
+    return replace(
+        through_layout(enabled=False),
+        graph_validation={"valid": True},
+        maneuver_validation={"valid": True},
+        site_constraint_validation={"valid": True},
+        engineering_validation={"valid": True},
+        operational_quality={"valid": True},
+        score={"total": 0.0},
+    )
 
 
 def _valid_site_data() -> dict[str, object]:
@@ -243,10 +257,8 @@ def test_cli_reports_invalid_site_input_without_traceback(tmp_path: Path, capsys
 def test_cli_rejects_invalid_final_layout_before_export(tmp_path: Path, capsys, monkeypatch) -> None:
     site_path = _write_site(tmp_path / "site.json")
     args, dxf_path, svg_path, report_path = _solve_args(site_path, tmp_path / "output")
-    invalid_layout = SimpleNamespace(
-        stall_count=1,
-        graph_validation={"valid": True},
-        maneuver_validation={"valid": True},
+    invalid_layout = replace(
+        _validated_stub(),
         operational_quality={"valid": False, "risk_score": 7.0},
     )
     monkeypatch.setattr(cli, "generate_layout", lambda site: invalid_layout)
@@ -272,12 +284,7 @@ def test_cli_keeps_existing_output_set_when_rendering_fails(tmp_path: Path, caps
     for path, content in sentinels.items():
         path.write_text(content, encoding="utf-8")
 
-    valid_layout = SimpleNamespace(
-        stall_count=1,
-        graph_validation={"valid": True},
-        maneuver_validation={"valid": True},
-        operational_quality={"valid": True},
-    )
+    valid_layout = _validated_stub()
     monkeypatch.setattr(cli, "generate_layout", lambda site: valid_layout)
     monkeypatch.setattr(
         cli,
@@ -314,12 +321,7 @@ def test_cli_rolls_back_existing_output_set_when_commit_fails(tmp_path: Path, ca
     for path, content in sentinels.items():
         path.write_text(content, encoding="utf-8")
 
-    valid_layout = SimpleNamespace(
-        stall_count=1,
-        graph_validation={"valid": True},
-        maneuver_validation={"valid": True},
-        operational_quality={"valid": True},
-    )
+    valid_layout = _validated_stub()
     monkeypatch.setattr(cli, "generate_layout", lambda site: valid_layout)
 
     def render(layout, path, **_kwargs) -> None:

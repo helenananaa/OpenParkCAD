@@ -87,12 +87,13 @@ def import_dxf_to_site(
         if layer not in role_layers:
             record["result"] = "ignored_non_role_layer"
             continue
+        record.update(_entity_geometry_record(entity))
         kind = record["type"]
         if kind in {"ARC", "SPLINE", "INSERT"} or record.get("has_bulge"):
             record["result"] = "unsupported"
             issues.append({"code": "unsupported_entity", "handle": record["handle"], "type": kind, "layer": layer})
             continue
-        if record.get("elevation") not in {None, 0, 0.0}:
+        if not _is_wcs_xy_entity(entity, record):
             record["result"] = "unsupported"
             issues.append({"code": "non_planar", "handle": record["handle"], "layer": layer})
             continue
@@ -339,8 +340,8 @@ def _closed_straight_polygon(entity) -> tuple[Polygon | None, str | None]:
         points = [(float(x), float(y)) for x, y, *_rest in entity.get_points()]
         closed = bool(entity.closed)
     else:
-        if entity.is_3d_polyline:
-            return None, "non_planar"
+        if not entity.is_2d_polyline:
+            return None, "unsupported_boundary_type"
         points = [(float(vertex.dxf.location.x), float(vertex.dxf.location.y)) for vertex in entity.vertices]
         if any(abs(float(getattr(vertex.dxf, "bulge", 0.0) or 0.0)) > 1e-12 for vertex in entity.vertices):
             return None, "bulge"
@@ -375,23 +376,52 @@ def _has_holes(points: Polygon) -> bool:
 
 
 def _entity_record(entity) -> dict[str, Any]:
-    handle = str(entity.dxf.handle).upper()
-    layer = str(entity.dxf.layer)
+    # Inspect role membership before reading geometry from unrelated entities.
+    return {
+        "handle": str(entity.dxf.handle).upper(),
+        "layer": str(entity.dxf.layer),
+        "type": entity.dxftype(),
+        "result": "seen",
+    }
+
+
+def _entity_geometry_record(entity) -> dict[str, Any]:
     kind = entity.dxftype()
     elevation = getattr(entity.dxf, "elevation", None)
+    if elevation is not None:
+        # Classic 2D POLYLINE stores elevation as Vec3, LWPOLYLINE as float.
+        elevation = float(elevation.z if hasattr(elevation, "z") else elevation)
     has_bulge = False
     if kind == "LWPOLYLINE":
         has_bulge = bool(getattr(entity, "has_arc", False))
     elif kind == "POLYLINE":
         has_bulge = any(abs(float(getattr(vertex.dxf, "bulge", 0.0) or 0.0)) > 1e-12 for vertex in entity.vertices)
     return {
-        "handle": handle,
-        "layer": layer,
-        "type": kind,
-        "elevation": None if elevation is None else float(elevation),
+        "elevation": elevation,
+        "extrusion": list(getattr(entity.dxf, "extrusion", (0.0, 0.0, 1.0))),
         "has_bulge": has_bulge,
-        "result": "seen",
     }
+
+
+def _is_wcs_xy_entity(entity, record: dict[str, Any]) -> bool:
+    elevation = record["elevation"]
+    if elevation is not None and (not math.isfinite(elevation) or elevation != 0.0):
+        return False
+    extrusion = record["extrusion"]
+    # Only the ordinary +Z OCS agrees with WCS XY without rotation or mirroring.
+    if any(not math.isfinite(value) or abs(value - expected) > 1e-9
+           for value, expected in zip(extrusion, (0.0, 0.0, 1.0))):
+        return False
+    kind = record["type"]
+    if kind == "LINE":
+        points = (entity.dxf.start, entity.dxf.end)
+    elif kind == "POLYLINE":
+        if not entity.is_2d_polyline:
+            return False
+        points = (vertex.dxf.location for vertex in entity.vertices)
+    else:
+        points = ()
+    return all(math.isfinite(point.z) and point.z == 0.0 for point in points)
 
 
 def _load_json_object(path: str | Path, label: str) -> dict[str, Any]:
@@ -436,7 +466,7 @@ def _diagnostics(
 
 
 def layout_in_source_coordinates(layout: LayoutResult) -> LayoutResult:
-    """Return a copy whose geometry is in the recorded source CAD coordinates."""
+    """Return a rendering copy in source CAD coordinates; validation is in metres."""
 
     meta = layout.site.metadata.get("cad_import") if isinstance(layout.site.metadata, dict) else None
     if not isinstance(meta, dict) or "transform" not in meta:
@@ -452,12 +482,14 @@ def layout_in_source_coordinates(layout: LayoutResult) -> LayoutResult:
                 id=item.id,
                 mode=item.mode,
                 center=transform.to_source(item.center),
-                width=item.width,
+                width=item.width / transform.scale,
                 heading_degrees=item.heading_degrees,
                 allowed_movements=item.allowed_movements,
             )
             for item in layout.site.entrances
         ],
+        site_features=[_feature_to_source(item, transform) for item in layout.site.site_features],
+        pedestrian_and_emergency=_routes_to_source(layout.site.pedestrian_and_emergency, transform),
     )
     aisles = [
         ParkingAisle(
@@ -483,4 +515,39 @@ def layout_in_source_coordinates(layout: LayoutResult) -> LayoutResult:
         )
         for stall in layout.stalls
     ]
-    return replace(layout, site=site, aisles=aisles, stalls=stalls)
+    road_validation = copy.deepcopy(layout.road_traversal_validation) if isinstance(layout.road_traversal_validation, dict) else {}
+    journeys = road_validation.get("journeys") if isinstance(road_validation.get("journeys"), list) else []
+    for journey in journeys:
+        if not isinstance(journey, dict):
+            continue
+        details = journey.get("details") if isinstance(journey.get("details"), dict) else {}
+        trajectory = details.get("trajectory") if isinstance(details.get("trajectory"), list) else []
+        for pose in trajectory:
+            if isinstance(pose, dict) and "x" in pose and "y" in pose:
+                pose["x"], pose["y"] = transform.to_source((pose["x"], pose["y"]))
+    return replace(layout, site=site, aisles=aisles, stalls=stalls, road_traversal_validation=road_validation)
+
+
+def _feature_to_source(item: dict[str, Any], transform: CoordinateTransform) -> dict[str, Any]:
+    result = copy.deepcopy(item)
+    geometry = result.get("geometry")
+    if not isinstance(geometry, dict):
+        return result
+    if geometry.get("type") in {"polygon", "polyline_buffer"}:
+        geometry["points"] = [list(transform.to_source(point)) for point in geometry.get("points", [])]
+    elif geometry.get("type") == "circle":
+        geometry["center"] = list(transform.to_source(geometry["center"]))
+    elif geometry.get("type") == "rectangle":
+        geometry["origin"] = list(transform.to_source(geometry["origin"]))
+    for key in ("width", "height", "radius"):
+        if key in geometry:
+            geometry[key] = float(geometry[key]) / transform.scale
+    return result
+
+
+def _routes_to_source(data: dict[str, Any], transform: CoordinateTransform) -> dict[str, Any]:
+    result = copy.deepcopy(data)
+    for key in ("pedestrian_routes", "accessible_routes", "fire_lanes"):
+        if key in result:
+            result[key] = [_feature_to_source(item, transform) for item in result[key]]
+    return result

@@ -29,10 +29,24 @@ a bounded best-found search, not a real-site or global-optimality claim.
 The latest [generation-quality iteration](docs/generation_quality.md) adds bounded
 shorter-road fallback, entrance/exit connections, geometry reuse and adaptive
 candidate ordering. The [local closeout](docs/verification/generation_quality_closeout_20261003.json)
-binds the current source to 1087 passing tests and 76 source/installed CLI calls
+binds the 2026-10-03 source snapshot to 1087 passing tests and 76 source/installed CLI calls
 with independently checked exports. The linked evidence retains failures and
 search limits; incomplete lateral/viewer experiments remain outside the current
 algorithm. These are bounded synthetic checks, not field or release acceptance.
+
+The subsequent repository audit repairs input validation, CAD coordinate
+restoration, publication path protection, project history, route checks and
+search deadlines. Continuous vehicle envelopes now include the between-sample
+corner error bound; traversal evidence uses algorithm `road-traversal-2` and
+template revision `orthogonal-tangents-scoped-exclusions-6`. Earlier evidence
+belongs to its recorded source snapshot and must be regenerated for this code.
+
+The remaining audit work separates stall placement and connector geometry from
+candidate orchestration, removes search orchestration from input parsing, and
+shares official publication decisions across generation, search, promotion,
+review and CLI. Assignment search releases losing full layouts while retaining
+every attempt record. Road validation reuses exact vehicle-envelope shapes;
+each current occupancy and boundary still receives its own collision check.
 
 The solver can currently:
 

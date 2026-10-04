@@ -12,8 +12,8 @@ from openparkcad.models import LayoutResult, SiteSpec, VehicleSpec, is_articulat
 from openparkcad.site_constraints import site_exclusion_geometry
 from openparkcad.vehicle_kinematics import MotionSegment, VehiclePose
 
-ALGORITHM_VERSION = "road-traversal-1"
-TEMPLATE_REVISION = "orthogonal-tangents-scoped-exclusions-5"
+ALGORITHM_VERSION = "road-traversal-2"
+TEMPLATE_REVISION = "orthogonal-tangents-scoped-exclusions-6"
 DEFAULT_TIME_BUDGET_SECONDS = 10.0
 POSITION_TOLERANCE_M = 1e-3
 HEADING_TOLERANCE_DEGREES = 0.05

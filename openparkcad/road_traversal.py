@@ -24,7 +24,6 @@ from openparkcad.road_traversal_models import (
     parse_traversal_policy,
     poses_joinable,
     publication_requires_road_evidence,
-    road_traversal_satisfies_request,
     vehicle_support_reason,
     wrap_heading_delta,
 )
@@ -41,6 +40,7 @@ from openparkcad.road_transitions import (
     try_arc_turn,
 )
 from openparkcad.traffic_graph import build_traffic_graph, validate_traffic_graph
+from openparkcad.swept_path import _road_envelope_scope
 from openparkcad.vehicle_kinematics import KinematicResult, MotionSegment, VehiclePose, rear_axle_turning_radius, simulate_bicycle_path
 
 _NEIGHBOR_DISTANCE_M = 22.0
@@ -65,6 +65,7 @@ class _ConnectionMemo:
     results: dict[tuple[TraversalState, TraversalState, str | None, bool], Any] = field(default_factory=dict)
 
 
+@_road_envelope_scope()
 def validate_road_traversal(
     layout: LayoutResult,
     *,
@@ -276,16 +277,7 @@ def apply_road_traversal(
 
 
 def road_traversal_satisfied(layout: LayoutResult) -> bool:
-    policy = parse_traversal_policy(layout.site)
-    if not policy.requested:
-        return True
-    record = layout.road_traversal_validation if isinstance(layout.road_traversal_validation, dict) else None
-    if not record:
-        return False
-    expected = layout_traversal_identity(layout, policy)
-    if record.get("layout_identity") != expected:
-        return False
-    return road_traversal_satisfies_request(record)
+    return road_traversal_publication_error(layout) is None
 
 
 def journey_trajectories(layout: LayoutResult) -> list[tuple[str, list[tuple[float, float]]]]:
@@ -320,6 +312,10 @@ def road_traversal_publication_error(layout: LayoutResult) -> str | None:
     if record.get("layout_identity") != layout_traversal_identity(layout, parse_traversal_policy(site)):
         return "road_traversal evidence does not match layout identity"
     if record.get("status") == "passed" and record.get("valid") is True:
+        if record.get("requested") is not True:
+            return "road traversal evidence does not confirm the requested check"
+        if record.get("executed") is not True:
+            return "road traversal evidence does not confirm an executed check"
         return None
     status = record.get("status") or "missing"
     reason = record.get("reason")
@@ -1023,7 +1019,9 @@ def _resolve_deadline(
     if not candidates:
         return None, policy.budget_source, policy.time_budget_seconds
     chosen_deadline, source = min(candidates, key=lambda item: item[0])
-    return chosen_deadline, source, max(chosen_deadline - started, 0.0)
+    budget = (policy.time_budget_seconds if source == "constraints.road_traversal.time_budget_seconds"
+              else max(chosen_deadline - started, 0.0))
+    return chosen_deadline, source, budget
 
 
 def _budget_hit(deadline: float | None) -> bool:

@@ -2,11 +2,34 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from openparkcad import cli
 from openparkcad.review_bundle import build_review_bundle
 from openparkcad.road_traversal import apply_road_traversal
 from openparkcad.viewer import write_review_html
 from tests.road_traversal_support import through_layout
+
+
+@pytest.mark.parametrize("name", ["review.js", "review.css", "REVIEW.JS", "REVIEW.CSS"])
+def test_viewer_rejects_asset_output_name_before_writing(tmp_path: Path, name: str) -> None:
+    target = tmp_path / name
+    target.write_text("original", encoding="utf-8")
+    with pytest.raises(ValueError, match="conflicts with viewer asset"):
+        write_review_html({"version": "review-bundle-1"}, target)
+    assert target.read_text(encoding="utf-8") == "original"
+    assert len(list(tmp_path.iterdir())) == 1
+
+
+def test_viewer_rejects_hardlink_alias_of_asset_output(tmp_path: Path) -> None:
+    asset = tmp_path / "review.js"
+    asset.write_text("original asset", encoding="utf-8")
+    target = tmp_path / "review.html"
+    target.hardlink_to(asset)
+    with pytest.raises(ValueError, match="conflicts with viewer asset"):
+        write_review_html({"version": "review-bundle-1"}, target)
+    assert target.read_text(encoding="utf-8") == "original asset"
+    assert asset.read_text(encoding="utf-8") == "original asset"
 
 
 def test_viewer_escapes_bundle_text_and_does_not_execute_it(tmp_path: Path) -> None:

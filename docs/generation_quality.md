@@ -238,7 +238,7 @@ and wheel evidence above predates this change. A current-source rear-notch CLI
 delivery verified DXF/SVG/report consistency for all 18 stalls under the new
 identity; its manifest still records human review as `not_reviewed`.
 
-The current revision, `orthogonal-tangents-scoped-exclusions-5`, also uses the
+The 2026-09-27 revision, `orthogonal-tangents-scoped-exclusions-5`, also uses the
 directed pose graph to skip per-stall shortest-path searches when that stall
 lacks an entrance-side approach or exit-side departure. It lists the reachable
 stall IDs in `road_traversal_validation.pose_graph`. This is a necessary

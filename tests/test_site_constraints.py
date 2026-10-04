@@ -173,6 +173,42 @@ def test_declared_affects_and_routes_have_explicit_scopes():
     assert site_exclusion_geometry(site, "swept_path").covers(Point(25, 15))
 
 
+def test_layout_validation_reuses_constraint_shapes_without_scope_drift(monkeypatch):
+    import openparkcad.site_constraints as constraints
+
+    site = SiteSpec(
+        name="shape-reuse", boundary=_square(0, 0, 30, 30), margin=0,
+        site_features=[{
+            "id": "stall-only", "geometry": {"type": "rectangle", "origin": [10, 10],
+                                               "width": 1, "height": 1},
+            "affects": ["stall"],
+        }, {
+            "id": "sweep-only", "geometry": {"type": "rectangle", "origin": [10, 10],
+                                               "width": 1, "height": 1},
+            "affects": ["swept_path"],
+        }],
+    )
+    original = constraints.declared_constraint_geometries
+    calls = []
+
+    def counted(*args, **kwargs):
+        calls.append(1)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(constraints, "declared_constraint_geometries", counted)
+    one = LayoutResult(site, [ParkingStall("S", _square(10, 10, 12, 12), 0)],
+                       [ParkingAisle("A", _square(10, 10, 12, 12), 0)])
+    first = validate_site_constraints(one)
+    one_call_count = len(calls)
+    calls.clear()
+    many = replace(one, stalls=[replace(one.stalls[0], id=f"S-{index}") for index in range(50)])
+    report = validate_site_constraints(many)
+    assert len(calls) == one_call_count
+    assert first["conflicts"]["aisles"] == report["conflicts"]["aisles"] == []
+    assert len(report["conflicts"]["stalls"]) == 50
+    assert {item["constraint_id"] for item in report["conflicts"]["stalls"]} == {"stall-only"}
+
+
 def test_validate_site_constraints_reports_stall_aisle_and_swept_path_conflicts():
     site = SiteSpec(
         name="conflicts",

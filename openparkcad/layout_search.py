@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-import math
 import time
-from dataclasses import dataclass, replace
+from dataclasses import replace
 from typing import Any, Callable
 
 from openparkcad.candidate_snapshot import finalize_official_selection_evidence
@@ -16,49 +15,19 @@ from openparkcad.layout_candidates import (
     spine_geometries_equivalent,
     stall_assignment_payload,
 )
-from openparkcad.layout_evaluation import evaluate_layout_candidate
+from openparkcad.layout_evaluation import _checks, evaluate_layout_candidate
+from openparkcad.layout_search_config import (
+    LayoutSearchConfig as LayoutSearchConfig,
+    parse_layout_search_mapping as parse_layout_search_mapping,
+)
 from openparkcad.models import LayoutResult, SiteSpec
+from openparkcad.publication import official_layout_valid
 from openparkcad.scoring import score_layout, score_total
 
 EvaluateFn = Callable[..., LayoutCandidateEvaluation]
 CollectFn = Callable[[SiteSpec], list[LayoutCandidateContext]]
 LegacyFn = Callable[[SiteSpec], LayoutResult]
 TimeFn = Callable[[], float]
-
-
-@dataclass(frozen=True)
-class LayoutSearchConfig:
-    mode: str = "legacy"
-    top_k: int = 4
-    refinement_budget_seconds: float = 10.0
-
-
-def parse_layout_search_mapping(optimization: dict[str, Any] | None) -> LayoutSearchConfig:
-    if not isinstance(optimization, dict) or "layout_search" not in optimization:
-        return LayoutSearchConfig()
-    raw = optimization.get("layout_search")
-    if raw is None:
-        return LayoutSearchConfig()
-    if not isinstance(raw, dict):
-        raise ValueError("optimization.layout_search must be an object")
-    mode = raw.get("mode", "legacy")
-    if mode is None:
-        mode = "legacy"
-    if not isinstance(mode, str) or mode not in {"legacy", "multi_spine"}:
-        raise ValueError("optimization.layout_search.mode must be 'legacy' or 'multi_spine'")
-    top_k = raw.get("top_k", 4)
-    if isinstance(top_k, bool) or not isinstance(top_k, int) or top_k < 1:
-        raise ValueError("optimization.layout_search.top_k must be a positive integer")
-    budget = raw.get("refinement_budget_seconds", 10.0)
-    if isinstance(budget, bool):
-        raise ValueError("optimization.layout_search.refinement_budget_seconds must be a positive finite number")
-    try:
-        budget_value = float(budget)
-    except (TypeError, ValueError) as exc:
-        raise ValueError("optimization.layout_search.refinement_budget_seconds must be a positive finite number") from exc
-    if not math.isfinite(budget_value) or budget_value <= 0:
-        raise ValueError("optimization.layout_search.refinement_budget_seconds must be a positive finite number")
-    return LayoutSearchConfig(mode=mode, top_k=top_k, refinement_budget_seconds=budget_value)
 
 
 def read_layout_search(site: SiteSpec) -> LayoutSearchConfig:
@@ -175,7 +144,9 @@ def search_multi_spine(
 
     evaluations: list[LayoutCandidateEvaluation] = []
     budget_started = clock()
+    deadline = budget_started + config.refinement_budget_seconds
     budget_exhausted = False
+    exhaustion_reasons: set[str] = set()
     unfinished: list[str] = []
     matched_baseline = match_baseline_context(retained, baseline)
 
@@ -184,13 +155,24 @@ def search_multi_spine(
             evaluation = _evaluation_from_baseline(context, baseline)
             evaluations.append(evaluation)
             continue
-        remaining = config.refinement_budget_seconds - (clock() - budget_started)
+        remaining = deadline - clock()
         if remaining <= 0:
             budget_exhausted = True
+            exhaustion_reasons.add("refinement_time_limit")
             unfinished.append(context.candidate_id)
             continue
         selector_limit = _selector_limit(site, remaining)
-        evaluation = evaluate(context, selector_time_limit_seconds=selector_limit)
+        evaluation = evaluate(context, selector_time_limit_seconds=selector_limit, deadline=deadline)
+        if clock() >= deadline:
+            budget_exhausted = True
+            exhaustion_reasons.add("refinement_time_limit")
+            evaluation = replace(evaluation, failure_class="budget_exhausted")
+        elif evaluation.failure_class == "budget_exhausted":
+            budget_exhausted = True
+            exhaustion_reasons.add("refinement_time_limit")
+        elif evaluation.failure_class == "road_traversal_incomplete":
+            budget_exhausted = True
+            exhaustion_reasons.add("road_traversal_incomplete")
         if not _evaluation_complete(evaluation):
             unfinished.append(context.candidate_id)
             evaluations.append(evaluation)
@@ -202,6 +184,7 @@ def search_multi_spine(
     report["budget"]["collect_seconds"] = 0.0 if reused_collect else (budget_started - collect_started)
     report["budget"]["collect_reused_baseline_generation"] = reused_collect
     report["budget"]["exhausted"] = budget_exhausted
+    report["budget"]["exhaustion_reasons"] = sorted(exhaustion_reasons)
     report["budget"]["unfinished_candidate_ids"] = unfinished
     report["status"] = "budget_exhausted" if budget_exhausted else "completed"
     report["counts"]["evaluated"] = len(evaluations)
@@ -391,7 +374,11 @@ def choose_official(
 def _best_evaluation(items: list[LayoutCandidateEvaluation]) -> LayoutCandidateEvaluation | None:
     if not items:
         return None
-    return max(items, key=lambda item: (_evaluation_score(item) or float("-inf"), item.candidate_id))
+    def ranking(item: LayoutCandidateEvaluation) -> tuple[float, str]:
+        score = _evaluation_score(item)
+        return (score if score is not None else float("-inf"), item.candidate_id)
+
+    return max(items, key=ranking)
 
 
 def _evaluation_score(item: LayoutCandidateEvaluation) -> float | None:
@@ -401,24 +388,7 @@ def _evaluation_score(item: LayoutCandidateEvaluation) -> float | None:
 
 
 def _publishable(layout: LayoutResult | None) -> bool:
-    if layout is None:
-        return False
-    if layout.stall_count <= 0 or not layout.aisles:
-        return False
-    if not layout.graph_validation.get("valid", False):
-        return False
-    if not layout.maneuver_validation.get("valid", False):
-        return False
-    if not layout.site_constraint_validation.get("valid", False):
-        return False
-    engineering = layout.engineering_validation or {}
-    if engineering and not engineering.get("valid", False):
-        return False
-    if not layout.operational_quality.get("valid", False):
-        return False
-    from openparkcad.road_traversal import road_traversal_satisfied
-
-    return road_traversal_satisfied(layout)
+    return official_layout_valid(layout)
 
 
 def _evaluation_complete(evaluation: LayoutCandidateEvaluation) -> bool:
@@ -439,6 +409,8 @@ def _evaluation_complete(evaluation: LayoutCandidateEvaluation) -> bool:
     if layout is not None and publication_requires_road_evidence(layout.site):
         block = checks.get("road_traversal") if isinstance(checks.get("road_traversal"), dict) else {}
         if not block.get("executed"):
+            return False
+        if block.get("status") == "incomplete":
             return False
     return True
 
@@ -471,7 +443,7 @@ def _selector_limit(site: SiteSpec, remaining: float) -> float:
         configured = max(float(raw), 0.01)
     except (TypeError, ValueError):
         configured = 2.0
-    return max(min(configured, float(remaining)), 0.01)
+    return min(configured, float(remaining))
 
 
 def _dedupe_contexts(contexts: list[LayoutCandidateContext]) -> list[LayoutCandidateContext]:
@@ -511,26 +483,7 @@ def _evaluation_from_baseline(context: LayoutCandidateContext, baseline: LayoutR
         fallback_reason=selection.get("backend_fallback_reason"),
         preview=dict(baseline.candidate_layout_preview or {}),
         rebuilt_layout=baseline,
-        checks={
-            "graph": {"executed": "valid" in baseline.graph_validation, "valid": baseline.graph_validation.get("valid")},
-            "maneuver": {
-                "executed": "valid" in baseline.maneuver_validation,
-                "valid": baseline.maneuver_validation.get("valid"),
-            },
-            "vehicle": {"executed": True, "valid": True},
-            "site_quota": {
-                "executed": "valid" in baseline.site_constraint_validation,
-                "valid": baseline.site_constraint_validation.get("valid"),
-            },
-            "engineering": {
-                "executed": "valid" in baseline.engineering_validation,
-                "valid": baseline.engineering_validation.get("valid"),
-            },
-            "operational": {
-                "executed": "valid" in baseline.operational_quality,
-                "valid": baseline.operational_quality.get("valid"),
-            },
-        },
+        checks=_checks(baseline),
         score=dict(baseline.score) if baseline.score else score_layout(baseline),
         duration_seconds=0.0,
         failure_class=None,
@@ -607,7 +560,8 @@ def _candidate_summary(evaluation: LayoutCandidateEvaluation, retained: list[Lay
         "used_template": evaluation.used_template,
         "template_score_total": evaluation.template_score_total,
         "official_score_total": _evaluation_score(evaluation),
-        "valid": _publishable(evaluation.rebuilt_layout),
+        "valid": _evaluation_complete(evaluation) and _publishable(evaluation.rebuilt_layout),
+        "incomplete": evaluation.failure_class in {"budget_exhausted", "road_traversal_incomplete"},
         "failure_class": evaluation.failure_class,
         "checks": evaluation.checks,
         "stall_count": evaluation.rebuilt_layout.stall_count if evaluation.rebuilt_layout is not None else None,

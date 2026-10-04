@@ -12,6 +12,9 @@ from openparkcad.models import EntranceSpec, ParkingStall, SiteSpec
 from openparkcad.phase1_candidates import place_main_family_stalls
 from openparkcad.road_skeleton import RoadSkeleton
 from openparkcad.road_skeleton_geometry import derive_segment_polygon
+from openparkcad.search_budget import (
+    RefinementDeadlineExceeded, check_refinement_deadline, remaining_refinement_seconds,
+)
 from openparkcad.site_constraints import site_usable_area
 
 SUPPORTED_STALL_FAMILY = "perpendicular"
@@ -44,7 +47,9 @@ def build_and_select_ladder_modules(
     skeleton: RoadSkeleton,
     *,
     backend: str = "greedy",
+    deadline: float | None = None,
 ) -> LadderModuleCatalog:
+    check_refinement_deadline(deadline)
     if (site.stall.family or "perpendicular") != SUPPORTED_STALL_FAMILY and 90.0 not in (site.stall.allowed_angles or (90.0,)):
         return LadderModuleCatalog(
             modules=[],
@@ -59,18 +64,21 @@ def build_and_select_ladder_modules(
     modules: list[LadderModule] = []
     legacy_stall_order: dict[str, tuple[tuple[int, str, int], tuple[int, int, int]]] = {}
     for segment_position, segment in enumerate(skeleton.segments):
+        check_refinement_deadline(deadline)
         if segment.role != "parking_aisle":
             continue
         modules.extend(_modules_for_segment(site, skeleton, segment, usable,
                                             legacy_stall_order, segment_position))
     conflicts = _conflicts(site, skeleton, modules)
+    check_refinement_deadline(deadline)
     requested = backend
     actual = backend
     selected = _greedy_select(modules, conflicts)
+    check_refinement_deadline(deadline)
     selector_meta: dict[str, Any] = {"requested": requested, "actual": actual, "status": "optimal_greedy", "gap": None, "objective": None, "objective_bound": None}
     if backend == "cpsat":
         try:
-            cpsat_ids, cpsat_meta = _cpsat_select(modules, conflicts)
+            cpsat_ids, cpsat_meta = _cpsat_select(modules, conflicts, deadline=deadline)
             if cpsat_ids is not None:
                 selected = cpsat_ids
                 actual = "cpsat"
@@ -79,6 +87,8 @@ def build_and_select_ladder_modules(
                 actual = "greedy"
                 selector_meta["actual"] = "greedy"
                 selector_meta["backend_fallback_reason"] = "cpsat_infeasible_or_unavailable"
+        except RefinementDeadlineExceeded:
+            raise
         except Exception as exc:
             actual = "greedy"
             selector_meta["actual"] = "greedy"
@@ -90,6 +100,7 @@ def build_and_select_ladder_modules(
     # not invalidate an otherwise identical verified layout.
     old_order_kind = 1 if actual == "cpsat" else 0
     stalls.sort(key=lambda stall: legacy_stall_order[stall.id][old_order_kind])
+    check_refinement_deadline(deadline)
     return LadderModuleCatalog(
         modules=modules,
         conflicts=conflicts,
@@ -235,11 +246,13 @@ def _greedy_select(modules: list[LadderModule], conflicts: list[tuple[str, str, 
     return chosen
 
 
-def _cpsat_select(modules: list[LadderModule], conflicts: list[tuple[str, str, str]]) -> tuple[list[str] | None, dict[str, Any]]:
+def _cpsat_select(modules: list[LadderModule], conflicts: list[tuple[str, str, str]], *, deadline: float | None = None) -> tuple[list[str] | None, dict[str, Any]]:
+    check_refinement_deadline(deadline)
     try:
         from ortools.sat.python import cp_model
     except ImportError:
         return None, {"status": "unavailable", "backend_fallback_reason": "ortools_missing"}
+    check_refinement_deadline(deadline)
 
     model = cp_model.CpModel()
     variables = {module.module_id: model.NewBoolVar(module.module_id) for module in modules}
@@ -251,8 +264,10 @@ def _cpsat_select(modules: list[LadderModule], conflicts: list[tuple[str, str, s
             model.Add(variables[left] + variables[right] <= 1)
     model.Maximize(sum(len(module.stalls) * variables[module.module_id] for module in modules))
     solver = cp_model.CpSolver()
-    solver.parameters.max_time_in_seconds = 2.0
+    remaining = remaining_refinement_seconds(deadline)
+    solver.parameters.max_time_in_seconds = 2.0 if remaining is None else min(2.0, remaining)
     status = solver.Solve(model)
+    check_refinement_deadline(deadline)
     status_name = {cp_model.OPTIMAL: "optimal", cp_model.FEASIBLE: "feasible"}.get(status, "not_solved")
     meta = {
         "status": status_name,
@@ -260,6 +275,7 @@ def _cpsat_select(modules: list[LadderModule], conflicts: list[tuple[str, str, s
         "objective_bound": float(solver.BestObjectiveBound()) if status in (cp_model.OPTIMAL, cp_model.FEASIBLE) else None,
         "gap": float(solver.BestObjectiveBound() - solver.ObjectiveValue()) if status in (cp_model.OPTIMAL, cp_model.FEASIBLE) else None,
         "scope": "skeleton_catalog_not_site_global",
+        "time_limit_seconds": solver.parameters.max_time_in_seconds,
     }
     if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         return None, meta

@@ -40,6 +40,41 @@ def test_ut07_out_of_order_result_does_not_replace_current() -> None:
     assert service.state.current_revision == current
 
 
+def test_repeated_undo_redo_preserves_each_revision_and_lock_set() -> None:
+    service = ProjectService()
+    service.accept_layout(through_layout(enabled=False))
+    first = service.state.to_record()
+    service.lock_main_aisle("A-MAIN")
+    second = service.state.to_record()
+    service.lock_entrance(service.last_accepted.site.entrances[0].id)
+    third = service.state.to_record()
+    for expected, operation in (
+        (second, "undo"), (first, "undo"), (second, "redo"), (third, "redo"),
+        (second, "undo"), (third, "redo"), (second, "undo"), (first, "undo"),
+        (second, "redo"), (third, "redo"),
+    ):
+        getattr(service, operation)()
+        assert service.state.to_record() == expected
+        assert service.last_accepted is not None
+
+
+def test_new_edit_after_undo_clears_redo_without_corrupting_previous_revision() -> None:
+    service = ProjectService()
+    service.accept_layout(through_layout(enabled=False))
+    first = service.state.to_record()
+    service.lock_main_aisle("A-MAIN")
+    service.undo()
+    service.lock_entrance(service.last_accepted.site.entrances[0].id)
+    edited = service.state.to_record()
+    assert not service.state.redo_stack
+    service.redo()
+    assert service.state.to_record() == edited
+    service.undo()
+    assert service.state.to_record() == first
+    service.redo()
+    assert service.state.to_record() == edited
+
+
 def test_ut08_cancel_and_timeout_keep_last_accepted() -> None:
     layout = through_layout(enabled=False)
     service = ProjectService(generate_fn=lambda site: layout)

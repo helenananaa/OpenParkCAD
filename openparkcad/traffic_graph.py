@@ -399,10 +399,14 @@ def _reachable_nodes(graph: TrafficGraph, starts: set[str], reverse: bool) -> se
 
 
 def _dead_ends(graph: TrafficGraph, layout: LayoutResult) -> list[dict[str, Any]]:
-    undirected_degree: dict[str, int] = {node.id: 0 for node in graph.nodes}
+    neighbors: dict[str, set[str]] = {node.id: set() for node in graph.nodes}
     for edge in graph.edges:
-        undirected_degree[edge.from_node_id] = undirected_degree.get(edge.from_node_id, 0) + 1
-        undirected_degree[edge.to_node_id] = undirected_degree.get(edge.to_node_id, 0) + 1
+        # Parent/connected declarations and reverse-egress arcs can name the
+        # same physical connection repeatedly. They do not create extra exits.
+        if edge.from_node_id == edge.to_node_id:
+            continue
+        neighbors.setdefault(edge.from_node_id, set()).add(edge.to_node_id)
+        neighbors.setdefault(edge.to_node_id, set()).add(edge.from_node_id)
 
     items = []
     for aisle in layout.aisles:
@@ -419,7 +423,7 @@ def _dead_ends(graph: TrafficGraph, layout: LayoutResult) -> list[dict[str, Any]
                     "status": "allowed_with_turnaround",
                 }
             )
-        elif undirected_degree.get(node_id, 0) <= 1:
+        elif len(neighbors.get(node_id, ())) <= 1:
             dead_end_allowed = _allows_dead_end_aisles(layout.site)
             items.append(
                 {

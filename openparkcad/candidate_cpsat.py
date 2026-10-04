@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 from openparkcad.candidate_catalog import LOOP_BUNDLE_BONUS
+from openparkcad.search_budget import (
+    RefinementDeadlineExceeded, check_refinement_deadline, remaining_refinement_seconds,
+)
 
 SCORE_SCALE = 1000
 
@@ -24,6 +27,7 @@ def try_solve_cpsat(
     connects,
     mix_weight: float = 0.0,
     num_workers: int | None = None,
+    deadline: float | None = None,
 ) -> tuple[dict[str, object] | None, str | None]:
     """Solve the shadow aisle-skeleton catalog with CP-SAT.
 
@@ -36,6 +40,7 @@ def try_solve_cpsat(
         return None, "cpsat_backend_unavailable"
     except Exception:
         return None, "cpsat_backend_failed"
+    check_refinement_deadline(deadline)
 
     module_records = module_records or []
     variables = {str(item["id"]): item for item in [*branch_records, *connector_records, *module_records]}
@@ -115,12 +120,17 @@ def try_solve_cpsat(
             model.Maximize(sum(objective_terms))
 
         solver = cp_model.CpSolver()
-        solver.parameters.max_time_in_seconds = float(time_limit_seconds)
+        remaining = remaining_refinement_seconds(deadline)
+        effective_limit = float(time_limit_seconds) if remaining is None else min(float(time_limit_seconds), remaining)
+        solver.parameters.max_time_in_seconds = effective_limit
         if seed is not None:
             solver.parameters.random_seed = int(seed)
         if num_workers is not None:
             solver.parameters.num_search_workers = int(num_workers)
         status = solver.Solve(model)
+        check_refinement_deadline(deadline)
+    except RefinementDeadlineExceeded:
+        raise
     except Exception:
         return None, "cpsat_backend_failed"
 
@@ -152,7 +162,7 @@ def try_solve_cpsat(
             "backend": "cpsat",
             "seed": seed,
             "num_workers": int(num_workers) if num_workers is not None else None,
-            "time_limit_seconds": float(time_limit_seconds),
+            "time_limit_seconds": effective_limit,
             "objective_bound": bound,
             "gap": gap,
             "status": status_name,

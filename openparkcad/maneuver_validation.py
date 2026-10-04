@@ -157,7 +157,7 @@ def validate_maneuvers(layout: LayoutResult) -> dict[str, Any]:
 
     vehicle_validation = _vehicle_validation_summary(layout.site, vehicle_policy, vehicle_checks)
     return {
-        "version": "v0.3-maneuver-validation-1",
+        "version": "v0.3-maneuver-validation-2",
         "valid": not invalid and vehicle_validation["valid"],
         "checked_stalls": len(layout.stalls),
         "invalid_stalls": invalid,
@@ -1200,7 +1200,7 @@ def _vehicle_validation_summary(
     valid = not invalid and global_reason is None
     vehicle = site.vehicle
     return {
-        "version": "v0.3-vehicle-maneuver-1",
+        "version": "v0.3-vehicle-maneuver-2",
         "valid": valid,
         "status": "not_requested" if not policy.requested else ("active" if valid else "active_failed"),
         "reason": global_reason,

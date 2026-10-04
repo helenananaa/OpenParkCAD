@@ -105,8 +105,16 @@ def constraint_conflicts(
     purpose: ConstraintPurpose,
 ) -> list[dict[str, Any]]:
     purpose = _normalize_purpose(purpose)
+    return _constraint_geometry_conflicts(declared_constraint_geometries(site), geometry, purpose)
+
+
+def _constraint_geometry_conflicts(
+    declarations: list[ConstraintGeometry],
+    geometry: BaseGeometry,
+    purpose: ConstraintPurpose,
+) -> list[dict[str, Any]]:
     conflicts: list[dict[str, Any]] = []
-    for item in declared_constraint_geometries(site):
+    for item in declarations:
         if not _matches_purpose(item, purpose):
             continue
         overlap_area = geometry.intersection(item.exclusion_geometry).area
@@ -416,7 +424,7 @@ def validate_route_usability(layout: LayoutResult) -> dict[str, Any]:
         + list(ev_charger.get("errors", []))
     )
     return {
-        "version": "v0.4-route-usability-4",
+        "version": "v0.4-route-usability-5",
         "valid": not errors,
         "errors": errors,
         "accessible_route": accessible,
@@ -518,6 +526,7 @@ def _accessible_route_continuity(
         "connects": connects,
         "components": [],
         "serving_route_ids": [],
+        "serving_network_route_ids": [],
         "destination_ids": [],
         "missing_connect_ids": [],
         "unreached_destination_ids": [],
@@ -545,10 +554,11 @@ def _accessible_route_continuity(
         stall = stall_by_id.get(str(stall_id))
         if stall is None:
             continue
+        stall_geometry = ShapelyPolygon(stall.polygon)
         for route in routes:
             if route.id in serving_ids:
                 continue
-            if _geometry_reaches_geometry(ShapelyPolygon(stall.polygon), route.base_geometry, float(tolerance)):
+            if _geometry_reaches_geometry(stall_geometry, route.base_geometry, float(tolerance)):
                 serving_ids.append(route.id)
     serving_component_keys = {
         index
@@ -556,7 +566,12 @@ def _accessible_route_continuity(
         if any(route_id in component for route_id in serving_ids)
     }
     destinations, missing = _resolve_accessible_connect_targets(layout.site, connects)
-    serving_routes = [item for item in routes if item.id in serving_ids] or list(routes)
+    network_ids = {
+        route_id for index in serving_component_keys for route_id in components[index]
+    }
+    # A stall can reach a destination via any piece in its connected route
+    # component, including pieces that do not touch the stall directly.
+    serving_routes = [item for item in routes if item.id in network_ids]
     unreached = [
         dest_id
         for dest_id, dest_geom in destinations
@@ -584,6 +599,7 @@ def _accessible_route_continuity(
         "status": "active_failed" if errors else "active",
         "components": components,
         "serving_route_ids": serving_ids,
+        "serving_network_route_ids": [item.id for item in serving_routes],
         "destination_ids": [item[0] for item in destinations],
         "missing_connect_ids": missing,
         "unreached_destination_ids": unreached,
@@ -1304,11 +1320,13 @@ def _layout_object_conflicts(layout: LayoutResult, purpose: Literal["stall", "ai
     objects = layout.stalls if purpose == "stall" else layout.aisles
     boundary = _valid_polygon(layout.site.boundary, "site.boundary")
     setback_boundary = boundary.buffer(-layout.site.margin, join_style="mitre")
+    accepted_boundary = setback_boundary.buffer(_AREA_TOLERANCE)
+    declarations = declared_constraint_geometries(layout.site)
     conflicts: list[dict[str, Any]] = []
     for item in objects:
         geometry = _valid_polygon(item.polygon, f"{purpose} '{item.id}'")
         reasons: list[dict[str, Any]] = []
-        if not setback_boundary.buffer(_AREA_TOLERANCE).covers(geometry):
+        if not accepted_boundary.covers(geometry):
             reasons.append(
                 {
                     "constraint_id": "site-boundary-setback",
@@ -1319,7 +1337,7 @@ def _layout_object_conflicts(layout: LayoutResult, purpose: Literal["stall", "ai
                     "clearance": layout.site.margin,
                 }
             )
-        reasons.extend(constraint_conflicts(layout.site, geometry, purpose))
+        reasons.extend(_constraint_geometry_conflicts(declarations, geometry, purpose))
         for reason in reasons:
             conflicts.append(
                 {

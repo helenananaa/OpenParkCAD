@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import math
 from typing import Any
 
 Point = tuple[float, float]
@@ -19,6 +20,12 @@ class StallSpec:
     blocked_sides: tuple[str, ...] = ()
     classifications: tuple[str, ...] = ()
     fixed_features: tuple[dict[str, Any], ...] = ()
+
+    def __post_init__(self) -> None:
+        _positive_float(self.width, "stall width")
+        _positive_float(self.length, "stall length")
+        if not self.allowed_angles or any(not math.isfinite(float(angle)) for angle in self.allowed_angles):
+            raise ValueError("stall allowed_angles must contain finite angles")
 
 
 @dataclass(frozen=True)
@@ -309,11 +316,13 @@ def _dict(raw: Any, label: str) -> dict[str, Any]:
 
 def _optimization(raw: dict[str, Any]) -> dict[str, Any]:
     from openparkcad.candidate_catalog import parse_selector_num_workers
-    from openparkcad.layout_search import parse_layout_search_mapping
+    from openparkcad.layout_search_config import parse_layout_search_mapping
     from openparkcad.road_network_config import parse_road_network_mapping
+    from openparkcad.scoring import validate_score_weights
 
     parse_selector_num_workers(raw)
     parse_layout_search_mapping(raw)
+    validate_score_weights(raw)
     if "road_network" in raw:
         if raw["road_network"] is None:
             raise ValueError("optimization.road_network must be an object")
@@ -383,8 +392,8 @@ def _stall_spec(data: dict[str, Any]) -> StallSpec:
     return StallSpec(
         id=str(data.get("id", "standard")),
         family=str(data.get("family", "perpendicular")),
-        width=float(data.get("width", 2.5)),
-        length=float(data.get("length", 5.3)),
+        width=_positive_float(data.get("width", 2.5), "parking.stall_types[].width"),
+        length=_positive_float(data.get("length", 5.3), "parking.stall_types[].length"),
         allowed_angles=tuple(float(item) for item in data.get("allowed_angles", [0])),
         drive_over=bool(data.get("drive_over", False)),
         access_sides=tuple(str(item) for item in data.get("access_sides", ["front"])),
@@ -425,8 +434,18 @@ def _parking_quotas(parking_data: dict[str, Any]) -> dict[str, int]:
 
 def _nonnegative_float(raw: Any, label: str) -> float:
     value = float(raw)
-    if value < 0:
-        raise ValueError(f"{label} must be non-negative")
+    if isinstance(raw, bool) or not math.isfinite(value) or value < 0:
+        raise ValueError(f"{label} must be non-negative and finite")
+    return value
+
+
+def _positive_float(raw: Any, label: str) -> float:
+    try:
+        value = float(raw)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"{label} must be positive and finite") from exc
+    if isinstance(raw, bool) or not math.isfinite(value) or value <= 0:
+        raise ValueError(f"{label} must be positive and finite")
     return value
 
 
@@ -446,7 +465,7 @@ def _aisle_class(raw: Any) -> AisleClassSpec:
     data = _dict(raw, "aisles.classes[]")
     return AisleClassSpec(
         id=str(data["id"]),
-        width=float(data.get("width", 6.0)),
+        width=_positive_float(data.get("width", 6.0), "aisles.classes[].width"),
         capacity=str(data.get("capacity", "two_vehicle")),
         directionality=str(data.get("directionality", "two_way")),
         centerline_crossing=str(data.get("centerline_crossing", "forbidden")),
@@ -471,7 +490,7 @@ def _entrance(raw: Any, index: int) -> EntranceSpec:
         id=str(data.get("id", f"entrance-{index}")),
         mode=str(data.get("mode", "shared")),
         center=_point(data["center"]),
-        width=float(data.get("width", 6.0)),
+        width=_positive_float(data.get("width", 6.0), f"entrances[{index}].width"),
         heading_degrees=float(data.get("heading_degrees", 0.0)),
         allowed_movements=tuple(str(item) for item in data.get("allowed_movements", ["enter", "exit"])),
     )

@@ -24,7 +24,7 @@ def test_generated_ladder_all_retained_stalls_have_complete_journeys() -> None:
     assert report["status"] == "passed" and report["valid"] is True
     assert report["stall_coverage"] == report["stall_count"] == layout.stall_count
     assert report["layout_identity"] == layout_traversal_identity(layout, parse_traversal_policy(layout.site))
-    assert report["template_revision"] == "orthogonal-tangents-scoped-exclusions-5"
+    assert report["template_revision"] == "orthogonal-tangents-scoped-exclusions-6"
     assert not report["failures"]
     for journey in report["journeys"]:
         assert journey["valid"] and journey["continuity_valid"]

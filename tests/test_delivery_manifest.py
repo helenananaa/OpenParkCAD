@@ -3,14 +3,13 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
-from types import SimpleNamespace
 
 import pytest
 
 from openparkcad.delivery_manifest import HUMAN_NOT_REVIEWED, MANIFEST_VERSION, build_delivery_manifest
 from openparkcad.generator import generate_layout
 from openparkcad.models import site_from_dict
-from tests.test_cli_and_exporters import _solve_args, _valid_site_data, _write_site
+from tests.test_cli_and_exporters import _solve_args, _valid_site_data, _validated_stub, _write_site
 
 
 def test_manifest_traces_input_profile_and_output_hashes(tmp_path: Path) -> None:
@@ -90,15 +89,7 @@ def test_manifest_generate_failure_keeps_existing_output_set(tmp_path: Path, cap
     for path, content in sentinels.items():
         path.write_text(content, encoding="utf-8")
 
-    valid_layout = SimpleNamespace(
-        stall_count=1,
-        graph_validation={"valid": True},
-        maneuver_validation={"valid": True},
-        operational_quality={"valid": True},
-        site_constraint_validation={"valid": True},
-        engineering_validation={"valid": True},
-        road_traversal_validation={},
-    )
+    valid_layout = _validated_stub()
     monkeypatch.setattr(cli, "generate_layout", lambda site: valid_layout)
 
     def render(layout, path, **_kwargs) -> None:
@@ -143,15 +134,7 @@ def test_manifest_commit_failure_restores_previous_output_set(tmp_path: Path, ca
     for path, content in sentinels.items():
         path.write_text(content, encoding="utf-8")
 
-    valid_layout = SimpleNamespace(
-        stall_count=1,
-        graph_validation={"valid": True},
-        maneuver_validation={"valid": True},
-        operational_quality={"valid": True},
-        site_constraint_validation={"valid": True},
-        engineering_validation={"valid": True},
-        road_traversal_validation={},
-    )
+    valid_layout = _validated_stub()
     monkeypatch.setattr(cli, "generate_layout", lambda site: valid_layout)
 
     def render(layout, path, **_kwargs) -> None:

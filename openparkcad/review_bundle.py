@@ -9,6 +9,7 @@ from typing import Any
 
 from openparkcad import __version__
 from openparkcad.models import LayoutResult
+from openparkcad.publication import official_layout_valid
 from openparkcad.road_traversal import journey_trajectories
 
 BUNDLE_VERSION = "review-bundle-1"
@@ -288,8 +289,4 @@ def _official_id(layout: LayoutResult) -> str:
 
 
 def _checks_passed(layout: LayoutResult) -> bool:
-    graph = layout.graph_validation if isinstance(layout.graph_validation, dict) else {}
-    maneuver = layout.maneuver_validation if isinstance(layout.maneuver_validation, dict) else {}
-    site = layout.site_constraint_validation if isinstance(layout.site_constraint_validation, dict) else {}
-    operational = layout.operational_quality if isinstance(layout.operational_quality, dict) else {}
-    return bool(graph.get("valid") and maneuver.get("valid") and site.get("valid") and operational.get("valid", True))
+    return official_layout_valid(layout)

@@ -11,6 +11,7 @@ from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field, replace
 from typing import Any
 
+from shapely import buffer as batch_buffer
 from shapely import convex_hull as batch_convex_hull, geometrycollections as batch_collections, polygons as batch_polygons
 from shapely.affinity import translate
 from shapely.geometry import GeometryCollection, LineString, Point as ShapelyPoint, Polygon as ShapelyPolygon, mapping
@@ -29,6 +30,7 @@ from openparkcad.vehicle_kinematics import (
 )
 
 _GEOMETRY_EPSILON = 1e-9
+SWEPT_ENVELOPE_MODEL = "constant_curvature_interpolation_bound_v2"
 
 
 class _GeometryValidationMemo:
@@ -286,13 +288,28 @@ _swept_envelope_memo = ContextVar("openparkcad_swept_envelope_memo", default=Non
 
 @contextmanager
 def _swept_envelope_scope(max_entries=8192):
-    """One repair invocation owns one cache; nested scopes and exceptions reset it."""
+    """Own one pure-shape cache; nested scopes and exceptions reset it."""
     memo = _SweptEnvelopeMemo(max_entries)
     token = _swept_envelope_memo.set(memo)
     try:
         yield memo
     finally:
         _swept_envelope_memo.reset(token)
+
+
+@contextmanager
+def _road_envelope_scope():
+    """Reuse a repair's shape cache, or bound it to this road invocation.
+
+    Collision checks still use the current boundary and occupancy on every
+    call. Only the immutable vehicle envelope can cross repair attempts.
+    """
+    existing = _swept_envelope_memo.get()
+    if existing is not None:
+        yield existing
+    else:
+        with _swept_envelope_scope() as memo:
+            yield memo
 
 
 def _exact_shape_key(values, poses, straight_motion):
@@ -319,31 +336,110 @@ def conservative_swept_envelope(
     *,
     rear_overhang: float | None = None,
     _straight_motion: bool = False,
+    _turn_intervals: Sequence[tuple[float | None, float]] | None = None,
 ) -> BaseGeometry:
-    """Build the conservative sampled sweep, reusing only exact pure shapes."""
+    """Enclose continuous constant-curvature sweeps between sampled poses.
+
+    Pose-only calls describe the shortest heading change between consecutive
+    samples. Motion validation supplies audited radii and heading changes so
+    even a sample interval containing a full revolution stays conservative.
+    """
+    if _turn_intervals is not None and len(_turn_intervals) != max(0, len(poses) - 1):
+        raise ValueError("Motion intervals must match consecutive pose pairs")
     memo = _swept_envelope_memo.get()
     if memo is None or not poses or type(vehicle) is not VehicleSpec:
         return _build_swept_envelope(vehicle, poses, rear_overhang=rear_overhang,
-                                     _straight_motion=_straight_motion)
+                                     _straight_motion=_straight_motion, _turn_intervals=_turn_intervals)
     if any(type(pose) is not VehiclePose for pose in poses):
         return _build_swept_envelope(vehicle, poses, rear_overhang=rear_overhang,
-                                     _straight_motion=_straight_motion)
+                                     _straight_motion=_straight_motion, _turn_intervals=_turn_intervals)
     values = (vehicle.length, vehicle.width, vehicle.wheelbase, vehicle.front_overhang,
               vehicle.rear_overhang, vehicle.swept_path_margin, rear_overhang)
+    if _turn_intervals is not None:
+        values += tuple(value for interval in _turn_intervals for value in interval)
     if any(value is not None and type(value) not in (float, int) for value in values):
         return _build_swept_envelope(vehicle, poses, rear_overhang=rear_overhang,
-                                     _straight_motion=_straight_motion)
+                                     _straight_motion=_straight_motion, _turn_intervals=_turn_intervals)
     if any(type(value) not in (float, int) for pose in poses
            for value in (pose.x, pose.y, pose.heading_degrees)):
         return _build_swept_envelope(vehicle, poses, rear_overhang=rear_overhang,
-                                     _straight_motion=_straight_motion)
+                                     _straight_motion=_straight_motion, _turn_intervals=_turn_intervals)
     try:
         key = _exact_shape_key(values, poses, _straight_motion)
     except (TypeError, ValueError, OverflowError):
         return _build_swept_envelope(vehicle, poses, rear_overhang=rear_overhang,
-                                     _straight_motion=_straight_motion)
+                                     _straight_motion=_straight_motion, _turn_intervals=_turn_intervals)
     return memo.resolve(key, lambda: _build_swept_envelope(
-        vehicle, poses, rear_overhang=rear_overhang, _straight_motion=_straight_motion))
+        vehicle, poses, rear_overhang=rear_overhang, _straight_motion=_straight_motion,
+        _turn_intervals=_turn_intervals))
+
+
+def _between_sample_bounds(
+    vehicle: VehicleSpec,
+    poses: Sequence[VehiclePose],
+    rear_overhang: float | None,
+    turn_intervals: Sequence[tuple[float | None, float]] | None,
+) -> list[float]:
+    """Bounds in metres for continuous corner-to-endpoint-chord deviation.
+
+    A corner rotating by theta around an ICR has |p''(t)| = rho*theta**2
+    for t in [0, 1]. Linear interpolation therefore has error at most
+    rho*theta**2/8. Every body point is a convex combination of its corners,
+    so the same bound encloses the complete safety-margin rectangle.
+    """
+    resolution = resolve_vehicle_overhangs(vehicle, rear_overhang=rear_overhang)
+    assert resolution.front_overhang is not None and resolution.rear_overhang is not None
+    assert vehicle.wheelbase is not None
+    margin = vehicle.swept_path_margin
+    axial_extent = max(vehicle.wheelbase + resolution.front_overhang, resolution.rear_overhang) + margin
+    half_width = vehicle.width / 2.0 + margin
+    body_radius = math.hypot(axial_extent, half_width)
+    if turn_intervals is not None and len(turn_intervals) != len(poses) - 1:
+        raise ValueError("Motion intervals must match consecutive pose pairs")
+    bounds = []
+    for index, (first, second) in enumerate(zip(poses, poses[1:])):
+        if turn_intervals is None:
+            delta = (second.heading_degrees - first.heading_degrees + 180.0) % 360.0 - 180.0
+            theta = abs(math.radians(delta))
+            if theta == 0.0:
+                bounds.append(0.0)
+                continue
+            chord = math.hypot(second.x - first.x, second.y - first.y)
+            radius = chord / (2.0 * math.sin(theta / 2.0))
+            # Pose-only callers need not align the axle chord with the heading.
+            # The triangle inequality covers every possible ICR orientation.
+            corner_radius = radius + body_radius
+        else:
+            radius, delta = turn_intervals[index]
+            theta = abs(math.radians(delta))
+            if not math.isfinite(theta) or (radius is not None and not math.isfinite(radius)):
+                raise ValueError("Motion intervals must contain finite radii and headings")
+            if radius is None and theta != 0.0:
+                raise ValueError("A nonzero heading change needs a finite turn radius")
+            if radius is None or theta == 0.0:
+                bounds.append(0.0)
+                continue
+            # In the bicycle model the ICR lies on the rear axle's lateral
+            # axis. This is the largest radius of the expanded body corners.
+            corner_radius = math.hypot(axial_extent, abs(radius) + half_width)
+        bound = corner_radius * theta * theta / 8.0
+        if not math.isfinite(bound):
+            raise ValueError("Continuous swept-envelope error bound must be finite")
+        bounds.append(math.nextafter(bound, math.inf))
+    return bounds
+
+
+def _kinematic_turn_intervals(
+    kinematics: KinematicResult,
+    sample_step: float,
+    max_heading_step_degrees: float,
+) -> tuple[tuple[float | None, float], ...]:
+    intervals = []
+    for segment in kinematics.segments:
+        count = max(1, math.ceil(abs(segment.distance) / sample_step),
+                    math.ceil(abs(segment.heading_change_degrees) / max_heading_step_degrees))
+        intervals.extend([(segment.turn_radius, segment.heading_change_degrees / count)] * count)
+    return tuple(intervals)
 
 
 def _build_swept_envelope(
@@ -352,12 +448,13 @@ def _build_swept_envelope(
     *,
     rear_overhang: float | None = None,
     _straight_motion: bool = False,
+    _turn_intervals: Sequence[tuple[float | None, float]] | None = None,
 ) -> BaseGeometry:
     """Union conservative between-sample body sweeps.
 
-    The convex hull of each consecutive footprint pair intentionally
-    over-approximates the short arc between them.  This prevents sampling gaps
-    from becoming false-negative collision checks.
+    Endpoint convex hulls alone miss the outward bulge of each circular corner
+    arc. Expand each hull by its proven continuous interpolation error bound;
+    this protects both obstacle checks and allowed-area boundaries.
     """
 
     if not poses:
@@ -377,6 +474,13 @@ def _build_swept_envelope(
         return batch_convex_hull(batch_collections(footprints))
     pairs = [[first, second] for first, second in zip(footprints, footprints[1:])]
     slabs = batch_convex_hull(batch_collections(pairs))
+    bounds = _between_sample_bounds(vehicle, poses, rear_overhang, _turn_intervals)
+    if any(bounds):
+        # Mitre joins are outer supporting-line offsets. Unlike polygonized
+        # round joins, they contain the complete error disk at every corner.
+        # The default mitre limit is > 1, so truncated sharp joins also remain
+        # outside that disk. No sampling-dependent tolerance is relaxed.
+        slabs = batch_buffer(slabs, bounds, join_style="mitre")
     return unary_union(slabs)
 
 
@@ -414,11 +518,15 @@ def validate_swept_path(
         return SweptPathResult(False, kinematics.reason, kinematics, details=dict(kinematics.details))
 
     footprint_resolution = resolve_vehicle_overhangs(vehicle, rear_overhang=rear_overhang)
-    footprint_details = {"footprint_resolution": footprint_resolution.to_record()}
+    footprint_details = {
+        "footprint_resolution": footprint_resolution.to_record(),
+        "swept_envelope_model": SWEPT_ENVELOPE_MODEL,
+    }
     try:
         envelope = conservative_swept_envelope(
             vehicle, kinematics.poses, rear_overhang=rear_overhang,
             _straight_motion=all(item.turn_radius is None for item in kinematics.segments),
+            _turn_intervals=_kinematic_turn_intervals(kinematics, sample_step, max_heading_step_degrees),
         )
     except ValueError as error:
         return SweptPathResult(

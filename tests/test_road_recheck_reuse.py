@@ -16,6 +16,20 @@ from openparkcad.topology_generators.parallel_ladder import generate_parallel_la
 from tests.road_traversal_support import through_layout
 
 
+def test_configured_budget_is_exact_while_outer_deadline_remains_authoritative():
+    policy = parse_traversal_policy(through_layout(time_budget_seconds=120).site)
+    started = 456789.123456789
+    stop, source, budget = traversal._resolve_deadline(policy, None, None, started)
+    assert stop == started + 120
+    assert source == "constraints.road_traversal.time_budget_seconds"
+    assert budget == 120
+    outer = started + 0.125
+    stop, source, budget = traversal._resolve_deadline(policy, None, outer, started)
+    assert stop == outer
+    assert source == "outer_search_budget"
+    assert budget == 0.125
+
+
 @pytest.mark.parametrize("blocked", [False, True])
 def test_complete_records_match_without_reuse(monkeypatch, blocked):
     layout = through_layout(

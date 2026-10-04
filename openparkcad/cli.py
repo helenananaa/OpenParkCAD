@@ -16,6 +16,7 @@ from openparkcad.candidate_network_preview import candidate_network_preview_repo
 from openparkcad.candidate_snapshot import candidate_snapshot_report
 from openparkcad.diagnostics import build_input_diagnostics
 from openparkcad.exporter_dxf import write_dxf
+from openparkcad.publication import official_layout_errors
 from openparkcad.exporter_svg import write_svg
 from openparkcad.generator import generate_layout
 from openparkcad.layout_search import layout_search_report
@@ -83,7 +84,9 @@ def _import_dxf(args: argparse.Namespace) -> int:
     out_path = Path(args.out)
     diagnostics_path = Path(args.diagnostics)
     try:
-        _require_distinct_output_paths([out_path, diagnostics_path, dxf_path])
+        _require_distinct_output_paths(
+            [out_path, diagnostics_path], input_paths=[dxf_path, Path(args.mapping), Path(args.defaults)]
+        )
     except ValueError as exc:
         return _error(str(exc), exit_code=2)
     before_hash = None
@@ -121,7 +124,7 @@ def _import_dxf(args: argparse.Namespace) -> int:
 
 def _write_json(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    path.write_text(json.dumps(payload, indent=2, allow_nan=False), encoding="utf-8")
 
 
 def _write_review_bundle(layout, path: str | Path) -> None:
@@ -135,6 +138,12 @@ def _view(args: argparse.Namespace) -> int:
 
     bundle_path = Path(args.bundle)
     out_path = Path(args.out)
+    try:
+        _require_distinct_output_paths(
+            [out_path, out_path.parent / "review.js", out_path.parent / "review.css"], input_paths=[bundle_path]
+        )
+    except ValueError as exc:
+        return _error(str(exc), exit_code=2)
     try:
         payload = json.loads(bundle_path.read_text(encoding="utf-8"))
     except FileNotFoundError:
@@ -153,6 +162,12 @@ def _view(args: argparse.Namespace) -> int:
 
 def _solve(args: argparse.Namespace) -> int:
     site_path = Path(args.site)
+    official_paths = [Path(args.out), Path(args.preview), Path(args.report)]
+    extra_paths = [Path(value) for value in (args.review_bundle, args.delivery_manifest, args.diagnostics) if value]
+    try:
+        _require_distinct_output_paths([*official_paths, *extra_paths], input_paths=[site_path])
+    except ValueError as exc:
+        return _error(str(exc), exit_code=4)
     try:
         data = json.loads(site_path.read_text(encoding="utf-8"))
     except FileNotFoundError:
@@ -172,6 +187,18 @@ def _solve(args: argparse.Namespace) -> int:
         profile_from_site(site)
     except (KeyError, TypeError, ValueError) as exc:
         return _error(f"invalid site input: {exc}")
+
+    cad_import = site.metadata.get("cad_import") if isinstance(site.metadata, dict) else None
+    cad_source = cad_import.get("source_path") if isinstance(cad_import, dict) else None
+    if isinstance(cad_source, str) and cad_source:
+        source_path = Path(cad_source)
+        sources = [site_path, source_path]
+        if not source_path.is_absolute():
+            sources.append(site_path.parent / source_path)
+        try:
+            _require_distinct_output_paths([*official_paths, *extra_paths], input_paths=sources)
+        except ValueError as exc:
+            return _error(str(exc), exit_code=4)
 
     try:
         layout = generate_layout(site)
@@ -328,55 +355,11 @@ def _write_report(layout, path: str | Path) -> None:
         "layout_search": layout_search_report(layout),
         "rule_profile": _rule_profile_record(layout),
     }
-    target.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    target.write_text(json.dumps(data, indent=2, allow_nan=False), encoding="utf-8")
 
 
 def _final_layout_errors(layout) -> list[str]:
-    errors: list[str] = []
-    if layout.stall_count <= 0:
-        errors.append("layout contains no parking stalls")
-
-    graph_validation = layout.graph_validation
-    if not graph_validation.get("valid", False):
-        details = ", ".join(str(item) for item in graph_validation.get("errors", []))
-        errors.append(f"traffic graph validation failed{f' ({details})' if details else ''}")
-
-    maneuver_validation = layout.maneuver_validation
-    if not maneuver_validation.get("valid", False):
-        invalid_count = len(maneuver_validation.get("invalid_stalls", []))
-        errors.append(
-            f"maneuver validation failed{f' ({invalid_count} invalid stalls)' if invalid_count else ''}"
-        )
-
-    site_constraint_validation = getattr(layout, "site_constraint_validation", {"valid": True})
-    if not site_constraint_validation.get("valid", False):
-        site_errors = site_constraint_validation.get("errors", [])
-        errors.append(
-            "site constraint validation failed"
-            f"{f' ({len(site_errors)} errors)' if isinstance(site_errors, list) and site_errors else ''}"
-        )
-
-    engineering_validation = getattr(layout, "engineering_validation", {})
-    if engineering_validation and not engineering_validation.get("valid", False):
-        failed_rules = engineering_validation.get("rules", {}).get("failed", [])
-        errors.append(
-            "engineering validation failed"
-            f"{f' ({len(failed_rules)} failed rules)' if isinstance(failed_rules, list) and failed_rules else ''}"
-        )
-
-    operational_quality = layout.operational_quality
-    if not operational_quality.get("valid", False):
-        risk_score = operational_quality.get("risk_score")
-        errors.append(
-            f"operational quality hard rejection{f' (risk score {risk_score:g})' if isinstance(risk_score, int | float) else ''}"
-        )
-
-    from openparkcad.road_traversal import road_traversal_publication_error
-
-    road_error = road_traversal_publication_error(layout)
-    if road_error:
-        errors.append(road_error)
-    return errors
+    return official_layout_errors(layout)
 
 
 def _write_output_set(
@@ -458,10 +441,19 @@ def _write_output_set(
             backup.unlink(missing_ok=True)
 
 
-def _require_distinct_output_paths(paths: list[Path]) -> None:
+def _require_distinct_output_paths(paths: list[Path], *, input_paths: list[Path] | None = None) -> None:
     identities = [os.path.normcase(str(path.resolve())) for path in paths]
     if len(set(identities)) != len(identities):
         raise ValueError("DXF, SVG, and report output paths must be different")
+    # resolve handles symlinks and Windows aliases; samefile also detects hard links.
+    for index, left in enumerate(paths):
+        for right in paths[index + 1 :]:
+            if left.exists() and right.exists() and os.path.samefile(left, right):
+                raise ValueError("DXF, SVG, and report output paths must be different")
+        for source in input_paths or []:
+            same_path = identities[index] == os.path.normcase(str(source.resolve()))
+            if same_path or (left.exists() and source.exists() and os.path.samefile(left, source)):
+                raise ValueError(f"output paths must not overwrite input files: {source}")
 
 
 def _write_rejection_diagnostics(
@@ -492,7 +484,7 @@ def _write_rejection_diagnostics(
         from openparkcad.review_bundle import build_review_bundle
 
         payload["review_bundle"] = build_review_bundle(layout, scope="diagnostics")
-    path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    path.write_text(json.dumps(payload, indent=2, allow_nan=False), encoding="utf-8")
 
 
 def _temporary_sibling(target: Path, suffix: str) -> Path:

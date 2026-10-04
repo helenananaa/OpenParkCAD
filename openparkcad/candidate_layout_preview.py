@@ -14,27 +14,34 @@ from openparkcad.models import LayoutResult, ParkingAisle, ParkingStall
 from openparkcad.operational_quality import operational_quality_report
 from openparkcad.phase1_support import aisle_directionality
 from openparkcad.scoring import score_metrics, stall_family_score_metrics
+from openparkcad.search_budget import check_refinement_deadline
 from openparkcad.contact_retarget import apply_contact_retarget
 from openparkcad.site_constraints import apply_contact_filter
 from openparkcad.site_constraints import validate_site_constraints
 from openparkcad.traffic_graph import traffic_graph_summary
 
 
-def build_candidate_layout_preview(layout: LayoutResult) -> dict[str, object]:
+def build_candidate_layout_preview(layout: LayoutResult, *, deadline: float | None = None) -> dict[str, object]:
+    check_refinement_deadline(deadline)
     network = candidate_network_preview_report(layout)
     aisles = _preview_aisles(network)
     stalls = _preview_stalls(layout, aisles)
     preview_layout = _preview_layout(layout, aisles, stalls)
+    check_refinement_deadline(deadline)
     preview_layout = apply_maneuver_filter(preview_layout)
+    check_refinement_deadline(deadline)
     before = [(stall.id, stall.stall_type_id, tuple(stall.polygon)) for stall in preview_layout.stalls]
     preview_layout = apply_contact_retarget(preview_layout)
+    check_refinement_deadline(deadline)
     after = [(stall.id, stall.stall_type_id, tuple(stall.polygon)) for stall in preview_layout.stalls]
     if after != before:
         preview_layout = apply_maneuver_filter(preview_layout)
     preview_layout = apply_contact_filter(preview_layout)
+    check_refinement_deadline(deadline)
     stalls = _renumber_preview_stalls(_preview_stalls_matching_layout(stalls, preview_layout))
     preview_layout = _preview_layout(layout, aisles, stalls)
-    validation = _validate_layout_preview(layout, preview_layout, aisles, stalls)
+    validation = _validate_layout_preview(layout, preview_layout, aisles, stalls, deadline=deadline)
+    check_refinement_deadline(deadline)
     score = _preview_score(layout, aisles, stalls)
     comparison = _layout_comparison(layout, aisles, stalls, score, validation)
     return {
@@ -265,12 +272,20 @@ def _validate_layout_preview(
     preview_layout: LayoutResult,
     aisles: list[dict[str, object]],
     stalls: list[dict[str, object]],
+    *,
+    deadline: float | None = None,
 ) -> dict[str, object]:
+    check_refinement_deadline(deadline)
     containment = _containment_validation(source_layout, aisles, stalls)
+    check_refinement_deadline(deadline)
     maneuver = validate_maneuvers(preview_layout)
+    check_refinement_deadline(deadline)
     graph = traffic_graph_summary(preview_layout)
+    check_refinement_deadline(deadline)
     operational = operational_quality_report(preview_layout)
+    check_refinement_deadline(deadline)
     site_constraints = validate_site_constraints(preview_layout)
+    check_refinement_deadline(deadline)
     validated_preview = replace(
         preview_layout,
         maneuver_validation=maneuver,
@@ -279,7 +294,8 @@ def _validate_layout_preview(
     )
     from openparkcad.road_traversal import apply_road_traversal, road_traversal_publication_error
 
-    validated_preview = apply_road_traversal(validated_preview, result_layout_id="candidate_preview")
+    validated_preview = apply_road_traversal(validated_preview, result_layout_id="candidate_preview", outer_deadline=deadline)
+    check_refinement_deadline(deadline)
     engineering = build_engineering_validation(validated_preview, result_scope="candidate_preview")
     association = _stall_association_validation(aisles, stalls)
     errors: list[str] = []

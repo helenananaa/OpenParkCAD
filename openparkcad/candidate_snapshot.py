@@ -4,6 +4,7 @@ from dataclasses import replace
 
 from shapely.geometry import Polygon as ShapelyPolygon
 from shapely.ops import unary_union
+from shapely.strtree import STRtree
 
 from openparkcad.candidate_catalog import (
     PROMOTION_VERSION,
@@ -32,6 +33,7 @@ from openparkcad.maneuver_validation import validate_maneuvers
 from openparkcad.models import CandidateObject, LayoutResult, ParkingAisle, ParkingStall, Polygon
 from openparkcad.operational_quality import operational_quality_report
 from openparkcad.scoring import score_layout
+from openparkcad.publication import official_layout_valid
 from openparkcad.site_constraints import validate_site_constraints
 from openparkcad.traffic_graph import build_traffic_graph, validate_traffic_graph
 
@@ -199,23 +201,7 @@ def _remap_id(raw: str | None, id_map: dict[str, str]) -> str | None:
 
 
 def _promoted_official_valid(layout: LayoutResult) -> bool:
-    from openparkcad.road_traversal import road_traversal_satisfied
-
-    graph = layout.graph_validation if isinstance(layout.graph_validation, dict) else {}
-    maneuver = layout.maneuver_validation if isinstance(layout.maneuver_validation, dict) else {}
-    site = layout.site_constraint_validation if isinstance(layout.site_constraint_validation, dict) else {}
-    engineering = layout.engineering_validation if isinstance(layout.engineering_validation, dict) else {}
-    operational = layout.operational_quality if isinstance(layout.operational_quality, dict) else {}
-    return bool(
-        layout.aisles
-        and layout.stalls
-        and graph.get("valid")
-        and maneuver.get("valid")
-        and site.get("valid")
-        and engineering.get("valid")
-        and operational.get("valid", True)
-        and road_traversal_satisfied(layout)
-    )
+    return official_layout_valid(layout)
 
 
 def _with_recomputed_validation(layout: LayoutResult) -> LayoutResult:
@@ -284,13 +270,7 @@ def _promoted_layout_preview(source: LayoutResult, official: LayoutResult) -> di
     validation.update(
         {
             "status": "official",
-            "valid": bool(
-                official.graph_validation.get("valid")
-                and official.maneuver_validation.get("valid")
-                and official.site_constraint_validation.get("valid")
-                and official.engineering_validation.get("valid")
-                and official.operational_quality.get("valid", True)
-            ),
+            "valid": official_layout_valid(official),
             "traffic_graph": official.graph_validation,
             "maneuver_validation": official.maneuver_validation,
             "site_constraint_validation": official.site_constraint_validation,
@@ -1300,9 +1280,17 @@ def _catalog_counts(objects: list[CandidateObject]) -> dict[str, int]:
 
 def _with_conflicts(objects: list[CandidateObject]) -> list[CandidateObject]:
     conflict_map: dict[str, set[str]] = {item.id: set() for item in objects}
-    for index, left in enumerate(objects):
-        for right in objects[index + 1 :]:
-            conflict = _geometry_conflict(left, right)
+    eligible = [item for item in objects if item.geometry is not None and item.kind != STALL_MODULE_KIND]
+    polygons = [ShapelyPolygon(item.geometry) for item in eligible]
+    tree = STRtree(polygons)
+    for index, left in enumerate(eligible):
+        # Bounding-box candidates only; retain exact intersection and semantic
+        # exclusions as the authoritative conflict decision.
+        for right_index in sorted(int(value) for value in tree.query(polygons[index])):
+            if right_index <= index:
+                continue
+            right = eligible[right_index]
+            conflict = _geometry_conflict(left, right, polygons=(polygons[index], polygons[right_index]))
             if conflict is None:
                 continue
             conflict_map[left.id].add(right.id)
@@ -1315,6 +1303,8 @@ def _with_conflicts(objects: list[CandidateObject]) -> list[CandidateObject]:
 
 def _conflict_matrix(objects: list[CandidateObject]) -> list[dict[str, object]]:
     object_by_id = {item.id: item for item in objects}
+    polygons = {item.id: ShapelyPolygon(item.geometry) for item in objects
+                if item.geometry is not None and item.conflict_ids and item.kind != STALL_MODULE_KIND}
     seen: set[tuple[str, str]] = set()
     conflicts: list[dict[str, object]] = []
     for left in objects:
@@ -1327,14 +1317,17 @@ def _conflict_matrix(objects: list[CandidateObject]) -> list[dict[str, object]]:
             right = object_by_id.get(right_id)
             if right is None:
                 continue
-            conflict = _geometry_conflict(left, right)
+            pair_polygons = (polygons[left.id], polygons[right.id]) if left.id in polygons and right.id in polygons else None
+            conflict = _geometry_conflict(left, right, polygons=pair_polygons)
             if conflict is None:
                 continue
             conflicts.append(conflict)
     return sorted(conflicts, key=lambda item: (str(item["left_id"]), str(item["right_id"])))
 
 
-def _geometry_conflict(left: CandidateObject, right: CandidateObject) -> dict[str, object] | None:
+def _geometry_conflict(
+    left: CandidateObject, right: CandidateObject, *, polygons: tuple | None = None
+) -> dict[str, object] | None:
     if left.geometry is None or right.geometry is None:
         return None
     # Stall modules are coarse side-strips; stall-level overlap is filtered in
@@ -1343,8 +1336,9 @@ def _geometry_conflict(left: CandidateObject, right: CandidateObject) -> dict[st
         return None
     if _allowed_overlap(left, right):
         return None
-    left_geometry = ShapelyPolygon(left.geometry)
-    right_geometry = ShapelyPolygon(right.geometry)
+    left_geometry, right_geometry = polygons if polygons is not None else (
+        ShapelyPolygon(left.geometry), ShapelyPolygon(right.geometry)
+    )
     intersection = left_geometry.intersection(right_geometry)
     if intersection.area <= 1e-6:
         return None

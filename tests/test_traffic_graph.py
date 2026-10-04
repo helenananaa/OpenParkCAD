@@ -1,7 +1,7 @@
 from dataclasses import replace
 
 from openparkcad.generator import generate_layout
-from openparkcad.models import AisleClassSpec, EntranceSpec, ParkingAisle, ParkingStall, SiteSpec, StallSpec
+from openparkcad.models import AisleClassSpec, EntranceSpec, LayoutResult, ParkingAisle, ParkingStall, SiteSpec, StallSpec
 from openparkcad.traffic_graph import build_traffic_graph, traffic_graph_report, validate_traffic_graph
 
 
@@ -136,3 +136,31 @@ def test_traffic_graph_requires_exit_path_for_stalls():
     assert validation["valid"] is False
     assert "stalls_without_exit_path" in validation["errors"]
     assert validation["stalls_without_exit_path"] == [stall.id for stall in broken.stalls]
+
+
+def test_redundant_connection_and_reverse_arcs_cannot_hide_dead_end():
+    site = _site(
+        entrances=[EntranceSpec("gate", "shared", (0, 5), 6, 0)],
+        constraints={"circulation": {"allow_dead_end_aisles": False}},
+    )
+    main = ParkingAisle("main", [(0, 2), (20, 2), (20, 8), (0, 8)], 0,
+                        role="main", connected_to_entrance_id="gate")
+    branch = ParkingAisle("branch", [(10, 8), (16, 8), (16, 20), (10, 20)], 90,
+                          role="branch", parent_aisle_id="main")
+    layout = LayoutResult(site, [], [main, branch])
+    baseline = traffic_graph_report(layout)["validation"]
+    redundant = replace(layout, aisles=[replace(main, connected_aisle_ids=("branch", "branch")), branch])
+    graph = build_traffic_graph(redundant)
+    # Additional directed reverse arcs are another representation of the same
+    # one physical branch connection, not extra ways out of the branch.
+    extra = [replace(edge, id=edge.id + "-reverse", from_node_id=edge.to_node_id,
+                     to_node_id=edge.from_node_id, directionality="one_way")
+             for edge in graph.edges if edge.role == "aisle_connection"]
+    graph = replace(graph, edges=[*graph.edges, *extra])
+    repeated = validate_traffic_graph(graph, redundant)
+    assert baseline["valid"] is repeated["valid"] is False
+    assert baseline["dead_ends"] == repeated["dead_ends"]
+    assert repeated["dead_ends"] == [{
+        "aisle_id": "branch", "node_id": "N-AISLE-branch", "parent_aisle_id": "main",
+        "turnaround_present": False, "status": "dead_end_without_turnaround",
+    }]

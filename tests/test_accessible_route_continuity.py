@@ -104,6 +104,32 @@ def test_connected_pieces_reach_declared_building_entry():
     assert set(continuity["serving_route_ids"]) <= {"south-walk", "north-walk"}
 
 
+def test_destination_reached_through_route_piece_that_does_not_touch_stall():
+    site = _site(
+        [_route("first", [[0.4, 6], [0.4, 15]], connects=["building-entry"]),
+         _route("middle", [[0.4, 15], [8.0, 18]]),
+         _route("last", [[8.0, 18], [16.0, 18]])],
+        features=[_door((15.5, 17.6))],
+    )
+    site = replace(site, constraints={"accessible_route_touch_tolerance": 1.5})
+    report = validate_route_usability(_layout(site, [("P-001", 2.0)]))
+    continuity = report["accessible_route_continuity"]
+    assert report["valid"] is True
+    assert continuity["serving_route_ids"] == ["first"]
+    assert continuity["serving_network_route_ids"] == ["first", "middle", "last"]
+    assert continuity["unreached_destination_ids"] == []
+
+    # A destination on an isolated piece must still fail even when the first
+    # two pieces form a valid connected serving network.
+    routes = [*site.pedestrian_and_emergency["accessible_routes"][:2],
+              _route("last", [[15.5, 18], [18.0, 18]])]
+    disconnected = replace(site, pedestrian_and_emergency={"accessible_routes": routes})
+    failed = validate_route_usability(_layout(disconnected, [("P-001", 2.0)]))
+    assert failed["valid"] is False
+    assert failed["accessible_route_continuity"]["serving_network_route_ids"] == ["first", "middle"]
+    assert failed["accessible_route_continuity"]["unreached_destination_ids"] == ["building-entry"]
+
+
 def test_disjoint_route_does_not_reach_destination():
     site = _site(
         [

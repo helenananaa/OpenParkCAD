@@ -15,10 +15,12 @@ from openparkcad.candidate_catalog import (
 )
 from openparkcad.models import CandidateObject, SiteSpec
 from openparkcad.scoring import SHADOW_STALL_WEIGHT, segment_family_mix_weight, stall_family_weight
+from openparkcad.search_budget import check_refinement_deadline, remaining_refinement_seconds
 from openparkcad.site_constraints import classified_contact_adjustment
 
 
-def select_candidate_objects(objects: list[CandidateObject], site: SiteSpec | None = None) -> dict[str, object]:
+def select_candidate_objects(objects: list[CandidateObject], site: SiteSpec | None = None, *, deadline: float | None = None) -> dict[str, object]:
+    check_refinement_deadline(deadline)
     requested, parse_fallback = requested_selector_backend(
         None if site is None else site.optimization.get("selector_backend")
     )
@@ -53,12 +55,13 @@ def select_candidate_objects(objects: list[CandidateObject], site: SiteSpec | No
             connector_records=connector_records,
             module_records=module_records,
             max_branches=max_branches,
-            time_limit_seconds=_selector_time_limit(site),
+            time_limit_seconds=_selector_time_limit(site, deadline=deadline),
             seed=_selector_seed(site),
             num_workers=_selector_num_workers(site),
             source_id=_source_id,
             connects=_connects,
             mix_weight=mix_weight,
+            deadline=deadline,
         )
         if solved is not None:
             backend = "cpsat"
@@ -208,12 +211,14 @@ def _selection_notes(backend: str, mix_weight: float = 0.0) -> list[str]:
     return notes
 
 
-def _selector_time_limit(site: SiteSpec | None) -> float:
+def _selector_time_limit(site: SiteSpec | None, *, deadline: float | None = None) -> float:
     raw = 2.0 if site is None else site.optimization.get("selector_time_limit_seconds", 2.0)
     try:
-        return max(float(raw), 0.01)
+        configured = max(float(raw), 0.01)
     except (TypeError, ValueError):
-        return 2.0
+        configured = 2.0
+    remaining = remaining_refinement_seconds(deadline)
+    return configured if remaining is None else min(configured, remaining)
 
 
 def _selector_seed(site: SiteSpec | None) -> int | None:

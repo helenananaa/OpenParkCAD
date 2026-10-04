@@ -13,11 +13,37 @@ version alone, show whether a requested rule actually ran.
 
 ### Added
 
+- Separate phase-1 stall placement and connector geometry from candidate
+  orchestration, preserving legacy imports and candidate order. Input parsing
+  reads layout-search settings from a pure configuration module. Official
+  generation, promotion, search, review and CLI publication share one decision
+  for complete graph, vehicle, site, engineering, operational and road evidence.
+  Site-requested road checks cannot be bypassed by contradictory result flags.
+  Stall-assignment search retains compact attempt records and the best layout
+  instead of all losing geometries. Road checks reuse exact immutable swept
+  envelopes within an invocation or the enclosing repair, while checking each
+  current boundary and occupancy again.
+- Repository audit repairs: reject nonpositive/nonfinite stall dimensions and
+  nonfinite score weights; protect source files from aliased output paths;
+  consistently restore source CAD geometry and widths; reject nonplanar role
+  entities; repair repeated undo/redo and viewer asset collisions; count unique
+  physical traffic neighbors and follow complete accessible-route components.
+  Refinement shares an absolute deadline with selectors and road validation,
+  never promotes expired candidates, preserves baseline road evidence and
+  correctly ranks zero scores. Benchmarks require a fresh successful worker
+  result. Conflict indexing and layout-local constraint geometry reuse remove
+  repeated construction without changing exact conflict rules.
+- Continuous swept-body envelopes include a proven corner interpolation bound
+  for each constant-curvature interval, covering both obstacles and allowed-area
+  boundaries. Reports advance to `road-traversal-2`, template revision
+  `orthogonal-tangents-scoped-exclusions-6`, and maneuver report revision 2.
+  Old evidence must be checked again under the new semantics.
+
 - Bounded ladder rotation, terminal/spacing/phase and asymmetric-wing search,
   shared and dedicated exit connections, adaptive road-candidate ordering,
   scoped road exclusions, geometry reuse and explicit search-budget reporting.
   The [2026-10-03 closeout](docs/verification/generation_quality_closeout_20261003.json)
-  binds current source to the frozen 1087-test, 76-CLI-call synthetic qualification;
+  binds that source snapshot to the frozen 1087-test, 76-CLI-call synthetic qualification;
   it preserves incomplete isolated experiments and does not declare a release.
 
 - Opt-in `optimization.road_network` (`enabled`, `families`, `max_skeletons`,

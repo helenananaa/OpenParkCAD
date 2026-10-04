@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 from shapely.geometry import Polygon as ShapelyPolygon
 from shapely.ops import unary_union
 
@@ -134,10 +135,53 @@ def score_metrics(site: SiteSpec, metrics: dict[str, float]) -> dict[str, float]
 
 
 def score_total(layout: LayoutResult) -> float:
-    return layout.score.get("total", score_layout(layout)["total"])
+    if "total" in layout.score:
+        return layout.score["total"]
+    return score_layout(layout)["total"]
+
+
+def layout_score_is_finite(layout: LayoutResult) -> bool:
+    """Reject invalid recorded scores while allowing not-yet-scored layouts."""
+    score = getattr(layout, "score", {})
+    if not isinstance(score, dict):
+        return False
+    try:
+        return all(math.isfinite(float(value)) for value in score.values())
+    except (TypeError, ValueError, OverflowError):
+        return False
+
+
+def validate_score_weights(optimization: dict) -> None:
+    weights = optimization.get("weights", {})
+    if not isinstance(weights, dict):
+        raise ValueError("optimization.weights must be an object")
+    for key, raw in weights.items():
+        if key == "stall_family":
+            if not isinstance(raw, dict):
+                raise ValueError("optimization.weights.stall_family must be an object")
+            values = [(f"stall_family.{family}", value) for family, value in raw.items()]
+        elif key in ScoreWeights.__dataclass_fields__ or str(key).startswith("stall_count_"):
+            values = [(key, raw)]
+        else:
+            continue
+        for name, value in values:
+            _finite_weight(value, f"optimization.weights.{name}")
+    if "obstacle_clearance_weight" in optimization:
+        _finite_weight(optimization["obstacle_clearance_weight"], "optimization.obstacle_clearance_weight")
+
+
+def _finite_weight(raw: object, label: str) -> float:
+    try:
+        value = float(raw)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"{label} must be a finite number") from exc
+    if isinstance(raw, bool) or not math.isfinite(value):
+        raise ValueError(f"{label} must be a finite number")
+    return value
 
 
 def _weights_for_site(site: SiteSpec) -> ScoreWeights:
+    validate_score_weights(site.optimization)
     objective = str(site.optimization.get("objective", "balanced"))
     base = DEFAULT_WEIGHTS.get(objective, DEFAULT_WEIGHTS["balanced"])
     overrides = site.optimization.get("weights", {})

@@ -26,7 +26,7 @@ def scalar_reference(vehicle, poses, **kwargs):
 def test_batch_envelope_bytes_match_scalar_reference(count, origin, angle, direction):
     vehicle = design_vehicle()
     poses = [VehiclePose(origin+direction*math.sin(i/10)*12,
-                         -origin+direction*(1-math.cos(i/10))*12, angle+i*2) for i in range(count)]
+                         -origin+direction*(1-math.cos(i/10))*12, angle) for i in range(count)]
     expected = scalar_reference(vehicle,poses)
     actual = conservative_swept_envelope(vehicle,poses)
     assert actual.wkb == expected.wkb

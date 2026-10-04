@@ -20,6 +20,7 @@ def write_dxf(layout: LayoutResult, path: str | Path, *, restore_source_coordina
     doc = ezdxf.new("R2010", setup=True)
     units = str(layout.site.units).strip().lower()
     doc.units = ezdxf.units.MM if units in {"mm", "millimetre", "millimeter"} else ezdxf.units.M
+    drawing_scale = 1000.0 if doc.units == ezdxf.units.MM else 1.0
     if "OPENPARKCAD" not in doc.appids:
         doc.appids.add("OPENPARKCAD")
     _ensure_layers(doc)
@@ -29,7 +30,7 @@ def write_dxf(layout: LayoutResult, path: str | Path, *, restore_source_coordina
     for obstacle in layout.site.obstacles:
         _add_polyline(msp, obstacle, "OBSTACLES")
     for entrance in layout.site.entrances:
-        _add_entrance(msp, entrance.center, entrance.width, entrance.heading_degrees, entrance.id)
+        _add_entrance(msp, entrance.center, entrance.width, entrance.heading_degrees, entrance.id, drawing_scale)
     diagnostic_shapes = site_feature_shapes(layout.site.site_features)
     diagnostic_shapes.extend(pedestrian_emergency_shapes(layout.site.pedestrian_and_emergency))
     for shape in diagnostic_shapes:
@@ -38,7 +39,7 @@ def write_dxf(layout: LayoutResult, path: str | Path, *, restore_source_coordina
         for line in shape.polylines:
             _add_open_polyline(msp, line, shape.layer)
         if shape.label_point:
-            _add_text(msp, shape.label_point, shape.id, shape.layer, height=0.45)
+            _add_text(msp, shape.label_point, shape.id, shape.layer, height=0.45 * drawing_scale)
     for aisle in layout.aisles:
         layer = _aisle_layer(aisle.role)
         entity = _add_polyline(msp, aisle.polygon, layer)
@@ -51,7 +52,7 @@ def write_dxf(layout: LayoutResult, path: str | Path, *, restore_source_coordina
                 (1000, aisle.parent_aisle_id or ""),
             ],
         )
-        _add_text(msp, _centroid(aisle.polygon), aisle.id, "LABELS", height=0.4)
+        _add_text(msp, _centroid(aisle.polygon), aisle.id, "LABELS", height=0.4 * drawing_scale)
     for stall in layout.stalls:
         entity = _add_polyline(msp, stall.polygon, "STALLS")
         entity.set_xdata(
@@ -62,7 +63,7 @@ def write_dxf(layout: LayoutResult, path: str | Path, *, restore_source_coordina
                 (1000, stall.stall_type_id or layout.site.stall.id),
             ],
         )
-        _add_text(msp, _centroid(stall.polygon), stall.id, "LABELS", height=0.45)
+        _add_text(msp, _centroid(stall.polygon), stall.id, "LABELS", height=0.45 * drawing_scale)
     from openparkcad.road_traversal import journey_trajectories
 
     for stall_id, points in journey_trajectories(layout):
@@ -136,10 +137,10 @@ def _add_text(msp, point: Point, text: str, layer: str, height: float) -> None:
     entity.dxf.insert = point
 
 
-def _add_entrance(msp, center: Point, width: float, heading_degrees: float, label: str) -> None:
+def _add_entrance(msp, center: Point, width: float, heading_degrees: float, label: str, drawing_scale: float = 1.0) -> None:
     start, end = _entrance_segment(center, width, heading_degrees)
     msp.add_line(start, end, dxfattribs={"layer": "ENTRANCES"})
-    _add_text(msp, (center[0], center[1] + 0.8), label, "ENTRANCES", height=0.55)
+    _add_text(msp, (center[0], center[1] + 0.8 * drawing_scale), label, "ENTRANCES", height=0.55 * drawing_scale)
 
 
 def _centroid(poly: Polygon) -> Point:

@@ -1,13 +1,16 @@
 # Current status
 
 The [2026-10-03 local closeout](verification/generation_quality_closeout_20261003.json)
-binds the current source to the completed adaptive-order qualification: 1087
+binds the 2026-10-03 source snapshot to the completed adaptive-order qualification: 1087
 passing full-regression tests, 84.88% combined line/branch coverage, 37 installed
 contracts and 76 source/installed CLI calls on 38 synthetic input pairs. Accepted
 outputs retain complete vehicle checks and matching exported geometry. The
-full-suite result is retained evidence with freshly checked source hashes and
-test identities. Isolated lateral/viewer proposals and whole-CLI profiling remain
-unfinished; they are not part of the qualified current algorithm. This is a
+full-suite result is retained historical evidence with recorded source hashes and
+test identities. Subsequent audit repairs change input, CAD, project-history,
+route, continuous swept-envelope and search-budget behavior. Road checks now use
+`road-traversal-2` / `orthogonal-tangents-scoped-exclusions-6`; previous road
+identities cannot certify the new envelope. Isolated lateral/viewer proposals
+and whole-CLI profiling remain unfinished. This is a
 local development checkpoint, with field validation and release work still open.
 
 Earlier qualification milestones follow.
@@ -86,6 +89,20 @@ Hard site definitions, exact-layout conflicts, required routes, and positive
 accessible/EV quotas are also fail-closed. Candidate promotion and final CLI
 publication use the same vehicle/site gates; no official output set is replaced
 after an invalid decision.
+
+Official generation, candidate search and promotion, CLI, and review decisions
+now use `publication.py`. Every required evidence block must explicitly pass,
+scores must be finite, and stalls and aisles must both be present. A road check
+requested by the site requires matching layout identity, explicit requested and
+executed flags, and a passed valid result. A completed failed evaluation remains
+complete; it cannot become a publishable layout.
+
+Phase-1 stall placement and connector geometry live in separate leaf modules
+with compatibility imports in the candidate coordinator. Layout-search input
+configuration does not import search orchestration. Assignment generation still
+visits the same combinations and keeps all compact attempt records, while
+releasing losing full layouts. Exact swept-envelope reuse is scoped to a road
+check or its enclosing repair; current occupancy acceptance is checked again.
 
 The JSON `engineering_validation` block is the combined v0.3 decision surface.
 It records contract/algorithm versions, exact-layout object IDs, active,

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Iterator
 from dataclasses import replace
 from itertools import product
 
@@ -12,6 +13,8 @@ from openparkcad.layout_candidates import LayoutCandidateContext
 from openparkcad.phase1_candidates import collect_phase1_candidate_contexts, iter_phase1_candidates
 from openparkcad.phase1_support import phase1_unsupported_inputs
 from openparkcad.scoring import score_layout, score_total
+from openparkcad.publication import official_layout_valid
+from openparkcad.search_budget import RefinementDeadlineExceeded, check_refinement_deadline
 from openparkcad.contact_retarget import apply_contact_retarget
 from openparkcad.site_constraints import apply_contact_filter, validate_site_constraints
 from openparkcad.road_traversal import apply_road_traversal, road_traversal_satisfied
@@ -24,7 +27,7 @@ def collect_layout_candidate_contexts(site: SiteSpec) -> list[LayoutCandidateCon
     Does not change the legacy ``generate_layout`` ranking path.
     """
     contexts: list[LayoutCandidateContext] = []
-    for main_stall, branch_stall in _candidate_stall_assignments(site):
+    for main_stall, branch_stall in _iter_candidate_stall_assignments(site):
         assigned = _site_with_stall_assignment(site, main_stall, branch_stall)
         contexts.extend(
             collect_phase1_candidate_contexts(assigned, _finalize_candidate, _layout_valid, score_total)
@@ -57,8 +60,7 @@ def _unconstrained_generate(site: SiteSpec) -> LayoutResult:
 
 def generate_layout_legacy(site: SiteSpec, *, context_sink: list | None = None) -> LayoutResult:
     candidates = _candidate_stalls(site)
-    assignments = _candidate_stall_assignments(site)
-    if len(assignments) <= 1:
+    if len(candidates) <= 1:
         selected_site = _site_with_stall_assignment(site, candidates[0], candidates[0])
         layout = _generate_layout_for_site(selected_site, context_sink=context_sink)
         selected = _layout_valid(layout)
@@ -88,15 +90,32 @@ def generate_layout_legacy(site: SiteSpec, *, context_sink: list | None = None) 
         layout = maybe_through_corridor(selected_site, layout, _finalize_candidate, _layout_valid)
         return attach_candidate_snapshot(_with_engineering_validation(layout))
 
-    layouts = [
-        _generate_layout_for_site(
+    # Retain compact audit attempts and only the best full geometry. All
+    # assignments still run in their original order; ties keep the first.
+    best = None
+    best_valid = False
+    best_score = None
+    best_index = 0
+    type_attempts = []
+    assignment_attempts = []
+    assignment_ids = []
+    for index, (main_stall, branch_stall) in enumerate(_iter_candidate_stall_assignments(site)):
+        layout = _generate_layout_for_site(
             _site_with_stall_assignment(site, main_stall, branch_stall),
             context_sink=context_sink,
         )
-        for main_stall, branch_stall in assignments
-    ]
-    valid_layouts = [layout for layout in layouts if _layout_valid(layout)]
-    best = max(valid_layouts or layouts, key=score_total)
+        valid = _layout_valid(layout)
+        total = score_total(layout)
+        if best is None or (valid and not best_valid) or (valid == best_valid and total > best_score):
+            best, best_valid, best_score, best_index = layout, valid, total, index
+        assigned_main = layout.site.main_stall or layout.site.stall
+        assigned_branch = layout.site.branch_stall or layout.site.stall
+        assignment_ids.append((assigned_main.id, assigned_branch.id))
+        type_attempts.append(_stall_type_attempt(layout, selected=False)
+                             if assigned_main.id == assigned_branch.id else None)
+        assignment_attempts.append(_stall_assignment_attempt(layout, selected=False))
+    assert best is not None
+    selected_layout = best
     from openparkcad.through_corridor import maybe_through_corridor
 
     best = maybe_through_corridor(best.site, best, _finalize_candidate, _layout_valid)
@@ -125,32 +144,28 @@ def generate_layout_legacy(site: SiteSpec, *, context_sink: list | None = None) 
         "selected_stall_assignment",
         _assignment_dict(selected_main, selected_branch) if best_is_valid else {},
     )
+    # The original selected object receives normalized site metadata before
+    # attempts are reported. A replacement corridor leaves the original
+    # assignment attempts untouched, as in the eager implementation.
+    if best is selected_layout:
+        assignment_attempts[best_index] = _stall_assignment_attempt(best, selected=False)
+        assignment_ids[best_index] = (selected_main.id, selected_branch.id)
+        type_attempts[best_index] = _stall_type_attempt(best, selected=False) \
+            if selected_main.id == selected_branch.id else None
+    for index, attempt in enumerate(assignment_attempts):
+        selected = best_is_valid and assignment_ids[index] == (selected_main.id, selected_branch.id)
+        attempt["selected"] = selected
+        if type_attempts[index] is not None:
+            type_attempts[index]["selected"] = selected
     object.__setattr__(
         best,
         "stall_type_attempts",
-        [
-            _stall_type_attempt(
-                layout,
-                selected=best_is_valid
-                and (layout.site.main_stall or layout.site.stall).id == selected_main.id
-                and (layout.site.branch_stall or layout.site.stall).id == selected_branch.id,
-            )
-            for layout in layouts
-            if (layout.site.main_stall or layout.site.stall).id == (layout.site.branch_stall or layout.site.stall).id
-        ],
+        [attempt for attempt in type_attempts if attempt is not None],
     )
     object.__setattr__(
         best,
         "stall_assignment_attempts",
-        [
-            _stall_assignment_attempt(
-                layout,
-                selected=best_is_valid
-                and _assignment_dict(layout.site.main_stall or layout.site.stall, layout.site.branch_stall or layout.site.stall)
-                == _assignment_dict(selected_main, selected_branch),
-            )
-            for layout in layouts
-        ],
+        assignment_attempts,
     )
     object.__setattr__(best, "unsupported_phase1_inputs", phase1_unsupported_inputs(best.site))
     return attach_candidate_snapshot(_with_engineering_validation(best))
@@ -286,10 +301,13 @@ def _candidate_stalls(site: SiteSpec) -> tuple[StallSpec, ...]:
 
 
 def _candidate_stall_assignments(site: SiteSpec) -> tuple[tuple[StallSpec, StallSpec], ...]:
+    """Compatibility helper; generation consumes the lazy iterator directly."""
+    return tuple(_iter_candidate_stall_assignments(site))
+
+
+def _iter_candidate_stall_assignments(site: SiteSpec) -> Iterator[tuple[StallSpec, StallSpec]]:
     candidates = _candidate_stalls(site)
-    if len(candidates) <= 1:
-        return ((candidates[0], candidates[0]),)
-    return tuple(product(candidates, candidates))
+    return product(candidates, candidates)
 
 
 def _site_with_stall_assignment(site: SiteSpec, main_stall: StallSpec, branch_stall: StallSpec) -> SiteSpec:
@@ -390,17 +408,37 @@ def _with_engineering_validation(layout: LayoutResult) -> LayoutResult:
 
 
 def _finalize_candidate(layout: LayoutResult, *, deadline: float | None = None) -> LayoutResult:
-    filtered = apply_maneuver_filter(layout)
-    before = [(stall.id, stall.stall_type_id, tuple(stall.polygon)) for stall in filtered.stalls]
-    filtered = apply_contact_retarget(filtered)
-    after = [(stall.id, stall.stall_type_id, tuple(stall.polygon)) for stall in filtered.stalls]
-    if after != before:
-        filtered = apply_maneuver_filter(filtered)
-    filtered = apply_contact_filter(filtered)
-    validated = _with_site_constraint_validation(_with_graph_validation(filtered))
-    validated = _with_operational_quality(validated)
-    validated = apply_road_traversal(validated, outer_deadline=deadline)
-    return _with_score(_with_engineering_validation(validated))
+    # A refinement must not inherit completed checks from an earlier geometry
+    # when its own validation stops midway. Legacy callers retain their object.
+    current = layout if deadline is None else replace(
+        layout, maneuver_validation={}, graph_validation={}, site_constraint_validation={},
+        operational_quality={}, road_traversal_validation={}, engineering_validation={}, score={},
+    )
+
+    def stage(function, **kwargs):
+        nonlocal current
+        check_refinement_deadline(deadline)
+        current = function(current, **kwargs)
+        check_refinement_deadline(deadline)
+
+    try:
+        stage(apply_maneuver_filter)
+        before = [(stall.id, stall.stall_type_id, tuple(stall.polygon)) for stall in current.stalls]
+        stage(apply_contact_retarget)
+        after = [(stall.id, stall.stall_type_id, tuple(stall.polygon)) for stall in current.stalls]
+        if after != before:
+            stage(apply_maneuver_filter)
+        stage(apply_contact_filter)
+        stage(_with_graph_validation)
+        stage(_with_site_constraint_validation)
+        stage(_with_operational_quality)
+        stage(apply_road_traversal, outer_deadline=deadline)
+        stage(_with_engineering_validation)
+        stage(_with_score)
+        return current
+    except RefinementDeadlineExceeded as exc:
+        exc.partial_layout = current
+        raise
 
 
 def _graph_valid(layout: LayoutResult) -> bool:
@@ -408,15 +446,7 @@ def _graph_valid(layout: LayoutResult) -> bool:
 
 
 def _layout_valid(layout: LayoutResult) -> bool:
-    return (
-        _has_minimum_layout_content(layout)
-        and _graph_valid(layout)
-        and _maneuver_valid(layout)
-        and _site_constraints_valid(layout)
-        and _engineering_valid(layout)
-        and _operational_valid(layout)
-        and _road_traversal_valid(layout)
-    )
+    return official_layout_valid(layout)
 
 
 def _has_minimum_layout_content(layout: LayoutResult) -> bool:

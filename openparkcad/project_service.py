@@ -10,7 +10,7 @@ from copy import deepcopy
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable
 
-from openparkcad.cli import _final_layout_errors
+from openparkcad.publication import official_layout_errors
 from openparkcad.generator import generate_layout
 from openparkcad.layout_locks import (
     LayoutLock,
@@ -167,7 +167,7 @@ class ProjectService:
                     digest,
                     TaskResult(revision=revision, input_digest=digest, status="conflict", layout=self.last_accepted, conflicts=conflicts),
                 )
-            errors = _final_layout_errors(layout)
+            errors = official_layout_errors(layout)
             if errors:
                 return self._finish_if_current(
                     revision,
@@ -198,7 +198,7 @@ class ProjectService:
                 return False
             if result.status == "accepted" and result.layout is not None:
                 locks = [parse_lock(item) for item in self.state.revisions[-1].locks]
-                if (_final_layout_errors(result.layout) or not locks_satisfied(result.layout, locks)[0]
+                if (official_layout_errors(result.layout) or not locks_satisfied(result.layout, locks)[0]
                         or lock_site_conflicts(result.layout, locks)):
                     return False
                 self.last_accepted = result.layout
@@ -216,7 +216,8 @@ class ProjectService:
         with self._lock:
             if len(self.state.undo_stack) < 2:
                 return
-            current = self.state.undo_stack.pop()
+            current = deepcopy(self.state.to_record())
+            self.state.undo_stack.pop()
             self.state.redo_stack.append(current)
             previous = self.state.undo_stack[-1]
             restored = _state_from_record(previous)
@@ -226,9 +227,8 @@ class ProjectService:
         with self._lock:
             if not self.state.redo_stack:
                 return
-            current = self.state.to_record()
             nxt = self.state.redo_stack.pop()
-            self.state.undo_stack.append(current)
+            self.state.undo_stack.append(deepcopy(nxt))
             restored = _state_from_record(nxt)
             self._apply_restored_state(restored)
 
@@ -238,7 +238,7 @@ class ProjectService:
         from openparkcad.candidate_snapshot import _with_recomputed_validation
 
         rebuilt = _with_recomputed_validation(self.last_accepted)
-        errors = _final_layout_errors(rebuilt)
+        errors = official_layout_errors(rebuilt)
         if errors:
             raise ValueError("; ".join(errors))
         return rebuilt
@@ -328,11 +328,11 @@ class ProjectService:
             self.state.object_ids.setdefault(stall.id, f"project:stall:{stall.id}")
 
     def _push_history(self) -> None:
-        self.state.undo_stack.append(self.state.to_record())
+        self.state.undo_stack.append(deepcopy(self.state.to_record()))
         self.state.redo_stack.clear()
 
 
 def _state_from_record(raw: dict[str, Any]) -> ProjectState:
     from openparkcad.project_model import parse_project
 
-    return parse_project(raw)
+    return parse_project(deepcopy(raw))

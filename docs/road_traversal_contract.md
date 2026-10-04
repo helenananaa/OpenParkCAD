@@ -1,4 +1,4 @@
-# Road traversal contract (road-traversal-1)
+# Road traversal contract (road-traversal-2)
 
 This contract is implemented by `openparkcad.road_traversal` and related
 modules. It is the runtime source of truth for requested interior journeys.
@@ -122,9 +122,17 @@ index. This is a broad-phase performance screen, not a clearance reduction.
 
 Evidence is bound to the exact aisle/stall geometry, entrance headings,
 vehicle parameters, occupancy assumptions, policy, algorithm version
-`road-traversal-1` and template revision
-`orthogonal-tangents-scoped-exclusions-5`. A candidate id or stall count is not an identity. Official
+`road-traversal-2` and template revision
+`orthogonal-tangents-scoped-exclusions-6`. A candidate id or stall count is not an identity. Official
 rebuilds re-run the check on the rebuilt object.
+
+For each constant-curvature sample interval the endpoint-footprint convex hull
+is expanded by `rho * delta_heading_radians**2 / 8`, where `rho` is the largest
+expanded body-corner radius about the instantaneous centre of rotation. This
+linear interpolation error bound encloses the continuous safety-margin body,
+including the outward corner arcs missed by an endpoint-only convex hull.
+The same envelope protects obstacle and allowed-area checks. It replaces the
+old obstacle-only sagitta expansion; old identities require revalidation.
 
 Executed checks include `pose_graph`, a summary of directed reachability among
 the sampled vehicle poses and validated transition templates. In particular,

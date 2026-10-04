@@ -44,7 +44,7 @@ def test_reused_growth_matches_uncached_collision_evidence(angle, origin, exclud
         assert semantic(reused) == semantic(plain)
 
 
-def test_growth_reuses_each_geometry_but_separates_radii_and_layouts(monkeypatch):
+def test_continuous_envelope_needs_no_second_obstacle_growth(monkeypatch):
     obstacle = box(20, 20, 21, 21)
     scene = occupancy({"remote": obstacle})
     original_buffer = BaseGeometry.buffer
@@ -62,12 +62,14 @@ def test_growth_reuses_each_geometry_but_separates_radii_and_layouts(monkeypatch
         evaluate_motion(vehicle, VehiclePose(0, 0), (straight_motion(8),),
                         allowed=scene.road_pavement, obstacles=scene.motion_obstacles(None),
                         policy=current, family="test_growth")
-    assert len(calls) == 2 and calls[0] != calls[1]
+    assert calls == []
+    assert len(scene._motion_buffers.geometry_checks.entries) == 1
     other_scene = occupancy({"remote": obstacle})
     evaluate_motion(vehicle, VehiclePose(0, 0), (straight_motion(8),),
                     allowed=other_scene.road_pavement, obstacles=other_scene.motion_obstacles(None),
                     policy=policy, family="test_growth")
-    assert len(calls) == 3
+    assert calls == []
+    assert len(other_scene._motion_buffers.geometry_checks.entries) == 1
 
 
 def test_replaced_stall_geometry_and_exclusion_never_reuse_stale_obstacles():
