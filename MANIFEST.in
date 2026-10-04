@@ -1,0 +1,4 @@
+recursive-include tests *.py *.json
+include examples/*.json
+include tools/benchmark_generation_quality.py tools/benchmark_layouts.py tools/v0_5_n9_matrix.py
+include benchmarks/layout_v0_4.json benchmarks/layout_v0_5.json

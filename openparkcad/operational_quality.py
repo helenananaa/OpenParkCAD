@@ -1,21 +1,70 @@
 from __future__ import annotations
 
-from heapq import heappop, heappush
+from heapq import heappop as heappop, heappush as heappush
 from itertools import combinations
 from typing import Any
 
-from shapely import affinity
-from shapely.geometry import LineString, Point as ShapelyPoint, Polygon as ShapelyPolygon
+from shapely import affinity as affinity
+from shapely.geometry import LineString as LineString, Point as ShapelyPoint, Polygon as ShapelyPolygon
 
-from openparkcad.models import LayoutResult, ParkingAisle, ParkingStall, SiteSpec
+from openparkcad.models import LayoutResult, ParkingAisle as ParkingAisle, ParkingStall as ParkingStall, SiteSpec
 from openparkcad.site_constraints import declared_constraint_geometries
 from openparkcad.traffic_graph import build_traffic_graph
 
-
-_PASSING_BAY_FEATURE_TYPES = {
-    "passing_bay",
-    "passing_bay_area",
-}
+# Preserve the original helper import paths as the report coordinator shrinks.
+from openparkcad.operational_geometry import (
+    _PASSING_BAY_FEATURE_TYPES as _PASSING_BAY_FEATURE_TYPES,
+    _junction_point as _junction_point,
+    _conflicting_stalls as _conflicting_stalls,
+    _passing_bay_markers as _passing_bay_markers,
+    _passing_bay_reports as _passing_bay_reports,
+    _passing_bay_spacing_reports as _passing_bay_spacing_reports,
+    _passing_bay_spacing_anchors as _passing_bay_spacing_anchors,
+    _project_aisle_junctions as _project_aisle_junctions,
+    _aisle_endpoint_context as _aisle_endpoint_context,
+    _endpoint_junction_aisle_ids as _endpoint_junction_aisle_ids,
+    _passing_bay_spacing_gaps as _passing_bay_spacing_gaps,
+    _passing_bay_gap_type as _passing_bay_gap_type,
+    _passing_bay_gap_network_type as _passing_bay_gap_network_type,
+    _longest_gap_type as _longest_gap_type,
+    _project_passing_bays as _project_passing_bays,
+    _aisle_axis_line as _aisle_axis_line,
+    _passing_bay_geometry as _passing_bay_geometry,
+    _feature_geometry_polygon as _feature_geometry_polygon,
+    _passing_bay_center as _passing_bay_center,
+    _associated_passing_bay_aisle as _associated_passing_bay_aisle,
+    _normalized_feature_type as _normalized_feature_type,
+    _optional_positive_float as _optional_positive_float,
+    _raw_point as _raw_point,
+)
+from openparkcad.operational_metrics import (
+    _narrow_two_way_summary as _narrow_two_way_summary,
+    _directionality_node_issues as _directionality_node_issues,
+    _directionality_stall_issues as _directionality_stall_issues,
+    _directionality_summary as _directionality_summary,
+    _issue_counts as _issue_counts,
+    _junction_merge_issue_counts as _junction_merge_issue_counts,
+    _selected_aisle_class as _selected_aisle_class,
+    _is_narrow_two_way_class as _is_narrow_two_way_class,
+    _aisle_class_report as _aisle_class_report,
+    _route_summary as _route_summary,
+    _weighted_adjacency as _weighted_adjacency,
+    _reachable_node_ids as _reachable_node_ids,
+    _shortest_distances as _shortest_distances,
+    _edge_weight as _edge_weight,
+    _add_weighted_arc as _add_weighted_arc,
+    _add_arc as _add_arc,
+    _finite_distance as _finite_distance,
+    _average_route_length as _average_route_length,
+    _max_route_length as _max_route_length,
+    _max_path_length as _max_path_length,
+    _longest_route_stall_id as _longest_route_stall_id,
+    _max_report_value as _max_report_value,
+    _longest_spacing_gap_type as _longest_spacing_gap_type,
+    _endpoint_meeting_risk_count as _endpoint_meeting_risk_count,
+    _entrance_meeting_risk_count as _entrance_meeting_risk_count,
+    _junction_meeting_risk_count as _junction_meeting_risk_count,
+)
 
 
 def operational_quality_report(layout: LayoutResult) -> dict[str, Any]:
@@ -170,40 +219,6 @@ def _entrance_throat_reports(layout: LayoutResult) -> list[dict[str, Any]]:
             }
         )
     return reports
-
-
-def _junction_point(left: ShapelyPolygon, right: ShapelyPolygon) -> tuple[float, float] | None:
-    if left.distance(right) > 1e-6:
-        return None
-    intersection = left.intersection(right)
-    if intersection.is_empty:
-        return None
-    centroid = intersection.centroid
-    return (float(centroid.x), float(centroid.y))
-
-
-def _conflicting_stalls(
-    stalls: list[ParkingStall],
-    zone,
-    point: tuple[float, float],
-) -> list[dict[str, Any]]:
-    conflicts: list[dict[str, Any]] = []
-    junction_point = ShapelyPoint(point)
-    for stall in stalls:
-        polygon = ShapelyPolygon(stall.polygon)
-        overlap_area = polygon.intersection(zone).area
-        if overlap_area <= 1e-6:
-            continue
-        conflicts.append(
-            {
-                "stall_id": stall.id,
-                "served_by_aisle_id": stall.served_by_aisle_id,
-                "aisle_side": stall.aisle_side,
-                "overlap_area": float(overlap_area),
-                "distance_to_center": float(polygon.distance(junction_point)),
-            }
-        )
-    return conflicts
 
 
 def _junction_clearance_radius(site: SiteSpec) -> float:
@@ -763,89 +778,6 @@ def _narrow_two_way_risk_reports(layout: LayoutResult) -> dict[str, Any]:
     }
 
 
-def _narrow_two_way_summary(
-    aisle_issues: list[dict[str, Any]],
-    stall_issues: list[dict[str, Any]],
-    checked_stall_count: int,
-    aisle_class,
-    passing_bays: list[dict[str, Any]],
-    passing_bay_reports: list[dict[str, Any]],
-    passing_bay_spacing_reports: list[dict[str, Any]],
-    meeting_risks: list[dict[str, Any]],
-    junction_merge_risks: list[dict[str, Any]],
-    min_passing_bays: int | None,
-) -> dict[str, Any]:
-    affected_stall_count = len(stall_issues)
-    is_narrow_two_way = _is_narrow_two_way_class(aisle_class)
-    passing_bay_marker_count = len(passing_bays)
-    usable_passing_bay_count = sum(1 for item in passing_bay_reports if item.get("usable"))
-    invalid_passing_bay_count = len(passing_bay_reports) - usable_passing_bay_count
-    spacing_issue_count = sum(1 for item in passing_bay_spacing_reports if item.get("issue"))
-    longest_spacing = _max_report_value(passing_bay_spacing_reports, "longest_unserved_gap")
-    exceeded_gap_count = sum(int(item.get("exceeded_gap_count", 0)) for item in passing_bay_spacing_reports)
-    endpoint_gap_count = sum(int(item.get("endpoint_gap_count", 0)) for item in passing_bay_spacing_reports)
-    projected_junction_count = sum(
-        int(item.get("projected_junction_count", 0)) for item in passing_bay_spacing_reports
-    )
-    junction_gap_count = sum(int(item.get("junction_gap_count", 0)) for item in passing_bay_spacing_reports)
-    meeting_risk_counts = _issue_counts(meeting_risks)
-    junction_merge_issue_counts = _junction_merge_issue_counts(junction_merge_risks)
-    shortage_count = (
-        max(min_passing_bays - usable_passing_bay_count, 0)
-        if is_narrow_two_way and min_passing_bays is not None
-        else 0
-    )
-    return {
-        "selected_aisle_class": _aisle_class_report(aisle_class),
-        "is_narrow_two_way": is_narrow_two_way,
-        "passing_bay_model_available": bool(passing_bays),
-        "passing_bay_marker_count": passing_bay_marker_count,
-        "usable_passing_bay_count": usable_passing_bay_count,
-        "invalid_passing_bay_count": invalid_passing_bay_count,
-        "passing_bay_geometry_checked": is_narrow_two_way,
-        "passing_bay_spacing_checked": bool(passing_bay_spacing_reports),
-        "passing_bay_spacing_issue_count": spacing_issue_count,
-        "passing_bay_spacing_exceeded_gap_count": exceeded_gap_count,
-        "passing_bay_endpoint_gap_count": endpoint_gap_count,
-        "passing_bay_projected_junction_count": projected_junction_count,
-        "passing_bay_junction_gap_count": junction_gap_count,
-        "longest_passing_bay_gap": longest_spacing,
-        "longest_passing_bay_gap_type": _longest_spacing_gap_type(passing_bay_spacing_reports, longest_spacing),
-        "meeting_risk_count": len(meeting_risks),
-        "full_aisle_meeting_risk_count": meeting_risk_counts.get("full_aisle_without_meeting_refuge", 0),
-        "endpoint_meeting_trap_count": _endpoint_meeting_risk_count(meeting_risk_counts),
-        "entrance_meeting_trap_count": _entrance_meeting_risk_count(meeting_risk_counts),
-        "junction_meeting_trap_count": _junction_meeting_risk_count(meeting_risk_counts),
-        "mid_segment_meeting_risk_count": meeting_risk_counts.get("refuge_to_refuge_gap_exceeds_limit", 0),
-        "meeting_risk_counts": meeting_risk_counts,
-        "junction_merge_issue_count": len(junction_merge_risks),
-        "junction_merge_missing_refuge_count": junction_merge_issue_counts.get("multi_approach_junction_without_refuge", 0),
-        "junction_merge_overlong_approach_count": junction_merge_issue_counts.get("multi_approach_junction_with_overlong_approach", 0),
-        "junction_merge_issue_counts": junction_merge_issue_counts,
-        "min_passing_bays": min_passing_bays,
-        "passing_bay_shortage_count": shortage_count,
-        "narrow_two_way_aisle_count": len(aisle_issues),
-        "affected_stall_count": affected_stall_count,
-        "checked_stall_count": checked_stall_count,
-        "affected_stall_ratio": (
-            float(affected_stall_count / checked_stall_count)
-            if checked_stall_count
-            else 0.0
-        ),
-        "issue": (
-            (
-                "narrow_two_way_passing_bay_spacing_checked"
-                if usable_passing_bay_count
-                else "narrow_two_way_without_usable_passing_bay"
-                if passing_bays
-                else "narrow_two_way_without_passing_bay_model"
-            )
-            if aisle_issues
-            else None
-        ),
-    }
-
-
 def _narrow_two_way_summary_risks(
     summary: dict[str, Any],
     max_stall_ratio: float | None,
@@ -886,74 +818,6 @@ def _narrow_two_way_summary_risks(
     return risks
 
 
-def _directionality_node_issues(graph, reachable_from_entries: set[str], can_reach_exits: set[str]) -> list[dict[str, Any]]:
-    issues: list[dict[str, Any]] = []
-    for node in graph.nodes:
-        if node.kind == "entrance":
-            continue
-        reachable = node.id in reachable_from_entries
-        can_exit = node.id in can_reach_exits
-        issue = None
-        if reachable and not can_exit:
-            issue = "one_way_trap"
-        elif can_exit and not reachable:
-            issue = "exit_only_fragment"
-        elif not reachable and not can_exit:
-            issue = "isolated_directional_fragment"
-        if issue is None:
-            continue
-        issues.append(
-            {
-                "node_id": node.id,
-                "aisle_id": node.ref_id,
-                "node_kind": node.kind,
-                "issue": issue,
-                "reachable_from_entry": reachable,
-                "can_reach_exit": can_exit,
-            }
-        )
-    return issues
-
-
-def _directionality_stall_issues(stall_access, node_issue_by_id: dict[str, dict[str, Any]], issue_risk: float) -> list[dict[str, Any]]:
-    issues: list[dict[str, Any]] = []
-    for access in stall_access:
-        if not access.aisle_node_id or access.aisle_node_id not in node_issue_by_id:
-            continue
-        node_issue = node_issue_by_id[access.aisle_node_id]
-        issues.append(
-            {
-                "stall_id": access.stall_id,
-                "aisle_id": access.aisle_id,
-                "aisle_node_id": access.aisle_node_id,
-                "issue": f"stall_on_{node_issue['issue']}",
-                "node_issue": node_issue["issue"],
-                "risk_score": float(issue_risk),
-            }
-        )
-    return issues
-
-
-def _directionality_summary(node_issues: list[dict[str, Any]], stall_issues: list[dict[str, Any]], checked_stall_count: int) -> dict[str, Any]:
-    node_issue_counts = _issue_counts(node_issues)
-    stall_issue_counts = _issue_counts(stall_issues)
-    stall_issue_count = len(stall_issues)
-    return {
-        "checked_stall_count": checked_stall_count,
-        "node_issue_count": len(node_issues),
-        "stall_issue_count": stall_issue_count,
-        "stall_issue_ratio": float(stall_issue_count / checked_stall_count) if checked_stall_count else 0.0,
-        "one_way_trap_node_count": node_issue_counts.get("one_way_trap", 0),
-        "exit_only_fragment_node_count": node_issue_counts.get("exit_only_fragment", 0),
-        "isolated_directional_fragment_node_count": node_issue_counts.get("isolated_directional_fragment", 0),
-        "stall_on_one_way_trap_count": stall_issue_counts.get("stall_on_one_way_trap", 0),
-        "stall_on_exit_only_fragment_count": stall_issue_counts.get("stall_on_exit_only_fragment", 0),
-        "stall_on_isolated_directional_fragment_count": stall_issue_counts.get("stall_on_isolated_directional_fragment", 0),
-        "node_issue_counts": node_issue_counts,
-        "stall_issue_counts": stall_issue_counts,
-    }
-
-
 def _directionality_summary_risks(
     summary: dict[str, Any],
     max_issue_ratio: float | None,
@@ -977,198 +841,6 @@ def _directionality_summary_risks(
             }
         ]
     return []
-
-
-def _issue_counts(items: list[dict[str, Any]]) -> dict[str, int]:
-    counts: dict[str, int] = {}
-    for item in items:
-        issue = item.get("issue")
-        if issue is None:
-            continue
-        counts[str(issue)] = counts.get(str(issue), 0) + 1
-    return counts
-
-
-def _junction_merge_issue_counts(items: list[dict[str, Any]]) -> dict[str, int]:
-    counts: dict[str, int] = {}
-    for item in items:
-        issues = item.get("issues")
-        if not isinstance(issues, list):
-            issue = item.get("issue")
-            issues = [issue] if issue is not None else []
-        for issue in issues:
-            counts[str(issue)] = counts.get(str(issue), 0) + 1
-    return counts
-
-
-def _selected_aisle_class(site: SiteSpec):
-    if site.fixed_aisle_class:
-        for aisle_class in site.aisle_classes:
-            if aisle_class.id == site.fixed_aisle_class:
-                return aisle_class
-    for aisle_class in site.aisle_classes:
-        if aisle_class.enabled:
-            return aisle_class
-    return None
-
-
-def _is_narrow_two_way_class(aisle_class) -> bool:
-    return bool(
-        aisle_class
-        and aisle_class.capacity == "single_vehicle"
-        and aisle_class.directionality == "two_way"
-    )
-
-
-def _passing_bay_markers(site: SiteSpec) -> list[dict[str, Any]]:
-    markers: list[dict[str, Any]] = []
-    for index, feature in enumerate(site.site_features, start=1):
-        if not isinstance(feature, dict):
-            continue
-        raw_type = feature.get("type") or feature.get("feature_type") or feature.get("kind")
-        feature_type = _normalized_feature_type(raw_type)
-        if feature_type not in _PASSING_BAY_FEATURE_TYPES:
-            continue
-        marker: dict[str, Any] = {
-            "id": str(feature.get("id") or f"passing-bay-{index:03d}"),
-            "type": feature_type,
-        }
-        for key in ("aisle_id", "side", "center", "width", "length", "geometry"):
-            if key in feature:
-                marker[key] = feature[key]
-        markers.append(marker)
-    return markers
-
-
-def _passing_bay_reports(
-    markers: list[dict[str, Any]],
-    aisles: list[ParkingAisle],
-    touch_tolerance: float,
-    min_area: float | None,
-    issue_risk: float,
-) -> list[dict[str, Any]]:
-    aisle_polygons = [(aisle, ShapelyPolygon(aisle.polygon)) for aisle in aisles]
-    reports: list[dict[str, Any]] = []
-    for marker in markers:
-        geometry, geometry_source = _passing_bay_geometry(marker)
-        area = float(geometry.area) if geometry is not None else None
-        center = _passing_bay_center(marker, geometry)
-        associated_aisle, aisle_distance, aisle_overlap_area = _associated_passing_bay_aisle(
-            marker,
-            geometry,
-            center,
-            aisle_polygons,
-            touch_tolerance,
-        )
-        issues: list[str] = []
-        if geometry is None:
-            issues.append("passing_bay_geometry_missing")
-        if associated_aisle is None:
-            issues.append("passing_bay_not_associated_with_narrow_two_way_aisle")
-        elif aisle_distance is not None and aisle_distance > touch_tolerance + 1e-9:
-            issues.append("passing_bay_not_adjacent_to_aisle")
-        if min_area is not None and area is not None and area + 1e-9 < min_area:
-            issues.append("passing_bay_area_below_minimum")
-        usable = not issues
-        reports.append(
-            {
-                **marker,
-                "geometry_available": geometry is not None,
-                "geometry_source": geometry_source,
-                "area": area,
-                "center": list(center) if center is not None else None,
-                "associated_aisle_id": associated_aisle.id if associated_aisle else None,
-                "distance_to_associated_aisle": aisle_distance,
-                "aisle_overlap_area": aisle_overlap_area,
-                "usable": usable,
-                "issues": issues,
-                "risk_score": float(issue_risk if issues else 0.0),
-            }
-        )
-    return reports
-
-
-def _passing_bay_spacing_reports(
-    aisles: list[ParkingAisle],
-    passing_bay_reports: list[dict[str, Any]],
-    max_spacing: float | None,
-    spacing_risk: float,
-    site: SiteSpec,
-    all_aisles: list[ParkingAisle],
-) -> list[dict[str, Any]]:
-    reports: list[dict[str, Any]] = []
-    usable_by_aisle: dict[str, list[dict[str, Any]]] = {}
-    for passing_bay in passing_bay_reports:
-        if not passing_bay.get("usable"):
-            continue
-        aisle_id = passing_bay.get("associated_aisle_id")
-        if aisle_id is None:
-            continue
-        usable_by_aisle.setdefault(str(aisle_id), []).append(passing_bay)
-
-    for aisle in aisles:
-        axis = _aisle_axis_line(aisle)
-        if axis is None:
-            issue = "passing_bay_spacing_axis_unavailable"
-            reports.append(
-                {
-                    "aisle_id": aisle.id,
-                    "centerline_length": None,
-                    "usable_passing_bay_count": len(usable_by_aisle.get(aisle.id, [])),
-                    "projected_passing_bays": [],
-                    "projected_junctions": [],
-                    "projected_junction_count": 0,
-                    "gaps": [],
-                    "gap_count": 0,
-                    "exceeded_gap_count": 0,
-                    "endpoint_gap_count": 0,
-                    "junction_gap_count": 0,
-                    "longest_unserved_gap": None,
-                    "max_passing_bay_spacing": max_spacing,
-                    "issue": issue,
-                    "risk_score": float(spacing_risk if max_spacing is not None else 0.0),
-                }
-            )
-            continue
-        assigned = usable_by_aisle.get(aisle.id, [])
-        projected = _project_passing_bays(axis, assigned)
-        projected_junctions = _project_aisle_junctions(axis, aisle, all_aisles)
-        anchors = _passing_bay_spacing_anchors(axis, aisle, projected, projected_junctions, site, all_aisles)
-        gaps = _passing_bay_spacing_gaps(anchors, max_spacing)
-        longest_gap = max((gap["length"] for gap in gaps), default=float(axis.length))
-        exceeded_gap_count = sum(1 for gap in gaps if gap["exceeds_limit"])
-        endpoint_gap_count = sum(1 for gap in gaps if gap["segment_type"] == "endpoint_to_passing_bay")
-        junction_gap_count = sum(
-            1
-            for gap in gaps
-            if gap["start_network_kind"] == "aisle_junction" or gap["end_network_kind"] == "aisle_junction"
-        )
-        issue = (
-            "passing_bay_spacing_exceeds_limit"
-            if max_spacing is not None and longest_gap > max_spacing + 1e-9
-            else None
-        )
-        reports.append(
-            {
-                "aisle_id": aisle.id,
-                "centerline_length": float(axis.length),
-                "usable_passing_bay_count": len(projected),
-                "projected_passing_bays": projected,
-                "projected_junctions": projected_junctions,
-                "projected_junction_count": len(projected_junctions),
-                "gaps": gaps,
-                "gap_count": len(gaps),
-                "exceeded_gap_count": exceeded_gap_count,
-                "endpoint_gap_count": endpoint_gap_count,
-                "junction_gap_count": junction_gap_count,
-                "longest_unserved_gap": float(longest_gap),
-                "longest_unserved_gap_type": _longest_gap_type(gaps),
-                "max_passing_bay_spacing": max_spacing,
-                "issue": issue,
-                "risk_score": float(spacing_risk if issue else 0.0),
-            }
-        )
-    return reports
 
 
 def _narrow_two_way_meeting_risks(
@@ -1317,439 +989,6 @@ def _meeting_issue_for_gap(gap: dict[str, Any]) -> str:
     return "refuge_to_refuge_gap_exceeds_limit"
 
 
-def _passing_bay_spacing_anchors(
-    axis,
-    aisle: ParkingAisle,
-    projected: list[dict[str, Any]],
-    projected_junctions: list[dict[str, Any]],
-    site: SiteSpec,
-    all_aisles: list[ParkingAisle],
-) -> list[dict[str, Any]]:
-    endpoint_context = _aisle_endpoint_context(axis, aisle, site, all_aisles)
-    anchors = [
-        {
-            "kind": "aisle_endpoint",
-            "id": "start",
-            "position_along_aisle": 0.0,
-            **endpoint_context["start"],
-        },
-        *[
-            {
-                "kind": "passing_bay",
-                "id": item["passing_bay_id"],
-                "position_along_aisle": float(item["position_along_aisle"]),
-                "network_kind": "passing_bay_refuge",
-                "network_id": item["passing_bay_id"],
-            }
-            for item in projected
-        ],
-        *[
-            {
-                "kind": "aisle_junction",
-                "id": item["junction_aisle_id"],
-                "position_along_aisle": float(item["position_along_aisle"]),
-                "network_kind": "aisle_junction",
-                "network_id": item["junction_aisle_id"],
-            }
-            for item in projected_junctions
-        ],
-        {
-            "kind": "aisle_endpoint",
-            "id": "end",
-            "position_along_aisle": float(axis.length),
-            **endpoint_context["end"],
-        },
-    ]
-    deduped: dict[tuple[str, str], dict[str, Any]] = {}
-    for anchor in anchors:
-        deduped[(anchor["kind"], anchor["id"])] = anchor
-    return sorted(deduped.values(), key=lambda item: item["position_along_aisle"])
-
-
-def _project_aisle_junctions(
-    axis,
-    aisle: ParkingAisle,
-    all_aisles: list[ParkingAisle],
-) -> list[dict[str, Any]]:
-    current_polygon = ShapelyPolygon(aisle.polygon)
-    if current_polygon.is_empty or current_polygon.area <= 1e-9:
-        return []
-    projected: list[dict[str, Any]] = []
-    seen: set[str] = set()
-    for other in all_aisles:
-        if other.id == aisle.id or other.role == "turnaround":
-            continue
-        if other.parent_aisle_id != aisle.id and aisle.id not in other.connected_aisle_ids:
-            continue
-        other_polygon = ShapelyPolygon(other.polygon)
-        if other_polygon.is_empty or other_polygon.area <= 1e-9:
-            continue
-        if current_polygon.distance(other_polygon) > 1e-6:
-            continue
-        intersection = current_polygon.intersection(other_polygon)
-        if intersection.is_empty:
-            continue
-        position = float(axis.project(intersection.centroid))
-        if position <= 1e-6 or position >= float(axis.length) - 1e-6:
-            continue
-        if other.id in seen:
-            continue
-        seen.add(other.id)
-        projected.append(
-            {
-                "junction_aisle_id": other.id,
-                "position_along_aisle": position,
-                "source": "aisle_intersection_centroid",
-            }
-        )
-    return sorted(projected, key=lambda item: item["position_along_aisle"])
-
-
-def _aisle_endpoint_context(
-    axis,
-    aisle: ParkingAisle,
-    site: SiteSpec,
-    all_aisles: list[ParkingAisle],
-) -> dict[str, dict[str, Any]]:
-    context = {
-        "start": {
-            "network_kind": "aisle_terminal",
-            "network_id": aisle.id,
-        },
-        "end": {
-            "network_kind": "aisle_terminal",
-            "network_id": aisle.id,
-        },
-    }
-    if aisle.connected_to_entrance_id:
-        entrance = next((item for item in site.entrances if item.id == aisle.connected_to_entrance_id), None)
-        if entrance is not None:
-            entrance_position = float(axis.project(ShapelyPoint(entrance.center)))
-            endpoint_key = "start" if entrance_position <= axis.length / 2 else "end"
-            context[endpoint_key] = {
-                "network_kind": "entrance_throat",
-                "network_id": entrance.id,
-            }
-    for key, point in (
-        ("start", ShapelyPoint(axis.coords[0])),
-        ("end", ShapelyPoint(axis.coords[-1])),
-    ):
-        if context[key]["network_kind"] == "entrance_throat":
-            continue
-        junction_ids = _endpoint_junction_aisle_ids(point, aisle, all_aisles)
-        if junction_ids:
-            context[key] = {
-                "network_kind": "aisle_junction",
-                "network_id": ",".join(junction_ids),
-            }
-    return context
-
-
-def _endpoint_junction_aisle_ids(point: ShapelyPoint, aisle: ParkingAisle, all_aisles: list[ParkingAisle]) -> list[str]:
-    junction_ids: list[str] = []
-    for other in all_aisles:
-        if other.id == aisle.id:
-            continue
-        if other.role == "turnaround":
-            continue
-        if point.distance(ShapelyPolygon(other.polygon)) <= 1e-6:
-            junction_ids.append(other.id)
-    return sorted(junction_ids)
-
-
-def _passing_bay_spacing_gaps(
-    anchors: list[dict[str, Any]],
-    max_spacing: float | None,
-) -> list[dict[str, Any]]:
-    gaps: list[dict[str, Any]] = []
-    for left, right in zip(anchors, anchors[1:], strict=False):
-        length = float(right["position_along_aisle"] - left["position_along_aisle"])
-        segment_type = _passing_bay_gap_type(left, right)
-        exceeds_limit = max_spacing is not None and length > max_spacing + 1e-9
-        gaps.append(
-            {
-                "start": float(left["position_along_aisle"]),
-                "end": float(right["position_along_aisle"]),
-                "length": length,
-                "start_kind": left["kind"],
-                "start_id": left["id"],
-                "start_network_kind": left["network_kind"],
-                "start_network_id": left["network_id"],
-                "end_kind": right["kind"],
-                "end_id": right["id"],
-                "end_network_kind": right["network_kind"],
-                "end_network_id": right["network_id"],
-                "segment_type": segment_type,
-                "network_segment_type": _passing_bay_gap_network_type(left, right),
-                "exceeds_limit": exceeds_limit,
-                "issue": "passing_bay_gap_exceeds_limit" if exceeds_limit else None,
-            }
-        )
-    return gaps
-
-
-def _passing_bay_gap_type(left: dict[str, Any], right: dict[str, Any]) -> str:
-    kinds = {left["kind"], right["kind"]}
-    if kinds == {"aisle_endpoint"}:
-        return "no_passing_bay_full_aisle"
-    if "aisle_endpoint" in kinds and "passing_bay" in kinds:
-        return "endpoint_to_passing_bay"
-    if "aisle_endpoint" in kinds and "aisle_junction" in kinds:
-        return "endpoint_to_junction"
-    if "aisle_junction" in kinds and "passing_bay" in kinds:
-        return "junction_to_passing_bay"
-    if kinds == {"aisle_junction"}:
-        return "junction_to_junction"
-    return "passing_bay_to_passing_bay"
-
-
-def _passing_bay_gap_network_type(left: dict[str, Any], right: dict[str, Any]) -> str:
-    kinds = {left["network_kind"], right["network_kind"]}
-    if kinds == {"aisle_terminal"}:
-        return "terminal_to_terminal"
-    if kinds == {"aisle_junction"}:
-        return "junction_to_junction"
-    if "entrance_throat" in kinds and "passing_bay_refuge" in kinds:
-        return "entrance_to_refuge"
-    if "entrance_throat" in kinds and "aisle_junction" in kinds:
-        return "entrance_to_junction"
-    if "entrance_throat" in kinds and "aisle_terminal" in kinds:
-        return "entrance_to_terminal"
-    if "aisle_junction" in kinds and "passing_bay_refuge" in kinds:
-        return "junction_to_refuge"
-    if "aisle_junction" in kinds and "aisle_terminal" in kinds:
-        return "junction_to_terminal"
-    if "aisle_terminal" in kinds and "passing_bay_refuge" in kinds:
-        return "terminal_to_refuge"
-    return "refuge_to_refuge"
-
-
-def _longest_gap_type(gaps: list[dict[str, Any]]) -> str | None:
-    if not gaps:
-        return None
-    longest = max(gaps, key=lambda item: float(item["length"]))
-    return str(longest["segment_type"])
-
-
-def _project_passing_bays(axis, passing_bays: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    projected: list[dict[str, Any]] = []
-    for passing_bay in passing_bays:
-        center = _raw_point(passing_bay.get("center"))
-        if center is None:
-            continue
-        projected.append(
-            {
-                "passing_bay_id": passing_bay["id"],
-                "position_along_aisle": float(axis.project(ShapelyPoint(center))),
-            }
-        )
-    return sorted(projected, key=lambda item: item["position_along_aisle"])
-
-
-def _aisle_axis_line(aisle: ParkingAisle):
-    polygon = ShapelyPolygon(aisle.polygon)
-    if polygon.is_empty or polygon.area <= 1e-9:
-        return None
-    rectangle = polygon.minimum_rotated_rectangle
-    coords = list(rectangle.exterior.coords[:-1])
-    if len(coords) < 4:
-        return None
-    edges = []
-    for start, end in zip(coords, coords[1:] + coords[:1], strict=False):
-        dx = end[0] - start[0]
-        dy = end[1] - start[1]
-        length = (dx * dx + dy * dy) ** 0.5
-        edges.append((length, dx, dy))
-    length, dx, dy = max(edges, key=lambda item: item[0])
-    if length <= 1e-9:
-        return None
-    ux = dx / length
-    uy = dy / length
-    projections = [x * ux + y * uy for x, y in coords]
-    centroid = rectangle.centroid
-    centroid_projection = centroid.x * ux + centroid.y * uy
-    start_offset = min(projections) - centroid_projection
-    end_offset = max(projections) - centroid_projection
-    return LineString(
-        [
-            (centroid.x + ux * start_offset, centroid.y + uy * start_offset),
-            (centroid.x + ux * end_offset, centroid.y + uy * end_offset),
-        ]
-    )
-
-
-def _passing_bay_geometry(marker: dict[str, Any]):
-    geometry = marker.get("geometry")
-    if isinstance(geometry, dict):
-        parsed = _feature_geometry_polygon(geometry)
-        if parsed is not None and parsed.area > 1e-9:
-            return parsed, str(geometry.get("type", "geometry"))
-    center = _raw_point(marker.get("center"))
-    width = _optional_positive_float(marker.get("width"))
-    length = _optional_positive_float(marker.get("length") if "length" in marker else marker.get("height"))
-    if center is not None and width is not None and length is not None:
-        cx, cy = center
-        polygon = ShapelyPolygon(
-            [
-                (cx - width / 2, cy - length / 2),
-                (cx + width / 2, cy - length / 2),
-                (cx + width / 2, cy + length / 2),
-                (cx - width / 2, cy + length / 2),
-            ]
-        )
-        return polygon, "center_width_length"
-    return None, None
-
-
-def _feature_geometry_polygon(geometry: dict[str, Any]):
-    geometry_type = _normalized_feature_type(geometry.get("type"))
-    if geometry_type == "polygon":
-        points = [_raw_point(item) for item in geometry.get("points", [])]
-        clean_points = [item for item in points if item is not None]
-        if len(clean_points) >= 3:
-            return ShapelyPolygon(clean_points)
-        return None
-    if geometry_type == "rectangle":
-        origin = _raw_point(geometry.get("origin"))
-        width = _optional_positive_float(geometry.get("width"))
-        height = _optional_positive_float(geometry.get("height") if "height" in geometry else geometry.get("length"))
-        if origin is None or width is None or height is None:
-            return None
-        polygon = ShapelyPolygon([(0.0, 0.0), (width, 0.0), (width, height), (0.0, height)])
-        polygon = affinity.rotate(
-            polygon,
-            float(geometry.get("rotation_degrees", 0.0)),
-            origin=(0.0, 0.0),
-            use_radians=False,
-        )
-        return affinity.translate(polygon, xoff=origin[0], yoff=origin[1])
-    if geometry_type == "circle":
-        center = _raw_point(geometry.get("center"))
-        radius = _optional_positive_float(geometry.get("radius"))
-        if center is None or radius is None:
-            return None
-        return ShapelyPoint(center).buffer(radius)
-    if geometry_type == "polyline_buffer":
-        points = [_raw_point(item) for item in geometry.get("points", [])]
-        clean_points = [item for item in points if item is not None]
-        width = _optional_positive_float(geometry.get("width"))
-        if len(clean_points) < 2 or width is None:
-            return None
-        return LineString(clean_points).buffer(width / 2, cap_style="flat", join_style="mitre")
-    return None
-
-
-def _passing_bay_center(marker: dict[str, Any], geometry) -> tuple[float, float] | None:
-    explicit = _raw_point(marker.get("center"))
-    if explicit is not None:
-        return explicit
-    if geometry is not None:
-        centroid = geometry.centroid
-        return (float(centroid.x), float(centroid.y))
-    return None
-
-
-def _associated_passing_bay_aisle(
-    marker: dict[str, Any],
-    geometry,
-    center: tuple[float, float] | None,
-    aisle_polygons,
-    touch_tolerance: float,
-):
-    if not aisle_polygons:
-        return None, None, None
-    marker_aisle_id = marker.get("aisle_id")
-    candidates = [
-        item
-        for item in aisle_polygons
-        if marker_aisle_id is not None and item[0].id == str(marker_aisle_id)
-    ]
-    if not candidates:
-        candidates = aisle_polygons
-    target = geometry if geometry is not None else ShapelyPoint(center) if center is not None else None
-    if target is None:
-        if marker_aisle_id is not None and candidates:
-            return candidates[0][0], None, None
-        return None, None, None
-    measured = [
-        (
-            aisle,
-            float(target.distance(polygon)),
-            float(target.intersection(polygon).area) if geometry is not None else 0.0,
-        )
-        for aisle, polygon in candidates
-    ]
-    if not measured:
-        return None, None, None
-    aisle, distance, overlap_area = min(measured, key=lambda item: item[1])
-    if marker_aisle_id is None and distance > touch_tolerance + 1e-9:
-        return None, distance, overlap_area
-    return aisle, distance, overlap_area
-
-
-def _normalized_feature_type(raw: object) -> str:
-    if raw is None:
-        return ""
-    return str(raw).strip().lower().replace("-", "_")
-
-
-def _aisle_class_report(aisle_class) -> dict[str, Any] | None:
-    if aisle_class is None:
-        return None
-    return {
-        "id": aisle_class.id,
-        "width": aisle_class.width,
-        "capacity": aisle_class.capacity,
-        "directionality": aisle_class.directionality,
-        "centerline_crossing": aisle_class.centerline_crossing,
-        "enabled": aisle_class.enabled,
-    }
-
-
-def _route_summary(routes: list[dict[str, Any]]) -> dict[str, Any]:
-    finite_routes = [
-        route
-        for route in routes
-        if isinstance(route.get("route_length"), int | float)
-    ]
-    issue_counts: dict[str, int] = {}
-    for route in routes:
-        issues = route.get("issues", [])
-        if not isinstance(issues, list):
-            continue
-        for issue in issues:
-            issue_counts[str(issue)] = issue_counts.get(str(issue), 0) + 1
-    turnaround_dependency_count = len(
-        [
-            route
-            for route in routes
-            if bool(route.get("depends_on_dead_end_turnaround"))
-        ]
-    )
-    long_route_count = issue_counts.get("route_length_exceeds_limit", 0)
-    return {
-        "checked_stall_count": len(routes),
-        "route_with_length_count": len(finite_routes),
-        "average_route_length": _average_route_length(finite_routes),
-        "max_route_length": _max_route_length(finite_routes),
-        "max_entry_path_length": _max_path_length(routes, "entry_path_length"),
-        "max_exit_path_length": _max_path_length(routes, "exit_path_length"),
-        "longest_route_stall_id": _longest_route_stall_id(finite_routes),
-        "turnaround_dependency_count": turnaround_dependency_count,
-        "turnaround_dependency_ratio": (
-            float(turnaround_dependency_count / len(routes))
-            if routes
-            else 0.0
-        ),
-        "missing_entry_path_count": issue_counts.get("missing_entry_path", 0),
-        "missing_exit_path_count": issue_counts.get("missing_exit_path", 0),
-        "route_length_exceeds_limit_count": issue_counts.get("route_length_exceeds_limit", 0),
-        "long_route_ratio": float(long_route_count / len(routes)) if routes else 0.0,
-        "depends_on_dead_end_turnaround_count": issue_counts.get("depends_on_dead_end_turnaround", 0),
-        "issue_counts": issue_counts,
-    }
-
-
 def _route_summary_risks(
     summary: dict[str, Any],
     max_turnaround_dependency_ratio: float | None,
@@ -1813,167 +1052,6 @@ def _route_summary_risks(
     return risks
 
 
-def _weighted_adjacency(edges, node_points: dict[str, tuple[float, float]], reverse: bool) -> dict[str, list[tuple[str, float]]]:
-    adjacency: dict[str, list[tuple[str, float]]] = {}
-    for edge in edges:
-        _add_weighted_arc(adjacency, edge.from_node_id, edge.to_node_id, _edge_weight(edge.from_node_id, edge.to_node_id, node_points))
-        if edge.directionality == "two_way":
-            _add_weighted_arc(adjacency, edge.to_node_id, edge.from_node_id, _edge_weight(edge.to_node_id, edge.from_node_id, node_points))
-    if not reverse:
-        return adjacency
-    reversed_adjacency: dict[str, list[tuple[str, float]]] = {}
-    for source, targets in adjacency.items():
-        for target, weight in targets:
-            _add_weighted_arc(reversed_adjacency, target, source, weight)
-    return reversed_adjacency
-
-
-def _reachable_node_ids(edges, starts: set[str], reverse: bool) -> set[str]:
-    adjacency: dict[str, set[str]] = {}
-    for edge in edges:
-        _add_arc(adjacency, edge.from_node_id, edge.to_node_id)
-        if edge.directionality == "two_way":
-            _add_arc(adjacency, edge.to_node_id, edge.from_node_id)
-    if reverse:
-        reversed_adjacency: dict[str, set[str]] = {}
-        for source, targets in adjacency.items():
-            for target in targets:
-                _add_arc(reversed_adjacency, target, source)
-        adjacency = reversed_adjacency
-
-    seen: set[str] = set()
-    stack = list(starts)
-    while stack:
-        node_id = stack.pop()
-        if node_id in seen:
-            continue
-        seen.add(node_id)
-        stack.extend(sorted(adjacency.get(node_id, set()) - seen))
-    return seen
-
-
-def _shortest_distances(adjacency: dict[str, list[tuple[str, float]]], starts: set[str]) -> dict[str, float]:
-    distances: dict[str, float] = {}
-    heap: list[tuple[float, str]] = []
-    for start in sorted(starts):
-        heappush(heap, (0.0, start))
-    while heap:
-        distance, node_id = heappop(heap)
-        if node_id in distances:
-            continue
-        distances[node_id] = distance
-        for target, weight in adjacency.get(node_id, []):
-            if target not in distances:
-                heappush(heap, (distance + weight, target))
-    return distances
-
-
-def _edge_weight(source: str, target: str, node_points: dict[str, tuple[float, float]]) -> float:
-    left = node_points.get(source)
-    right = node_points.get(target)
-    if left is None or right is None:
-        return 1.0
-    dx = left[0] - right[0]
-    dy = left[1] - right[1]
-    return float((dx * dx + dy * dy) ** 0.5)
-
-
-def _add_weighted_arc(adjacency: dict[str, list[tuple[str, float]]], source: str, target: str, weight: float) -> None:
-    adjacency.setdefault(source, []).append((target, weight))
-
-
-def _add_arc(adjacency: dict[str, set[str]], source: str, target: str) -> None:
-    adjacency.setdefault(source, set()).add(target)
-
-
-def _finite_distance(value: float | None) -> float | None:
-    return None if value is None else float(value)
-
-
-def _average_route_length(routes: list[dict[str, Any]]) -> float | None:
-    if not routes:
-        return None
-    return float(sum(float(route["route_length"]) for route in routes) / len(routes))
-
-
-def _max_route_length(routes: list[dict[str, Any]]) -> float | None:
-    if not routes:
-        return None
-    return float(max(float(route["route_length"]) for route in routes))
-
-
-def _max_path_length(routes: list[dict[str, Any]], key: str) -> float | None:
-    values = [
-        float(route[key])
-        for route in routes
-        if isinstance(route.get(key), int | float)
-    ]
-    return max(values) if values else None
-
-
-def _longest_route_stall_id(routes: list[dict[str, Any]]) -> str | None:
-    if not routes:
-        return None
-    longest = max(routes, key=lambda item: float(item["route_length"]))
-    stall_id = longest.get("stall_id")
-    return str(stall_id) if stall_id is not None else None
-
-
-def _max_report_value(reports: list[dict[str, Any]], key: str) -> float | None:
-    values = [float(item[key]) for item in reports if isinstance(item.get(key), int | float)]
-    return max(values) if values else None
-
-
-def _longest_spacing_gap_type(reports: list[dict[str, Any]], longest_spacing: float | None) -> str | None:
-    if longest_spacing is None:
-        return None
-    for item in reports:
-        if not isinstance(item.get("longest_unserved_gap"), int | float):
-            continue
-        if abs(float(item["longest_unserved_gap"]) - longest_spacing) <= 1e-9:
-            gap_type = item.get("longest_unserved_gap_type")
-            return str(gap_type) if gap_type is not None else None
-    return None
-
-
-def _endpoint_meeting_risk_count(counts: dict[str, int]) -> int:
-    return sum(
-        counts.get(issue, 0)
-        for issue in (
-            "endpoint_to_refuge_gap_exceeds_limit",
-            "entrance_to_refuge_gap_exceeds_limit",
-            "terminal_to_refuge_gap_exceeds_limit",
-            "entrance_to_terminal_without_meeting_refuge",
-            "entrance_to_junction_gap_exceeds_limit",
-            "junction_to_terminal_gap_exceeds_limit",
-            "junction_to_refuge_gap_exceeds_limit",
-            "junction_to_junction_gap_exceeds_limit",
-        )
-    )
-
-
-def _entrance_meeting_risk_count(counts: dict[str, int]) -> int:
-    return sum(
-        counts.get(issue, 0)
-        for issue in (
-            "entrance_to_refuge_gap_exceeds_limit",
-            "entrance_to_terminal_without_meeting_refuge",
-        )
-    )
-
-
-def _junction_meeting_risk_count(counts: dict[str, int]) -> int:
-    return sum(
-        counts.get(issue, 0)
-        for issue in (
-            "entrance_to_junction_gap_exceeds_limit",
-            "junction_to_terminal_gap_exceeds_limit",
-            "junction_to_refuge_gap_exceeds_limit",
-            "junction_to_junction_gap_exceeds_limit",
-        )
-    )
-
-
 def _operational_quality_mode(site: SiteSpec) -> str:
     raw = site.optimization.get("operational_quality_mode", "score_only")
     mode = str(raw)
@@ -2001,30 +1079,11 @@ def _optional_nonnegative_float(raw: object) -> float | None:
         return None
 
 
-def _optional_positive_float(raw: object) -> float | None:
-    if raw is None:
-        return None
-    try:
-        value = float(raw)
-    except (TypeError, ValueError):
-        return None
-    return value if value > 0 else None
-
-
 def _optional_nonnegative_int(raw: object) -> int | None:
     value = _optional_nonnegative_float(raw)
     if value is None:
         return None
     return int(value)
-
-
-def _raw_point(raw: object) -> tuple[float, float] | None:
-    if not isinstance(raw, list | tuple) or len(raw) != 2:
-        return None
-    try:
-        return (float(raw[0]), float(raw[1]))
-    except (TypeError, ValueError):
-        return None
 
 
 def _optional_ratio(raw: object) -> float | None:

@@ -179,6 +179,18 @@ def _vehicle_footprint_vertices(
     and rear.
     """
 
+    frame = _vehicle_body_frame(vehicle, pose, include_margin=include_margin, rear_overhang=rear_overhang)
+    return _vertices_in_body_frame(pose, frame)
+
+
+def _vehicle_body_frame(
+    vehicle: VehicleSpec,
+    pose: VehiclePose,
+    *,
+    include_margin: bool = True,
+    rear_overhang: float | None = None,
+) -> tuple[float, float, float]:
+    """Resolve fixed body extents, preserving first-pose validation order."""
     resolution = resolve_vehicle_overhangs(vehicle, rear_overhang=rear_overhang)
     if not resolution.valid or resolution.front_overhang is None or resolution.rear_overhang is None:
         raise ValueError(resolution.reason or "Vehicle overhangs cannot be resolved")
@@ -192,6 +204,12 @@ def _vehicle_footprint_vertices(
     rear_x = -resolution.rear_overhang - margin
     front_x = vehicle.wheelbase + resolution.front_overhang + margin
     half_width = vehicle.width / 2.0 + margin
+    return rear_x, front_x, half_width
+
+
+def _vertices_in_body_frame(pose: VehiclePose, frame: tuple[float, float, float]) -> list[Point]:
+    """Apply the original scalar rotation to an already checked body frame."""
+    rear_x, front_x, half_width = frame
     angle = pose.heading_degrees * math.pi / 180.0
     cosine, sine = math.cos(angle), math.sin(angle)
     # Preserve Shapely's axis-aligned rotation convention without building
@@ -205,6 +223,31 @@ def _vehicle_footprint_vertices(
         for x, y in ((rear_x, -half_width), (front_x, -half_width),
                      (front_x, half_width), (rear_x, half_width))
     ]
+
+
+def _vehicle_footprint_batch_vertices(
+    vehicle: VehicleSpec,
+    poses: Sequence[VehiclePose],
+    rear_overhang: float | None,
+) -> list[list[Point]]:
+    """Reuse fixed dimensions only for immutable standard model objects."""
+    if not poses:
+        return []
+    values = (vehicle.length, vehicle.width, vehicle.wheelbase, vehicle.front_overhang,
+              vehicle.rear_overhang, vehicle.swept_path_margin, rear_overhang) if type(vehicle) is VehicleSpec else ()
+    if (type(vehicle) is not VehicleSpec
+            or any(value is not None and type(value) not in (float, int) for value in values)
+            or any(type(pose) is not VehiclePose for pose in poses)
+            or any(type(value) not in (float, int) for pose in poses
+                   for value in (pose.x, pose.y, pose.heading_degrees))):
+        return [_vehicle_footprint_vertices(vehicle, pose, rear_overhang=rear_overhang) for pose in poses]
+    frame = _vehicle_body_frame(vehicle, poses[0], rear_overhang=rear_overhang)
+    vertices = []
+    for pose in poses:
+        if not all(math.isfinite(value) for value in (pose.x, pose.y, pose.heading_degrees)):
+            raise ValueError("Vehicle pose must contain finite coordinates and heading")
+        vertices.append(_vertices_in_body_frame(pose, frame))
+    return vertices
 
 
 def resolve_vehicle_overhangs(
@@ -461,11 +504,9 @@ def _build_swept_envelope(
         return GeometryCollection()
     if len(poses) == 1:
         return vehicle_footprint(vehicle, poses[0], rear_overhang=rear_overhang)
-    # Scalar vertex arithmetic is unchanged. Only GEOS object construction and
-    # the independent pair hull operations are batched; no sampling changes.
-    footprints = batch_polygons([
-        _vehicle_footprint_vertices(vehicle, pose, rear_overhang=rear_overhang) for pose in poses
-    ])
+    # Frozen standard vehicles share one body frame across the sampled poses.
+    # Scalar rotation and all GEOS operations retain their original order.
+    footprints = batch_polygons(_vehicle_footprint_batch_vertices(vehicle, poses, rear_overhang))
     if _straight_motion:
         # Fixed-heading straight translations trace one continuous line even
         # through reversals. Their adjacent footprint hull union is convex.

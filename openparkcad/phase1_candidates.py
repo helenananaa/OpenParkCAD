@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, replace
 import math
 
@@ -123,7 +123,18 @@ def iter_phase1_candidates(
     score_total: LayoutScoreTotal,
     context_sink: list | None = None,
 ) -> list[Phase1Candidate]:
-    candidates: list[Phase1Candidate] = []
+    """Compatibility API: eagerly collect the original ordered candidates."""
+    return list(stream_phase1_candidates(site, finalize_layout, layout_valid, score_total, context_sink))
+
+
+def stream_phase1_candidates(
+    site: SiteSpec,
+    finalize_layout: FinalizeLayout,
+    layout_valid: LayoutValid,
+    score_total: LayoutScoreTotal,
+    context_sink: list | None = None,
+) -> Iterator[Phase1Candidate]:
+    """Generate one complete candidate at a time without retaining its peers."""
     for entrance in entry_capable_entrances(site):
         for heading_delta in _heading_deltas(site):
             heading = entrance.heading_degrees + heading_delta
@@ -142,18 +153,15 @@ def iter_phase1_candidates(
                         aisle_lateral_offset=lateral,
                         context_sink=context_sink,
                     )
-                    candidates.append(
-                        Phase1Candidate(
-                            layout=layout,
-                            entrance_id=entrance.id,
-                            heading_degrees=heading,
-                            heading_delta_degrees=heading_delta,
-                            entrance_offset=offset,
-                            branch_candidates=branch_candidates,
-                            aisle_lateral_offset=lateral,
-                        )
+                    yield Phase1Candidate(
+                        layout=layout,
+                        entrance_id=entrance.id,
+                        heading_degrees=heading,
+                        heading_delta_degrees=heading_delta,
+                        entrance_offset=offset,
+                        branch_candidates=branch_candidates,
+                        aisle_lateral_offset=lateral,
                     )
-    return candidates
 
 
 def contexts_from_collected_records(records: list) -> list:

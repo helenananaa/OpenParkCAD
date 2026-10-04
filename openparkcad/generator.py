@@ -10,7 +10,14 @@ from openparkcad.maneuver_validation import apply_maneuver_filter
 from openparkcad.models import AngleAttempt, LayoutResult, SiteSpec, StallSpec
 from openparkcad.operational_quality import operational_quality_report
 from openparkcad.layout_candidates import LayoutCandidateContext
-from openparkcad.phase1_candidates import collect_phase1_candidate_contexts, iter_phase1_candidates
+from openparkcad.phase1_candidates import (
+    FinalizeLayout,
+    LayoutScoreTotal,
+    LayoutValid,
+    Phase1Candidate,
+    collect_phase1_candidate_contexts,
+    stream_phase1_candidates,
+)
 from openparkcad.phase1_support import phase1_unsupported_inputs
 from openparkcad.scoring import score_layout, score_total
 from openparkcad.publication import official_layout_valid
@@ -169,6 +176,21 @@ def generate_layout_legacy(site: SiteSpec, *, context_sink: list | None = None) 
     )
     object.__setattr__(best, "unsupported_phase1_inputs", phase1_unsupported_inputs(best.site))
     return attach_candidate_snapshot(_with_engineering_validation(best))
+
+
+def iter_phase1_candidates(
+    site: SiteSpec,
+    finalize_layout: FinalizeLayout,
+    layout_valid: LayoutValid,
+    score_total: LayoutScoreTotal,
+    context_sink: list | None = None,
+) -> Iterator[Phase1Candidate]:
+    """Stream production candidates through the established injection point.
+
+    The phase1_candidates module retains its eager list API. This generator
+    facade remains independently replaceable by callers and test doubles.
+    """
+    return stream_phase1_candidates(site, finalize_layout, layout_valid, score_total, context_sink)
 
 
 def _generate_layout_for_site(site: SiteSpec, *, context_sink: list | None = None) -> LayoutResult:
