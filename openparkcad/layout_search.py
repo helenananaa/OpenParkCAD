@@ -11,6 +11,7 @@ from openparkcad.engineering_validation import build_engineering_validation
 from openparkcad.layout_candidates import (
     LayoutCandidateContext,
     LayoutCandidateEvaluation,
+    _BaselineSpineMatcher,
     spine_family,
     spine_geometries_equivalent,
     stall_assignment_payload,
@@ -28,6 +29,7 @@ EvaluateFn = Callable[..., LayoutCandidateEvaluation]
 CollectFn = Callable[[SiteSpec], list[LayoutCandidateContext]]
 LegacyFn = Callable[[SiteSpec], LayoutResult]
 TimeFn = Callable[[], float]
+_DEFAULT_SPINE_COMPARATOR = spine_geometries_equivalent
 
 
 def read_layout_search(site: SiteSpec) -> LayoutSearchConfig:
@@ -264,6 +266,11 @@ def match_baseline_context(
     """Return the collected context whose spine geometry matches baseline, or None."""
     assignment = stall_assignment_payload(baseline.site)
     family = spine_family(baseline)
+    geometry_matches = (
+        _BaselineSpineMatcher(baseline).equivalent
+        if spine_geometries_equivalent is _DEFAULT_SPINE_COMPARATOR
+        else lambda candidate: spine_geometries_equivalent(candidate, baseline)
+    )
     matches: list[LayoutCandidateContext] = []
     for item in contexts:
         item_family = item.source.get("family") or spine_family(item.template_layout)
@@ -273,7 +280,7 @@ def match_baseline_context(
             continue
         if item.template_layout.main_entrance_id != baseline.main_entrance_id:
             continue
-        if not spine_geometries_equivalent(item.template_layout, baseline):
+        if not geometry_matches(item.template_layout):
             continue
         matches.append(item)
     if not matches:

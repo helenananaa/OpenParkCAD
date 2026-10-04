@@ -476,6 +476,7 @@ def _synthetic_connector_candidates(layout: LayoutResult, candidates: list[Candi
     branches = _best_shadow_branches_by_source(candidates)
     existing_keys = _existing_connector_keys(candidates)
     synthetic: list[CandidateObject] = []
+    usable = None
     for left, right in _synthetic_connector_pairs(branches):
         connects = tuple(sorted((_source_id(left), _source_id(right))))
         if connects in existing_keys:
@@ -486,7 +487,9 @@ def _synthetic_connector_candidates(layout: LayoutResult, candidates: list[Candi
                 continue
             connector, actual_inset_depth = connector_result
             status = "rejected"
-            if not available_area(layout.site).covers(ShapelyPolygon(connector)):
+            if usable is None:
+                usable = available_area(layout.site)
+            if not usable.covers(ShapelyPolygon(connector)):
                 status = "invalid"
             sequence = len(synthetic) + 1
             synthetic.append(

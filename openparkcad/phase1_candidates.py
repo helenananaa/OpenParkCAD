@@ -23,6 +23,7 @@ from openparkcad.layout_geometry import (
     turnaround_polygon,
 )
 from openparkcad.models import EntranceSpec, LayoutResult, ParkingAisle, ParkingStall, SiteSpec, StallSpec as StallSpec
+from openparkcad.phase1_clip_geometry import _BranchClipGeometryCache
 from openparkcad.phase1_support import (
     aisle_directionality,
     angled_module_angle as angled_module_angle,
@@ -1620,6 +1621,7 @@ def _with_multi_spine_branches(
     best = base
     branch_candidates: list[dict[str, object]] = []
     max_branches = _max_branches(site)
+    clip_cache = _BranchClipGeometryCache()
     for iteration in range(1, max_branches + 1):
         round_best = best
         round_best_score = _branch_selection_score(site, best, score_total, None)
@@ -1649,6 +1651,7 @@ def _with_multi_spine_branches(
             ):
                 for side in _branch_sides(site):
                     branch_index = _next_branch_index(best)
+                    clip_kwargs = {"clip_cache": clip_cache} if _branch_layout is _DEFAULT_BRANCH_LAYOUT else {}
                     candidate, diagnostic = _branch_layout(
                         site,
                         available,
@@ -1662,6 +1665,7 @@ def _with_multi_spine_branches(
                         layout_valid,
                         score_total,
                         parent_aisle_id=parent_id,
+                        **clip_kwargs,
                     )
                     diagnostic["iteration"] = iteration
                     diagnostic["spine_parent"] = parent_id
@@ -1728,6 +1732,7 @@ def _with_best_branch(
     best = base
     branch_candidates: list[dict[str, object]] = []
     max_branches = _max_branches(site)
+    clip_cache = _BranchClipGeometryCache()
     for iteration in range(1, max_branches + 1):
         existing_sides = {
             str(branch.get("side"))
@@ -1749,6 +1754,7 @@ def _with_best_branch(
         for branch_u in _branch_start_positions(site, main_aisle_length, min_u=branch_u_min):
             for side in _branch_sides(site):
                 branch_index = _next_branch_index(best)
+                clip_kwargs = {"clip_cache": clip_cache} if _branch_layout is _DEFAULT_BRANCH_LAYOUT else {}
                 candidate, diagnostic = _branch_layout(
                     site,
                     available,
@@ -1762,6 +1768,7 @@ def _with_best_branch(
                     layout_valid,
                     score_total,
                     parent_aisle_id=parent_aisle_id,
+                    **clip_kwargs,
                 )
                 diagnostic["iteration"] = iteration
                 branch_candidates.append(diagnostic)
@@ -1815,9 +1822,11 @@ def _branch_layout(
     score_total: LayoutScoreTotal,
     *,
     parent_aisle_id: str = "A-MAIN",
+    clip_cache: _BranchClipGeometryCache | None = None,
 ) -> tuple[LayoutResult | None, dict[str, object]]:
     branch_id = f"A-BRANCH-{branch_index:03d}"
-    clip = _branch_length_clip_report(site, available, entrance, heading_degrees, branch_u, side)
+    clip_kwargs = {"clip_cache": clip_cache} if _branch_length_clip_report is _DEFAULT_BRANCH_CLIP_REPORT else {}
+    clip = _branch_length_clip_report(site, available, entrance, heading_degrees, branch_u, side, **clip_kwargs)
     max_branch_length = float(clip["clear_length"])
     t_end_spec = _t_end_stall_spec(site, role="branch")
     min_branch = site.aisle_width * 2
@@ -2301,23 +2310,30 @@ def _branch_length_clip_report(
     heading_degrees: float,
     branch_u: float,
     side: str,
+    *,
+    clip_cache: _BranchClipGeometryCache | None = None,
 ) -> dict[str, object]:
     """Compare usable-area branch length vs boundary-only length for diagnostics.
 
     ``clipped_by_exclusion`` is true when hard exclusions (obstacles, etc.) shorten
     the branch relative to a pure boundary envelope.
     """
-    clear_length = _max_clear_branch_length(
-        site, available, entrance, heading_degrees, branch_u, side
-    )
-    boundary_only = ShapelyPolygon(site.boundary)
-    open_length = _max_clear_branch_length(
-        site, boundary_only, entrance, heading_degrees, branch_u, side
-    )
+    reusable = _can_reuse_branch_clip(clip_cache)
+
+    def maximum(geometry, query_side, scope):
+        if not reusable:
+            return _max_clear_branch_length(site, geometry, entrance, heading_degrees, branch_u, query_side)
+        return clip_cache.maximum(
+            site, geometry, entrance, heading_degrees, branch_u, query_side,
+            scope=scope, compute_pitch=lambda: _module_step_width(site),
+            compute=lambda: _max_clear_branch_length(site, geometry, entrance, heading_degrees, branch_u, query_side),
+        )
+
+    clear_length = maximum(available, side, "usable")
+    boundary_only = clip_cache.boundary(site, lambda: ShapelyPolygon(site.boundary)) if reusable else ShapelyPolygon(site.boundary)
+    open_length = maximum(boundary_only, side, "boundary")
     opposite = "right" if side == "left" else "left"
-    opposite_clear = _max_clear_branch_length(
-        site, available, entrance, heading_degrees, branch_u, opposite
-    )
+    opposite_clear = maximum(available, opposite, "usable")
     clip_amount = max(0.0, float(open_length) - float(clear_length))
     clipped = clip_amount > site.aisle_width * 0.25
     prefer_hint = None
@@ -2331,6 +2347,27 @@ def _branch_length_clip_report(
         "opposite_side_clear_length": float(opposite_clear),
         "prefer_side_hint": prefer_hint,
     }
+
+
+def _can_reuse_branch_clip(cache) -> bool:
+    """Injected providers keep their original call count and lazy error order."""
+    return (
+        type(cache) is _BranchClipGeometryCache
+        and _max_clear_branch_length is _DEFAULT_MAX_CLEAR_BRANCH_LENGTH
+        and _geometry_fits is _DEFAULT_BRANCH_GEOMETRY_FITS
+        and branch_with_turnaround is _DEFAULT_BRANCH_WITH_TURNAROUND
+        and ShapelyPolygon is _DEFAULT_BRANCH_POLYGON
+        and _module_step_width is _DEFAULT_BRANCH_MODULE_STEP
+        and math is _DEFAULT_BRANCH_MATH
+        and getattr(math, "hypot", None) is _DEFAULT_BRANCH_HYPOT
+        and all(branch_with_turnaround.__globals__.get(name) is value
+                for name, value in _DEFAULT_BRANCH_GEOMETRY_PROVIDERS.items())
+        and all(_module_step_width.__globals__.get(name) is value
+                for name, value in _DEFAULT_BRANCH_PITCH_PROVIDERS.items())
+        and branch_with_turnaround.__globals__.get("affinity") is _DEFAULT_BRANCH_AFFINITY
+        and all(getattr(_DEFAULT_BRANCH_AFFINITY, name, None) is value
+                for name, value in _DEFAULT_BRANCH_AFFINITY_PROVIDERS.items())
+    )
 
 
 def _branch_start_positions(
@@ -2709,3 +2746,29 @@ def _branch_selection_score(
         except (TypeError, ValueError):
             total -= 8.0
     return total
+
+
+# Reuse belongs to the built-in geometry path. Injected providers continue to
+# receive every original call, with the original helper argument signatures.
+_DEFAULT_BRANCH_LAYOUT = _branch_layout
+_DEFAULT_BRANCH_CLIP_REPORT = _branch_length_clip_report
+_DEFAULT_MAX_CLEAR_BRANCH_LENGTH = _max_clear_branch_length
+_DEFAULT_BRANCH_GEOMETRY_FITS = _geometry_fits
+_DEFAULT_BRANCH_WITH_TURNAROUND = branch_with_turnaround
+_DEFAULT_BRANCH_POLYGON = ShapelyPolygon
+_DEFAULT_BRANCH_MODULE_STEP = _module_step_width
+_DEFAULT_BRANCH_MATH = math
+_DEFAULT_BRANCH_HYPOT = math.hypot
+_DEFAULT_BRANCH_AFFINITY = branch_with_turnaround.__globals__["affinity"]
+_DEFAULT_BRANCH_GEOMETRY_PROVIDERS = {
+    name: branch_with_turnaround.__globals__[name]
+    for name in ("unary_union", "branch_aisle_polygon", "branch_turnaround_polygon", "local_box_to_world", "box")
+}
+_DEFAULT_BRANCH_PITCH_PROVIDERS = {
+    name: _module_step_width.__globals__[name]
+    for name in ("_main_stall", "_branch_stall", "_module_pitch")
+}
+_DEFAULT_BRANCH_AFFINITY_PROVIDERS = {
+    name: getattr(branch_with_turnaround.__globals__["affinity"], name)
+    for name in ("rotate", "translate")
+}

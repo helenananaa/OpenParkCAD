@@ -70,7 +70,7 @@ def _canonicalize(value: Any) -> Any:
     if isinstance(value, float):
         return float(value)
     if isinstance(value, StallSpec):
-        return {
+        payload = {
             "id": value.id,
             "family": value.family,
             "width": value.width,
@@ -78,6 +78,17 @@ def _canonicalize(value: Any) -> Any:
             "allowed_angles": list(value.allowed_angles),
             "classifications": list(value.classifications),
         }
+        # Keep IDs for the historical default specification while distinguishing
+        # every option that changes support, accessibility or fixed facilities.
+        if value.drive_over:
+            payload["drive_over"] = value.drive_over
+        if value.access_sides != ("front",):
+            payload["access_sides"] = list(value.access_sides)
+        if value.blocked_sides:
+            payload["blocked_sides"] = list(value.blocked_sides)
+        if value.fixed_features:
+            payload["fixed_features"] = _canonicalize(value.fixed_features)
+        return payload
     if isinstance(value, dict):
         return {str(key): _canonicalize(item) for key, item in value.items()}
     if isinstance(value, list | tuple):
@@ -164,32 +175,58 @@ def copy_layout(layout: LayoutResult, *, site: SiteSpec | None = None) -> Layout
 
 def spine_geometries_equivalent(left: LayoutResult, right: LayoutResult, *, area_tolerance: float = 1e-3) -> bool:
     """True when spine-role aisle polygons occupy the same site region."""
+    first = _spine_union(left)
+    second = _spine_union(right)
+    return _spine_unions_equivalent(first, second, area_tolerance)
+
+
+def _spine_union(layout: LayoutResult):
     from shapely.geometry import Polygon as ShapelyPolygon
     from shapely.ops import unary_union
 
-    def union(layout: LayoutResult):
-        shapes = []
-        for aisle in layout.aisles:
-            if aisle.role not in SPINE_ROLES or len(aisle.polygon) < 3:
-                continue
-            poly = ShapelyPolygon(list(aisle.polygon))
-            if poly.is_empty:
-                continue
-            if not poly.is_valid:
-                poly = poly.buffer(0)
-            if not poly.is_empty:
-                shapes.append(poly)
-        if not shapes:
-            return None
-        return unary_union(shapes)
+    shapes = []
+    for aisle in layout.aisles:
+        if aisle.role not in SPINE_ROLES or len(aisle.polygon) < 3:
+            continue
+        poly = ShapelyPolygon(list(aisle.polygon))
+        if poly.is_empty:
+            continue
+        if not poly.is_valid:
+            poly = poly.buffer(0)
+        if not poly.is_empty:
+            shapes.append(poly)
+    if not shapes:
+        return None
+    return unary_union(shapes)
 
-    first = union(left)
-    second = union(right)
+
+def _spine_unions_equivalent(first, second, area_tolerance: float) -> bool:
     if first is None or second is None:
         return False
     delta = first.symmetric_difference(second).area
     scale = max(first.area, second.area, 1.0)
     return delta <= area_tolerance * scale
+
+
+class _BaselineSpineMatcher:
+    """Reuse one baseline union during a single matching invocation.
+
+    Preparation remains lazy and follows the first candidate's construction,
+    preserving filtering and malformed-geometry exception order. Each candidate
+    still builds its own union and runs the original symmetric-difference check.
+    """
+
+    def __init__(self, baseline: LayoutResult):
+        self.baseline = baseline
+        self._prepared = False
+        self._union = None
+
+    def equivalent(self, candidate: LayoutResult) -> bool:
+        first = _spine_union(candidate)
+        if not self._prepared:
+            self._union = _spine_union(self.baseline)
+            self._prepared = True
+        return _spine_unions_equivalent(first, self._union, 1e-3)
 
 
 def spine_family(layout: LayoutResult) -> str:

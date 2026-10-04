@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 import math
 from typing import Any
@@ -128,6 +129,14 @@ class SiteSpec:
     diagnostics: dict[str, Any] = field(default_factory=dict)
     metadata: dict[str, Any] = field(default_factory=dict)
     source_format: str = "phase0"
+
+    def __post_init__(self) -> None:
+        # The candidate directory is keyed by stall type ID throughout lookup,
+        # quota validation and selection. Active role fields may alias its
+        # specs, and geometry probes may temporarily replace those role specs.
+        _require_unique_stall_type_ids(
+            (spec.id for spec in self.stall_candidates), "site.stall_candidates"
+        )
 
 
 @dataclass(frozen=True)
@@ -383,9 +392,20 @@ def _site_area_spec(
 
 def _enabled_stall_specs(parking_data: dict[str, Any]) -> tuple[StallSpec, ...]:
     stall_types = parking_data.get("stall_types", [])
+    _require_unique_stall_type_ids(
+        (str(item.get("id", "standard")) for item in stall_types), "parking.stall_types"
+    )
     enabled = [item for item in stall_types if item.get("enabled", True)]
     raw_candidates = enabled or (stall_types[:1] if stall_types else [{}])
     return tuple(_stall_spec(data) for data in raw_candidates)
+
+
+def _require_unique_stall_type_ids(ids: Iterable[str], label: str) -> None:
+    seen: set[str] = set()
+    for stall_id in ids:
+        if stall_id in seen:
+            raise ValueError(f"{label} contains duplicate stall type id '{stall_id}'")
+        seen.add(stall_id)
 
 
 def _stall_spec(data: dict[str, Any]) -> StallSpec:
