@@ -11,10 +11,11 @@ from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field, replace
 from typing import Any
 
+import shapely
 from shapely import buffer as batch_buffer
 from shapely import convex_hull as batch_convex_hull, geometrycollections as batch_collections, polygons as batch_polygons
 from shapely.affinity import translate
-from shapely.geometry import GeometryCollection, LineString, Point as ShapelyPoint, Polygon as ShapelyPolygon, mapping
+from shapely.geometry import GeometryCollection, LineString, MultiPolygon, Point as ShapelyPoint, Polygon as ShapelyPolygon, mapping
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import unary_union
 
@@ -31,6 +32,8 @@ from openparkcad.vehicle_kinematics import (
 
 _GEOMETRY_EPSILON = 1e-9
 SWEPT_ENVELOPE_MODEL = "constant_curvature_interpolation_bound_v2"
+_DEFAULT_GEOMETRY_BUFFER = BaseGeometry.buffer
+_DEFAULT_SHAPELY_BUFFER = shapely.buffer
 
 
 class _GeometryValidationMemo:
@@ -42,6 +45,26 @@ class _GeometryValidationMemo:
 
     def __init__(self):
         self.entries: dict[int, tuple[BaseGeometry, tuple[float, ...]]] = {}
+        self.buffers: OrderedDict[tuple[int, bytes], tuple[BaseGeometry, BaseGeometry]] = OrderedDict()
+
+    def buffer(self, geometry: BaseGeometry, tolerance: float) -> BaseGeometry:
+        """Reuse pure default GEOS buffers, with bounded identity retention."""
+        if (type(geometry) not in (ShapelyPolygon, MultiPolygon, GeometryCollection)
+                or type(tolerance) is not float
+                or type(geometry).buffer is not _DEFAULT_GEOMETRY_BUFFER
+                or shapely.buffer is not _DEFAULT_SHAPELY_BUFFER):
+            return geometry.buffer(tolerance)
+        key = (id(geometry), struct.pack("!d", tolerance))
+        entry = self.buffers.get(key)
+        if entry is not None:
+            assert entry[0] is geometry
+            self.buffers.move_to_end(key)
+            return entry[1]
+        buffered = geometry.buffer(tolerance)
+        self.buffers[key] = (geometry, buffered)
+        if len(self.buffers) > 1024:
+            self.buffers.popitem(last=False)
+        return buffered
 
     def resolve(self, raw, label: str) -> BaseGeometry:
         if not isinstance(raw, BaseGeometry):
@@ -601,7 +624,8 @@ def validate_swept_path(
             details={"message": str(error), **footprint_details},
         )
     if boundary_geometry is not None:
-        accepted_boundary = boundary_geometry.buffer(float(geometry_tolerance))
+        accepted_boundary = (_geometry_cache.buffer(boundary_geometry, float(geometry_tolerance))
+                             if _geometry_cache is not None else boundary_geometry.buffer(float(geometry_tolerance)))
         if not accepted_boundary.covers(envelope):
             collision = envelope.difference(accepted_boundary)
             return SweptPathResult(
@@ -636,7 +660,9 @@ def validate_swept_path(
                 or obstacle_max_y + tolerance < envelope_min_y
                 or obstacle_min_y - tolerance > envelope_max_y):
             continue
-        if envelope.intersects(obstacle.buffer(tolerance)):
+        buffered_obstacle = (_geometry_cache.buffer(obstacle, tolerance)
+                             if _geometry_cache is not None else obstacle.buffer(tolerance))
+        if envelope.intersects(buffered_obstacle):
             colliding.append(index)
     colliding_indices = tuple(colliding)
     if colliding_indices:

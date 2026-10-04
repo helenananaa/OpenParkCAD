@@ -206,6 +206,7 @@ class ProjectService:
                 self.state.accepted_layout = accepted_layout_snapshot(result.layout)
                 self.state.revisions[-1].accepted_layout_ref = f"rev-{result.revision}"
                 self._remember_object_ids(result.layout)
+                self._refresh_current_history()
                 return True
             return False
 
@@ -277,6 +278,7 @@ class ProjectService:
             self.state.accepted_layout = accepted_layout_snapshot(layout)
             self.state.revisions[-1].accepted_layout_ref = f"rev-{revision}"
             self._remember_object_ids(layout)
+            self._refresh_current_history()
             return TaskResult(revision=revision, input_digest=digest, status="accepted", layout=layout)
 
     def _finish_if_current(self, revision: int, digest: str, result: TaskResult) -> TaskResult:
@@ -329,6 +331,16 @@ class ProjectService:
 
     def _push_history(self) -> None:
         self.state.undo_stack.append(deepcopy(self.state.to_record()))
+        self.state.redo_stack.clear()
+
+    def _refresh_current_history(self) -> None:
+        # Generation accepts a result for the existing input revision. Replace
+        # that revision's snapshot so the next edit can undo to its new result.
+        snapshot = deepcopy(self.state.to_record())
+        if self.state.undo_stack:
+            self.state.undo_stack[-1] = snapshot
+        else:
+            self.state.undo_stack.append(snapshot)
         self.state.redo_stack.clear()
 
 

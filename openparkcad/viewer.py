@@ -25,8 +25,7 @@ def write_review_html(bundle: dict[str, Any], path: str | Path) -> None:
     css_source = ASSETS_DIR / css_name
     if not js_source.is_file() or not css_source.is_file():
         raise FileNotFoundError("viewer assets are missing from the installed package")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    encoded = json.dumps(bundle, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e")
+    encoded = json.dumps(bundle, ensure_ascii=False, allow_nan=False).replace("<", "\\u003c").replace(">", "\\u003e")
     title = escape(str((bundle.get("site") or {}).get("name") or "OpenParkCAD review"))
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -61,6 +60,7 @@ def write_review_html(bundle: dict[str, Any], path: str | Path) -> None:
 </body>
 </html>
 """
+    target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(html, encoding="utf-8")
     (target.parent / js_name).write_text(js_source.read_text(encoding="utf-8"), encoding="utf-8")
     (target.parent / css_name).write_text(css_source.read_text(encoding="utf-8"), encoding="utf-8")

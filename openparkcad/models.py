@@ -392,6 +392,11 @@ def _site_area_spec(
 
 def _enabled_stall_specs(parking_data: dict[str, Any]) -> tuple[StallSpec, ...]:
     stall_types = parking_data.get("stall_types", [])
+    if not isinstance(stall_types, list):
+        raise ValueError("parking.stall_types must be an array")
+    for index, item in enumerate(stall_types):
+        if not isinstance(item, dict):
+            raise ValueError(f"parking.stall_types[{index}] must be an object")
     _require_unique_stall_type_ids(
         (str(item.get("id", "standard")) for item in stall_types), "parking.stall_types"
     )

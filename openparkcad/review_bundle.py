@@ -51,7 +51,9 @@ def build_review_bundle(
     if stale:
         for item in candidates:
             item["status"] = "stale"
-    return {
+    # Detach the complete packet at this boundary, including evidence and
+    # metadata borrowed by the private snapshot helpers while assembling it.
+    return deepcopy({
         "version": BUNDLE_VERSION,
         "package_version": __version__,
         "scope": scope,
@@ -92,7 +94,7 @@ def build_review_bundle(
             "official_candidate_id": search.get("official_candidate_id"),
             "road_network_search": search.get("road_network_search"),
         },
-    }
+    })
 
 
 def snapshot_candidate_geometry(layout: LayoutResult) -> dict[str, Any]:
