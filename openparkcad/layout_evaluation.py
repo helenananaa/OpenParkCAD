@@ -22,6 +22,7 @@ from openparkcad.layout_candidates import (
     LayoutCandidateContext,
     LayoutCandidateEvaluation,
     copy_layout,
+    copy_site,
 )
 from openparkcad.maneuver_validation import validate_maneuvers
 from openparkcad.models import LayoutResult
@@ -53,7 +54,7 @@ def evaluate_layout_candidate(
     template_score = None
     try:
         check_refinement_deadline(deadline)
-        site = context.site
+        site = _run_stage(deadline, copy_site, context.site)
         if selector_time_limit_seconds is not None:
             optimization = dict(site.optimization)
             optimization["selector_time_limit_seconds"] = float(selector_time_limit_seconds)

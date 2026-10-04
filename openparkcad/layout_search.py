@@ -131,16 +131,19 @@ def search_multi_spine(
     if reused_collect:
         from openparkcad.phase1_candidates import contexts_from_collected_records
 
-        contexts = _dedupe_contexts(contexts_from_collected_records(collected_records))
+        contexts = _dedupe_contexts(contexts_from_collected_records(collected_records, consume=True))
     else:
         contexts = _dedupe_contexts(collect(site))
     report["counts"]["generated"] = len(contexts)
-    report["counts"]["collectable"] = len([item for item in contexts if item.template_layout.aisles])
+    report["counts"]["collectable"] = sum(bool(item.template_layout.aisles) for item in contexts)
     ranked = rank_contexts(contexts, baseline)
     retained = ranked[: config.top_k]
     report["counts"]["deduplicated"] = len(contexts)
     report["counts"]["retained"] = len(retained)
     report["counts"]["not_evaluated"] = max(len(ranked) - len(retained), 0)
+    # Ranking needs every candidate, refinement only needs the retained set.
+    # Do not keep discarded geometry, reports and skeletons through all checks.
+    del contexts, ranked
 
     evaluations: list[LayoutCandidateEvaluation] = []
     budget_started = clock()

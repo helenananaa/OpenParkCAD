@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Iterator
+from collections import deque
 from dataclasses import dataclass, replace
 import math
 
@@ -127,6 +128,9 @@ def iter_phase1_candidates(
     return list(stream_phase1_candidates(site, finalize_layout, layout_valid, score_total, context_sink))
 
 
+_DEFAULT_PHASE1_ITERATOR = iter_phase1_candidates
+
+
 def stream_phase1_candidates(
     site: SiteSpec,
     finalize_layout: FinalizeLayout,
@@ -164,12 +168,26 @@ def stream_phase1_candidates(
                     )
 
 
-def contexts_from_collected_records(records: list) -> list:
+def contexts_from_collected_records(records: list, *, consume: bool = False) -> list:
     """Turn phase-1 sink records into isolated layout candidate contexts."""
-    from openparkcad.layout_candidates import context_from_layout
+    from openparkcad.layout_candidates import _context_from_isolated_layout, context_from_layout
 
     contexts = []
-    for record in records:
+    # Private search sinks already own copy_layout snapshots. Transfer them
+    # in order, releasing each record instead of retaining a second copy.
+    # The default API leaves caller-owned records untouched and isolated.
+    if consume:
+        records.reverse()
+
+    def ordered_records():
+        if consume:
+            while records:
+                yield records.pop()
+        else:
+            yield from records
+
+    build_context = _context_from_isolated_layout if consume else context_from_layout
+    for record in ordered_records():
         layout = record["layout"]
         status = "collected"
         reason = None
@@ -180,7 +198,7 @@ def contexts_from_collected_records(records: list) -> list:
             status = "requires_layout_rebuild"
             reason = "insufficient_stalls"
         contexts.append(
-            context_from_layout(
+            build_context(
                 layout,
                 source=dict(record.get("source") or {}),
                 branch_diagnostics=list(record.get("branch_diagnostics") or []),
@@ -199,7 +217,16 @@ def collect_phase1_candidate_contexts(
 ) -> list:
     """Collect complete spine contexts before local ranking discards them."""
     sink: list[dict[str, object]] = []
-    iter_phase1_candidates(site, finalize_layout, layout_valid, score_total, context_sink=sink)
+    if iter_phase1_candidates is _DEFAULT_PHASE1_ITERATOR:
+        # The public iterator remains eager; this internal collector only
+        # needs its captured snapshots and can discard generated candidates.
+        deque(stream_phase1_candidates(site, finalize_layout, layout_valid, score_total, context_sink=sink), maxlen=0)
+        return contexts_from_collected_records(sink, consume=True)
+    # Preserve the historical injection point and isolate externally supplied
+    # records. Draining also supports a caller-provided lazy implementation.
+    generated = iter_phase1_candidates(site, finalize_layout, layout_valid, score_total, context_sink=sink)
+    if generated is not None:
+        deque(generated, maxlen=0)
     return contexts_from_collected_records(sink)
 
 

@@ -86,9 +86,15 @@ def _canonicalize(value: Any) -> Any:
 
 
 def copy_site(site: SiteSpec) -> SiteSpec:
+    stall, candidates, main, branch = copy.deepcopy(
+        (site.stall, site.stall_candidates, site.main_stall, site.branch_stall)
+    )
     return replace(
         site,
-        obstacles=[list(polygon) for polygon in site.obstacles],
+        boundary=copy.deepcopy(site.boundary),
+        obstacles=copy.deepcopy(site.obstacles),
+        obstacle_specs=copy.deepcopy(site.obstacle_specs),
+        reserved_areas=copy.deepcopy(site.reserved_areas),
         site_features=copy.deepcopy(list(site.site_features)),
         aisle_classes=list(site.aisle_classes),
         entrances=list(site.entrances),
@@ -99,22 +105,25 @@ def copy_site(site: SiteSpec) -> SiteSpec:
         pedestrian_and_emergency=copy.deepcopy(dict(site.pedestrian_and_emergency)),
         diagnostics=copy.deepcopy(dict(site.diagnostics)),
         metadata=copy.deepcopy(dict(site.metadata)),
-        stall_candidates=tuple(site.stall_candidates),
+        stall=stall,
+        stall_candidates=candidates,
+        main_stall=main,
+        branch_stall=branch,
     )
 
 
 def copy_stall(stall: ParkingStall) -> ParkingStall:
-    return replace(stall, polygon=list(stall.polygon))
+    return replace(stall, polygon=copy.deepcopy(stall.polygon))
 
 
 def copy_aisle(aisle: ParkingAisle) -> ParkingAisle:
-    return replace(aisle, polygon=list(aisle.polygon), connected_aisle_ids=tuple(aisle.connected_aisle_ids))
+    return replace(aisle, polygon=copy.deepcopy(aisle.polygon), connected_aisle_ids=tuple(aisle.connected_aisle_ids))
 
 
 def copy_candidate_object(item: CandidateObject) -> CandidateObject:
     return replace(
         item,
-        geometry=list(item.geometry) if item.geometry is not None else None,
+        geometry=copy.deepcopy(item.geometry),
         parent_ids=tuple(item.parent_ids),
         conflict_ids=tuple(item.conflict_ids),
         score_features=dict(item.score_features),
@@ -129,7 +138,7 @@ def copy_layout(layout: LayoutResult, *, site: SiteSpec | None = None) -> Layout
         site=copied_site,
         stalls=[copy_stall(stall) for stall in layout.stalls],
         aisles=[copy_aisle(aisle) for aisle in layout.aisles],
-        attempts=list(layout.attempts),
+        attempts=copy.deepcopy(layout.attempts),
         selected_branches=copy.deepcopy(list(layout.selected_branches)),
         selected_connectors=copy.deepcopy(list(layout.selected_connectors)),
         stall_type_attempts=copy.deepcopy(list(layout.stall_type_attempts)),
@@ -140,6 +149,7 @@ def copy_layout(layout: LayoutResult, *, site: SiteSpec | None = None) -> Layout
         maneuver_validation=copy.deepcopy(dict(layout.maneuver_validation)),
         site_constraint_validation=copy.deepcopy(dict(layout.site_constraint_validation)),
         engineering_validation=copy.deepcopy(dict(layout.engineering_validation)),
+        road_traversal_validation=copy.deepcopy(dict(layout.road_traversal_validation)),
         operational_quality=copy.deepcopy(dict(layout.operational_quality)),
         candidate_objects=[copy_candidate_object(item) for item in layout.candidate_objects],
         candidate_selection=copy.deepcopy(dict(layout.candidate_selection)),
@@ -148,6 +158,7 @@ def copy_layout(layout: LayoutResult, *, site: SiteSpec | None = None) -> Layout
         candidate_layout_promotion=copy.deepcopy(dict(layout.candidate_layout_promotion)),
         unsupported_phase1_inputs=copy.deepcopy(list(layout.unsupported_phase1_inputs)),
         layout_search=copy.deepcopy(dict(getattr(layout, "layout_search", {}) or {})),
+        through_corridor_report=copy.deepcopy(dict(layout.through_corridor_report)),
     )
 
 
@@ -249,6 +260,26 @@ def context_from_layout(
 ) -> LayoutCandidateContext:
     isolated_site = copy_site(layout.site)
     isolated_layout = copy_layout(layout, site=isolated_site)
+    return _context_from_isolated_layout(
+        isolated_layout, source=source, branch_diagnostics=branch_diagnostics,
+        collect_status=collect_status, reject_reason=reject_reason,
+    )
+
+
+def _context_from_isolated_layout(
+    isolated_layout: LayoutResult,
+    *,
+    source: dict[str, Any] | None = None,
+    branch_diagnostics: list[dict[str, Any]] | None = None,
+    collect_status: str = "collected",
+    reject_reason: str | None = None,
+) -> LayoutCandidateContext:
+    """Take ownership of an already isolated layout captured by phase-1.
+
+    Only the internal consuming collector uses this path. Public context
+    construction still copies its input so callers can retain and edit it.
+    """
+    isolated_site = isolated_layout.site
     record = dict(source or {})
     record.setdefault("family", spine_family(isolated_layout))
     payload = spine_payload(isolated_layout, record)
