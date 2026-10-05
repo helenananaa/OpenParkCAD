@@ -187,8 +187,11 @@ def _preview_snapshot(layout: LayoutResult, preview: dict[str, Any], official_id
 
 
 def _search_candidate_snapshot(item: dict[str, Any], official_id: str) -> dict[str, Any]:
+    # Multi-spine search records unstarted candidates with a status instead
+    # of the explicit flag used by road-network search.
+    not_evaluated = bool(item.get("not_evaluated") or item.get("status") in ("not_solved", "not_evaluated"))
     status = "failed"
-    if item.get("not_evaluated") or item.get("status") == "not_solved":
+    if not_evaluated:
         status = "not_solved"
     elif item.get("incomplete") or (item.get("checks") or {}).get("road_traversal", {}).get("status") == "incomplete":
         status = "over_budget"
@@ -219,8 +222,11 @@ def _search_candidate_snapshot(item: dict[str, Any], official_id: str) -> dict[s
         "scores_from_evaluation": True,
         "failure_class": item.get("failure_class"),
         "incomplete": bool(item.get("incomplete")),
-        "not_evaluated": bool(item.get("not_evaluated")),
-        "budget_reasons": list(item.get("budget_reasons") or []),
+        "not_evaluated": not_evaluated,
+        "budget_reasons": list(
+            item.get("budget_reasons") or
+            (["budget_exhausted"] if not_evaluated and item.get("reason") == "budget_exhausted" else [])
+        ),
     }
 
 

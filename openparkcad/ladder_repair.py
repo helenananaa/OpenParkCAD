@@ -12,7 +12,9 @@ from dataclasses import replace
 import time
 from typing import Any
 
-from openparkcad.layout_locks import generation_locks_from_site, locks_satisfied, lock_site_conflicts, _polygon_mismatch
+from openparkcad.layout_locks import (
+    generation_locks_from_site, locks_satisfied, lock_site_conflicts, _polygon_mismatch, _stall_group_members,
+)
 from openparkcad.models import LayoutResult
 from openparkcad.parking_motion_adapter import parking_motion_for_stall
 from openparkcad.road_network_config import RepairConfig
@@ -75,7 +77,8 @@ def repair_ladder_layout(
         return finish("failed", "invalid_or_insufficient_stall_catalog")
     locks = generation_locks_from_site(layout.site)
     pinned = {stall.id for stall in layout.stalls for lock in locks
-              if lock.kind == "stall_group" and lock.geometry and not _polygon_mismatch(lock.geometry, stall.polygon)}
+              if lock.kind == "stall_group" for member in _stall_group_members(lock)
+              if not _polygon_mismatch(member.geometry, stall.polygon)}
     report["pinned_stall_ids"] = sorted(pinned)
     if not locks_satisfied(layout, locks)[0] or lock_site_conflicts(layout, locks):
         return finish("failed", "initial_lock_conflict")

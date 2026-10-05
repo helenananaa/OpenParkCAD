@@ -71,7 +71,10 @@ class ProjectService:
         with self._lock:
             site_payload = deepcopy(site) if site is not None else site_dict_from_layout(layout)
             lock_payload = locks if locks is not None else (self.state.revisions[-1].locks if self.state.revisions else [])
+            lock_payload = deepcopy(lock_payload)
             digest = input_digest(site_payload, lock_payload)
+            if self.state.revisions and not self.state.undo_stack:
+                self.state.undo_stack.append(deepcopy(self.state.to_record()))
             revision = self.state.current_revision + 1
             self.state.current_revision = revision
             self.state.revisions.append(
@@ -310,7 +313,12 @@ class ProjectService:
             self._new_revision(site, locks)
 
     def _new_revision(self, site: dict[str, Any], locks: list[dict[str, Any]]) -> int:
+        # Revision inputs own their mutable data; later caller or historical
+        # edits must not change the payload covered by this revision's digest.
+        site, locks = deepcopy((site, locks))
         digest = input_digest(site, locks)
+        if self.state.revisions and not self.state.undo_stack:
+            self.state.undo_stack.append(deepcopy(self.state.to_record()))
         revision = self.state.current_revision + 1
         self.state.current_revision = revision
         self.state.revisions.append(ProjectRevision(revision=revision, site=site, locks=locks, input_digest=digest))

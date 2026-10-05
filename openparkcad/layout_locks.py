@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, replace
+from itertools import chain
 from typing import Any, Callable
 
 from shapely.geometry import Polygon as ShapelyPolygon
@@ -12,6 +13,26 @@ from openparkcad.models import EntranceSpec, LayoutResult, ParkingAisle, Parking
 
 SUPPORTED_LOCK_KINDS = ("entrance", "main_aisle", "road", "stall_group")
 _GEOM_TOLERANCE = 1e-6
+
+
+@dataclass(frozen=True)
+class StallGroupMember:
+    object_id: str
+    geometry: list[tuple[float, float]]
+    stall_type_id: str | None
+    angle_degrees: float = 0.0
+    served_by_aisle_id: str | None = None
+    aisle_side: str | None = None
+
+    def to_record(self) -> dict[str, Any]:
+        return {
+            "object_id": self.object_id,
+            "geometry": [list(point) for point in self.geometry],
+            "stall_type_id": self.stall_type_id,
+            "angle_degrees": self.angle_degrees,
+            "served_by_aisle_id": self.served_by_aisle_id,
+            "aisle_side": self.aisle_side,
+        }
 
 
 @dataclass(frozen=True)
@@ -25,9 +46,10 @@ class LayoutLock:
     directionality: str | None = None
     stall_type_id: str | None = None
     project_object_id: str | None = None
+    members: tuple[StallGroupMember, ...] = ()
 
     def to_record(self) -> dict[str, Any]:
-        return {
+        record = {
             "lock_id": self.lock_id,
             "kind": self.kind,
             "object_id": self.object_id,
@@ -38,6 +60,9 @@ class LayoutLock:
             "directionality": self.directionality,
             "stall_type_id": self.stall_type_id,
         }
+        if self.members:
+            record["members"] = [member.to_record() for member in self.members]
+        return record
 
 
 def parse_lock(raw: dict[str, Any]) -> LayoutLock:
@@ -48,6 +73,14 @@ def parse_lock(raw: dict[str, Any]) -> LayoutLock:
     points = None
     if geometry is not None:
         points = [(float(x), float(y)) for x, y in geometry]
+    members: tuple[StallGroupMember, ...] = ()
+    if "members" in raw:
+        raw_members = raw["members"]
+        if kind != "stall_group" or not isinstance(raw_members, list) or not raw_members:
+            raise ValueError("stall_group members must be a nonempty list")
+        members = tuple(_parse_stall_group_member(member) for member in raw_members)
+        if len({member.object_id for member in members}) != len(members):
+            raise ValueError("stall_group member object ids must be distinct")
     return LayoutLock(
         lock_id=str(raw.get("lock_id") or raw.get("id") or raw.get("object_id")),
         kind=kind,
@@ -58,7 +91,88 @@ def parse_lock(raw: dict[str, Any]) -> LayoutLock:
         directionality=str(raw["directionality"]) if raw.get("directionality") is not None else None,
         stall_type_id=str(raw["stall_type_id"]) if raw.get("stall_type_id") is not None else None,
         project_object_id=str(raw.get("project_object_id") or raw.get("object_id")),
+        members=members,
     )
+
+
+def _parse_stall_group_member(raw: Any) -> StallGroupMember:
+    if not isinstance(raw, dict):
+        raise ValueError("stall_group member must be an object")
+    object_id = raw.get("object_id")
+    if not isinstance(object_id, str) or not object_id.strip():
+        raise ValueError("stall_group member object_id must be a nonempty string")
+    geometry = raw.get("geometry")
+    if not isinstance(geometry, list | tuple) or len(geometry) < 3:
+        raise ValueError("stall_group member geometry must be a polygon")
+    points = []
+    for point in geometry:
+        if not isinstance(point, list | tuple) or len(point) != 2:
+            raise ValueError("stall_group member polygon points must contain two coordinates")
+        try:
+            x, y = float(point[0]), float(point[1])
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError("stall_group member polygon coordinates must be finite numbers") from exc
+        if not math.isfinite(x) or not math.isfinite(y):
+            raise ValueError("stall_group member polygon coordinates must be finite numbers")
+        points.append((x, y))
+    polygon = ShapelyPolygon(points)
+    if polygon.is_empty or not polygon.is_valid or polygon.area <= 0:
+        raise ValueError("stall_group member geometry must be a valid polygon")
+    stall_type_id = raw.get("stall_type_id")
+    if stall_type_id is not None and (not isinstance(stall_type_id, str) or not stall_type_id):
+        raise ValueError("stall_group member stall_type_id must be a nonempty string or null")
+    try:
+        angle = float(raw.get("angle_degrees", 0.0))
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("stall_group member angle_degrees must be finite") from exc
+    if not math.isfinite(angle):
+        raise ValueError("stall_group member angle_degrees must be finite")
+    for field in ("served_by_aisle_id", "aisle_side"):
+        value = raw.get(field)
+        if value is not None and (not isinstance(value, str) or not value.strip()):
+            raise ValueError(f"stall_group member {field} must be a nonempty string or null")
+    return StallGroupMember(
+        object_id=object_id,
+        geometry=points,
+        stall_type_id=stall_type_id,
+        angle_degrees=angle,
+        served_by_aisle_id=raw.get("served_by_aisle_id"),
+        aisle_side=raw.get("aisle_side"),
+    )
+
+
+def _stall_group_members(lock: LayoutLock) -> tuple[StallGroupMember, ...]:
+    if lock.members:
+        return lock.members
+    if not lock.geometry:
+        return ()
+    return (StallGroupMember(lock.object_id, lock.geometry, lock.stall_type_id),)
+
+
+def _matching_group_member(
+    member: StallGroupMember, stalls: list[ParkingStall], used: set[int],
+    id_indices: dict[str, list[int]], *, match_type: bool = True,
+) -> int | None:
+    # Prefer the original id, then allow official ids to change while the
+    # locked geometry and declared type identify the same physical stall.
+    candidates = chain(
+        id_indices.get(member.object_id, ()),
+        (index for index, stall in enumerate(stalls) if stall.id != member.object_id),
+    )
+    for index in candidates:
+        if index in used:
+            continue
+        stall = stalls[index]
+        if (not match_type or stall.stall_type_id == member.stall_type_id) and not _polygon_mismatch(member.geometry, stall.polygon):
+            return index
+    return None
+
+
+def _stall_id_indices(stalls: list[ParkingStall]) -> dict[str, list[int]]:
+    indices: dict[str, list[int]] = {}
+    for index, stall in enumerate(stalls):
+        indices.setdefault(stall.id, []).append(index)
+    return indices
 
 
 def lock_from_aisle(aisle: ParkingAisle, *, lock_id: str | None = None) -> LayoutLock:
@@ -217,12 +331,53 @@ def build_layout_from_main_lock(site: SiteSpec, main_lock: LayoutLock, locks: li
 
 
 def overlay_locked_stalls(layout: LayoutResult, locks: list[LayoutLock]) -> LayoutResult:
-    group_locks = [lock for lock in locks if lock.kind == "stall_group" and lock.geometry]
+    group_locks = [lock for lock in locks if lock.kind == "stall_group" and (lock.geometry or lock.members)]
     if not group_locks:
         return layout
     stalls = list(layout.stalls)
     parent_id = layout.aisles[0].id if layout.aisles else None
+    id_indices = None
     for lock in group_locks:
+        if lock.members:
+            if id_indices is None:
+                id_indices = _stall_id_indices(stalls)
+            used: set[int] = set()
+            aisle_ids = {aisle.id for aisle in layout.aisles}
+            for member in lock.members:
+                match = _matching_group_member(member, stalls, used, id_indices)
+                if match is not None:
+                    used.add(match)
+                    continue
+                match = _matching_group_member(member, stalls, used, id_indices, match_type=False)
+                if match is not None:
+                    stalls[match] = replace(
+                        stalls[match],
+                        stall_type_id=member.stall_type_id,
+                        angle_degrees=member.angle_degrees,
+                        served_by_aisle_id=member.served_by_aisle_id
+                        if member.served_by_aisle_id in aisle_ids else parent_id,
+                        aisle_side=member.aisle_side,
+                    )
+                    used.add(match)
+                    continue
+                stall_id = member.object_id
+                existing_ids = {stall.id for stall in stalls}
+                suffix = 1
+                while stall_id in existing_ids:
+                    stall_id = f"{member.object_id}-locked-{suffix}"
+                    suffix += 1
+                stalls.append(ParkingStall(
+                    id=stall_id,
+                    polygon=list(member.geometry),
+                    angle_degrees=member.angle_degrees,
+                    served_by_aisle_id=member.served_by_aisle_id
+                    if member.served_by_aisle_id in aisle_ids else parent_id,
+                    aisle_side=member.aisle_side,
+                    stall_type_id=member.stall_type_id,
+                ))
+                used.add(len(stalls) - 1)
+                id_indices.setdefault(stall_id, []).append(len(stalls) - 1)
+            continue
         if any(not _polygon_mismatch(lock.geometry, stall.polygon) for stall in stalls):
             continue
         stalls.append(
@@ -234,6 +389,8 @@ def overlay_locked_stalls(layout: LayoutResult, locks: list[LayoutLock]) -> Layo
                 stall_type_id=lock.stall_type_id,
             )
         )
+        if id_indices is not None:
+            id_indices.setdefault(lock.object_id, []).append(len(stalls) - 1)
     if stalls == layout.stalls:
         return layout
     return replace(layout, stalls=stalls)
@@ -245,23 +402,28 @@ def lock_site_conflicts(layout: LayoutResult, locks: list[LayoutLock]) -> list[d
     conflicts: list[dict[str, Any]] = []
     usable = available_area(layout.site)
     for lock in locks:
-        if lock.kind not in {"main_aisle", "road", "stall_group"} or not lock.geometry:
+        if lock.kind not in {"main_aisle", "road", "stall_group"}:
             continue
-        try:
-            poly = ShapelyPolygon(lock.geometry)
-        except Exception:
-            continue
-        if poly.is_empty:
-            continue
-        leftover = poly.difference(usable)
-        if leftover.area > _GEOM_TOLERANCE:
-            conflicts.append(
-                {
+        members = _stall_group_members(lock) if lock.kind == "stall_group" else (
+            (StallGroupMember(lock.object_id, lock.geometry, None),) if lock.geometry else ()
+        )
+        for member in members:
+            try:
+                poly = ShapelyPolygon(member.geometry)
+            except Exception:
+                continue
+            if poly.is_empty:
+                continue
+            leftover = poly.difference(usable)
+            if leftover.area > _GEOM_TOLERANCE:
+                conflict = {
                     "lock_id": lock.lock_id,
                     "reason": "locked_geometry_conflicts_with_site",
                     "object_id": lock.object_id,
                 }
-            )
+                if lock.members:
+                    conflict["member_id"] = member.object_id
+                conflicts.append(conflict)
     return conflicts
 
 
@@ -282,16 +444,32 @@ def _heading_from_polygon(points: list[tuple[float, float]]) -> float:
 def lock_from_stalls(stalls: list[ParkingStall], *, lock_id: str, project_object_id: str) -> LayoutLock:
     if not stalls:
         raise ValueError("stall_group lock requires at least one stall")
+    # Keep the legacy iteration/error order for singleton locks.
     union_points: list[tuple[float, float]] = []
     for stall in stalls:
         union_points.extend(stall.polygon)
+    geometry = list(stalls[0].polygon)
+    stall_type_id = stalls[0].stall_type_id
+    members = ()
+    if len(stalls) > 1:
+        members = tuple(_parse_stall_group_member({
+            "object_id": stall.id,
+            "geometry": stall.polygon,
+            "stall_type_id": stall.stall_type_id,
+            "angle_degrees": stall.angle_degrees,
+            "served_by_aisle_id": stall.served_by_aisle_id,
+            "aisle_side": stall.aisle_side,
+        }) for stall in stalls)
+        if len({member.object_id for member in members}) != len(members):
+            raise ValueError("stall_group member object ids must be distinct")
     return LayoutLock(
         lock_id=lock_id,
         kind="stall_group",
         object_id=project_object_id,
-        geometry=list(stalls[0].polygon),
-        stall_type_id=stalls[0].stall_type_id,
+        geometry=geometry,
+        stall_type_id=stall_type_id,
         project_object_id=project_object_id,
+        members=members,
     )
 
 
@@ -299,6 +477,7 @@ def locks_satisfied(layout: LayoutResult, locks: list[LayoutLock]) -> tuple[bool
     conflicts: list[dict[str, Any]] = []
     aisles = {aisle.id: aisle for aisle in layout.aisles}
     stalls = {stall.id: stall for stall in layout.stalls}
+    id_indices = None
     for lock in locks:
         if lock.kind == "entrance":
             entrance = next((item for item in layout.site.entrances if item.id == lock.object_id), None)
@@ -320,6 +499,28 @@ def locks_satisfied(layout: LayoutResult, locks: list[LayoutLock]) -> tuple[bool
             elif lock.directionality and aisle.directionality != lock.directionality:
                 conflicts.append({"lock_id": lock.lock_id, "reason": "locked_main_aisle_direction_changed", "object_id": lock.object_id})
         elif lock.kind == "stall_group":
+            if lock.members:
+                if id_indices is None:
+                    id_indices = _stall_id_indices(layout.stalls)
+                used: set[int] = set()
+                for member in lock.members:
+                    match = _matching_group_member(member, layout.stalls, used, id_indices)
+                    if match is not None:
+                        used.add(match)
+                        continue
+                    type_changed = any(
+                        index not in used and not _polygon_mismatch(member.geometry, item.polygon)
+                        and item.stall_type_id != member.stall_type_id
+                        for index, item in enumerate(layout.stalls)
+                    )
+                    conflicts.append({
+                        "lock_id": lock.lock_id,
+                        "reason": "locked_stall_group_type_changed" if type_changed
+                        else "locked_stall_group_moved_or_missing",
+                        "object_id": lock.object_id,
+                        "member_id": member.object_id,
+                    })
+                continue
             stall = stalls.get(lock.object_id)
             if stall is None:
                 # group identity is stable; match by geometry
