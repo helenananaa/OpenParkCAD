@@ -6,6 +6,7 @@ from itertools import product
 
 from openparkcad.candidate_snapshot import attach_candidate_snapshot
 from openparkcad.constraint_geometry_cache import _constraint_geometry_scope
+from openparkcad.phase1_extent_reuse import _configure_phase1_extent_candidates, _phase1_extent_scope
 from openparkcad.engineering_validation import build_engineering_validation
 from openparkcad.maneuver_validation import apply_maneuver_filter
 from openparkcad.models import AngleAttempt, LayoutResult, SiteSpec, StallSpec
@@ -30,6 +31,7 @@ from openparkcad.traffic_graph import build_traffic_graph, validate_traffic_grap
 
 
 @_constraint_geometry_scope()
+@_phase1_extent_scope(enabled=False)
 def collect_layout_candidate_contexts(site: SiteSpec) -> list[LayoutCandidateContext]:
     """Collect complete per-spine contexts, including stall-family variants.
 
@@ -45,6 +47,7 @@ def collect_layout_candidate_contexts(site: SiteSpec) -> list[LayoutCandidateCon
 
 
 @_constraint_geometry_scope()
+@_phase1_extent_scope(enabled=False)
 def generate_layout(site: SiteSpec, locks: list | None = None) -> LayoutResult:
     from openparkcad.layout_locks import generate_with_locks, prepare_site_locks
 
@@ -69,6 +72,7 @@ def _unconstrained_generate(site: SiteSpec) -> LayoutResult:
 
 
 @_constraint_geometry_scope()
+@_phase1_extent_scope(enabled=False)
 def generate_layout_legacy(site: SiteSpec, *, context_sink: list | None = None) -> LayoutResult:
     candidates = _candidate_stalls(site)
     if len(candidates) <= 1:
@@ -333,6 +337,7 @@ def _candidate_stall_assignments(site: SiteSpec) -> tuple[tuple[StallSpec, Stall
 
 def _iter_candidate_stall_assignments(site: SiteSpec) -> Iterator[tuple[StallSpec, StallSpec]]:
     candidates = _candidate_stalls(site)
+    _configure_phase1_extent_candidates(candidates)
     return product(candidates, candidates)
 
 

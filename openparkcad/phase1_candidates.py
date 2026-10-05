@@ -8,7 +8,7 @@ from types import FunctionType, MethodType
 
 import shapely as _geometry_operations
 from shapely import affinity as affinity
-from shapely.geometry import GeometryCollection, LineString, MultiPolygon, Polygon as ShapelyPolygon
+from shapely.geometry import GeometryCollection, LinearRing, LineString, MultiPolygon, Polygon as ShapelyPolygon
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import unary_union
 
@@ -29,6 +29,7 @@ from openparkcad.layout_geometry import (
 )
 from openparkcad.models import EntranceSpec, LayoutResult, ParkingAisle, ParkingStall, SiteAreaSpec, SiteSpec, StallSpec as StallSpec
 from openparkcad.phase1_clip_geometry import _BranchClipGeometryCache
+from openparkcad.phase1_extent_reuse import _ExtentProviderSnapshot, _finite_native_extent_wkb, _phase1_extent_memo
 from openparkcad.phase1_support import (
     aisle_directionality,
     angled_module_angle as angled_module_angle,
@@ -2379,6 +2380,17 @@ def _geometry_fits(available, candidate) -> bool:
 
 
 def _max_clear_aisle_length(site: SiteSpec, available, entrance: EntranceSpec, heading_degrees: float, start: float) -> float:
+    memo = _phase1_extent_memo.get()
+    if memo is None:
+        return _compute_max_clear_aisle_length(site, available, entrance, heading_degrees, start)
+    return memo.resolve(
+        lambda: _main_extent_input_key(site, available, entrance, heading_degrees, start),
+        _main_extent_providers_unchanged,
+        lambda: _compute_max_clear_aisle_length(site, available, entrance, heading_degrees, start),
+    )
+
+
+def _compute_max_clear_aisle_length(site: SiteSpec, available, entrance: EntranceSpec, heading_degrees: float, start: float) -> float:
     min_x, min_y, max_x, max_y = ShapelyPolygon(site.boundary).bounds
     diagonal = math.hypot(max_x - min_x, max_y - min_y)
     step = max(_module_step_width(site), 0.5)
@@ -2402,6 +2414,53 @@ def _max_clear_aisle_length(site: SiteSpec, available, entrance: EntranceSpec, h
         else:
             high = mid
     return low
+
+
+def _main_extent_input_key(site, available, entrance, heading, start):
+    if (type(site) is not SiteSpec or type(entrance) is not EntranceSpec
+            or (type(available) is not ShapelyPolygon and type(available) is not MultiPolygon
+                and type(available) is not GeometryCollection)):
+        return None
+    try:
+        if ((type(site.boundary) is not list and type(site.boundary) is not tuple)
+                or not 3 <= len(site.boundary) <= 512
+                or (type(entrance.center) is not list and type(entrance.center) is not tuple)
+                or len(entrance.center) != 2):
+            return None
+        points = [entrance.center, *site.boundary]
+        if any((type(point) is not list and type(point) is not tuple) or len(point) != 2 for point in points):
+            return None
+        if (type(site.stall) is not StallSpec
+                or (site.main_stall is not None and type(site.main_stall) is not StallSpec)
+                or (site.branch_stall is not None and type(site.branch_stall) is not StallSpec)):
+            return None
+        main = site.main_stall or site.stall
+        branch = site.branch_stall or main
+        numbers = [site.aisle_width, heading, start, main.width, main.length, branch.width, branch.length,
+                   *(coordinate for point in points for coordinate in point)]
+        if any((type(value) is not int and type(value) is not float)
+               or abs(value) > 1e100 or not math.isfinite(value) for value in numbers):
+            return None
+        if type(main.family) is not str or type(branch.family) is not str:
+            return None
+        # Use the original effective pitch, including its numeric type/bits.
+        # Branch pitch changes the search bracket even for the same main type.
+        step = max(_module_step_width(site), 0.5)
+        raw = _native_geometry_input_key((site.boundary, site.aisle_width, entrance.center, heading, start, step),
+                                         _max_nodes=2048)
+        if raw is None or _geometry_operations.get_num_coordinates(available) > 512:
+            return None
+        geometry = available.wkb
+        # Nonfinite native GEOS inputs may warn yet return a scalar under one
+        # warning policy. Replaying the original operations preserves a later
+        # warning-as-error policy; the byte check does not run a GEOS predicate.
+        return (raw, geometry) if _finite_native_extent_wkb(geometry) else None
+    except AttributeError:
+        return None
+
+
+def _main_extent_providers_unchanged():
+    return _DEFAULT_MAIN_EXTENT_PROVIDERS.unchanged()
 
 
 def _max_clear_branch_length(site: SiteSpec, available, entrance: EntranceSpec, heading_degrees: float, branch_u: float, side: str) -> float:
@@ -2903,3 +2962,23 @@ _DEFAULT_GENERATE_FOR_ENTRANCE = _generate_for_entrance
 _DEFAULT_GENERATE_FOR_ENTRANCE_CODE = _generate_for_entrance.__code__
 _DEFAULT_PHASE1_AVAILABLE_AREA = available_area
 _DEFAULT_PHASE1_AREA_BINDINGS, _DEFAULT_PHASE1_AREA_CODES = _available_area_provider_bindings()
+_DEFAULT_MAIN_EXTENT_PROVIDERS = _ExtentProviderSnapshot(
+    (_compute_max_clear_aisle_length, _main_extent_input_key),
+    (
+        (globals(), ("_compute_max_clear_aisle_length", "_main_extent_input_key", "_module_step_width",
+                     "_geometry_fits", "main_aisle_with_turnaround", "ShapelyPolygon", "math",
+                     "_geometry_operations", "_native_geometry_input_key")),
+        (_geometry_operations.__dict__, ("bounds", "covers", "difference", "area", "union_all", "get_num_coordinates",
+                                        "polygons", "linearrings", "box", "transform", "to_wkb")),
+        (affinity.__dict__, ("rotate", "translate", "affine_transform")),
+        (math.__dict__, ("hypot", "isfinite", "radians", "cos", "sin", "pi")),
+        (getattr(ShapelyPolygon.__new__, "__globals__", {}), ("Polygon", "LinearRing")),
+    ),
+    classes=(
+        *((kind, ("__getattribute__", "__getattr__", "__new__", "covers", "difference", "area", "bounds", "wkb", "is_empty", "has_z"))
+          for kind in (BaseGeometry, ShapelyPolygon, MultiPolygon, GeometryCollection, LinearRing)),
+        (SiteSpec, ("__getattribute__", "__getattr__", "__bool__", "__len__", "boundary", "aisle_width", "stall", "main_stall", "branch_stall")),
+        (EntranceSpec, ("__getattribute__", "__getattr__", "__bool__", "__len__", "center")),
+        (StallSpec, ("__getattribute__", "__getattr__", "__bool__", "__len__", "family", "width", "length")),
+    ),
+)
