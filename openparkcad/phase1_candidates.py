@@ -4,11 +4,16 @@ from collections.abc import Callable, Iterator
 from collections import deque
 from dataclasses import dataclass, replace
 import math
+from types import FunctionType, MethodType
 
+import shapely as _geometry_operations
 from shapely import affinity as affinity
-from shapely.geometry import LineString, Polygon as ShapelyPolygon
+from shapely.geometry import GeometryCollection, LineString, MultiPolygon, Polygon as ShapelyPolygon
+from shapely.geometry.base import BaseGeometry
 from shapely.ops import unary_union
 
+from openparkcad import site_constraints as _constraint_shapes
+from openparkcad.geometry_reuse import _native_geometry_input_key, _native_provider_defaults, _native_provider_defaults_unchanged
 from openparkcad.layout_geometry import (
     area_overlaps,
     available_area,
@@ -22,7 +27,7 @@ from openparkcad.layout_geometry import (
     polygon_points,
     turnaround_polygon,
 )
-from openparkcad.models import EntranceSpec, LayoutResult, ParkingAisle, ParkingStall, SiteSpec, StallSpec as StallSpec
+from openparkcad.models import EntranceSpec, LayoutResult, ParkingAisle, ParkingStall, SiteAreaSpec, SiteSpec, StallSpec as StallSpec
 from openparkcad.phase1_clip_geometry import _BranchClipGeometryCache
 from openparkcad.phase1_support import (
     aisle_directionality,
@@ -118,6 +123,120 @@ class Phase1Candidate:
     aisle_lateral_offset: float = 0.0
 
 
+class _Phase1AvailableAreaMemo:
+    """One lazy pure geometry, discarded when inputs or providers change."""
+
+    def __init__(self):
+        self.key = None
+        self.geometry = None
+
+    def resolve(self, site: SiteSpec):
+        if available_area is not _DEFAULT_PHASE1_AVAILABLE_AREA or not _available_area_providers_unchanged():
+            self.key = self.geometry = None
+            return available_area(site)
+        # Native snapshots never coerce custom values or call their methods;
+        # those values keep the original constructor and exception order.
+        key = _phase1_available_area_key(site)
+        if ((type(self.geometry) is ShapelyPolygon or type(self.geometry) is MultiPolygon or type(self.geometry) is GeometryCollection)
+                and key is not None and key == self.key):
+            return self.geometry
+        geometry = available_area(site)
+        # A custom coordinate may mutate inputs during conversion. Such a
+        # request must not publish the resulting geometry under its new key.
+        reusable = (key is not None and key == _phase1_available_area_key(site)
+                    and (type(geometry) is ShapelyPolygon or type(geometry) is MultiPolygon or type(geometry) is GeometryCollection))
+        self.key = key if reusable else None
+        self.geometry = geometry if reusable else None
+        return geometry
+
+
+def _phase1_available_area_key(site):
+    if type(site) is not SiteSpec:
+        return None
+    try:
+        if (type(site.boundary) is list or type(site.boundary) is tuple) and len(site.boundary) > 512:
+            return None
+        area_groups = []
+        for group in (site.obstacle_specs, site.reserved_areas):
+            if ((type(group) is not list and type(group) is not tuple) or len(group) > 128
+                    or any(type(item) is not SiteAreaSpec for item in group)):
+                return None
+            area_groups.append((type(group).__name__, tuple(
+                (item.id, item.kind, item.geometry, item.clearance, item.affects,
+                 item.parking_allowed, item.vehicle_allowed, item.authority, item.priority)
+                for item in group)))
+        return _native_geometry_input_key((
+            site.boundary, site.margin, site.obstacles, *area_groups, site.site_features,
+            site.pedestrian_and_emergency, site.parking_quotas, site.constraints,
+        ), _max_nodes=2048)
+    except AttributeError:
+        # Malformed dataclass instances still fail at the original read order.
+        return None
+
+
+def _available_area_provider_bindings():
+    """Follow the actual default geometry closure rather than module-wide hooks."""
+    bindings, functions, pending = {}, {}, [
+        available_area, _constraint_shapes.ConstraintGeometry.hard.fget,
+        _constraint_shapes._constraint_provider_code,
+    ]
+    while pending:
+        function = pending.pop()
+        if function in functions:
+            continue
+        functions[function] = function.__code__
+        namespace = function.__globals__
+        for name in function.__code__.co_names:
+            if name not in namespace:
+                continue
+            value = namespace[name]
+            bindings[(id(namespace), name)] = (namespace, name, value)
+            if type(value) is FunctionType and value.__module__.startswith("openparkcad."):
+                if value is _constraint_shapes._constraint_providers_unchanged:
+                    # Its shared predicate checks constructors and class/property
+                    # overrides live; its memo implementation is not a provider.
+                    functions[value] = value.__code__
+                else:
+                    pending.append(value)
+            elif type(value) is FunctionType:
+                functions[value] = value.__code__
+            elif type(value) is MethodType:
+                functions[value.__func__] = value.__func__.__code__
+    for namespace, names in (
+        (_constraint_shapes.__dict__, ("_constraint_provider_code", "_constraint_providers_unchanged")),
+        (_geometry_operations.__dict__, ("difference", "union_all")),
+        (BaseGeometry.__dict__, ("difference",)),
+        (ShapelyPolygon.__dict__, ("difference",)),
+        (MultiPolygon.__dict__, ("difference",)),
+        (GeometryCollection.__dict__, ("difference",)),
+        (_constraint_shapes.ConstraintGeometry.__dict__, ("hard", "__init__", "__new__")),
+        (_constraint_shapes.SiteAreaSpec.__dict__, ("__init__", "__new__")),
+        (SiteSpec.__dict__, ("__getattribute__", "boundary", "margin", "obstacles",
+                            "obstacle_specs", "reserved_areas", "site_features",
+                            "pedestrian_and_emergency", "parking_quotas", "constraints")),
+        (SiteAreaSpec.__dict__, ("__getattribute__", "id", "kind", "geometry", "clearance",
+                                "affects", "parking_allowed", "vehicle_allowed", "authority", "priority")),
+        (math.__dict__, ("isfinite",)),
+    ):
+        for name in names:
+            value = namespace.get(name)
+            bindings[(id(namespace), name)] = (namespace, name, value)
+            if type(value) is FunctionType:
+                functions[value] = value.__code__
+    return tuple(bindings.values()), tuple((function, code, _native_provider_defaults(function))
+                                          for function, code in functions.items())
+
+
+def _available_area_providers_unchanged():
+    return (
+        all(namespace.get(name) is value
+            for namespace, name, value in _DEFAULT_PHASE1_AREA_BINDINGS)
+        and all(function.__code__ is code and _native_provider_defaults_unchanged(function, defaults)
+                for function, code, defaults in _DEFAULT_PHASE1_AREA_CODES)
+        and _constraint_shapes._constraint_providers_unchanged()
+    )
+
+
 def iter_phase1_candidates(
     site: SiteSpec,
     finalize_layout: FinalizeLayout,
@@ -140,12 +259,17 @@ def stream_phase1_candidates(
     context_sink: list | None = None,
 ) -> Iterator[Phase1Candidate]:
     """Generate one complete candidate at a time without retaining its peers."""
+    available_memo = _Phase1AvailableAreaMemo()
     for entrance in entry_capable_entrances(site):
         for heading_delta in _heading_deltas(site):
             heading = entrance.heading_degrees + heading_delta
             for offset in _entrance_offsets(site, entrance):
                 offset_entrance = _offset_entrance(entrance, offset)
                 for lateral in _aisle_lateral_offsets(site):
+                    area_kwargs = {"_available_memo": available_memo} if (
+                        _generate_for_entrance is _DEFAULT_GENERATE_FOR_ENTRANCE
+                        and _generate_for_entrance.__code__ is _DEFAULT_GENERATE_FOR_ENTRANCE_CODE
+                    ) else {}
                     layout, branch_candidates = _generate_for_entrance(
                         site,
                         offset_entrance,
@@ -157,6 +281,7 @@ def stream_phase1_candidates(
                         score_total,
                         aisle_lateral_offset=lateral,
                         context_sink=context_sink,
+                        **area_kwargs,
                     )
                     yield Phase1Candidate(
                         layout=layout,
@@ -276,13 +401,15 @@ def _generate_for_entrance(
     score_total: LayoutScoreTotal,
     aisle_lateral_offset: float = 0.0,
     context_sink: list | None = None,
+    *,
+    _available_memo: _Phase1AvailableAreaMemo | None = None,
 ) -> tuple[LayoutResult, list[dict[str, object]]]:
     if not supports_phase1_aisle(site) or not supports_phase1_stall(site) or entrance.width + 1e-9 < site.aisle_width:
         return _empty_layout(site, entrance, heading_degrees, heading_delta_degrees, entrance_offset, finalize_layout), []
 
     # Geometry frame may be shifted laterally; the real entrance stays for graph contact via throat.
     geom_entrance = _lateral_shift_entrance(entrance, heading_degrees, aisle_lateral_offset)
-    available = available_area(site)
+    available = available_area(site) if _available_memo is None else _available_memo.resolve(site)
     start = max(site.margin, 0.0)
     max_extent = _max_clear_aisle_length(site, available, geom_entrance, heading_degrees, start)
     min_length = start + site.aisle_width * 2
@@ -2772,3 +2899,7 @@ _DEFAULT_BRANCH_AFFINITY_PROVIDERS = {
     name: getattr(branch_with_turnaround.__globals__["affinity"], name)
     for name in ("rotate", "translate")
 }
+_DEFAULT_GENERATE_FOR_ENTRANCE = _generate_for_entrance
+_DEFAULT_GENERATE_FOR_ENTRANCE_CODE = _generate_for_entrance.__code__
+_DEFAULT_PHASE1_AVAILABLE_AREA = available_area
+_DEFAULT_PHASE1_AREA_BINDINGS, _DEFAULT_PHASE1_AREA_CODES = _available_area_provider_bindings()

@@ -5,13 +5,16 @@ from dataclasses import dataclass
 from re import split
 from typing import Any, Literal
 
+import shapely
 from shapely import affinity
-from shapely.geometry import GeometryCollection, LineString, Point as ShapelyPoint
+from shapely.geometry import GeometryCollection, LinearRing, LineString, MultiPolygon, Point as ShapelyPoint
 from shapely.geometry import Polygon as ShapelyPolygon
 from shapely.geometry import box
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import unary_union
 
+from openparkcad.constraint_geometry_cache import _constraint_geometry_memo
+from openparkcad.geometry_reuse import _native_provider_defaults, _native_provider_defaults_unchanged
 from openparkcad.models import EntranceSpec, LayoutResult, ParkingStall, SiteAreaSpec, SiteSpec, StallSpec
 
 ConstraintPurpose = Literal["all", "stall", "aisle", "swept_path"]
@@ -94,7 +97,7 @@ def site_exclusion_geometry(site: SiteSpec, purpose: ConstraintPurpose = "all") 
 
 def site_usable_area(site: SiteSpec, purpose: ConstraintPurpose = "all") -> BaseGeometry:
     boundary = _valid_polygon(site.boundary, "site.boundary")
-    usable = boundary.buffer(-site.margin, join_style="mitre")
+    usable = _constraint_buffer(boundary, -site.margin, join_style="mitre")
     exclusions = site_exclusion_geometry(site, purpose)
     return usable.difference(exclusions) if not exclusions.is_empty else usable
 
@@ -1197,7 +1200,7 @@ def _make_constraint(
     priority: str,
     required: bool = False,
 ) -> ConstraintGeometry:
-    exclusion = geometry.buffer(clearance, join_style="mitre") if clearance else geometry
+    exclusion = _constraint_buffer(geometry, clearance, join_style="mitre") if clearance else geometry
     return ConstraintGeometry(
         id=constraint_id,
         source=source,
@@ -1214,6 +1217,13 @@ def _make_constraint(
 
 
 def _declared_geometry(raw: Any, label: str) -> BaseGeometry:
+    memo = _constraint_geometry_memo.get()
+    if memo is None or not _constraint_providers_unchanged():
+        return _build_declared_geometry(raw, label)
+    return memo.shape("declared", raw, label, lambda: _build_declared_geometry(raw, label))
+
+
+def _build_declared_geometry(raw: Any, label: str) -> BaseGeometry:
     if isinstance(raw, list):
         return _valid_polygon(raw, label)
     if not isinstance(raw, dict):
@@ -1248,6 +1258,13 @@ def _declared_geometry(raw: Any, label: str) -> BaseGeometry:
 
 
 def _valid_polygon(raw: Any, label: str) -> ShapelyPolygon:
+    memo = _constraint_geometry_memo.get()
+    if memo is None or not _constraint_providers_unchanged():
+        return _build_valid_polygon(raw, label)
+    return memo.shape("polygon", raw, label, lambda: _build_valid_polygon(raw, label))
+
+
+def _build_valid_polygon(raw: Any, label: str) -> ShapelyPolygon:
     if not isinstance(raw, list | tuple) or len(raw) < 3:
         raise ValueError(f"{label} must contain at least three points")
     points = [_point(value, f"{label}.points[]") for value in raw]
@@ -1319,8 +1336,8 @@ def _matches_purpose(item: ConstraintGeometry, purpose: ConstraintPurpose) -> bo
 def _layout_object_conflicts(layout: LayoutResult, purpose: Literal["stall", "aisle"]) -> list[dict[str, Any]]:
     objects = layout.stalls if purpose == "stall" else layout.aisles
     boundary = _valid_polygon(layout.site.boundary, "site.boundary")
-    setback_boundary = boundary.buffer(-layout.site.margin, join_style="mitre")
-    accepted_boundary = setback_boundary.buffer(_AREA_TOLERANCE)
+    setback_boundary = _constraint_buffer(boundary, -layout.site.margin, join_style="mitre")
+    accepted_boundary = _constraint_buffer(setback_boundary, _AREA_TOLERANCE)
     declarations = declared_constraint_geometries(layout.site)
     conflicts: list[dict[str, Any]] = []
     for item in objects:
@@ -1441,3 +1458,52 @@ def _jurisdictional_metadata_status(site: SiteSpec) -> dict[str, Any]:
         "source": requirements["standards.source"],
         "effective_date": requirements["standards.effective_date"],
     }
+
+
+def _constraint_buffer(geometry, distance, **options):
+    memo = _constraint_geometry_memo.get()
+    if memo is None or not _constraint_providers_unchanged():
+        return geometry.buffer(distance, **options)
+    return memo.buffer(geometry, distance, options, lambda: geometry.buffer(distance, **options))
+
+
+def _constraint_providers_unchanged():
+    # Cached native shapes depend on these constructors and validation helpers.
+    # A replaced provider retains the original calls, values and error order.
+    for namespace, name, original, code, defaults in _CONSTRAINT_SHAPE_PROVIDERS:
+        current = namespace.get(name)
+        if (current is not original or _constraint_provider_code(current) is not code
+                or (code is not None and not _native_provider_defaults_unchanged(current, defaults))):
+            return False
+    return True
+
+
+def _constraint_provider_code(provider):
+    if type(provider) is property:
+        provider = provider.fget
+    return getattr(provider, "__code__", None)
+
+
+_CONSTRAINT_SHAPE_PROVIDERS = tuple(
+    (namespace, name, namespace.get(name), _constraint_provider_code(namespace.get(name)),
+     _native_provider_defaults(namespace.get(name)) if _constraint_provider_code(namespace.get(name)) is not None else None)
+    for namespace, names in (
+        (globals(), ("_point", "_positive_float", "_valid_polygon", "_declared_geometry",
+                     "_build_valid_polygon", "_build_declared_geometry", "ShapelyPolygon",
+                     "ShapelyPoint", "LineString", "box", "affinity", "_AREA_TOLERANCE",
+                     "_native_provider_defaults", "_native_provider_defaults_unchanged")),
+        (shapely.__dict__, ("buffer", "polygons", "linearrings", "points", "linestrings", "box", "area",
+                            "is_valid", "is_empty", "get_num_coordinates", "transform")),
+        (affinity.__dict__, ("rotate", "translate", "affine_transform")),
+        (BaseGeometry.__dict__, ("buffer", "area", "is_empty", "is_valid")),
+        (ShapelyPolygon.__dict__, ("__new__", "buffer", "area", "is_empty", "is_valid")),
+        (MultiPolygon.__dict__, ("__new__", "buffer", "area", "is_empty", "is_valid")),
+        (GeometryCollection.__dict__, ("__new__", "buffer", "area", "is_empty", "is_valid")),
+        (ShapelyPoint.__dict__, ("__new__", "buffer", "area", "is_empty", "is_valid")),
+        (LineString.__dict__, ("__new__", "buffer", "area", "is_empty", "is_valid")),
+        (LinearRing.__dict__, ("__new__",)),
+        (getattr(ShapelyPolygon.__new__, "__globals__", {}), ("Polygon", "LinearRing")),
+        (getattr(box, "__globals__", {}), ("Polygon",)),
+    )
+    for name in names
+)

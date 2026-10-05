@@ -6,6 +6,7 @@ import threading
 import time
 import hashlib
 import json
+import uuid
 from copy import deepcopy
 from dataclasses import dataclass, field, replace
 from typing import Any, Callable
@@ -43,6 +44,16 @@ class TaskResult:
     layout: LayoutResult | None = None
     conflicts: list[dict[str, Any]] = field(default_factory=list)
     error: str | None = None
+    generation_id: str | None = None
+
+
+@dataclass
+class _GenerationSession:
+    generation_id: str
+    revision: int
+    input_digest: str
+    cancelled: threading.Event = field(default_factory=threading.Event)
+    finished: bool = False
 
 
 class ProjectService:
@@ -50,8 +61,10 @@ class ProjectService:
         self.state = state or ProjectState()
         self._generate = generate_fn or generate_layout
         self._lock = threading.Lock()
-        self._active_revision: int | None = None
-        self._cancel = threading.Event()
+        self._generation_namespace = uuid.uuid4().hex
+        self._generation_counter = 0
+        self._generation: _GenerationSession | None = None
+        self._pending_cancel = False
         self.last_accepted: LayoutResult | None = layout_from_project_state(self.state)
 
     def accept_layout(self, layout: LayoutResult, *, site: dict[str, Any] | None = None, locks: list[dict[str, Any]] | None = None) -> int:
@@ -121,8 +134,9 @@ class ProjectService:
             if not self.state.revisions:
                 return
             latest = self.state.revisions[-1]
-            latest.locks = [item for item in latest.locks if item.get("lock_id") != lock_id]
-            latest.input_digest = input_digest(latest.site, latest.locks)
+            locks = [item for item in latest.locks if item.get("lock_id") != lock_id]
+            if len(locks) != len(latest.locks):
+                self._new_revision(latest.site, locks)
 
     def add_obstacle(self, polygon: list[list[float]], *, obstacle_id: str = "user-obstacle") -> int:
         with self._lock:
@@ -142,59 +156,89 @@ class ProjectService:
                 raise ValueError("project has no revision")
             revision = self.state.current_revision
             digest = self.state.revisions[-1].input_digest
-            site_payload = self.state.revisions[-1].site
+            site_payload = deepcopy(self.state.revisions[-1].site)
             locks = [parse_lock(item) for item in self.state.revisions[-1].locks]
-            self._active_revision = revision
-            pending_cancel = self._cancel.is_set()
-            self._cancel.clear()
+            self._generation_counter += 1
+            session = _GenerationSession(
+                generation_id=f"{self._generation_namespace}:{self._generation_counter}",
+                revision=revision,
+                input_digest=digest,
+            )
+            self._generation = session
+            if self._pending_cancel:
+                session.cancelled.set()
+                self._pending_cancel = False
         started = time.perf_counter()
         try:
-            if pending_cancel:
-                return TaskResult(revision=revision, input_digest=digest, status="cancelled", layout=self.last_accepted)
+            if session.cancelled.is_set():
+                return self._finish_if_current(session, TaskResult(
+                    revision=revision, input_digest=digest, status="cancelled", layout=self.last_accepted,
+                    generation_id=session.generation_id,
+                ))
             if timeout_seconds is not None and timeout_seconds <= 0:
-                return TaskResult(revision=revision, input_digest=digest, status="timeout", layout=self.last_accepted, error="timeout")
+                return self._finish_if_current(session, TaskResult(
+                    revision=revision, input_digest=digest, status="timeout", layout=self.last_accepted,
+                    error="timeout", generation_id=session.generation_id,
+                ))
             site = site_from_dict(site_payload)
             layout = self._invoke_generate(site, locks)
             if timeout_seconds is not None and time.perf_counter() - started > timeout_seconds:
-                return self._finish_if_current(revision, digest, TaskResult(revision=revision, input_digest=digest, status="timeout", layout=self.last_accepted, error="timeout"))
-            if self._cancel.is_set():
-                return TaskResult(revision=revision, input_digest=digest, status="cancelled", layout=self.last_accepted)
+                return self._finish_if_current(session, TaskResult(
+                    revision=revision, input_digest=digest, status="timeout", layout=self.last_accepted,
+                    error="timeout", generation_id=session.generation_id,
+                ))
+            if session.cancelled.is_set():
+                return self._finish_if_current(session, TaskResult(
+                    revision=revision, input_digest=digest, status="cancelled", layout=self.last_accepted,
+                    generation_id=session.generation_id,
+                ))
             ok, conflicts = locks_satisfied(layout, locks)
             conflicts = list(conflicts) + lock_site_conflicts(layout, locks)
             if not ok or conflicts:
                 return self._finish_if_current(
-                    revision,
-                    digest,
-                    TaskResult(revision=revision, input_digest=digest, status="conflict", layout=self.last_accepted, conflicts=conflicts),
+                    session,
+                    TaskResult(revision=revision, input_digest=digest, status="conflict", layout=self.last_accepted,
+                               conflicts=conflicts, generation_id=session.generation_id),
                 )
             errors = official_layout_errors(layout)
             if errors:
                 return self._finish_if_current(
-                    revision,
-                    digest,
+                    session,
                     TaskResult(
                         revision=revision,
                         input_digest=digest,
                         status="invalid",
                         layout=self.last_accepted,
                         error="; ".join(errors),
+                        generation_id=session.generation_id,
                     ),
                 )
-            return self._accept_if_current(revision, digest, layout)
+            return self._accept_if_current(session, layout)
         except Exception as exc:
             return self._finish_if_current(
-                revision,
-                digest,
-                TaskResult(revision=revision, input_digest=digest, status="error", layout=self.last_accepted, error=str(exc)),
+                session,
+                TaskResult(revision=revision, input_digest=digest, status="error", layout=self.last_accepted,
+                           error=str(exc), generation_id=session.generation_id),
             )
 
     def apply_late_result(self, result: TaskResult) -> bool:
+        """Apply current results; untagged results are accepted only before any generation session."""
         with self._lock:
+            if not self.state.revisions:
+                return False
             if result.revision != self.state.current_revision:
                 self.state.history.append({"event": "stale_result_ignored", "revision": result.revision, "current": self.state.current_revision})
                 return False
             if result.input_digest != self.state.revisions[-1].input_digest:
                 self.state.history.append({"event": "digest_mismatch_ignored", "revision": result.revision})
+                return False
+            session = self._generation
+            if result.generation_id is None:
+                if session is not None:
+                    return False
+            elif (session is None or result.generation_id != session.generation_id
+                  or result.revision != session.revision or result.input_digest != session.input_digest
+                  or session.cancelled.is_set()):
                 return False
             if result.status == "accepted" and result.layout is not None:
                 locks = [parse_lock(item) for item in self.state.revisions[-1].locks]
@@ -211,7 +255,11 @@ class ProjectService:
             return False
 
     def cancel(self) -> None:
-        self._cancel.set()
+        with self._lock:
+            if self._generation is not None and not self._generation.finished:
+                self._generation.cancelled.set()
+            else:
+                self._pending_cancel = True
 
     def undo(self) -> None:
         with self._lock:
@@ -269,24 +317,39 @@ class ProjectService:
         self._push_history()
         return revision
 
-    def _accept_if_current(self, revision: int, digest: str, layout: LayoutResult) -> TaskResult:
+    def _accept_if_current(self, session: _GenerationSession, layout: LayoutResult) -> TaskResult:
         with self._lock:
-            if revision != self.state.current_revision or digest != self.state.revisions[-1].input_digest:
-                return TaskResult(revision=revision, input_digest=digest, status="stale", layout=self.last_accepted)
+            session.finished = True
+            if not self._session_is_current(session):
+                return TaskResult(revision=session.revision, input_digest=session.input_digest, status="stale",
+                                  layout=self.last_accepted, generation_id=session.generation_id)
+            if session.cancelled.is_set():
+                return TaskResult(revision=session.revision, input_digest=session.input_digest, status="cancelled",
+                                  layout=self.last_accepted, generation_id=session.generation_id)
             self.last_accepted = layout
             self.state.accepted_site = deepcopy(self.state.revisions[-1].site)
             self.state.accepted_layout = accepted_layout_snapshot(layout)
-            self.state.revisions[-1].accepted_layout_ref = f"rev-{revision}"
+            self.state.revisions[-1].accepted_layout_ref = f"rev-{session.revision}"
             self._remember_object_ids(layout)
             self._refresh_current_history()
-            return TaskResult(revision=revision, input_digest=digest, status="accepted", layout=layout)
+            return TaskResult(revision=session.revision, input_digest=session.input_digest, status="accepted",
+                              layout=layout, generation_id=session.generation_id)
 
-    def _finish_if_current(self, revision: int, digest: str, result: TaskResult) -> TaskResult:
+    def _finish_if_current(self, session: _GenerationSession, result: TaskResult) -> TaskResult:
         with self._lock:
-            if revision != self.state.current_revision or digest != self.state.revisions[-1].input_digest:
+            session.finished = True
+            if not self._session_is_current(session):
                 result.status = "stale"
                 result.layout = self.last_accepted
+            elif session.cancelled.is_set():
+                result.status = "cancelled"
+                result.layout = self.last_accepted
             return result
+
+    def _session_is_current(self, session: _GenerationSession) -> bool:
+        return (self._generation is session and bool(self.state.revisions)
+                and session.revision == self.state.current_revision
+                and session.input_digest == self.state.revisions[-1].input_digest)
 
     def _apply_restored_state(self, restored: ProjectState) -> None:
         self.state.revisions = restored.revisions

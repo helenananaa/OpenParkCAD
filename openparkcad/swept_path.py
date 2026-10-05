@@ -13,12 +13,13 @@ from typing import Any
 
 import shapely
 from shapely import buffer as batch_buffer
-from shapely import convex_hull as batch_convex_hull, geometrycollections as batch_collections, polygons as batch_polygons
+from shapely import convex_hull as batch_convex_hull, geometrycollections as batch_collections, linestrings as batch_linestrings, polygons as batch_polygons
 from shapely.affinity import translate
 from shapely.geometry import GeometryCollection, LineString, MultiPolygon, Point as ShapelyPoint, Polygon as ShapelyPolygon, mapping
 from shapely.geometry.base import BaseGeometry
 from shapely.ops import unary_union
 
+from openparkcad.geometry_reuse import _native_provider_defaults, _native_provider_defaults_unchanged
 from openparkcad.models import ParkingAisle, ParkingStall, Point, VehicleSpec, is_articulated_vehicle
 from openparkcad.vehicle_kinematics import (
     KinematicResult,
@@ -34,6 +35,11 @@ _GEOMETRY_EPSILON = 1e-9
 SWEPT_ENVELOPE_MODEL = "constant_curvature_interpolation_bound_v2"
 _DEFAULT_GEOMETRY_BUFFER = BaseGeometry.buffer
 _DEFAULT_SHAPELY_BUFFER = shapely.buffer
+_DEFAULT_BATCH_POLYGONS = batch_polygons
+_DEFAULT_BATCH_COLLECTIONS = batch_collections
+_DEFAULT_BATCH_CONVEX_HULL = batch_convex_hull
+_DEFAULT_BATCH_LINESTRINGS = batch_linestrings
+_DEFAULT_TRIGONOMETRY = (math.cos, math.sin)
 
 
 class _GeometryValidationMemo:
@@ -273,6 +279,44 @@ def _vehicle_footprint_batch_vertices(
     return vertices
 
 
+_DEFAULT_BODY_FRAME = _vehicle_body_frame
+_DEFAULT_BODY_VERTICES = _vertices_in_body_frame
+_DEFAULT_BATCH_VERTICES = _vehicle_footprint_batch_vertices
+
+
+def _native_hull_vertex_pipeline(vehicle, poses, rear_overhang) -> bool:
+    """Use vertex carriers only with the original finite native providers."""
+    if (type(vehicle) is not VehicleSpec or (type(poses) is not list and type(poses) is not tuple)
+            or batch_polygons is not _DEFAULT_BATCH_POLYGONS
+            or batch_collections is not _DEFAULT_BATCH_COLLECTIONS
+            or batch_convex_hull is not _DEFAULT_BATCH_CONVEX_HULL
+            or batch_linestrings is not _DEFAULT_BATCH_LINESTRINGS
+            or shapely.polygons is not _DEFAULT_BATCH_POLYGONS
+            or shapely.geometrycollections is not _DEFAULT_BATCH_COLLECTIONS
+            or shapely.convex_hull is not _DEFAULT_BATCH_CONVEX_HULL
+            or shapely.linestrings is not _DEFAULT_BATCH_LINESTRINGS
+            or _vehicle_body_frame is not _DEFAULT_BODY_FRAME
+            or _vertices_in_body_frame is not _DEFAULT_BODY_VERTICES
+            or _vehicle_footprint_batch_vertices is not _DEFAULT_BATCH_VERTICES
+            or resolve_vehicle_overhangs is not _DEFAULT_OVERHANG_RESOLVER
+            or math.cos is not _DEFAULT_TRIGONOMETRY[0]
+            or math.sin is not _DEFAULT_TRIGONOMETRY[1]
+            or any(getattr(provider, "__code__", None) is not code
+                   or not _native_provider_defaults_unchanged(provider, defaults)
+                   for provider, code, defaults in _HULL_VERTEX_PROVIDER_CODES)):
+        return False
+    # Keep overflow-sized inputs on the original GEOS construction path.
+    # This is only an optimization guard; original validation remains intact.
+    limit = float.fromhex("0x1.fffffffffffffp+1019")
+    values = (vehicle.length, vehicle.width, vehicle.wheelbase, vehicle.front_overhang,
+              vehicle.rear_overhang, vehicle.swept_path_margin, rear_overhang)
+    if any(value is not None and ((type(value) is not int and type(value) is not float) or not abs(value) <= limit)
+           for value in values):
+        return False
+    return all(type(pose) is VehiclePose and all((type(value) is int or type(value) is float) and abs(value) <= limit
+               for value in (pose.x, pose.y, pose.heading_degrees)) for pose in poses)
+
+
 def resolve_vehicle_overhangs(
     vehicle: VehicleSpec,
     *,
@@ -323,6 +367,16 @@ def resolve_vehicle_overhangs(
         explicit_rear,
         tuple(assumptions),
     )
+
+
+_DEFAULT_OVERHANG_RESOLVER = resolve_vehicle_overhangs
+_HULL_VERTEX_PROVIDER_CODES = tuple(
+    (provider, getattr(provider, "__code__", None), _native_provider_defaults(provider))
+    for provider in (_DEFAULT_BATCH_POLYGONS, _DEFAULT_BATCH_COLLECTIONS,
+                     _DEFAULT_BATCH_CONVEX_HULL, _DEFAULT_BATCH_LINESTRINGS,
+                     _DEFAULT_BODY_FRAME, _DEFAULT_BODY_VERTICES,
+                     _DEFAULT_BATCH_VERTICES, _DEFAULT_OVERHANG_RESOLVER)
+)
 
 
 class _SweptEnvelopeMemo:
@@ -527,17 +581,26 @@ def _build_swept_envelope(
         return GeometryCollection()
     if len(poses) == 1:
         return vehicle_footprint(vehicle, poses[0], rear_overhang=rear_overhang)
-    # Frozen standard vehicles share one body frame across the sampled poses.
-    # Scalar rotation and all GEOS operations retain their original order.
-    footprints = batch_polygons(_vehicle_footprint_batch_vertices(vehicle, poses, rear_overhang))
+    native_vertices = _native_hull_vertex_pipeline(vehicle, poses, rear_overhang)
+    vertices = _vehicle_footprint_batch_vertices(vehicle, poses, rear_overhang)
+    footprints = None if native_vertices else batch_polygons(vertices)
     if _straight_motion:
         # Fixed-heading straight translations trace one continuous line even
         # through reversals. Their adjacent footprint hull union is convex.
         # Include every simulated footprint so intermediate extrema and tiny
         # numeric translation drift remain covered; no endpoint-only shortcut.
+        if native_vertices:
+            return batch_convex_hull(batch_linestrings([point for footprint in vertices for point in footprint]))
         return batch_convex_hull(batch_collections(footprints))
-    pairs = [[first, second] for first, second in zip(footprints, footprints[1:])]
-    slabs = batch_convex_hull(batch_collections(pairs))
+    if native_vertices:
+        # Convex hull depends only on the complete endpoint vertex set. A
+        # LineString carries those same eight points without constructing
+        # two footprint polygons and their intermediate GeometryCollection.
+        pairs = [first + second for first, second in zip(vertices, vertices[1:])]
+        slabs = batch_convex_hull(batch_linestrings(pairs))
+    else:
+        pairs = [[first, second] for first, second in zip(footprints, footprints[1:])]
+        slabs = batch_convex_hull(batch_collections(pairs))
     bounds = _between_sample_bounds(vehicle, poses, rear_overhang, _turn_intervals)
     if any(bounds):
         # Mitre joins are outer supporting-line offsets. Unlike polygonized
