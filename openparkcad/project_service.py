@@ -127,7 +127,15 @@ class ProjectService:
     def lock_stall_group(self, stall_ids: list[str], *, lock_id: str) -> LayoutLock:
         if self.last_accepted is None:
             raise ValueError("no accepted layout to lock")
-        stalls = [stall for stall in self.last_accepted.stalls if stall.id in set(stall_ids)]
+        if not stall_ids:
+            raise ValueError("stall_group lock requires at least one stall")
+        requested_ids = set(stall_ids)
+        stalls = [stall for stall in self.last_accepted.stalls if stall.id in requested_ids]
+        selected_ids = {stall.id for stall in stalls}
+        if requested_ids != selected_ids:
+            for stall_id in stall_ids:
+                if stall_id not in selected_ids:
+                    raise ValueError(f"stall {stall_id} not in accepted layout")
         lock = lock_from_stalls(stalls, lock_id=lock_id, project_object_id=self.state.object_ids.get(stall_ids[0], stall_ids[0]))
         self._append_lock(lock)
         return lock

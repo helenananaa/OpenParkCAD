@@ -388,8 +388,20 @@ class _SweptEnvelopeMemo:
         self.max_entries = max_entries
         self.entries = OrderedDict()
         self.hits = self.misses = self.evictions = 0
+        self._provider_bindings = None
 
     def resolve(self, key, build):
+        # Capture live bindings only on a shape query, including wrappers
+        # installed before warming. In-place code/default changes are not
+        # fingerprinted by this narrow binding-replacement boundary.
+        providers = (_build_swept_envelope, unary_union, resolve_vehicle_overhangs, batch_buffer)
+        previous = self._provider_bindings
+        if previous is not None and (
+            providers[0] is not previous[0] or providers[1] is not previous[1]
+            or providers[2] is not previous[2] or providers[3] is not previous[3]
+        ):
+            self.entries.clear()
+        self._provider_bindings = providers
         if key in self.entries:
             self.hits += 1
             self.entries.move_to_end(key)
