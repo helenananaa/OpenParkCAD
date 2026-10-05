@@ -130,6 +130,11 @@ the optional `optimization.selector_backend=cpsat` shadow selector:
 
 The equivalent module entry point is `python -m openparkcad solve ...`.
 
+Add `--compact-report` to `solve` to write the complete `--report` JSON without
+indentation. All report fields and validation results remain included; the
+default report, optional review bundle, and delivery manifest keep their readable
+format. The manifest hashes the report bytes written for the selected format.
+
 Convert a support-range DXF without solving:
 
 ```powershell

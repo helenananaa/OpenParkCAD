@@ -35,6 +35,11 @@ def main(argv: list[str] | None = None) -> int:
     solve_parser.add_argument("--preview", default="output/layout.svg", help="SVG preview path")
     solve_parser.add_argument("--report", default="output/report.json", help="JSON report path")
     solve_parser.add_argument(
+        "--compact-report",
+        action="store_true",
+        help="Write the complete JSON report without indentation; the default is pretty-printed.",
+    )
+    solve_parser.add_argument(
         "--diagnostics",
         default=None,
         help="Optional independent rejection diagnostics path used only when no official layout is published.",
@@ -241,6 +246,7 @@ def _solve(args: argparse.Namespace) -> int:
             review_bundle_path=review_bundle_path,
             delivery_manifest_path=delivery_manifest_path,
             input_bytes=site_path.read_bytes() if delivery_manifest_path is not None else None,
+            compact_report=bool(getattr(args, "compact_report", False)),
         )
     except Exception as exc:
         return _error(f"could not write outputs: {exc}", exit_code=4)
@@ -258,6 +264,14 @@ def _solve(args: argparse.Namespace) -> int:
 
 
 def _write_report(layout, path: str | Path) -> None:
+    _write_report_with_indent(layout, path, indent=2)
+
+
+def _write_compact_report(layout, path: str | Path) -> None:
+    _write_report_with_indent(layout, path, indent=None)
+
+
+def _write_report_with_indent(layout, path: str | Path, *, indent: int | None) -> None:
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
     data = {
@@ -355,7 +369,7 @@ def _write_report(layout, path: str | Path) -> None:
         "layout_search": layout_search_report(layout),
         "rule_profile": _rule_profile_record(layout),
     }
-    target.write_text(json.dumps(data, indent=2, allow_nan=False), encoding="utf-8")
+    target.write_text(json.dumps(data, indent=indent, allow_nan=False), encoding="utf-8")
 
 
 def _final_layout_errors(layout) -> list[str]:
@@ -372,6 +386,7 @@ def _write_output_set(
     review_bundle_path: Path | None = None,
     delivery_manifest_path: Path | None = None,
     input_bytes: bytes | None = None,
+    compact_report: bool = False,
 ) -> None:
     def _dxf(current, path: str | Path) -> None:
         write_dxf(current, path, restore_source_coordinates=restore_source_coordinates)
@@ -379,7 +394,7 @@ def _write_output_set(
     outputs: list[tuple[Path, Callable[[Any, str | Path], None]]] = [
         (dxf_path, _dxf),
         (svg_path, write_svg),
-        (report_path, _write_report),
+        (report_path, _write_compact_report if compact_report else _write_report),
     ]
     if review_bundle_path is not None:
         outputs.append((review_bundle_path, _write_review_bundle))
