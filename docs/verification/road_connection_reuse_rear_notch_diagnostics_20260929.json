@@ -1,0 +1,185 @@
+{
+  "status": "exact_serial_repeats_completed_failure_unresolved",
+  "configuration": {
+    "phases": [
+      0,
+      0.5
+    ],
+    "max_variants": 3,
+    "max_full_evaluations": 5,
+    "search_seconds": 120,
+    "repair_seconds": 60
+  },
+  "frozen_inputs_unchanged": 241,
+  "runs": [
+    {
+      "mode": "covered-product",
+      "valid": true,
+      "stall_count": 23,
+      "elapsed_seconds": 120.40591120000317,
+      "cpu_seconds": 112.46875,
+      "complete_road_coverage": 23,
+      "promoted_layout_identity": "3cbd18a3e823ffaed3997cad15c18636b8e6b9d437a683c82b60b5b905cec251",
+      "counts": {
+        "generated": 13,
+        "deduplicated": 0,
+        "prefilter_passed": 7,
+        "retained": 6,
+        "terminal_attempts": 4,
+        "terminal_fallback_retained": 2,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 5,
+        "verified": 4,
+        "incomplete": 2,
+        "not_evaluated": 0
+      },
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit",
+          "refinement_time_limit",
+          "repair_time_limit",
+          "road_traversal_incomplete"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 120.00871400000324,
+        "max_full_evaluations": 5
+      },
+      "candidate_timings": [
+        {
+          "candidate_id": "skeleton-road-skeleton-1:f84780d0866905d62c7f9805ffc3de3d6def196f6b8a6806739584d655948d3e",
+          "stall_count": 8,
+          "valid": true,
+          "elapsed_seconds": 21.777726000000257,
+          "budget_reasons": []
+        },
+        {
+          "candidate_id": "spacing-dbee16aa4edb343b64ddd790",
+          "stall_count": 18,
+          "valid": true,
+          "elapsed_seconds": 23.688163200000417,
+          "budget_reasons": []
+        },
+        {
+          "candidate_id": "skeleton-road-skeleton-1:2b755235790ef557aaa7e62547afd798910bb6f3d8e479043393538bc21de6d7",
+          "stall_count": 13,
+          "valid": true,
+          "elapsed_seconds": 28.54951009999786,
+          "budget_reasons": []
+        },
+        {
+          "candidate_id": "spacing-56982d519c6ed7fc81d00cb1",
+          "stall_count": 23,
+          "valid": true,
+          "elapsed_seconds": 14.665305000002263,
+          "budget_reasons": []
+        },
+        {
+          "candidate_id": "spacing-ebd595703ef704fbd651ef11",
+          "stall_count": 21,
+          "valid": false,
+          "elapsed_seconds": 30.930896500001836,
+          "budget_reasons": [
+            "road_traversal_incomplete",
+            "repair_time_limit",
+            "refinement_time_limit"
+          ]
+        },
+        {
+          "candidate_id": "spacing-46277e605f589637438bb3b7",
+          "stall_count": null,
+          "valid": false,
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit",
+            "refinement_time_limit"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "normal-product",
+      "valid": true,
+      "stall_count": 23,
+      "elapsed_seconds": 70.01008969999384,
+      "cpu_seconds": 67.984375,
+      "complete_road_coverage": 23,
+      "promoted_layout_identity": "3cbd18a3e823ffaed3997cad15c18636b8e6b9d437a683c82b60b5b905cec251",
+      "counts": {
+        "generated": 13,
+        "deduplicated": 0,
+        "prefilter_passed": 7,
+        "retained": 6,
+        "terminal_attempts": 4,
+        "terminal_fallback_retained": 2,
+        "fully_evaluated": 5,
+        "attempted_evaluations": 5,
+        "verified": 5,
+        "incomplete": 1,
+        "not_evaluated": 0
+      },
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 69.85886759999994,
+        "max_full_evaluations": 5
+      },
+      "candidate_timings": [
+        {
+          "candidate_id": "skeleton-road-skeleton-1:f84780d0866905d62c7f9805ffc3de3d6def196f6b8a6806739584d655948d3e",
+          "stall_count": 8,
+          "valid": true,
+          "elapsed_seconds": 8.455042600005982,
+          "budget_reasons": []
+        },
+        {
+          "candidate_id": "spacing-dbee16aa4edb343b64ddd790",
+          "stall_count": 18,
+          "valid": true,
+          "elapsed_seconds": 14.102832299999136,
+          "budget_reasons": []
+        },
+        {
+          "candidate_id": "skeleton-road-skeleton-1:2b755235790ef557aaa7e62547afd798910bb6f3d8e479043393538bc21de6d7",
+          "stall_count": 13,
+          "valid": true,
+          "elapsed_seconds": 17.617362400000275,
+          "budget_reasons": []
+        },
+        {
+          "candidate_id": "spacing-56982d519c6ed7fc81d00cb1",
+          "stall_count": 23,
+          "valid": true,
+          "elapsed_seconds": 9.016389799995522,
+          "budget_reasons": []
+        },
+        {
+          "candidate_id": "spacing-ebd595703ef704fbd651ef11",
+          "stall_count": 21,
+          "valid": true,
+          "elapsed_seconds": 20.509441499998502,
+          "budget_reasons": []
+        },
+        {
+          "candidate_id": "spacing-46277e605f589637438bb3b7",
+          "stall_count": null,
+          "valid": false,
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretation": "Both repeats meet all original assertions. Covered search reaches its deadline. This does not establish the cause or fix the earlier full-suite valid-18 result; no budgets or assertions changed.",
+  "artifacts": {
+    "output/road-connection-qualified-20260929/rear-notch-covered-product.json": "40a8128f90650cdb4a898ffe3974d475bb6512b24e078f83c8da2e35a8d451c3",
+    "output/road-connection-qualified-20260929/rear-notch-normal-product.json": "942b8d9942d5bb2153868dedfd5a8f0d370d7461ee7cddafd43cecebc5465814",
+    "output/road-connection-qualified-20260929/diagnose_rear_notch.py": "7c91710f2d95019481f2758347f77083548cc0026e57b5062437c5269b4ec929",
+    "output/road-connection-qualified-20260929/diagnose_rear_notch_manager.py": "b0a5c1d68185ae59204bd3a240901cf9b5413b0cdc038f346ca9a88f37d14a34"
+  }
+}

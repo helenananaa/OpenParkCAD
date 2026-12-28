@@ -1,0 +1,26 @@
+{
+  "status": "serial_delivery_and_next_probe_frozen_before_dispatch",
+  "protocol_sha256": "e137ee1c52a3656df15bf0ff1baa76f17d2919d15d32977cf03fd7f776ce5fbe",
+  "predecessor_exact_live_identity": {
+    "ProcessId": 16160,
+    "CreationTicks": "639265349399740360",
+    "CommandLine": "\"D:\\anaconda\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-road-order-serial-qualification-20261002\\run.py\""
+  },
+  "stages": [
+    "integration",
+    "wheel",
+    "cli",
+    "cli_audit",
+    "qualify",
+    "lateral",
+    "lateral_audit"
+  ],
+  "launched": false,
+  "limits": [
+    "Serialized heavy work only; live predecessor identity and terminal receipt gates cannot be replaced by elapsed time",
+    "Root integration transfers only two exactly qualified files after full1087 audit and process absence",
+    "Wheel37 and actual CLI76 independently precede the isolated lateral46-test/six-cell probe",
+    "Failure stops without restart, floor changes, partial acceptance or integration of lateral prototype",
+    "This pipeline does not complete the overall product Goal or commit, push, publish or claim field qualification"
+  ]
+}

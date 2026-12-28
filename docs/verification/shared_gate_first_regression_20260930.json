@@ -1,0 +1,135 @@
+{
+  "status": "completed_single_pair_regression_audited_batch_still_running_not_integrated",
+  "case_id": "primary_shared_side_shared",
+  "pair": {
+    "baseline": {
+      "valid": true,
+      "accepted_stall_count": 72,
+      "seconds": 78.50649940000221,
+      "layout_identity": "11270c334c9623b1cb37cf201d08235e0ed30d2d343daa241c69869d5b46f2ce",
+      "gates": {
+        "graph": true,
+        "maneuver": true,
+        "site_constraints": true,
+        "engineering": true,
+        "operational": true,
+        "road_complete": true,
+        "vehicle_stall_and_site_preserved": true,
+        "locks": true
+      },
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 78.30527789999906,
+        "max_full_evaluations": 4
+      },
+      "evaluated_candidates": [
+        {
+          "candidate_id": "skeleton-road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+          "stall_count": 30,
+          "exit_connection_version": null,
+          "connected_shared_gate_ids": null
+        },
+        {
+          "candidate_id": "spacing-1c89d3714e85529e7d6d8c32",
+          "stall_count": 72,
+          "exit_connection_version": null,
+          "connected_shared_gate_ids": null
+        },
+        {
+          "candidate_id": "skeleton-road-skeleton-1:5e9b2ce08494c8855a2be1ab152fafdea77d55ca7bb30474c72c16d5f719ba6b",
+          "stall_count": 23,
+          "exit_connection_version": null,
+          "connected_shared_gate_ids": null
+        },
+        {
+          "candidate_id": "spacing-5c6ebec0ab28cce9b6a93f07",
+          "stall_count": 72,
+          "exit_connection_version": null,
+          "connected_shared_gate_ids": null
+        }
+      ]
+    },
+    "prototype": {
+      "valid": true,
+      "accepted_stall_count": 62,
+      "seconds": 78.98705209999753,
+      "layout_identity": "475d4c0cbf487ba4a03286a8094e78bd8bb67d6b83e971e3dd222ccdc81fae9b",
+      "gates": {
+        "graph": true,
+        "maneuver": true,
+        "site_constraints": true,
+        "engineering": true,
+        "operational": true,
+        "road_complete": true,
+        "vehicle_stall_and_site_preserved": true,
+        "locks": true
+      },
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 78.78702759999942,
+        "max_full_evaluations": 4
+      },
+      "evaluated_candidates": [
+        {
+          "candidate_id": "skeleton-road-skeleton-1:3b64ae45396ddb7973d71d0859c015df44c9b0928521f4d9396a81c1da136a88",
+          "stall_count": 27,
+          "exit_connection_version": "shared-gate-ray-1",
+          "connected_shared_gate_ids": [
+            "east-exit"
+          ]
+        },
+        {
+          "candidate_id": "spacing-1e1bb173171102b053ce434c",
+          "stall_count": 62,
+          "exit_connection_version": "shared-gate-ray-1",
+          "connected_shared_gate_ids": [
+            "east-exit"
+          ]
+        },
+        {
+          "candidate_id": "skeleton-road-skeleton-1:f6ab678fe87b82884aa6051f299b9ebe0197a72ecdccf8aed5a488e303e9a0f4",
+          "stall_count": 19,
+          "exit_connection_version": "shared-gate-ray-1",
+          "connected_shared_gate_ids": [
+            "east-exit"
+          ]
+        },
+        {
+          "candidate_id": "spacing-cc589a1d2201bb9fcd6a0953",
+          "stall_count": 60,
+          "exit_connection_version": "shared-gate-ray-1",
+          "connected_shared_gate_ids": [
+            "east-exit"
+          ]
+        }
+      ]
+    }
+  },
+  "accepted_stall_delta": -10,
+  "artifacts": {
+    "output/shared-gate-prototype-20260930/gate-check-results/primary_shared_side_shared-baseline.json": "14e31c6497db5cc6050bdec68e87d36b4c49d869939275eb330a7583201f801e",
+    "output/shared-gate-prototype-20260930/gate-check-results/primary_shared_side_shared-baseline.log": "7269619c8c0ef38061029d0f6328d19273b83bbcd667fec129cc51ebd2fa5291",
+    "output/shared-gate-prototype-20260930/baseline-hashes.json": "76947ab5c6fb4b96c034a59c13b9f4b475ba8b8e974c816189c4500d262ee286",
+    "output/shared-gate-prototype-20260930/gate-check-results/primary_shared_side_shared-prototype.json": "05d3ea069b132b59577343782d21130c68d73a7d85cbcf522b8043ed2106d640",
+    "output/shared-gate-prototype-20260930/gate-check-results/primary_shared_side_shared-prototype.log": "4961ef5090d8cb921bc72908fa4cac899f25512c21958912d38fb7b2804efffe",
+    "output/shared-gate-prototype-20260930/prototype-hashes.json": "9e29c106fac5ff2489cbd72679ec14f98e889d17a1f5ea5fd684110774466099",
+    "output/shared-gate-prototype-20260930/gate-checks/primary_shared_side_shared.json": "733c835b3207b0838af6ee6679847959d08cdda39a365a88b67897d545de003b",
+    "output/shared-gate-prototype-20260930/gate-checks-manifest.json": "2c20fc1900270b426fae9a39a11b095467cabbe7c0b4a05440d69ced8119c264",
+    "output/shared-gate-prototype-20260930/audit_first_regression.py": "b95076d3627cdcbc100a02e85abb510f5f7dae5a80dc9e2fc9d3f94fb840a986"
+  },
+  "next_action": "Finish the frozen batch, then test a separate portfolio prototype retaining existing and shared-connected candidates under original limits.",
+  "limits": [
+    "Single purpose-designed synthetic pair; no real-site capacity reference.",
+    "A capacity regression prevents integration even when feasibility gates pass.",
+    "Candidate replacement is an observed mechanism; geometry-specific causality still needs isolated follow-up.",
+    "Do not change live frozen source or weaken acceptance gates."
+  ]
+}

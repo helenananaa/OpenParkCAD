@@ -1,0 +1,25 @@
+{
+  "wheel": "output\\generation-quality-final-20260926\\dist\\openparkcad-0.3.0-py3-none-any.whl",
+  "sha256": "d96427a636b7b3383df6b04e7d187522d29237fdcf3c9e9ab0cd920f2350805e",
+  "matched_modules_and_assets": 61,
+  "source_match": true,
+  "status": "development artifact; matching computation sources passed 705 tests; not published",
+  "installed_import_verified": true,
+  "installed_viewer_matches_source": true,
+  "viewer_sha256": "c6e0b0bd190f3750dfcb0cb79e852cb3c35be916423674d399c65b95be73d528",
+  "dependencies": "existing test-environment dependencies reused; target install used --no-deps",
+  "full_installed_solve": {
+    "verified": true,
+    "scope": "delivery_identity_dxf_and_svg_geometry_not_new_feasibility_validation",
+    "stall_count": 18,
+    "road_coverage": 18,
+    "dxf_objects": 24,
+    "dxf_trajectory_stalls": 18,
+    "svg_stalls": 18,
+    "layout_identity": "d75fb8a7c67650fbef68b37f1ecd5b1203117a4182a3f37d82a6c7a0cf75bc87",
+    "human_review": "not_reviewed"
+  },
+  "installed_layout_matches_source": true,
+  "execution_note": "Full solve overlapped source regression; functional verification only, not a latency comparison.",
+  "full_regression_receipt": "docs/verification/generation_quality_final_20260926.json"
+}

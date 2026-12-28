@@ -1,0 +1,14 @@
+{
+  "status": "local_wheel_bytes_matched_runtime_delivery_pending",
+  "wheel": "output/motion-obstacle-reuse-20260928/final-dist/openparkcad-0.3.0-py3-none-any.whl",
+  "wheel_sha256": "3e82a6b145d14f60b598ef1f8135c2e168979d48a4f69289bcd5ea0e27dfc59c",
+  "package_files_matched": 61,
+  "schemas_matched": 4,
+  "installed_import_verified": true,
+  "source_inputs_unchanged": 237,
+  "limits": [
+    "Existing venv dependencies reused via no-deps target install",
+    "Runtime solve/export and full suite still qualified separately",
+    "Local artifact, not a published release"
+  ]
+}

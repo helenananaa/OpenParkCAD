@@ -1,0 +1,48 @@
+{
+  "status": "serial_delivery_successor_exact_live_dispatch_verified_waiting_for_original_full_regression",
+  "predecessor": {
+    "ProcessId": 16160,
+    "CreationTicks": "639265349399740360",
+    "CommandLine": "\"D:\\anaconda\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-road-order-serial-qualification-20261002\\run.py\""
+  },
+  "successor_live_identities": [
+    {
+      "ProcessId": 42576,
+      "ParentProcessId": 24292,
+      "CreationTicks": "639265384005259680",
+      "CommandLine": "\"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Scripts\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-delivery-serial-20261002\\run.py\""
+    },
+    {
+      "ProcessId": 37444,
+      "ParentProcessId": 42576,
+      "CreationTicks": "639265384006182960",
+      "CommandLine": "\"D:\\anaconda\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-delivery-serial-20261002\\run.py\""
+    }
+  ],
+  "original_pytest_live_pid": 11156,
+  "heavy_tests_or_solves_started_by_successor": 0,
+  "root_source_inputs_unchanged": 270,
+  "prospective_pair_cells_audited": 30,
+  "incumbent_logical_cases_audited": 47,
+  "pending_full_tests": 1087,
+  "pending_installed_tests": 37,
+  "pending_actual_cli_invocations": 76,
+  "pending_lateral_targeted_tests": 46,
+  "pending_lateral_physical_cells": 6,
+  "protocol_sha256": "e137ee1c52a3656df15bf0ff1baa76f17d2919d15d32977cf03fd7f776ce5fbe",
+  "artifacts": {
+    "output/adaptive-delivery-serial-20261002/review_dispatch.py": "33b4f6454a2f79d45791df1537fa78e88590a78ef8da22a0ea6a89ee761b4d60",
+    "output/adaptive-delivery-serial-20261002/protocol.json": "e137ee1c52a3656df15bf0ff1baa76f17d2919d15d32977cf03fd7f776ce5fbe",
+    "output/adaptive-delivery-serial-20261002/state.json": "47270ccbbc9014ca36e37fbf58ad8dc67c535493a0a7392962d35aa7ed302b09",
+    "output/adaptive-delivery-serial-20261002/process-identities.json": "bdb45ab3e8863d74ab965e8266a0c7f2b551ae023a8122199df3994bc1ed611b",
+    "output/adaptive-delivery-serial-20261002/initial-live-confirmation.json": "82426ea5ab88d6c151bff9bf689e30d27b2aa6f47668794f4466a38b85bd1ed4",
+    "output/adaptive-road-order-cli-delivery-20261002/protocol.json": "95c0c766785fa9b190f380bf82c0109bb6aa4ccc562d2d39907ee1c775c00146"
+  },
+  "limits": [
+    "Serialized heavy work only; live predecessor identity and terminal receipt gates cannot be replaced by elapsed time",
+    "Root integration transfers only two exactly qualified files after full1087 audit and process absence",
+    "Wheel37 and actual CLI76 independently precede the isolated lateral46-test/six-cell probe",
+    "Failure stops without restart, floor changes, partial acceptance or integration of lateral prototype",
+    "This pipeline does not complete the overall product Goal or commit, push, publish or claim field qualification"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "status": "fallback_first_positive_and_negative_pairs_independently_audited_partial_comparison",
+  "planned_outcomes": 16,
+  "audited_outcomes": 4,
+  "other_outcomes_not_audited_in_this_receipt": 12,
+  "accepted_counts": {
+    "exit_width_2p4_angle_0": {
+      "control": 0,
+      "prototype": 0
+    },
+    "exit_width_3_angle_0": {
+      "control": 0,
+      "prototype": 19
+    }
+  },
+  "complete_physical_passes": 1,
+  "positive_case_gain": 19,
+  "root_control_269_unchanged": true,
+  "candidate_source_inputs": 270,
+  "artifacts": {
+    "output/flared-exit-fallback-review-20261002/audit_first_positive_pair.py": "3ed594f3d8f2bc1bd15824dfb37bd170093825fc2abbab1393c988576f0d1b44",
+    "output/flared-exit-fallback-20261002/paired-protocol.json": "d85db1913af4055c703114856ba3a637050d3dd239ce0d736daa8222c7100dbc",
+    "output/flared-exit-fallback-20261002/control-source-hashes.json": "79fac47aefb3e1ebee04a05f83c1b85346e531f927afabada74ff6c799860630",
+    "output/flared-exit-fallback-20261002/prototype-source-hashes.json": "b90a2c5ba5c0f69baf168665549874fdca7e7b4460c30ec4896c856bacbb2f2f",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_2p4_angle_0.json": "b9755de8bf05e599975eae5cb8a729ecc9b4d6810e12420df41aad8cba9dda11",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_2p4_angle_0--control.json": "e8c45bd383fc3edfb1a112a1a9b08ff1929d38190dfc3ec85b783be778fea2b0",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_2p4_angle_0--control.log": "eb4e0848378f8ee194081e1db8a51f679fedbb33e908d009fbf14e7a718d6547",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_2p4_angle_0--prototype.json": "b03a158418699229dcd10ab489591de00a016d008451adeb0c299dec7a29116c",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_2p4_angle_0--prototype.log": "30320341dc5ce78993aeae3962484bfd809b3dc7d1b45f61192b10fa0d9afb62",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_3_angle_0.json": "c49ddcf84637442f5e4e9803532222228c03e0ad4ad6790f15c1e6395a7d1f45",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_3_angle_0--control.json": "019078d12ad74ed619b2ddf5092e3e36cf0c968f731a0fe2145051ecb5c848c0",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_3_angle_0--control.log": "54d1ffd27eec3fc0ec0a588d7b5d93c0060dbd4d2d1f8b47855f236ca39c0762",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_3_angle_0--prototype.json": "c1447431521d01d334d1606ba41be8bdb66037a0e55a292dbadfe5e78198f11c",
+    "output/flared-exit-fallback-20261002/paired-results/exit_width_3_angle_0--prototype.log": "a24d85bb3c9da8ad82a4cc8c089824bb0fa099cb00729750fe8bb53c754f661b"
+  },
+  "limits": [
+    "First revised positive pair, not terminal admission or broader robustness",
+    "Wide-exit floors, four-metre cases and transform consistency remain pending",
+    "No paired speed, independent capacity optimum, real-site, integration or installed delivery claim"
+  ]
+}

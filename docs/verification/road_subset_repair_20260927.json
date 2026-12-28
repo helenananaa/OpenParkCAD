@@ -1,0 +1,120 @@
+{
+  "status": "targeted_tests_development_ablation_and_frozen_corpus_passed",
+  "repair_version": "ladder-conflict-repair-2",
+  "behavior": "one pose-graph-unreachable unlocked stall pruned per round, then full final revalidation",
+  "tests": [
+    {
+      "file": "output/road-subset-repair-20260927/tests.xml",
+      "passed": 62,
+      "sha256": "64510034175290e9f952b5d21d29f2e2d1650c404972efa11af5522b66c1957e"
+    },
+    {
+      "file": "output/road-subset-repair-20260927/integration-tests.xml",
+      "passed": 45,
+      "sha256": "d18fd9a71789664580f1206e646280c9618b843e5ab7252d369d8a5d7bdfb237"
+    },
+    {
+      "file": "output/road-subset-repair-20260927/final-repair-tests.xml",
+      "passed": 22,
+      "sha256": "14590909dd96cb4393f45783161bd9cce5493bb8bdf3ea868dd4472660032c19"
+    }
+  ],
+  "distinct_targeted_tests": 107,
+  "development_ablation": {
+    "scope": "hand_constructed_two_stall_development_sweep_not_independent_sites",
+    "cells": 10,
+    "previous_accepted_counts": [
+      2,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0
+    ],
+    "current_accepted_counts": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1
+    ],
+    "previous_source_sha256": "ba9806d335e4fe90e2ab3a38e208c03ac67e02fba863c9906b87d4170a4e6fb9",
+    "current_source_sha256": "0b52e5d36094e063215b4e4ae3dd69ba00e198fa47d9965436a72feb465fe6e7",
+    "artifact": {
+      "file": "output/road-subset-repair-20260927/ablation.json",
+      "sha256": "6e39ccc0aacdeb7d68914a243d1f8d3b8d8bbaaac216004324d20a626b74103e"
+    }
+  },
+  "corpus": {
+    "scope": "parallel_ladder_search_with_complete_vehicle_checks",
+    "source": "synthetic",
+    "human_reference": "not_available",
+    "cells": 5,
+    "execution_errors": 0,
+    "negative_control_failures": 0,
+    "road_pruning_events": 0,
+    "positive_cases": {
+      "rear_notch": {
+        "accepted_stalls": 18,
+        "complete_journeys": 18,
+        "identity_matches_previous_run": true,
+        "layout_identity": "7846b6eba59ec560785a56d1ab892e2cca19fa877bb66ac8bee8493b968f9237"
+      },
+      "two_obstacles": {
+        "accepted_stalls": 39,
+        "complete_journeys": 39,
+        "identity_matches_previous_run": false,
+        "layout_identity": "430dd43f76d7cce46eeb2109a019cc7fc0055ec0b796e8a822f9728c0f6a9144"
+      },
+      "oblique_parcel": {
+        "accepted_stalls": 54,
+        "complete_journeys": 54,
+        "identity_matches_previous_run": true,
+        "layout_identity": "098556b6e278674a2f96a791e1ee228a9d7621430c9bd0971eec0902a5bb4888"
+      },
+      "fresh_taper113": {
+        "accepted_stalls": 60,
+        "complete_journeys": 60,
+        "identity_matches_previous_run": true,
+        "layout_identity": "ed13ee152d3a695eedabdd881f54b8963772f0d4a17672653fec9c6d518b1b05"
+      }
+    },
+    "gate_barrier": "not_accepted"
+  },
+  "source_hashes": {
+    "openparkcad/ladder_repair.py": "0b52e5d36094e063215b4e4ae3dd69ba00e198fa47d9965436a72feb465fe6e7",
+    "openparkcad/road_network_search.py": "9642f60651686b68d6b6def42ee39ab4bce77b526e19bcf6b2a3a71ef2df79a9",
+    "openparkcad/road_traversal.py": "dbc90f8da18ee26ad4053c1b393d8a1693236b88a66258a18aa74259c1c61a63",
+    "tools/benchmark_generation_quality.py": "baf8b9ac02efa5c9857af881da08572b665323834df87d21797ced5409f289e6"
+  },
+  "test_hash": "68d26b97065e038a1b49d3f9c90555fcaed9e2b5a6c564004c100ab86d00c99b",
+  "artifacts": {
+    "output/road-subset-repair-20260927/corpus/plan.json": "2aa761d6979e477a05d979539d6bb0c8e674be1e8f10db762a94285ad6e644f0",
+    "output/road-subset-repair-20260927/corpus/progress.json": "bb6660b683a5177ff0163d460ab9020127c748fe3433dfba6aac6810a8e479a9",
+    "output/road-subset-repair-20260927/corpus/summary.json": "01c3e91f407c6b5353bc3a3a7a436b4e039e1db1abc79c19d68b4540962beb45",
+    "output/road-subset-repair-20260927/corpus/source.zip": "dd09b22fa2b8c3659c6224141a8499cf61f5689ce6d881b2cb1eeab5b169c10d",
+    "output/road-subset-repair-20260927/corpus/rear_notch-1.json": "b2a098dede6e97c0795a89d0280e8ef89ea18ab235c1aa57ba6bad385fde5e26",
+    "output/road-subset-repair-20260927/corpus/two_obstacles-1.json": "d10ff5abd1cb7a5e19212af7d9fefd3b07c6ddd49382474abe00c197e85c172b",
+    "output/road-subset-repair-20260927/corpus/oblique_parcel-1.json": "d9149c95a08e895d5ad8bcf54733900e9c20aa81842364bcfdf8877900393c7c",
+    "output/road-subset-repair-20260927/corpus/gate_barrier-1.json": "3aaff1aa5977d482297561a1f6c728bb3ad101881592fc394191a66840b6ed97",
+    "output/road-subset-repair-20260927/corpus/fresh_taper113-1.json": "5d00e6a40993d95668ad7cbca3531937f755151dc1203614a02cbd7b7505e0f6"
+  },
+  "limits": [
+    "ablation variants share one hand-built synthetic road layout and are development cases",
+    "frozen corpus cases were previously consumed and do not establish independent-site improvement",
+    "CP-SAT bounds cover learned parking conflicts, not road pruning or global site capacity",
+    "partial-journey pruning requires full revalidation and does not handle shared road disconnection",
+    "shared-host timing is descriptive; no end-to-end speedup established",
+    "current full-suite and installed-wheel qualification predate this repair change",
+    "real-site comparison and human review are missing"
+  ]
+}

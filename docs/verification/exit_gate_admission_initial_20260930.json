@@ -1,0 +1,141 @@
+{
+  "status": "isolated_prototype_initial_cases_audited_not_integrated",
+  "main_inputs_unchanged": 246,
+  "prototype_inputs": 250,
+  "contracts_passed": 15,
+  "pairs": [
+    {
+      "case_id": "usable_exit_first",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 62,
+        "seconds": 29.20609350000086,
+        "layout_identity": "6f46aff75d177a4c7dfc383520d4a59a14e611ae0455d2a539ab0c923948fc8d",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 62,
+        "seconds": 28.897646900000836,
+        "layout_identity": "6f46aff75d177a4c7dfc383520d4a59a14e611ae0455d2a539ab0c923948fc8d",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      }
+    },
+    {
+      "case_id": "usable_exit_third",
+      "baseline": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 45.73016869999992,
+        "layout_identity": "fc5995dd1f01eadfdc42d51d72b23cfb372769ec5b957a9fd33df8f869d70ed6",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 62,
+        "seconds": 29.246865299999627,
+        "layout_identity": "9f084962cda4975023ec3bcdd7f9e7ad5d31c3a32dce64f0b31f91c6ef72ee58",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      }
+    },
+    {
+      "case_id": "third_exit_blocked",
+      "baseline": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 0.02815819999887026,
+        "layout_identity": "ad9c4667caff3fb44857e96120e8bfad979a1d4b03b04c6fefa17fbf0ed777a9",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      },
+      "prototype": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 0.029017900000326335,
+        "layout_identity": "ad9c4667caff3fb44857e96120e8bfad979a1d4b03b04c6fefa17fbf0ed777a9",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        }
+      }
+    }
+  ],
+  "artifacts": {
+    "output/exit-admission-inputs-20260930/baseline-results/usable_exit_first.json": "30e875db0dcbba372ed32f0787016b5cc1e6a4e6c54f4985a5798ce36fb16987",
+    "output/exit-admission-inputs-20260930/baseline-results/usable_exit_first.log": "5682954238142cf6fa4a6031c83b95bbb6a9c6b996e9f076541d6d3163443815",
+    "output/exit-admission-prototype-20260930/site-results/usable_exit_first.json": "4c06945462d280a4909210f64bb6ba576fec72e0e607456a4cb360f9cb1a83c8",
+    "output/exit-admission-prototype-20260930/site-results/usable_exit_first.log": "04e1d85d7e19ecc98b7f3a8ffd64e277d8c86f0d885b693cc8850adad62bd538",
+    "output/exit-admission-inputs-20260930/usable_exit_first.json": "6826e0d759ac7e2c25c349f881b569f6b5c6e5c94662a1fd7a58f929180ab6c0",
+    "output/exit-admission-inputs-20260930/baseline-results/usable_exit_third.json": "062c8c53a36b74fa448763832e3cd89aa763464272d2849ec2ebec3976540bb6",
+    "output/exit-admission-inputs-20260930/baseline-results/usable_exit_third.log": "2bfd702c431558b90bc6c74ef8c573ea65108d5ec4c39d8af1e78da0d0f7e0cf",
+    "output/exit-admission-prototype-20260930/site-results/usable_exit_third.json": "f427f78ecf028c9192afbb32b9aced0d97de9cc84dee054bebd96dc4845ea5c8",
+    "output/exit-admission-prototype-20260930/site-results/usable_exit_third.log": "6fd88ee7e81d4bbb6fb7798d3babda4526c09ad02686a66ec677b8d7009f9474",
+    "output/exit-admission-inputs-20260930/usable_exit_third.json": "3af63e8b77d262826442e285efbf76ed7770b009530de0c3047ef5e607a8aa88",
+    "output/exit-admission-inputs-20260930/baseline-results/third_exit_blocked.json": "a7cd7147bbf6093609849c038ff9ef0b1fa71bd3003977f1f31c1c4e177cac36",
+    "output/exit-admission-inputs-20260930/baseline-results/third_exit_blocked.log": "1c9c539e0f1af283404075bec398e1adf427f6acf961c2fc5783e220bc49cd72",
+    "output/exit-admission-prototype-20260930/site-results/third_exit_blocked.json": "160845df4ad9886d5aad8534cabe231b6b230a4165efad288438be9d825dafed",
+    "output/exit-admission-prototype-20260930/site-results/third_exit_blocked.log": "02e19a99b116323fc2a4be5c48f1d29a5bc62796fa52bc9501e83cae4a193d48",
+    "output/exit-admission-inputs-20260930/third_exit_blocked.json": "5ef612247fe5e82442d40310dc88f749c680ca7418511d9e55b8123c12635b4c",
+    "output/exit-admission-inputs-20260930/manifest.json": "8a66c541476bdbb66254a807a5fae5a8fc6d6d241b696207a059363d7e3d8a6a",
+    "output/exit-admission-prototype-20260930/contracts.xml": "e17a33b56d398d62c4d38c50ca833c4f0a47d52d69995f4d359545e58a54a99a",
+    "output/exit-admission-prototype-20260930/prototype-source.zip": "aa094d2cc655e517613fe0aac890985b446fdeb0bf74e88c0f0d7cd06b021fa7",
+    "output/exit-admission-prototype-20260930/baseline-hashes.json": "8d84db98f462e931543a2729c2cd723f525aec97e8423cdf0f95c9e35175e713",
+    "output/exit-admission-prototype-20260930/prototype-hashes.json": "fa8e6dcc3b815566b187a8c9d4d3efd0de2015d465f4dff349e51450d5c8e73d",
+    "output/exit-admission-prototype-20260930/audit_initial.py": "fa17edeb205e1df0ffbdcd9d733647d353da5c323fb469be76705382a1ae57a9"
+  },
+  "limits": [
+    "Synthetic development cases; no real-site or human-layout capacity reference.",
+    "Baseline characterization is reused; no paired timing improvement claimed.",
+    "No prototype full regression, full CLI or installed delivery qualification yet."
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "status": "side_split_catalog_fixed_with_budget_variability_disclosed",
+  "changed_source_files_vs_previous_default_corpus": [
+    "openparkcad/topology_generators/ladder_modules.py"
+  ],
+  "catalog_receipt": "docs/verification/module_side_split_catalog_20260927.json",
+  "default_corpus_120_second_budget": {
+    "clipped_corner": {
+      "old_accepted": 36,
+      "current_accepted": 36,
+      "official_identity_equal": true,
+      "old_result_sha256": "1bb65c82aa2d163fcf0b9df41f0eb55b0a18f0dda322261c5e3229938c7ff9f0",
+      "current_result_sha256": "2025313b803b57b1f845f1ccb73e46b1accde307df0f2c8235cffe7942f3dde7"
+    },
+    "fresh_oblique47": {
+      "old_accepted": 36,
+      "current_accepted": 36,
+      "official_identity_equal": true,
+      "old_result_sha256": "7a1a63a6dd0cae0265ad3725b577c3f7512371c60f9fb2de9ee1b3b456ffd5b8",
+      "current_result_sha256": "e9eb77e299fd092e7edc2b4ebbac1ddfee7d4583481faa037603b90a070d2b53"
+    },
+    "fresh_taper113": {
+      "old_accepted": 60,
+      "current_accepted": 28,
+      "official_identity_equal": false,
+      "old_result_sha256": "f6622257d8f4f17cef279aed032c270ecd283a697076625527c5c57cb955d30e",
+      "current_result_sha256": "639fc6b3a638eb6270705a1a96275ba2c10ff2b009892b4dc04b1ad1936e2dde"
+    },
+    "gate_barrier": {
+      "old_accepted": 0,
+      "current_accepted": 0,
+      "official_identity_equal": true,
+      "old_result_sha256": "c33445b8ecc4b311aca28ea6426894e631b072bb2a54972e67dec4a457418d28",
+      "current_result_sha256": "c7d34ab85f9c4af7642c09abbb42262b2cf87497ddcb58b036ff50e95a162846"
+    },
+    "interior_obstacle": {
+      "old_accepted": 48,
+      "current_accepted": 48,
+      "official_identity_equal": true,
+      "old_result_sha256": "e3ddffeedcd469f626365e5584a3521de1bf0088a71fc14fd5ef1ea89e890c5c",
+      "current_result_sha256": "ee106b0ee375cfe0f1d3d7f8efd4f798dc19d0a646a439d81a3c921ed3771166"
+    },
+    "oblique_parcel": {
+      "old_accepted": 54,
+      "current_accepted": 54,
+      "official_identity_equal": true,
+      "old_result_sha256": "655d23f060a0fc4a4d0d08864b8931e0a301c4c67ba31236b29a5a01a629354f",
+      "current_result_sha256": "56796b90b7cde62ebb35755e351d08b2aa5ca281a0bd4302e7fc6044e531de43"
+    },
+    "offset_left": {
+      "old_accepted": 42,
+      "current_accepted": 42,
+      "official_identity_equal": true,
+      "old_result_sha256": "d63bf8f18d2a46f15021f20c23609e36fb35bdfc41d3251c5c8698a4fc4a2e01",
+      "current_result_sha256": "6a96675de56a5720356cfdc9dceaebc0d4e87b695101e18fdfc81d64502c9352"
+    },
+    "offset_right": {
+      "old_accepted": 48,
+      "current_accepted": 23,
+      "official_identity_equal": false,
+      "old_result_sha256": "47d01e0623ecad155cd48e1c8227b0e2affe463ef0f3ae27b14008b69895ad5b",
+      "current_result_sha256": "4325c97a349df0a0cefba80660d06c7c8a16222f76f61e3e0fac41cf0b319b61"
+    },
+    "rear_notch": {
+      "old_accepted": 18,
+      "current_accepted": 18,
+      "official_identity_equal": true,
+      "old_result_sha256": "7fe698d2cc2a738ed53e6aa26b6237d1caa4301d3d135c48ed7231dad4fe1a6e",
+      "current_result_sha256": "2b49c8b960b7f435201edd7ae20686df578b45fc33e2f1a0f26baf6c1b01b31e"
+    },
+    "tapered": {
+      "old_accepted": 50,
+      "current_accepted": 50,
+      "official_identity_equal": true,
+      "old_result_sha256": "118743848aaedd658b6729dadcead0c932af043bdab80d73a3cc1af6cfba59f6",
+      "current_result_sha256": "8d8014f0c2ad22ee96285df8ac056f644cd96808b8c81a4481c2cdca9e3ecaeb"
+    },
+    "too_narrow": {
+      "old_accepted": 0,
+      "current_accepted": 0,
+      "official_identity_equal": true,
+      "old_result_sha256": "28bca89c3fd82af9437b7c2814656cf718e4e337837920071d32cdf53a6a2ba7",
+      "current_result_sha256": "40c410e6f861385e866ce8b4f3042c7ae9517a1f8525b50d753609f5da548b44"
+    },
+    "two_obstacles": {
+      "old_accepted": 39,
+      "current_accepted": 39,
+      "official_identity_equal": true,
+      "old_result_sha256": "02d11933edb1d4dc6b505395cca509f7fb9b965b4143077ec490f2c30909df2b",
+      "current_result_sha256": "4b6c2c359df48eb0d8946397d38548489144fdc1443a29bd4aa1a4dc21c792cb"
+    }
+  },
+  "default_corpus_summary": {
+    "same_capacity_and_identity": 10,
+    "budget_regressions": [
+      "fresh_taper113",
+      "offset_right"
+    ]
+  },
+  "same_host_sequential_recheck_120_second_budget": {
+    "offset_right": {
+      "accepted_stalls": 48,
+      "official_identity_equal": true,
+      "complete_journeys": 48,
+      "old_elapsed_seconds": 110.04531979999592,
+      "current_elapsed_seconds": 119.45242699999653,
+      "old_result_sha256": "38ae7848500f4939d2f5382eff150a9e8a8b2e4ad73dd1cae2ce3c6ac6d5a4e9",
+      "current_result_sha256": "63d5ebd0c31f78780c16b598185988b529b95965035bffe750107ab69bbfce5d"
+    },
+    "fresh_taper113": {
+      "accepted_stalls": 60,
+      "official_identity_equal": true,
+      "complete_journeys": 60,
+      "old_elapsed_seconds": 99.96054659999936,
+      "current_elapsed_seconds": 99.83964339999511,
+      "old_result_sha256": "73be47262efbc9a7b4426b2ee260810b0666ad11dc90135102bae50a2591a1e9",
+      "current_result_sha256": "512a10c597bc193d7308160d6f5159326a3ccc4c1efe33b6c6f491213f6d09d8"
+    }
+  },
+  "source_archives": {
+    "previous_default": "320ff112929390bbe10a3e9aae8d9aad4f8bddaf4945b8abe90b7c20b1ed79c7",
+    "current_default": "b052b4929070aecbe546f9f52711e0801694f04fa50c12a45031c26df2b2c337",
+    "old_recheck": "ae1e40287071c3287c4efc9cf929771bcd2842181cd0a6ee957492a8b2c2ff95",
+    "current_recheck": "44ce0abadba118929ebdaeaa44eded082cc33de6a96a6711ca63b40cc78f2616"
+  },
+  "limits": [
+    "one run per cell; timing is descriptive on a shared Windows host",
+    "the two initial budget regressions remain observed and are not erased by the recheck",
+    "all parcels here are synthetic and previously used during development",
+    "catalog equivalence and paired results do not establish real-site or human CAD quality"
+  ]
+}

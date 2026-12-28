@@ -1,0 +1,48 @@
+{
+  "status": "straight_corpus_independently_audited_failed_not_integrated",
+  "source_inputs": 266,
+  "cases": 39,
+  "accepted_cases": 34,
+  "floor_failures": [
+    {
+      "case": "clipped_corner",
+      "returncode": 0,
+      "count": 72,
+      "floor": 80,
+      "seconds": 120.42197379999925
+    },
+    {
+      "case": "wide_wing_shared_two_rotated134",
+      "returncode": 0,
+      "count": 33,
+      "floor": 42,
+      "seconds": 121.04469979999885
+    }
+  ],
+  "transform_count_differences": [
+    {
+      "original": "wide_wing_shared_two",
+      "copy": "wide_wing_shared_two_rotated134",
+      "counts": [
+        42,
+        33
+      ]
+    }
+  ],
+  "secondary_only_proofs": [
+    "output/straight-sweep-corpus-20261001/results/shared-only-proofs/shared_side_exit.json",
+    "output/straight-sweep-corpus-20261001/results/shared-only-proofs/shared_side_exit_rotated37.json"
+  ],
+  "artifacts": {
+    "docs/verification/straight_sweep_union_corpus_20261001.json": "c1a73fbef746eab96d2bdfe695cf6b84eabae02c595249e76d1b9f932b9ebed5",
+    "output/straight-sweep-corpus-20261001/audit.py": "46e86c649f358b68f15977d8404e3104c353b26082dfc3e13c09fdf9b238a747",
+    "output/straight-sweep-corpus-20261001/manifest.json": "3df2c24dda67f37769d99123098620dcf6164c658a104974cba6aead332087da"
+  },
+  "limits": [
+    "Observed synthetic development corpus",
+    "Capacity comparison only; no fresh paired timing",
+    "Audit of production physical checks; no independent physics implementation",
+    "No human capacity benchmark or global optimum",
+    "Full regression and installed delivery remain pending"
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "status": "completed_ordinary_new_case_failure_pair_traces_independently_reviewed",
+  "already_completed_cells": 4,
+  "ordinary_geometric_bases": 2,
+  "new_vehicle_solves": 0,
+  "summaries": [
+    {
+      "case_id": "single_island_2",
+      "lane": "prototype",
+      "accepted_stall_count": 0,
+      "seconds": 33.95002389999718,
+      "attempted_candidate_stall_counts": [
+        79,
+        60,
+        59,
+        47
+      ],
+      "attempted_failure_reasons": [
+        "conflict_not_repairable_by_stall_selection",
+        "full_layout_validation_failed",
+        "conflict_not_repairable_by_stall_selection",
+        "full_layout_validation_failed"
+      ],
+      "unassessed_candidates": 4,
+      "exhaustion_reasons": [
+        "full_evaluation_limit"
+      ]
+    },
+    {
+      "case_id": "single_island_2",
+      "lane": "control",
+      "accepted_stall_count": 0,
+      "seconds": 32.00900030000048,
+      "attempted_candidate_stall_counts": [
+        79,
+        60,
+        59,
+        47
+      ],
+      "attempted_failure_reasons": [
+        "conflict_not_repairable_by_stall_selection",
+        "full_layout_validation_failed",
+        "conflict_not_repairable_by_stall_selection",
+        "full_layout_validation_failed"
+      ],
+      "unassessed_candidates": 4,
+      "exhaustion_reasons": [
+        "full_evaluation_limit"
+      ]
+    },
+    {
+      "case_id": "staggered_pair_1",
+      "lane": "control",
+      "accepted_stall_count": 0,
+      "seconds": 1.7937767000039457,
+      "attempted_candidate_stall_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "attempted_failure_reasons": [
+        "invalid_or_insufficient_stall_catalog",
+        "invalid_or_insufficient_stall_catalog",
+        "invalid_or_insufficient_stall_catalog",
+        "invalid_or_insufficient_stall_catalog"
+      ],
+      "unassessed_candidates": 4,
+      "exhaustion_reasons": [
+        "full_evaluation_limit"
+      ]
+    },
+    {
+      "case_id": "staggered_pair_1",
+      "lane": "prototype",
+      "accepted_stall_count": 0,
+      "seconds": 1.7518748000002233,
+      "attempted_candidate_stall_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "attempted_failure_reasons": [
+        "invalid_or_insufficient_stall_catalog",
+        "invalid_or_insufficient_stall_catalog",
+        "invalid_or_insufficient_stall_catalog",
+        "invalid_or_insufficient_stall_catalog"
+      ],
+      "unassessed_candidates": 4,
+      "exhaustion_reasons": [
+        "full_evaluation_limit"
+      ]
+    }
+  ],
+  "artifacts": {
+    "output/lateral-postproposal-pairs-20261002/results/single_island_2-prototype.json": "1188e57617bf7eacc946d41e970c3016cf4b27b3c05d0aef6cac2cb9072b9b90",
+    "output/lateral-postproposal-pairs-20261002/results/single_island_2-control.json": "dcbeda3ed15110cf22fafe94dff38043bed06738f9b771e12370aaafe701aa44",
+    "output/lateral-postproposal-pairs-20261002/results/staggered_pair_1-control.json": "a8c8638ee47aa8cebd790693801d098ea715f644832986402ce480814eee8031",
+    "output/lateral-postproposal-pairs-20261002/results/staggered_pair_1-prototype.json": "a8e817c7396a571efbc8efe60687008dede4c69089facbf554ee9d7ae2b8daa5",
+    "output/lateral-new-case-failure-review-20261002/audit.py": "d89cc99f03a944291c3071ebdc809499ef92abb75766dd3a926626c456ceeea9",
+    "output/lateral-new-case-failure-review-20261002/completed-four-rejected-cells.json": "e56112e71c03a7727826e7757b6f81cbe88e723214b956dcfb72217d4b03bf19",
+    "output/lateral-postproposal-pairs-20261002/protocol.json": "3be487d547efa78abe32eef0604b9d069bb0130ed285a8eec47bd87e6839fa10"
+  },
+  "matrix_complete_claimed": false,
+  "root_integration_admitted": false,
+  "physical_infeasibility_proved": false,
+  "next_diagnostic_leads": [
+    "Inspect empty module catalogs and whether zero selected-stall candidates consume the full-evaluation cap before any potentially useful remaining candidate",
+    "Inspect hard parking-motion failures and complete road failures on single_island_2; ordinary rejection is not an infeasibility certificate"
+  ],
+  "limits": [
+    "Read-only review of four completed failures while the sealed44-cell matrix continues",
+    "No new attempt, lowered floor, changed budget or safety gate",
+    "Four unassessed variants remain unknown; evaluating them could still fail",
+    "Do not tune or relabel this running frozen proposal; future tuning consumes these cases as development evidence"
+  ]
+}

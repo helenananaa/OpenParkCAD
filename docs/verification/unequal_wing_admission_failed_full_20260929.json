@@ -1,0 +1,23 @@
+{
+  "status": "full_regression_failed",
+  "tests": 832,
+  "passed": 831,
+  "failed": [
+    {
+      "classname": "tests.test_side_wing_loops",
+      "name": "test_deep_courtyard_official_search_requires_complete_retained_journeys[0]",
+      "time": "120.493",
+      "failure": "AssertionError: assert 11 >= 15\n +  where 11 = LayoutResult(site=SiteSpec(name='Synthetic shape characterization: deep_rear_court', boundary=[(0.0, 0.0), (58.0, 0.0)...er_improvement': False, 'search_scope': 'bounded_spacing_candidates_not_global_optimum'}}}, through_corridor_report={}).stall_count"
+    }
+  ],
+  "coverage_percent": 84.62929475587704,
+  "source_inputs_verified_unchanged": 240,
+  "installed_qualification": "not_started_after_full_failure",
+  "artifacts": {
+    "output\\unequal-wing-admission-20260929\\full-tests.xml": "0ae0170216a478d33ebf7e2e710b585bc98ce810bde2712f1de0308bb86a4d3c",
+    "output\\unequal-wing-admission-20260929\\full-tests.log": "60712afba01905d34571c7f6b75e65637feef288911c3d3086ad2a1236be2ef5",
+    "output\\unequal-wing-admission-20260929\\full-coverage.json": "3daff7e2b6035deb8b0be722fae00f6805bae6287cfe7aa226f82b1d9e2d3135",
+    "output\\unequal-wing-admission-20260929\\full-source.zip": "1832e3db3313ba02c7aa55e69d6edd0569f1170a074416cccf1d6e91283758b7",
+    "output\\unequal-wing-admission-20260929\\full-source-hashes.json": "589371d97bfb5c3b153d3245a0965168bcd5733c2a4ff0eee65fa12cf4060985"
+  }
+}

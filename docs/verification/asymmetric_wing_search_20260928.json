@@ -1,0 +1,248 @@
+{
+  "status": "source_frozen_synthetic_asymmetric_wing_comparison_passed",
+  "topology_variant": "paired-side-wing-loops-2",
+  "cases": 20,
+  "improved_cases": 3,
+  "unchanged_accepted_identities": 13,
+  "negative_controls_still_rejected": 4,
+  "regressions": 0,
+  "budget": {
+    "max_full_evaluations": 4,
+    "seconds": 120
+  },
+  "results": [
+    {
+      "case_id": "offset_left",
+      "previous_accepted_stalls": 48,
+      "outcome": "valid",
+      "accepted_stalls": 48,
+      "road_coverage": 48,
+      "layout_identity": "af26ada8fb661af114a0d59d556b8f4b3afadc2e60633f97630e58f08a5558ac",
+      "elapsed_seconds": 40.76357579999603
+    },
+    {
+      "case_id": "clipped_corner",
+      "previous_accepted_stalls": 36,
+      "outcome": "valid",
+      "accepted_stalls": 36,
+      "road_coverage": 36,
+      "layout_identity": "f7497497b6d4a529822734ccedf7bdc67d1bb600d1a43d81962af27c45e4cae9",
+      "elapsed_seconds": 33.35073769999872
+    },
+    {
+      "case_id": "tapered",
+      "previous_accepted_stalls": 56,
+      "outcome": "valid",
+      "accepted_stalls": 56,
+      "road_coverage": 56,
+      "layout_identity": "6fa4e0a721458a07cb3fdfc15d56013f943cfd0af5fe2ebb97a95fc32c082912",
+      "elapsed_seconds": 47.9435422999959
+    },
+    {
+      "case_id": "interior_obstacle",
+      "previous_accepted_stalls": 48,
+      "outcome": "valid",
+      "accepted_stalls": 48,
+      "road_coverage": 48,
+      "layout_identity": "7f0f315890891eb025a7ee2d87e48fde73af70a3e14a4f26c896e0d1e2fd3557",
+      "elapsed_seconds": 40.70274010000139
+    },
+    {
+      "case_id": "offset_right",
+      "previous_accepted_stalls": 53,
+      "outcome": "valid",
+      "accepted_stalls": 53,
+      "road_coverage": 53,
+      "layout_identity": "275e14560f8258924044066714b7f4d0f1622c8662c3fd3f5c6620f2a23843ec",
+      "elapsed_seconds": 46.92834320000111
+    },
+    {
+      "case_id": "rear_notch",
+      "previous_accepted_stalls": 23,
+      "outcome": "valid",
+      "accepted_stalls": 24,
+      "road_coverage": 24,
+      "layout_identity": "a73ff0bf8bc08be22370a4362189ec42e19bc164f276aac926013921e283d895",
+      "elapsed_seconds": 41.538318900005834
+    },
+    {
+      "case_id": "two_obstacles",
+      "previous_accepted_stalls": 39,
+      "outcome": "valid",
+      "accepted_stalls": 39,
+      "road_coverage": 39,
+      "layout_identity": "430dd43f76d7cce46eeb2109a019cc7fc0055ec0b796e8a822f9728c0f6a9144",
+      "elapsed_seconds": 30.62661300000036
+    },
+    {
+      "case_id": "oblique_parcel",
+      "previous_accepted_stalls": 56,
+      "outcome": "valid",
+      "accepted_stalls": 56,
+      "road_coverage": 56,
+      "layout_identity": "e217a06c10c86c189a6e7e3338b49a01e724bd27eae78bec29debe18cf7ffb60",
+      "elapsed_seconds": 62.862645600005635
+    },
+    {
+      "case_id": "too_narrow",
+      "previous_accepted_stalls": 0,
+      "outcome": "not_accepted",
+      "accepted_stalls": 0,
+      "road_coverage": 0,
+      "layout_identity": null,
+      "elapsed_seconds": 0.0025605999981053174
+    },
+    {
+      "case_id": "gate_barrier",
+      "previous_accepted_stalls": 0,
+      "outcome": "not_accepted",
+      "accepted_stalls": 0,
+      "road_coverage": 0,
+      "layout_identity": null,
+      "elapsed_seconds": 0.01628080000227783
+    },
+    {
+      "case_id": "fresh_oblique47",
+      "previous_accepted_stalls": 42,
+      "outcome": "valid",
+      "accepted_stalls": 42,
+      "road_coverage": 42,
+      "layout_identity": "29a263b403a15c2bf5bc8ce3322c96aa46841d0d8cf278b9b7b1cd3bb931bb6f",
+      "elapsed_seconds": 58.825826700005564
+    },
+    {
+      "case_id": "fresh_taper113",
+      "previous_accepted_stalls": 60,
+      "outcome": "valid",
+      "accepted_stalls": 60,
+      "road_coverage": 60,
+      "layout_identity": "ed13ee152d3a695eedabdd881f54b8963772f0d4a17672653fec9c6d518b1b05",
+      "elapsed_seconds": 74.25585339999816
+    },
+    {
+      "case_id": "stepped_left",
+      "previous_accepted_stalls": 12,
+      "outcome": "valid",
+      "accepted_stalls": 40,
+      "road_coverage": 40,
+      "layout_identity": "2e1cb5af5494ae5acd2dde7a3e0a6b3c1cea17ecaf4c29bdfb42f23203106c18",
+      "elapsed_seconds": 91.21874229999958
+    },
+    {
+      "case_id": "stepped_right",
+      "previous_accepted_stalls": 12,
+      "outcome": "valid",
+      "accepted_stalls": 40,
+      "road_coverage": 40,
+      "layout_identity": "d62d1267b9173cdbba0fd5a64ea105b9e1a5cb89b155f0d2ed4eb1213ecd0c10",
+      "elapsed_seconds": 73.24150740000186
+    },
+    {
+      "case_id": "deep_rear_court",
+      "previous_accepted_stalls": 17,
+      "outcome": "valid",
+      "accepted_stalls": 17,
+      "road_coverage": 17,
+      "layout_identity": "6d6e7c969eb09278de5ba07b086326f93e344ce7cf5a37001655eebd77428922",
+      "elapsed_seconds": 58.02537640000082
+    },
+    {
+      "case_id": "central_pillar",
+      "previous_accepted_stalls": 22,
+      "outcome": "valid",
+      "accepted_stalls": 22,
+      "road_coverage": 22,
+      "layout_identity": "94bb237d7f4c68916a4852468d5fdf41b73c208c0cc822c9199ab085a459f56a",
+      "elapsed_seconds": 23.431952800005092
+    },
+    {
+      "case_id": "offset_neck",
+      "previous_accepted_stalls": 36,
+      "outcome": "valid",
+      "accepted_stalls": 36,
+      "road_coverage": 36,
+      "layout_identity": "171ed54ea2fda3b89841194b507de5ca20cfed7a13890044c1391ce4ac5730de",
+      "elapsed_seconds": 30.390231800003676
+    },
+    {
+      "case_id": "rotated_taper",
+      "previous_accepted_stalls": 50,
+      "outcome": "valid",
+      "accepted_stalls": 50,
+      "road_coverage": 50,
+      "layout_identity": "3f8d29f28fd50060294bf1a17e662dc8e68906ae2e6569bf8a6030eaeb05962c",
+      "elapsed_seconds": 60.53546869999991
+    },
+    {
+      "case_id": "narrow_strip",
+      "previous_accepted_stalls": 0,
+      "outcome": "not_accepted",
+      "accepted_stalls": 0,
+      "road_coverage": 0,
+      "layout_identity": null,
+      "elapsed_seconds": 0.0032298000005539507
+    },
+    {
+      "case_id": "gate_blocked",
+      "previous_accepted_stalls": 0,
+      "outcome": "not_accepted",
+      "accepted_stalls": 0,
+      "road_coverage": 0,
+      "layout_identity": null,
+      "elapsed_seconds": 0.016768499997851904
+    }
+  ],
+  "targeted_regressions": 17,
+  "updated_existing_phase_regression": "passed at 24 fully checked stalls / phase .75 / four evaluations; half-phase three-variant control remains 23",
+  "updated_terminal_regressions": 22,
+  "initial_diagnostic": {
+    "zero_gap_seed_accepted_stalls": 26,
+    "moving_roads_clearance_seed": "40 stalls but repair incomplete at 60 seconds; rejected",
+    "manual_unequal_wing_proposals": "40 retained stalls per mirror; full checks passed"
+  },
+  "implementation": "bounded per-wing endpoints; optional parking returns obey actual aisle cap; preserve nonempty incumbent; unchanged-road configured clearance/phase first",
+  "artifacts": {
+    "output/side-wing-loop-20260928/final-combined-corpus/summary.json": "00e2550b67e385be4ed80e9359990d7dfac1db88bfcc5f3c8a2e19900c59dc0b",
+    "output/asymmetric-wing-20260928/corpus/summary.json": "5a3a59949fa18259df6006f8b4918c30842f04b5cc2991c21224c043a15c9b65",
+    "output/asymmetric-wing-20260928/corpus/plan.json": "b93af2699542520781c50f1a8bbd502effcc1c9e290fb439045b7fa9d770e545",
+    "output/asymmetric-wing-20260928/corpus/source.zip": "1c0b3d00158ff9a7b8b929300b7a1a426eb440124642807caf9d4a83a030f349",
+    "output/asymmetric-wing-20260928/final-asymmetric-tests.xml": "ef1ca06fe47a04de28df2390f4ab18b04a11e72486a04c2f7d94605e74812137",
+    "output/asymmetric-wing-20260928/first-tests.xml": "a33d1f98161be70ad4cd0d1d308cf580e817d56425f8ddc28cfb00703a1d0aa8",
+    "output/asymmetric-wing-20260928/debug-auto.json": "db4284ef73584492266683c425612a6673240d689e0a7a6882ec2950bb57d7f7",
+    "output/asymmetric-wing-20260928/probe.py": "bdf5eb50df8e5179c1a17c09533ecb8e60c3764be930fd6cfc3e6adb5ef0a89b",
+    "output/asymmetric-wing-20260928/stepped_left.json": "201961f96de173d0962ff29fbcd65ed42eaaa0b351b97264bb370bfc9810dd28",
+    "output/asymmetric-wing-20260928/stepped_right.json": "329dde1dd2117fa744e42562c73f46f0f86a9b8a220e2ef4d14631343a68df10",
+    "output/asymmetric-wing-20260928/render_comparison.py": "c181ac5ceb5c713539de625e1a00431c400d04a722ce09285912497f8aca1c30",
+    "output/asymmetric-wing-20260928/asymmetric-wing-comparison.png": "8796c0a99ac683a6359b0278dc10155edfbc2df7004db3bea974a3290ec958cc",
+    "output/asymmetric-wing-20260928/phase-before-expectation-update.xml": "46cdc24cbc57e583827d2c822b57ed12c9f18fd0b921c47e490c444e2f1e69fd",
+    "output/asymmetric-wing-20260928/phase-after-expectation-update.xml": "ee40feb6c70f28df45fd0a9c3eee813f1de4205d76170d475fe99007e9cd07fd",
+    "output/asymmetric-wing-20260928/terminal-regressions.xml": "cd13cd517dc69bb43a29f630ec0266fec465c847f763d1dc513431f5f014384d",
+    "output/asymmetric-wing-20260928/corpus/central_pillar-1.json": "ae756087a1b241a87f1367c4db72c69a578b8985b63bbd1697aa10b8090b3982",
+    "output/asymmetric-wing-20260928/corpus/clipped_corner-1.json": "c7b981631b64044d6c0f5ad98f7b4781333abe8c886082ea5f2b4284ee1b4898",
+    "output/asymmetric-wing-20260928/corpus/deep_rear_court-1.json": "d511fd2d4d0f52e40f376edeb9ddd6d5ef7b3b6c836a376b56931688735fcd2c",
+    "output/asymmetric-wing-20260928/corpus/fresh_oblique47-1.json": "a51c7e751dcda5bc4c78f1a75aa9bce6fb5e3ba3a29633a6dad6f4049e6997ee",
+    "output/asymmetric-wing-20260928/corpus/fresh_taper113-1.json": "7e9627797adfb98c26a12fa77a0d07b69a5b4007bfbc783e1a7fbd88b314ba73",
+    "output/asymmetric-wing-20260928/corpus/gate_barrier-1.json": "f99fca403fcf493b676fc7379fb101df4b29377f939a04fa837199898262cfae",
+    "output/asymmetric-wing-20260928/corpus/gate_blocked-1.json": "6c852064369eed23ca799a6a4272ce4d02cf2488ddb9b1f2bbb6c5f997d594ae",
+    "output/asymmetric-wing-20260928/corpus/interior_obstacle-1.json": "e36e9acfa5be94c5c1e52e67923207a2b026a5d9938da1946dfcdfefd8c5b671",
+    "output/asymmetric-wing-20260928/corpus/narrow_strip-1.json": "44c00911cc80f925237983a225d647b35886520df2182490a71944360a481ba0",
+    "output/asymmetric-wing-20260928/corpus/oblique_parcel-1.json": "e5977acbb43fda088cbfe22eb0b503474221a757b27d2e4004cf6a8858cf5748",
+    "output/asymmetric-wing-20260928/corpus/offset_left-1.json": "b9aed0896698680bb28c9f0b2a895bc1352fc4acb4bcd7a49870405acf7ef36f",
+    "output/asymmetric-wing-20260928/corpus/offset_neck-1.json": "05ed453aa026fa7a272412d93664508ae42d8950beaa9537c8fc1af4c2563741",
+    "output/asymmetric-wing-20260928/corpus/offset_right-1.json": "5ec69c50d6005facdf3ba720ccececd330ba39d5d57504bd15fdf3c47d325964",
+    "output/asymmetric-wing-20260928/corpus/rear_notch-1.json": "9ff8666543de2adcb4beb44013f7d92cf0ca43c8251db856866592cd2e3f5b6a",
+    "output/asymmetric-wing-20260928/corpus/rotated_taper-1.json": "2b634348e967feeea6ce5e1128efe9acc8cf4fe065694030694cbf189f36cece",
+    "output/asymmetric-wing-20260928/corpus/stepped_left-1.json": "2bd58eb27977d54974b3a1b170d97b78e415710b6392405fba7ad9247ba8cac2",
+    "output/asymmetric-wing-20260928/corpus/stepped_right-1.json": "3a4db5590e674c6bb0aeaf3cea801ab217bc19e4f93e5124293e061fecb957b7",
+    "output/asymmetric-wing-20260928/corpus/tapered-1.json": "86137dede44d6685574f5eed3b6815a53ef58571c15d3c1cbce0a89fdd385229",
+    "output/asymmetric-wing-20260928/corpus/too_narrow-1.json": "f0de7cc5a0d16514ab5c3d0ae76f929a9a9ff29990ae7e492bbb06f634700aa0",
+    "output/asymmetric-wing-20260928/corpus/two_obstacles-1.json": "e431d4ade64a3f54e2eba273a2f2fefa33a2a9200ecd41686e08586629260fdb"
+  },
+  "limits": [
+    "Twenty previously used synthetic cases, no surveyed site or human CAD reference",
+    "One final-source corpus run per case; targeted tests and installed delivery are additional correlated checks",
+    "No global optimum or arbitrary-network completeness proof",
+    "Shared Windows host timings are descriptive, not a performance guarantee",
+    "Full suite and installed wheel are qualified separately"
+  ]
+}

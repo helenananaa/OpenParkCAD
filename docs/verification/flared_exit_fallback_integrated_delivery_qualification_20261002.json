@@ -1,0 +1,46 @@
+{
+  "status": "integrated_flared_exit_fallback_synthetic_generation_and_installed_delivery_qualified",
+  "source_inputs": 270,
+  "full_tests": 1075,
+  "installed_targeted_tests": 25,
+  "package_files": 61,
+  "schemas": 4,
+  "runtime_assets": 2,
+  "paired_algorithm_outcomes": 16,
+  "observed_corpus_cases": 39,
+  "observed_corpus_accepted": 35,
+  "cli_cases": 24,
+  "cli_invocations": 48,
+  "cli_accepted_deliveries": 46,
+  "cli_rejections_without_official_outputs": 2,
+  "cli_capacity_or_identity_differences": 0,
+  "narrow_exit_cli_counts": {
+    "exit_width_2p4_angle_0": 0,
+    "exit_width_3_angle_0": 19,
+    "exit_width_4_angle_0": 19,
+    "exit_width_6_angle_0": 62,
+    "exit_width_4_angle_37": 19,
+    "exit_width_4_angle_134": 19,
+    "exit_width_4_angle_323": 19,
+    "exit_width_6_angle_323": 62
+  },
+  "covered_points": 19122,
+  "total_coverage_points": 22531,
+  "coverage_percent_combined_lines_branches": 84.86973503173405,
+  "qualification_receipts": {
+    "docs/verification/flared_exit_fallback_integration_20261002.json": "bedb13b9c5ca8dfd8a6555b0684f006b5922d8b9650ecbc2f0cd8955e94cca5f",
+    "docs/verification/flared_exit_fallback_full_regression_audit_20261002.json": "b34201e0731ed0a59600b236402e7b9b296c48e088448312dc75c08f672d7b03",
+    "docs/verification/flared_exit_fallback_paired_audit_20261002.json": "cb6ea2e7e60341c7257e62cc672dc791c34d5bd59c2a7a7752ab76ab71badf79",
+    "docs/verification/flared_exit_fallback_corpus_final_audit_20261002.json": "49a9e5c9e43828bda69fe9c9711f472567e1d3ee8c2a8ceea978f7f2895ba29e",
+    "docs/verification/flared_exit_fallback_wheel_audit_20261002.json": "ec6e730dba41454fcc7e0b7faaa0160c7ae6ba7601e2cd33caeed90e0c408dd8",
+    "docs/verification/flared_exit_actual_cli_delivery_audit_20261002.json": "9f5158894e0daa0241e5f04c96e286a8194bd44c3ca048d90055eba64a9d1f2f"
+  },
+  "qualifier_sha256": "cd01650ad1905562fffbdc723602d89d6cdc10fbac55264977d8f70596e04209",
+  "limits": [
+    "Frozen synthetic development scope; no real site or human-CAD reference",
+    "No whole-site capacity oracle, broad vehicle/site compatibility or general performance guarantee",
+    "Original acceptance kernels and budgets preserved; no new independent physics implementation",
+    "Existing development/runtime dependencies; not clean-machine or release qualification",
+    "Broader product goal remains active; prospective new inputs not yet evaluated"
+  ]
+}

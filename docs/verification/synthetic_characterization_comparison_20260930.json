@@ -1,0 +1,2996 @@
+{
+  "status": "completed_frozen_synthetic_characterization",
+  "source_inputs_verified": {
+    "baseline": 240,
+    "integrated": 242
+  },
+  "current_integrated_source_unchanged": true,
+  "summary": {
+    "pairs_completed": 12,
+    "accepted_cases": {
+      "baseline": 9,
+      "integrated": 9
+    },
+    "capacity_gains": [
+      "clipped_corner"
+    ],
+    "capacity_regressions": [],
+    "no_accepted_layout_both_lanes": [
+      "entrance_neck",
+      "separate_entry_exit",
+      "blocked_gate_control"
+    ],
+    "total_solver_seconds": {
+      "baseline": 697.7261801999975,
+      "integrated": 528.4628489999996
+    }
+  },
+  "pairs": [
+    {
+      "case_id": "offset_rectangle",
+      "case_sha256": "82e66e136a9e69d4ac41cbfaa8643e2523408ebd86b9ea03ea9dc6a41085faa6",
+      "expected_infeasible_control": false,
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 66,
+        "returned_stall_count": 66,
+        "seconds": 86.5601813000012,
+        "cpu_seconds": 84.859375,
+        "layout_identity": "80542a729530df3cfcfcba22b9c5bcb14cfc09611d459e8f0ae5552bdd572360",
+        "outcome": "accepted_complete",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 11,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 86.29469499999868,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": [
+          {
+            "candidate_id": "skeleton-road-skeleton-1:02cf0cbf1288ccec5f9c7082bb5958350fd89dbfa1f286ab1b6bd8f35809d47a",
+            "stall_count": 28,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "recovered_feasible",
+            "budget_reasons": [],
+            "elapsed_seconds": 13.364818100000775
+          },
+          {
+            "candidate_id": "spacing-5ebe66d89dbf76d0af34c9e5",
+            "stall_count": 66,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 24.144695299999512
+          },
+          {
+            "candidate_id": "skeleton-road-skeleton-1:d945301095de4c1b94931ab9d2ab490742f6f3715efb2d5d54a59a210892582b",
+            "stall_count": 21,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 19.555730800000674
+          },
+          {
+            "candidate_id": "spacing-13db9ba253d1e9f14fede0b5",
+            "stall_count": 66,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 28.997033999999985
+          },
+          {
+            "candidate_id": "spacing-1d30a6880025e8855cb25213",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-4e10bc33acfe0a0659f41ee3",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-101f3b682e027326fa119b87",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-a3c04561549aacbe407dd78e",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          }
+        ]
+      },
+      "integrated": {
+        "valid": true,
+        "accepted_stall_count": 66,
+        "returned_stall_count": 66,
+        "seconds": 60.83602930000052,
+        "cpu_seconds": 59.8125,
+        "layout_identity": "80542a729530df3cfcfcba22b9c5bcb14cfc09611d459e8f0ae5552bdd572360",
+        "outcome": "accepted_complete",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 11,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 60.66077270000096,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": [
+          {
+            "candidate_id": "skeleton-road-skeleton-1:02cf0cbf1288ccec5f9c7082bb5958350fd89dbfa1f286ab1b6bd8f35809d47a",
+            "stall_count": 28,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "recovered_feasible",
+            "budget_reasons": [],
+            "elapsed_seconds": 13.492771900000662
+          },
+          {
+            "candidate_id": "spacing-5ebe66d89dbf76d0af34c9e5",
+            "stall_count": 66,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 18.898072300000422
+          },
+          {
+            "candidate_id": "skeleton-road-skeleton-1:d945301095de4c1b94931ab9d2ab490742f6f3715efb2d5d54a59a210892582b",
+            "stall_count": 21,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 13.679795099998955
+          },
+          {
+            "candidate_id": "spacing-13db9ba253d1e9f14fede0b5",
+            "stall_count": 66,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 14.394980699998996
+          },
+          {
+            "candidate_id": "spacing-1d30a6880025e8855cb25213",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-4e10bc33acfe0a0659f41ee3",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-101f3b682e027326fa119b87",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-a3c04561549aacbe407dd78e",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          }
+        ]
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    },
+    {
+      "case_id": "clipped_corner",
+      "case_sha256": "25e4d30b57085ff8d106f8e106a85e64782bf2c238049cb227cc8ee44ac4ec39",
+      "expected_infeasible_control": false,
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 72,
+        "returned_stall_count": 72,
+        "seconds": 120.2499581000011,
+        "cpu_seconds": 118.296875,
+        "layout_identity": "5f7ac96baaa912123faf15db7f2569027f4b63fb9ee018877374caf5dba2af20",
+        "outcome": "accepted_complete",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 14,
+          "deduplicated": 0,
+          "prefilter_passed": 11,
+          "retained": 8,
+          "terminal_attempts": 3,
+          "terminal_fallback_retained": 1,
+          "fully_evaluated": 2,
+          "attempted_evaluations": 4,
+          "verified": 2,
+          "incomplete": 6,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit",
+            "refinement_time_limit",
+            "repair_time_limit",
+            "road_traversal_incomplete"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 120.0135121000003,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": [
+          {
+            "candidate_id": "skeleton-road-skeleton-1:983be9b24672b30e31d6ad0d974cd9e954cfcdfc623ea0d3ca290cca797a3bbb",
+            "stall_count": 36,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "recovered_feasible",
+            "budget_reasons": [],
+            "elapsed_seconds": 13.24489580000045
+          },
+          {
+            "candidate_id": "spacing-76363323ff8eb81744e82868",
+            "stall_count": 72,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 15.340439399999013
+          },
+          {
+            "candidate_id": "spacing-bea314e89d4e71f0756b6f1e",
+            "stall_count": 80,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "repair_incomplete",
+            "selected_reason": "candidate_invalid",
+            "budget_reasons": [
+              "road_traversal_incomplete",
+              "repair_time_limit"
+            ],
+            "elapsed_seconds": 60.066546899999594
+          },
+          {
+            "candidate_id": "skeleton-road-skeleton-1:1f07a33b5fbfb1275a81d73f4f1c4f8296dafe16847318368f0b3d0d6755e217",
+            "stall_count": 53,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "candidate_invalid",
+            "budget_reasons": [
+              "road_traversal_incomplete",
+              "repair_time_limit",
+              "refinement_time_limit"
+            ],
+            "elapsed_seconds": 31.045571599999676
+          },
+          {
+            "candidate_id": "spacing-59be8528162a86e8a675533f",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit",
+              "refinement_time_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-87cd9079babe28c0681cd5b4",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit",
+              "refinement_time_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-ff718333289b9f0b69c03ff6",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit",
+              "refinement_time_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-98cefd3b21b2a03423afd676",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit",
+              "refinement_time_limit"
+            ],
+            "elapsed_seconds": 0.0
+          }
+        ]
+      },
+      "integrated": {
+        "valid": true,
+        "accepted_stall_count": 80,
+        "returned_stall_count": 80,
+        "seconds": 102.04603419999876,
+        "cpu_seconds": 100.8125,
+        "layout_identity": "baa6e3459f47e0c172c98535a71b78371b170cd0db7dc78e069eba4c9d9773d1",
+        "outcome": "accepted_complete",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 14,
+          "deduplicated": 0,
+          "prefilter_passed": 11,
+          "retained": 8,
+          "terminal_attempts": 3,
+          "terminal_fallback_retained": 1,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 101.85445760000039,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": [
+          {
+            "candidate_id": "skeleton-road-skeleton-1:983be9b24672b30e31d6ad0d974cd9e954cfcdfc623ea0d3ca290cca797a3bbb",
+            "stall_count": 36,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "recovered_feasible",
+            "budget_reasons": [],
+            "elapsed_seconds": 9.301757600000201
+          },
+          {
+            "candidate_id": "spacing-76363323ff8eb81744e82868",
+            "stall_count": 72,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 11.009225800000422
+          },
+          {
+            "candidate_id": "spacing-bea314e89d4e71f0756b6f1e",
+            "stall_count": 80,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 45.548436400000355
+          },
+          {
+            "candidate_id": "skeleton-road-skeleton-1:1f07a33b5fbfb1275a81d73f4f1c4f8296dafe16847318368f0b3d0d6755e217",
+            "stall_count": 52,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 35.74969179999971
+          },
+          {
+            "candidate_id": "spacing-59be8528162a86e8a675533f",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-87cd9079babe28c0681cd5b4",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-ff718333289b9f0b69c03ff6",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-98cefd3b21b2a03423afd676",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          }
+        ]
+      },
+      "accepted_stall_delta": 8,
+      "layout_identity_equal": false
+    },
+    {
+      "case_id": "tapered_boundary",
+      "case_sha256": "fd11b80cd80f3a6ca7ea1b452be174ddde06eab3c8d1f9f253c6f9fded6c4fc9",
+      "expected_infeasible_control": false,
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 99,
+        "returned_stall_count": 99,
+        "seconds": 69.04205700000057,
+        "cpu_seconds": 68.15625,
+        "layout_identity": "35143e2c29d8ce476ad70f315a4a5adf04e3e9783361593934f1dca8ec847fd7",
+        "outcome": "accepted_complete",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 11,
+          "deduplicated": 0,
+          "prefilter_passed": 8,
+          "retained": 8,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 68.92773169999964,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": [
+          {
+            "candidate_id": "skeleton-road-skeleton-1:a0a73cfe9b9c385bfa9f5cb9d3d76a8a916a755687f96a9355e2c61ce06f33f2",
+            "stall_count": 43,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "recovered_feasible",
+            "budget_reasons": [],
+            "elapsed_seconds": 15.75598319999881
+          },
+          {
+            "candidate_id": "spacing-6e7a087d70b80d02cb63d0dd",
+            "stall_count": 99,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 22.037203600000794
+          },
+          {
+            "candidate_id": "skeleton-road-skeleton-1:6bf377b27e4394d9644eef3e498af53851f1bbca477857cbb2d2dfbb91c23763",
+            "stall_count": 33,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 9.561555499998576
+          },
+          {
+            "candidate_id": "spacing-76cb52e8d5b7750202fae114",
+            "stall_count": 99,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 21.390494499999477
+          },
+          {
+            "candidate_id": "spacing-596e6f5e80e2d25829909628",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-ece98916d2f2bab4b56fdbd2",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-a0e171e3c6284b4cac4a6586",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-c77f9d711f53ed5175a72591",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          }
+        ]
+      },
+      "integrated": {
+        "valid": true,
+        "accepted_stall_count": 99,
+        "returned_stall_count": 99,
+        "seconds": 54.91694350000034,
+        "cpu_seconds": 54.234375,
+        "layout_identity": "35143e2c29d8ce476ad70f315a4a5adf04e3e9783361593934f1dca8ec847fd7",
+        "outcome": "accepted_complete",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 11,
+          "deduplicated": 0,
+          "prefilter_passed": 8,
+          "retained": 8,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 54.80766190000031,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": [
+          {
+            "candidate_id": "skeleton-road-skeleton-1:a0a73cfe9b9c385bfa9f5cb9d3d76a8a916a755687f96a9355e2c61ce06f33f2",
+            "stall_count": 43,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "recovered_feasible",
+            "budget_reasons": [],
+            "elapsed_seconds": 12.159583900000143
+          },
+          {
+            "candidate_id": "spacing-6e7a087d70b80d02cb63d0dd",
+            "stall_count": 99,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 17.349087799999324
+          },
+          {
+            "candidate_id": "skeleton-road-skeleton-1:6bf377b27e4394d9644eef3e498af53851f1bbca477857cbb2d2dfbb91c23763",
+            "stall_count": 33,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 7.149867499998436
+          },
+          {
+            "candidate_id": "spacing-76cb52e8d5b7750202fae114",
+            "stall_count": 99,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 17.96304769999915
+          },
+          {
+            "candidate_id": "spacing-596e6f5e80e2d25829909628",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-ece98916d2f2bab4b56fdbd2",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-a0e171e3c6284b4cac4a6586",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-c77f9d711f53ed5175a72591",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          }
+        ]
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    },
+    {
+      "case_id": "left_deeper_step",
+      "case_sha256": "fab5ae6076eb7343f62bef79fa33716cf870a799b06d3fe848401c6c0100617b",
+      "expected_infeasible_control": false,
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 86,
+        "returned_stall_count": 86,
+        "seconds": 120.17038449999927,
+        "cpu_seconds": 118.796875,
+        "layout_identity": "84a51e61e9ad1699467bad55bbcb009a27449442c6691ea050475603f4769286",
+        "outcome": "accepted_complete",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 15,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 4,
+          "terminal_fallback_retained": 2,
+          "fully_evaluated": 3,
+          "attempted_evaluations": 4,
+          "verified": 3,
+          "incomplete": 5,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit",
+            "refinement_time_limit",
+            "repair_time_limit",
+            "road_traversal_incomplete"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 120.02875090000089,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": [
+          {
+            "candidate_id": "skeleton-road-skeleton-1:d51b28d2f75c24ef9a6b614a48340b2da296122d56518a555d973abfc97ef84f",
+            "stall_count": 28,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "recovered_feasible",
+            "budget_reasons": [],
+            "elapsed_seconds": 9.364658500000587
+          },
+          {
+            "candidate_id": "spacing-93434954cd420ba67152b46b",
+            "stall_count": 60,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 11.864436599998953
+          },
+          {
+            "candidate_id": "spacing-9d648288599e63660d7c9222",
+            "stall_count": 86,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 58.50492060000033
+          },
+          {
+            "candidate_id": "skeleton-road-skeleton-1:9a0ee294b5aeb9e79a464bc1e6524854bd364fc3d1a1672c60798f0a8dc7e247",
+            "stall_count": 55,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "candidate_invalid",
+            "budget_reasons": [
+              "road_traversal_incomplete",
+              "repair_time_limit",
+              "refinement_time_limit"
+            ],
+            "elapsed_seconds": 40.04104550000011
+          },
+          {
+            "candidate_id": "spacing-2ea9b1430ea126e7b39afba2",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit",
+              "refinement_time_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-a3f06a7591148114359b73f9",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit",
+              "refinement_time_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-650f626562efb403de4625ca",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit",
+              "refinement_time_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-164777216957fb9ed5ebe567",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit",
+              "refinement_time_limit"
+            ],
+            "elapsed_seconds": 0.0
+          }
+        ]
+      },
+      "integrated": {
+        "valid": true,
+        "accepted_stall_count": 86,
+        "returned_stall_count": 86,
+        "seconds": 92.70580440000049,
+        "cpu_seconds": 91.6875,
+        "layout_identity": "84a51e61e9ad1699467bad55bbcb009a27449442c6691ea050475603f4769286",
+        "outcome": "accepted_complete",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 15,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 4,
+          "terminal_fallback_retained": 2,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 92.56132549999893,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": [
+          {
+            "candidate_id": "skeleton-road-skeleton-1:d51b28d2f75c24ef9a6b614a48340b2da296122d56518a555d973abfc97ef84f",
+            "stall_count": 28,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "recovered_feasible",
+            "budget_reasons": [],
+            "elapsed_seconds": 7.764587499999834
+          },
+          {
+            "candidate_id": "spacing-93434954cd420ba67152b46b",
+            "stall_count": 60,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 9.520579199999702
+          },
+          {
+            "candidate_id": "spacing-9d648288599e63660d7c9222",
+            "stall_count": 86,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 44.02270510000017
+          },
+          {
+            "candidate_id": "skeleton-road-skeleton-1:9a0ee294b5aeb9e79a464bc1e6524854bd364fc3d1a1672c60798f0a8dc7e247",
+            "stall_count": 55,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 30.994872100000066
+          },
+          {
+            "candidate_id": "spacing-2ea9b1430ea126e7b39afba2",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-a3f06a7591148114359b73f9",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-650f626562efb403de4625ca",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-164777216957fb9ed5ebe567",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          }
+        ]
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    },
+    {
+      "case_id": "right_deeper_step",
+      "case_sha256": "406f571201abd215aa449b24b2081271678e0ac717492ccb39f93cf486abca55",
+      "expected_infeasible_control": false,
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 48,
+        "returned_stall_count": 48,
+        "seconds": 66.60775629999989,
+        "cpu_seconds": 65.953125,
+        "layout_identity": "f478132cf801374bfff3b8584004600e42a3e29fe190846e4b70244fbcdc41a0",
+        "outcome": "accepted_complete",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 15,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 4,
+          "terminal_fallback_retained": 2,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 66.48337060000085,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": [
+          {
+            "candidate_id": "skeleton-road-skeleton-1:b3e8013f93d2955b365e442baa8cf5cdb572467e0a190d0214a31ec50cf14bb5",
+            "stall_count": 20,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "recovered_feasible",
+            "budget_reasons": [],
+            "elapsed_seconds": 11.166294900000139
+          },
+          {
+            "candidate_id": "spacing-d3afaf491be680850a188e06",
+            "stall_count": 48,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 13.9815624999992
+          },
+          {
+            "candidate_id": "spacing-1e1be8bff0ec536301aa96be",
+            "stall_count": 40,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 11.911113500000283
+          },
+          {
+            "candidate_id": "skeleton-road-skeleton-1:bf63914bc5a9b61b41d6a45129bee84f6178675daea252df90bc3037fed4caa0",
+            "stall_count": 25,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 29.20859340000061
+          },
+          {
+            "candidate_id": "spacing-b8f09c18a80966cee23d88e8",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-0db896a6a9b9b388dde36017",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-fbfb006ec74c251f73fcdbf4",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-382686290dcb7e99c4080aff",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          }
+        ]
+      },
+      "integrated": {
+        "valid": true,
+        "accepted_stall_count": 48,
+        "returned_stall_count": 48,
+        "seconds": 45.27960890000031,
+        "cpu_seconds": 44.8125,
+        "layout_identity": "f478132cf801374bfff3b8584004600e42a3e29fe190846e4b70244fbcdc41a0",
+        "outcome": "accepted_complete",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 15,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 4,
+          "terminal_fallback_retained": 2,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 45.15049250000084,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": [
+          {
+            "candidate_id": "skeleton-road-skeleton-1:b3e8013f93d2955b365e442baa8cf5cdb572467e0a190d0214a31ec50cf14bb5",
+            "stall_count": 20,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "recovered_feasible",
+            "budget_reasons": [],
+            "elapsed_seconds": 8.041366900000867
+          },
+          {
+            "candidate_id": "spacing-d3afaf491be680850a188e06",
+            "stall_count": 48,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 11.107634400001189
+          },
+          {
+            "candidate_id": "spacing-1e1be8bff0ec536301aa96be",
+            "stall_count": 40,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 8.355217399999674
+          },
+          {
+            "candidate_id": "skeleton-road-skeleton-1:bf63914bc5a9b61b41d6a45129bee84f6178675daea252df90bc3037fed4caa0",
+            "stall_count": 25,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 17.409653900000194
+          },
+          {
+            "candidate_id": "spacing-b8f09c18a80966cee23d88e8",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-0db896a6a9b9b388dde36017",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-fbfb006ec74c251f73fcdbf4",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-382686290dcb7e99c4080aff",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          }
+        ]
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    },
+    {
+      "case_id": "rear_central_notch",
+      "case_sha256": "9aa49ab8b2ae8c597742301ee4da49108aabb58fa5459f0c745e9aac402ac3a9",
+      "expected_infeasible_control": false,
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 46,
+        "returned_stall_count": 46,
+        "seconds": 40.12108239999907,
+        "cpu_seconds": 39.703125,
+        "layout_identity": "614ca7d3cee113e7db6e4ae1b5736b65331a55d8d6124ef50bf4174ad9f8f2b8",
+        "outcome": "accepted_complete",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 15,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 4,
+          "terminal_fallback_retained": 2,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 3,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 40.00164129999939,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": [
+          {
+            "candidate_id": "skeleton-road-skeleton-1:39c2475643f8f1c6c1abd3acae6a51445f3d8655e5e6c7ce452a2ab94bba31d3",
+            "stall_count": 20,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "recovered_feasible",
+            "budget_reasons": [],
+            "elapsed_seconds": 10.066140499999165
+          },
+          {
+            "candidate_id": "spacing-ce8bef84ccf7678322e8001e",
+            "stall_count": 42,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 11.505611399999907
+          },
+          {
+            "candidate_id": "skeleton-road-skeleton-1:d25bb081eb6c168641f2f40895b9794dc708f13b1bdc7ae4ddb8769b3f66cbad",
+            "stall_count": 15,
+            "valid": false,
+            "incomplete": false,
+            "failure_class": "repair_failed",
+            "selected_reason": "candidate_invalid",
+            "budget_reasons": [],
+            "elapsed_seconds": 5.992282499999419
+          },
+          {
+            "candidate_id": "spacing-9477f4f9921376bef45f70e9",
+            "stall_count": 46,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 12.318284199998743
+          },
+          {
+            "candidate_id": "spacing-3bcc1f1a927ccb5272ab5a26",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-3b6c832dcad12ccd59f0c191",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-87754835b9937d87881704f3",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-48ee00b035394bb98a03492f",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          }
+        ]
+      },
+      "integrated": {
+        "valid": true,
+        "accepted_stall_count": 46,
+        "returned_stall_count": 46,
+        "seconds": 34.479301999999734,
+        "cpu_seconds": 34.140625,
+        "layout_identity": "614ca7d3cee113e7db6e4ae1b5736b65331a55d8d6124ef50bf4174ad9f8f2b8",
+        "outcome": "accepted_complete",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 15,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 4,
+          "terminal_fallback_retained": 2,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 3,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 34.35603160000028,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": [
+          {
+            "candidate_id": "skeleton-road-skeleton-1:39c2475643f8f1c6c1abd3acae6a51445f3d8655e5e6c7ce452a2ab94bba31d3",
+            "stall_count": 20,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "recovered_feasible",
+            "budget_reasons": [],
+            "elapsed_seconds": 7.830308100001275
+          },
+          {
+            "candidate_id": "spacing-ce8bef84ccf7678322e8001e",
+            "stall_count": 42,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 10.75999359999878
+          },
+          {
+            "candidate_id": "skeleton-road-skeleton-1:d25bb081eb6c168641f2f40895b9794dc708f13b1bdc7ae4ddb8769b3f66cbad",
+            "stall_count": 15,
+            "valid": false,
+            "incomplete": false,
+            "failure_class": "repair_failed",
+            "selected_reason": "candidate_invalid",
+            "budget_reasons": [],
+            "elapsed_seconds": 4.476938900001187
+          },
+          {
+            "candidate_id": "spacing-9477f4f9921376bef45f70e9",
+            "stall_count": 46,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 11.143215399999463
+          },
+          {
+            "candidate_id": "spacing-3bcc1f1a927ccb5272ab5a26",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-3b6c832dcad12ccd59f0c191",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-87754835b9937d87881704f3",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-48ee00b035394bb98a03492f",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          }
+        ]
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    },
+    {
+      "case_id": "entrance_neck",
+      "case_sha256": "a764f6b5c7568f30e72f1d96da0ba24edff34e6f8bead1f3557d5a08c9e401c7",
+      "expected_infeasible_control": false,
+      "baseline": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "returned_stall_count": 0,
+        "seconds": 0.010446299998875475,
+        "cpu_seconds": 0.015625,
+        "layout_identity": "8110ea699f98b7e268bcd110cf007dbc8747aa3d972316faa624b0e1f45f1beb",
+        "outcome": "rejected_no_complete_layout",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 9,
+          "deduplicated": 0,
+          "prefilter_passed": 0,
+          "retained": 0,
+          "terminal_attempts": 4,
+          "terminal_fallback_retained": 0,
+          "fully_evaluated": 0,
+          "attempted_evaluations": 0,
+          "verified": 0,
+          "incomplete": 0,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": false,
+          "exhaustion_reasons": [],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 0.0017745000004651956,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": []
+      },
+      "integrated": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "returned_stall_count": 0,
+        "seconds": 0.009361300000819028,
+        "cpu_seconds": 0.0,
+        "layout_identity": "8110ea699f98b7e268bcd110cf007dbc8747aa3d972316faa624b0e1f45f1beb",
+        "outcome": "rejected_no_complete_layout",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 9,
+          "deduplicated": 0,
+          "prefilter_passed": 0,
+          "retained": 0,
+          "terminal_attempts": 4,
+          "terminal_fallback_retained": 0,
+          "fully_evaluated": 0,
+          "attempted_evaluations": 0,
+          "verified": 0,
+          "incomplete": 0,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": false,
+          "exhaustion_reasons": [],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 0.001737900000080117,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": []
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    },
+    {
+      "case_id": "oblique_side_bite",
+      "case_sha256": "600dae916c61f643a6ece145435541d2b3ede4ffe426e5351b83484b26a64028",
+      "expected_infeasible_control": false,
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 60,
+        "returned_stall_count": 60,
+        "seconds": 65.69222850000006,
+        "cpu_seconds": 65.265625,
+        "layout_identity": "40e359aa0aba92a56f7aee13710ffcc2110d1b7c1c753037ef98f5450749c601",
+        "outcome": "accepted_complete",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 13,
+          "deduplicated": 0,
+          "prefilter_passed": 11,
+          "retained": 8,
+          "terminal_attempts": 2,
+          "terminal_fallback_retained": 1,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 65.53333349999957,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": [
+          {
+            "candidate_id": "skeleton-road-skeleton-1:963ad714d2babdb4c1fff1ac4a39d0c0163a0928cb1606e7c37e3a91e4019a76",
+            "stall_count": 24,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "recovered_feasible",
+            "budget_reasons": [],
+            "elapsed_seconds": 9.870227299999897
+          },
+          {
+            "candidate_id": "spacing-904b97ab8c608f33f7642dda",
+            "stall_count": 60,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 13.220512100000633
+          },
+          {
+            "candidate_id": "spacing-88a3973f84818cab8dd439c9",
+            "stall_count": 44,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 29.867086300000665
+          },
+          {
+            "candidate_id": "spacing-655edd1713994f3cccfe56eb",
+            "stall_count": 60,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 12.353428299998995
+          },
+          {
+            "candidate_id": "spacing-75f0c6a89f968478c018b65e",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "skeleton-road-skeleton-1:0e05b87a6280d0684ac8a400d8eb1a50f9dea9d0fd5d1ff97cdbe1a8fe6fe2d6",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-ab6e0f59d591b44c9565ccce",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-7186dd6cd08256b581421a0c",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          }
+        ]
+      },
+      "integrated": {
+        "valid": true,
+        "accepted_stall_count": 60,
+        "returned_stall_count": 60,
+        "seconds": 46.03017759999966,
+        "cpu_seconds": 45.734375,
+        "layout_identity": "40e359aa0aba92a56f7aee13710ffcc2110d1b7c1c753037ef98f5450749c601",
+        "outcome": "accepted_complete",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 13,
+          "deduplicated": 0,
+          "prefilter_passed": 11,
+          "retained": 8,
+          "terminal_attempts": 2,
+          "terminal_fallback_retained": 1,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 45.88509249999879,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": [
+          {
+            "candidate_id": "skeleton-road-skeleton-1:963ad714d2babdb4c1fff1ac4a39d0c0163a0928cb1606e7c37e3a91e4019a76",
+            "stall_count": 24,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "recovered_feasible",
+            "budget_reasons": [],
+            "elapsed_seconds": 7.569705499998236
+          },
+          {
+            "candidate_id": "spacing-904b97ab8c608f33f7642dda",
+            "stall_count": 60,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 9.630226700001003
+          },
+          {
+            "candidate_id": "spacing-88a3973f84818cab8dd439c9",
+            "stall_count": 44,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 18.706486099999893
+          },
+          {
+            "candidate_id": "spacing-655edd1713994f3cccfe56eb",
+            "stall_count": 60,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 9.780935099999624
+          },
+          {
+            "candidate_id": "spacing-75f0c6a89f968478c018b65e",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "skeleton-road-skeleton-1:0e05b87a6280d0684ac8a400d8eb1a50f9dea9d0fd5d1ff97cdbe1a8fe6fe2d6",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-ab6e0f59d591b44c9565ccce",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-7186dd6cd08256b581421a0c",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          }
+        ]
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    },
+    {
+      "case_id": "central_island",
+      "case_sha256": "85f511cea8104d46355557ce5fd04e10b6b012ca3b4c242e2746c738b5864d48",
+      "expected_infeasible_control": false,
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 42,
+        "returned_stall_count": 42,
+        "seconds": 24.997094899999865,
+        "cpu_seconds": 24.84375,
+        "layout_identity": "4af795412dd2d3842440f5d63e106c0a148d8d9ea4996819d22825e9725fedf9",
+        "outcome": "accepted_complete",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 16,
+          "deduplicated": 0,
+          "prefilter_passed": 10,
+          "retained": 8,
+          "terminal_attempts": 5,
+          "terminal_fallback_retained": 1,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 24.872468800000206,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": [
+          {
+            "candidate_id": "skeleton-road-skeleton-1:3d7c89699129da9f9fcac57f0ed82d892ceede31288d5fab807fe8864ced90bc",
+            "stall_count": 21,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "recovered_feasible",
+            "budget_reasons": [],
+            "elapsed_seconds": 6.663646999999401
+          },
+          {
+            "candidate_id": "spacing-d0aed101582099ddcc5a47cb",
+            "stall_count": 40,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 7.649439099999654
+          },
+          {
+            "candidate_id": "skeleton-road-skeleton-1:0e3fc02c931c4f3456363d18b721820b2d6833c120dc3de9cb871430a137f5c9",
+            "stall_count": 4,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 3.137179000001197
+          },
+          {
+            "candidate_id": "spacing-eca3650771eb76f517e2028f",
+            "stall_count": 42,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 7.289355100001558
+          },
+          {
+            "candidate_id": "spacing-805a6d79f07c0019cb5adcab",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-0ae91a66f22672dc9004f457",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-cc1b14616d17a791ea5c9d53",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-29a3818bdd04c27c50662860",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          }
+        ]
+      },
+      "integrated": {
+        "valid": true,
+        "accepted_stall_count": 42,
+        "returned_stall_count": 42,
+        "seconds": 19.297489999999016,
+        "cpu_seconds": 19.078125,
+        "layout_identity": "4af795412dd2d3842440f5d63e106c0a148d8d9ea4996819d22825e9725fedf9",
+        "outcome": "accepted_complete",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 16,
+          "deduplicated": 0,
+          "prefilter_passed": 10,
+          "retained": 8,
+          "terminal_attempts": 5,
+          "terminal_fallback_retained": 1,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 19.16841960000056,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": [
+          {
+            "candidate_id": "skeleton-road-skeleton-1:3d7c89699129da9f9fcac57f0ed82d892ceede31288d5fab807fe8864ced90bc",
+            "stall_count": 21,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "recovered_feasible",
+            "budget_reasons": [],
+            "elapsed_seconds": 5.129440200000317
+          },
+          {
+            "candidate_id": "spacing-d0aed101582099ddcc5a47cb",
+            "stall_count": 40,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 5.530536199999915
+          },
+          {
+            "candidate_id": "skeleton-road-skeleton-1:0e3fc02c931c4f3456363d18b721820b2d6833c120dc3de9cb871430a137f5c9",
+            "stall_count": 4,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 2.3986226999986684
+          },
+          {
+            "candidate_id": "spacing-eca3650771eb76f517e2028f",
+            "stall_count": 42,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 5.963032800000292
+          },
+          {
+            "candidate_id": "spacing-805a6d79f07c0019cb5adcab",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-0ae91a66f22672dc9004f457",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-cc1b14616d17a791ea5c9d53",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-29a3818bdd04c27c50662860",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          }
+        ]
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    },
+    {
+      "case_id": "oblique_two_islands",
+      "case_sha256": "713f3f596fff681e758ce5b07d63a5e589c7569969bf8ddb63e4482ade1e712f",
+      "expected_infeasible_control": false,
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 24,
+        "returned_stall_count": 24,
+        "seconds": 21.33631079999941,
+        "cpu_seconds": 21.09375,
+        "layout_identity": "f6cfbab5bf4c5e7c35676dbef36f9186a9be402a2806b202946c11acbff54f2e",
+        "outcome": "accepted_complete",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 27,
+          "deduplicated": 0,
+          "prefilter_passed": 8,
+          "retained": 8,
+          "terminal_attempts": 16,
+          "terminal_fallback_retained": 2,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 21.14435450000019,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": [
+          {
+            "candidate_id": "skeleton-road-skeleton-1:0afeeae51ca967bb423264ecf1a5e2dabb36e21019e9493098eeec8823f295c9",
+            "stall_count": 10,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "recovered_feasible",
+            "budget_reasons": [],
+            "elapsed_seconds": 5.860386099999232
+          },
+          {
+            "candidate_id": "spacing-c6fd79dd1717de9c60e628cd",
+            "stall_count": 24,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 5.3723293999992165
+          },
+          {
+            "candidate_id": "skeleton-road-skeleton-1:e0796c7a4a74ef0465ea86ebae619d70049ab677562bb1473112c06e62d41850",
+            "stall_count": 8,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 3.965234600000258
+          },
+          {
+            "candidate_id": "spacing-a06b1e14b30f0568ce6dc617",
+            "stall_count": 24,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 5.8159740999999485
+          },
+          {
+            "candidate_id": "spacing-5e93b80d1d54c4b0ad17195d",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-44076d65ae3e7a72b267beb6",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-5b80524205673ebeca7b29ed",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-07abecefbdfabaaabe5b81a3",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          }
+        ]
+      },
+      "integrated": {
+        "valid": true,
+        "accepted_stall_count": 24,
+        "returned_stall_count": 24,
+        "seconds": 16.274627299999338,
+        "cpu_seconds": 15.984375,
+        "layout_identity": "f6cfbab5bf4c5e7c35676dbef36f9186a9be402a2806b202946c11acbff54f2e",
+        "outcome": "accepted_complete",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 27,
+          "deduplicated": 0,
+          "prefilter_passed": 8,
+          "retained": 8,
+          "terminal_attempts": 16,
+          "terminal_fallback_retained": 2,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 16.062879600000088,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": [
+          {
+            "candidate_id": "skeleton-road-skeleton-1:0afeeae51ca967bb423264ecf1a5e2dabb36e21019e9493098eeec8823f295c9",
+            "stall_count": 10,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "recovered_feasible",
+            "budget_reasons": [],
+            "elapsed_seconds": 4.746895600001153
+          },
+          {
+            "candidate_id": "spacing-c6fd79dd1717de9c60e628cd",
+            "stall_count": 24,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "promoted",
+            "budget_reasons": [],
+            "elapsed_seconds": 4.380293000000165
+          },
+          {
+            "candidate_id": "skeleton-road-skeleton-1:e0796c7a4a74ef0465ea86ebae619d70049ab677562bb1473112c06e62d41850",
+            "stall_count": 8,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 2.661867600001642
+          },
+          {
+            "candidate_id": "spacing-a06b1e14b30f0568ce6dc617",
+            "stall_count": 24,
+            "valid": true,
+            "incomplete": false,
+            "failure_class": null,
+            "selected_reason": "valid_not_better",
+            "budget_reasons": [],
+            "elapsed_seconds": 4.138552099999288
+          },
+          {
+            "candidate_id": "spacing-5e93b80d1d54c4b0ad17195d",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-44076d65ae3e7a72b267beb6",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-5b80524205673ebeca7b29ed",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-07abecefbdfabaaabe5b81a3",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          }
+        ]
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    },
+    {
+      "case_id": "separate_entry_exit",
+      "case_sha256": "8061b0f1c9a53cb0351fbcbcdd37f024ddf6a1b6ac839c6be582e6b51edcf6f4",
+      "expected_infeasible_control": false,
+      "baseline": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "returned_stall_count": 0,
+        "seconds": 82.92738149999968,
+        "cpu_seconds": 82.328125,
+        "layout_identity": "903b255a37f75f69b81919bc2b85bd7cbab2c47f991101a01812e77b2015e204",
+        "outcome": "rejected_no_complete_layout",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 11,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 0,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 82.80272989999867,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": [
+          {
+            "candidate_id": "skeleton-road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+            "stall_count": 30,
+            "valid": false,
+            "incomplete": false,
+            "failure_class": "repair_failed",
+            "selected_reason": "candidate_invalid",
+            "budget_reasons": [],
+            "elapsed_seconds": 17.04673399999956
+          },
+          {
+            "candidate_id": "spacing-1c89d3714e85529e7d6d8c32",
+            "stall_count": 72,
+            "valid": false,
+            "incomplete": false,
+            "failure_class": "repair_failed",
+            "selected_reason": "candidate_invalid",
+            "budget_reasons": [],
+            "elapsed_seconds": 28.02585050000016
+          },
+          {
+            "candidate_id": "skeleton-road-skeleton-1:5e9b2ce08494c8855a2be1ab152fafdea77d55ca7bb30474c72c16d5f719ba6b",
+            "stall_count": 23,
+            "valid": false,
+            "incomplete": false,
+            "failure_class": "repair_failed",
+            "selected_reason": "candidate_invalid",
+            "budget_reasons": [],
+            "elapsed_seconds": 10.53443469999911
+          },
+          {
+            "candidate_id": "spacing-5c6ebec0ab28cce9b6a93f07",
+            "stall_count": 72,
+            "valid": false,
+            "incomplete": false,
+            "failure_class": "repair_failed",
+            "selected_reason": "candidate_invalid",
+            "budget_reasons": [],
+            "elapsed_seconds": 27.056909099999757
+          },
+          {
+            "candidate_id": "spacing-1ff249d239a8ec2d5a058cc7",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-7968dfebe9457934799d4628",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-2b941ab1746ee35358962564",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-85a458558ef43286050776a5",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          }
+        ]
+      },
+      "integrated": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "returned_stall_count": 0,
+        "seconds": 56.57635760000085,
+        "cpu_seconds": 56.046875,
+        "layout_identity": "903b255a37f75f69b81919bc2b85bd7cbab2c47f991101a01812e77b2015e204",
+        "outcome": "rejected_no_complete_layout",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 11,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 0,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 56.457750400000805,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": [
+          {
+            "candidate_id": "skeleton-road-skeleton-1:3fafea9b2073ab267acc93b77aa94621d71ce8ba0e7b14ad0fa9befc6d0251be",
+            "stall_count": 30,
+            "valid": false,
+            "incomplete": false,
+            "failure_class": "repair_failed",
+            "selected_reason": "candidate_invalid",
+            "budget_reasons": [],
+            "elapsed_seconds": 10.456295199999659
+          },
+          {
+            "candidate_id": "spacing-1c89d3714e85529e7d6d8c32",
+            "stall_count": 72,
+            "valid": false,
+            "incomplete": false,
+            "failure_class": "repair_failed",
+            "selected_reason": "candidate_invalid",
+            "budget_reasons": [],
+            "elapsed_seconds": 19.189250299999912
+          },
+          {
+            "candidate_id": "skeleton-road-skeleton-1:5e9b2ce08494c8855a2be1ab152fafdea77d55ca7bb30474c72c16d5f719ba6b",
+            "stall_count": 23,
+            "valid": false,
+            "incomplete": false,
+            "failure_class": "repair_failed",
+            "selected_reason": "candidate_invalid",
+            "budget_reasons": [],
+            "elapsed_seconds": 7.367672700000185
+          },
+          {
+            "candidate_id": "spacing-5c6ebec0ab28cce9b6a93f07",
+            "stall_count": 72,
+            "valid": false,
+            "incomplete": false,
+            "failure_class": "repair_failed",
+            "selected_reason": "candidate_invalid",
+            "budget_reasons": [],
+            "elapsed_seconds": 19.316017299999658
+          },
+          {
+            "candidate_id": "spacing-1ff249d239a8ec2d5a058cc7",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-7968dfebe9457934799d4628",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-2b941ab1746ee35358962564",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          },
+          {
+            "candidate_id": "spacing-85a458558ef43286050776a5",
+            "stall_count": null,
+            "valid": false,
+            "incomplete": true,
+            "failure_class": "budget_exhausted",
+            "selected_reason": "budget_exhausted",
+            "budget_reasons": [
+              "full_evaluation_limit"
+            ],
+            "elapsed_seconds": 0.0
+          }
+        ]
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    },
+    {
+      "case_id": "blocked_gate_control",
+      "case_sha256": "51378fbb3576b9e7e3cbac786cf214fe9e1e35577dfa75dcd9bb7791aca7f437",
+      "expected_infeasible_control": true,
+      "baseline": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "returned_stall_count": 0,
+        "seconds": 0.011298599998553982,
+        "cpu_seconds": 0.015625,
+        "layout_identity": "24c51b41e926efb581168cab25ccd2dde01ea7075860fe22ddb5b202b85ff801",
+        "outcome": "rejected_no_complete_layout",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 5,
+          "deduplicated": 0,
+          "prefilter_passed": 0,
+          "retained": 0,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "fully_evaluated": 0,
+          "attempted_evaluations": 0,
+          "verified": 0,
+          "incomplete": 0,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": false,
+          "exhaustion_reasons": [],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 0.0019350000002305023,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": []
+      },
+      "integrated": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "returned_stall_count": 0,
+        "seconds": 0.01111289999971632,
+        "cpu_seconds": 0.0,
+        "layout_identity": "24c51b41e926efb581168cab25ccd2dde01ea7075860fe22ddb5b202b85ff801",
+        "outcome": "rejected_no_complete_layout",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "search_counts": {
+          "generated": 5,
+          "deduplicated": 0,
+          "prefilter_passed": 0,
+          "retained": 0,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "fully_evaluated": 0,
+          "attempted_evaluations": 0,
+          "verified": 0,
+          "incomplete": 0,
+          "not_evaluated": 0
+        },
+        "search_budget": {
+          "exhausted": false,
+          "exhaustion_reasons": [],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 0.0020679999997810228,
+          "max_full_evaluations": 4
+        },
+        "candidate_outcomes": []
+      },
+      "accepted_stall_delta": 0,
+      "layout_identity_equal": true
+    }
+  ],
+  "limits": [
+    "Synthetic cases; no human capacity oracle or real-site evidence",
+    "One serial measurement per lane and case; host/order and wall-clock outcomes can vary",
+    "Baseline already includes unequal-wing admission; comparison combines connection memo and batch sweep construction",
+    "No accepted result is not proof of physical infeasibility",
+    "Configured 120-second search, 60-second repair and four full evaluations remain unchanged"
+  ],
+  "artifacts": {
+    "output/synthetic-characterization-next-20260929/batch-evaluation-state-20260930-v2.json": "cf8760fc5d5927bda3063b652ac033ec32ffa9cb8dc309658c00d6796ef814e8",
+    "output/synthetic-characterization-next-20260929/manifest.json": "0c80ae2850789086b1eaa6ba38c8ba7594f02266d454648079092b355ccad97b",
+    "output/synthetic-characterization-next-20260929/evaluate_worker_v2.py": "26ed9cd6eb4039f3cf9dbe9ee71bb8e1ff7a1450406f0c6751cd0b3c3ae27075",
+    "output/synthetic-characterization-next-20260929/evaluate_manager_batch_20260930_v2.py": "88b4a699865c4864fc3631bcd5c657f295f86628abc082302708726629b0b0b8",
+    "output/synthetic-characterization-next-20260929/audit_batch_20260930.py": "a95c33f294946a8cf6e1cf1b4a6438c5fd4d482700a119dc7f80c3c8067832e6",
+    "output/synthetic-characterization-next-20260929/batch-evaluation-state-20260930.json": "59a3622649695cc281fd717f8ac75280fea26a5bccb36f0423f4f650a144ccff",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930/offset_rectangle-baseline.json": "611ea4e028beedfb504153bda3ae2a23c785a098cd64229cd0a3e3a380c2d309",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930/offset_rectangle-baseline.log": "eb2b027313c6e8345f521e68bdea4405f793f3ffe6db2f4407f8da87fed816dd",
+    "output/synthetic-characterization-next-20260929/cases/offset_rectangle.json": "82e66e136a9e69d4ac41cbfaa8643e2523408ebd86b9ea03ea9dc6a41085faa6",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/offset_rectangle-baseline.json": "4b390b0fed250dbc7014e1792df9d1d46acbfea1a7393a3849f1283bbee69a95",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/offset_rectangle-baseline.log": "3c437e88521788786af308dc568e67de896c9ee97496a88e2dd66f13e81ba752",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/offset_rectangle-integrated.json": "3c77cc97ba98e8ca3aafb3ee21a266cb3ce4089f757cf67ffa4beeea2f500d44",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/offset_rectangle-integrated.log": "61a15cd39b2811da917a333ca42416bf7a08590f90839b2c879a0138a3a8ed8c",
+    "output/synthetic-characterization-next-20260929/cases/clipped_corner.json": "25e4d30b57085ff8d106f8e106a85e64782bf2c238049cb227cc8ee44ac4ec39",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/clipped_corner-baseline.json": "a14ed7863b1ed3758a1a6254929b076d54cb401fab5b68e314e7b0ab8d93fcd8",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/clipped_corner-baseline.log": "30f60ab2b20834b3487150a366b9e6dc1499baad0f507e22ab763d3443182c09",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/clipped_corner-integrated.json": "ea9ad291ac32a0fb67b8c3f74360f0ffa3a9e50c60d3da15516b78ccaebdca69",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/clipped_corner-integrated.log": "800d39ef88886a23d9c22f3b88d2fbe963ce0eb249667d415217e722bc2b9a62",
+    "output/synthetic-characterization-next-20260929/cases/tapered_boundary.json": "fd11b80cd80f3a6ca7ea1b452be174ddde06eab3c8d1f9f253c6f9fded6c4fc9",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/tapered_boundary-baseline.json": "b5bdcd80bc95806ea4145bd0ba21004ff4cb33c3d34701514278f2b59cfe9f3e",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/tapered_boundary-baseline.log": "502191e1b3938a41887200599afb8e12df58bbf33d8b61dbf05bea97296e7990",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/tapered_boundary-integrated.json": "5a67653335395425b1796e848d7dd9263650084b5bcb0eae2b4c6a0826123bd3",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/tapered_boundary-integrated.log": "4ac6446ce55239bad8fbd28346a2ad735f053e927a8f8cad6d3d7d414b122506",
+    "output/synthetic-characterization-next-20260929/cases/left_deeper_step.json": "fab5ae6076eb7343f62bef79fa33716cf870a799b06d3fe848401c6c0100617b",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/left_deeper_step-baseline.json": "abba2b77e6d459626fcd1b40fa354b2971b8ee68b00bf23cdd047629194714b9",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/left_deeper_step-baseline.log": "08f34e86954f0b6a13911740ad57b4a11d2361444db91e8eff0d292456abc24a",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/left_deeper_step-integrated.json": "bb1bfc47ba7d2d7247751811d908c3ab9b12718284596fb34f4f19c0e04a589d",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/left_deeper_step-integrated.log": "55f6fe070694e71543dd4ddd7ac7da3437d0d09a2f9c3c1ffa3ed91e9966650f",
+    "output/synthetic-characterization-next-20260929/cases/right_deeper_step.json": "406f571201abd215aa449b24b2081271678e0ac717492ccb39f93cf486abca55",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/right_deeper_step-baseline.json": "39487fb47def62155cff770a71c252c8808213f665d3f0b5a19abf45c26cd409",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/right_deeper_step-baseline.log": "5f3f7c36e53a8100cea34cebeab0cd7eb9cbcaf9976878da8de087baef195dc5",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/right_deeper_step-integrated.json": "d2596081528ac7d87632b89c08ae4a1e8c26020eb05ab97cacdd37026955aade",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/right_deeper_step-integrated.log": "23375648f4b1e4ee18e911dcbc78905e93e9a9382ddb5bb9bfa22eaf490ede2c",
+    "output/synthetic-characterization-next-20260929/cases/rear_central_notch.json": "9aa49ab8b2ae8c597742301ee4da49108aabb58fa5459f0c745e9aac402ac3a9",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/rear_central_notch-baseline.json": "41472f1a9b687866fb7c538bbe94dc015e62d2ee3061fb7acd56f4f3935cd6a9",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/rear_central_notch-baseline.log": "78e4627f1096e555b51dc24dcd6269acdbe9347faf8aaffc82dd32d55582778d",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/rear_central_notch-integrated.json": "a92084e9dc1a5b0c5ad936cb4eabec1459ea69705380a35d7e9bf14e3588e43e",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/rear_central_notch-integrated.log": "fd35713f9226a8ccd358e217f0e834bb2597f3607be3bae011bdb287abb392e1",
+    "output/synthetic-characterization-next-20260929/cases/entrance_neck.json": "a764f6b5c7568f30e72f1d96da0ba24edff34e6f8bead1f3557d5a08c9e401c7",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/entrance_neck-baseline.json": "f72454bf35505090ccf8f09efdd8ca7ddf0331b7f5990d9549b7be3c2018375c",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/entrance_neck-baseline.log": "9a229ac0e33ff813b4b9e8ced843919f4a3221b6a9e452a7ce851994f275986e",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/entrance_neck-integrated.json": "81845a52b2245f19b97316f855d33abc9748193200c30c726d836a4714ecb297",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/entrance_neck-integrated.log": "ffee752b12039e8a16a1e00b54cd9662ab24ac7d67e035af4d7908073f652bdc",
+    "output/synthetic-characterization-next-20260929/cases/oblique_side_bite.json": "600dae916c61f643a6ece145435541d2b3ede4ffe426e5351b83484b26a64028",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/oblique_side_bite-baseline.json": "febe06ef2cdb16ba6ac711bd0b38dd23a59551a8d1d75646c65ffea993fde04c",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/oblique_side_bite-baseline.log": "efc4c84b01462586f9d24dd365aea672215ca1df91ea19943d1f0e7a8cde611d",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/oblique_side_bite-integrated.json": "5f145c5f1e3479f6bf3f93771ffd9e6d3d3b023ce3ccc285b9077ad945f97e9d",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/oblique_side_bite-integrated.log": "22980d434e2ae983ad66dbd95947d6ca2f9a63183907ffde805c34bfeb72809d",
+    "output/synthetic-characterization-next-20260929/cases/central_island.json": "85f511cea8104d46355557ce5fd04e10b6b012ca3b4c242e2746c738b5864d48",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/central_island-baseline.json": "624619cc1a7ca4e637ff82a0b935724494ad476f8d256ddbf0c042ffd8468ff6",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/central_island-baseline.log": "81a2725a41f43d5b10951d594f5716072e828ced4509ec4dfc0981965ee5cd4c",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/central_island-integrated.json": "7a086d14a655bb2285146914a140320c0787a983958464c03b32296a04b1282e",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/central_island-integrated.log": "f39c7d3b05c0ef53094c8e47d8fae0d0d2f2f947b116c849b471b9d52f3f825f",
+    "output/synthetic-characterization-next-20260929/cases/oblique_two_islands.json": "713f3f596fff681e758ce5b07d63a5e589c7569969bf8ddb63e4482ade1e712f",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/oblique_two_islands-baseline.json": "3421541594b99d9e64b430c9e1f5fe2fe34c8d343c75683ef95167ed28ea604a",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/oblique_two_islands-baseline.log": "8cbe149695b51cf25d66dd392f48069e65f6bbd8482415d64ed577c1afb2cb98",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/oblique_two_islands-integrated.json": "67ee1389c31b5748066eda6582d0d4b578d5ba52ac771f562d3558d13fc594af",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/oblique_two_islands-integrated.log": "96353d46a6ae9bf73028639f837bfd767d60b8475358150358fa407478232247",
+    "output/synthetic-characterization-next-20260929/cases/separate_entry_exit.json": "8061b0f1c9a53cb0351fbcbcdd37f024ddf6a1b6ac839c6be582e6b51edcf6f4",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/separate_entry_exit-baseline.json": "ca556b9edcbdafef4d2ae8f2ab916fcafaa85f22c54c1cd9d7968fd18eb392ed",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/separate_entry_exit-baseline.log": "3792cc1f5d454ed733d83bed9557a6d3a68ac71f4e9e54de8e21548cf2e000f5",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/separate_entry_exit-integrated.json": "b64732c5e7580b2509a119510984f393ebb74abd4ca739b81844fe36b35a5d70",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/separate_entry_exit-integrated.log": "4bcda23c2acdcf7bb01ca43d87c4e58253cad81c44d98e12d54075d4c831e77e",
+    "output/synthetic-characterization-next-20260929/cases/blocked_gate_control.json": "51378fbb3576b9e7e3cbac786cf214fe9e1e35577dfa75dcd9bb7791aca7f437",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/blocked_gate_control-baseline.json": "8df06512acf7b11266a7a9b498253e4d8a24962383e34e8aea8a2aa312275b29",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/blocked_gate_control-baseline.log": "35ee570b3b64115f28203970c96c8cb2bec3a23d101e39ddb2cbb7f43de00e59",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/blocked_gate_control-integrated.json": "6d2d84ecf8a3f3cf433dbe3c139fb540ee85aa1737272f1d3078017e43673e13",
+    "output/synthetic-characterization-next-20260929/batch-results-20260930-v2/blocked_gate_control-integrated.log": "f78ed332410d1d0be937b57d46954b9eeca967dd018170459ae53b5a9fcc4639"
+  }
+}

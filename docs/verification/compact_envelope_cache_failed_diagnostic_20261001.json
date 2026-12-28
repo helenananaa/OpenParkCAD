@@ -1,0 +1,72 @@
+{
+  "status": "failed_cache_instrumented_diagnostic_audited_not_admission",
+  "accepted_diagnostic_count_not_admission": 80,
+  "statistics": {
+    "hits": 13205,
+    "misses": 13754,
+    "evictions": 2212,
+    "resolve_calls": 26959,
+    "envelope_calls": 26959,
+    "envelope_elapsed_seconds": 58.30317269998159,
+    "resolve_elapsed_seconds": 55.966454700086615,
+    "builder_calls": 13754,
+    "builder_elapsed_seconds": 55.50997299987648,
+    "scope": "Instrumented diagnostic; nested durations overlap; no qualification or speedup timing claim",
+    "result": "clipped-failed-instrumented-diagnostic.json",
+    "scopes": [
+      {
+        "index": 0,
+        "max_entries": 4096,
+        "hits": 1084,
+        "misses": 1740,
+        "evictions": 0,
+        "peak_entries": 1740
+      },
+      {
+        "index": 1,
+        "max_entries": 4096,
+        "hits": 1240,
+        "misses": 1977,
+        "evictions": 0,
+        "peak_entries": 1977
+      },
+      {
+        "index": 2,
+        "max_entries": 4096,
+        "hits": 4928,
+        "misses": 6308,
+        "evictions": 2212,
+        "peak_entries": 4096
+      },
+      {
+        "index": 3,
+        "max_entries": 4096,
+        "hits": 5953,
+        "misses": 3729,
+        "evictions": 0,
+        "peak_entries": 3729
+      }
+    ]
+  },
+  "hit_percent": 48.981787158277385,
+  "limits": [
+    "Instrumented times; nested durations overlap; no speedup or qualification timing claim",
+    "Evictions do not prove every evicted shape would be reused",
+    "Normal repeated-probe admission remains failed; root unchanged"
+  ],
+  "artifacts": {
+    "output/compact-envelope-cache-20261001/clipped-failed-instrumented-diagnostic.json": "953d6b7afc783fd63111a358e32793708b3773839107e912473877816afee9e8",
+    "output/compact-envelope-cache-20261001/clipped-failed-instrumented-diagnostic.log": "45a58c03249ca9a8c76891b84e40e7529590745ffb76b3cf959ea81861c6884d",
+    "output/compact-envelope-cache-20261001/clipped-failed-instrumented-diagnostic.shape-stats.json": "376e11a28ef1d1259890d38b499ca680447b468aa74db7eb6444d31a6d5d390c",
+    "docs/verification/compact_envelope_cache_repeat_probes_20261001.json": "fbe91e63d95c24ea70b326a9357bf29aa0e244a9b99ddec67b45c61ceb143186",
+    "output/synthetic-characterization-next-20260929/cases/clipped_corner.json": "25e4d30b57085ff8d106f8e106a85e64782bf2c238049cb227cc8ee44ac4ec39",
+    "output/straight-sweep-corpus-20261001/manifest.json": "3df2c24dda67f37769d99123098620dcf6164c658a104974cba6aead332087da",
+    "output/compact-envelope-cache-20261001/prototype-hashes.json": "6e807da71fc2db08be64eb60ed9ba9afd9eaa9d8d9236306085833c1a397d835",
+    "output/shared-gate-portfolio-20260930/baseline-hashes.json": "76947ab5c6fb4b96c034a59c13b9f4b475ba8b8e974c816189c4500d262ee286",
+    "output/compact-envelope-cache-20261001/failed-diagnostic-state.json": "cbb704b09547736262b7aa842eb98a877f1059f9915afcf9312ef223c6d4d8dd",
+    "output/compact-envelope-cache-20261001/failed-diagnostic-queue-hashes.json": "758432453a5fa68f2316a3630799ec39a2b11e3c106b513edae101379e9d9e6a",
+    "output/compact-envelope-cache-20261001/audit_failed_diagnostic.py": "d2871664fe7a0c3ceebbddabea25942e53fa7466a42a8dae471a10e78215b1d5",
+    "output/compact-envelope-cache-20261001/diagnose_failed_after_probes.py": "5d2692807dfd7af92b64952a5b2afd69c85234b6d24ed92e83e963a8bf65ff23",
+    "output/compact-envelope-cache-20261001/failed_diagnostic_worker.py": "91b4fd8be599d0d3627bd6f5cd27dfbb15fd38b4abae36243c4d26fd8a84726d"
+  }
+}

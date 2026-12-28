@@ -1,0 +1,66 @@
+{
+  "status": "completed_actual_cli_rigid_copy_inputs_official_polygons_and_journey_ownership_audited",
+  "base_case": "unseen_narrow_wing_obstacle",
+  "copy_case": "unseen_narrow_wing_obstacle_rotated61",
+  "rotation_degrees": 61,
+  "translation_m": [
+    145,
+    -325
+  ],
+  "input_coordinate_comparisons": 12,
+  "maximum_inverse_input_error_m": 5.720641610890603e-10,
+  "noncoordinate_policy_fields_preserved": true,
+  "observations": [
+    {
+      "lane": "source",
+      "official_stalls_each_input": 17,
+      "compared_object_counts": {
+        "aisles": 5,
+        "stalls": 17
+      },
+      "maximum_inverse_polygon_hausdorff_m": {
+        "aisles": 1.1646509729552031e-09,
+        "stalls": 1.2471659568439897e-09
+      },
+      "complete_journeys_each_input": 17,
+      "capacity_and_rigid_official_polygons_preserved": true
+    },
+    {
+      "lane": "installed",
+      "official_stalls_each_input": 17,
+      "compared_object_counts": {
+        "aisles": 5,
+        "stalls": 17
+      },
+      "maximum_inverse_polygon_hausdorff_m": {
+        "aisles": 1.1646509729552031e-09,
+        "stalls": 1.2471659568439897e-09
+      },
+      "complete_journeys_each_input": 17,
+      "capacity_and_rigid_official_polygons_preserved": true
+    }
+  ],
+  "source_inputs": 271,
+  "completed_cli_calls_bound": 4,
+  "new_vehicle_solves": 0,
+  "new_export_geometry_simulations": 0,
+  "artifacts": {
+    "tests/fixtures/rotation_obstacle/unseen_narrow_wing_obstacle.json": "6fc25583c92a9cd6676eb53ffd3e663b1c1d7503aeb13092cf6ca28a92548706",
+    "tests/fixtures/rotation_obstacle/unseen_narrow_wing_obstacle_rotated61.json": "95bd7d15576559ae7b8443ccad8c2bcdf9c75ad3159a8e41a457f9802d433ba2",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/unseen_narrow_wing_obstacle/source/review.json": "1dd362a5ea0753bc27e4ae8394c5ef933a9567635c4aa42571ca853c90bc3252",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/unseen_narrow_wing_obstacle_rotated61/source/review.json": "f8d88bb2b7ba8861a5f61fab2e4c685cc84bbfaa5c10f51d7a5b51febd82bb60",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/unseen_narrow_wing_obstacle/installed/review.json": "21676f89b7dc9b8edfc9689928469316b28893ceab6a1323b80d5abfc8ee7d2a",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/unseen_narrow_wing_obstacle_rotated61/installed/review.json": "234832ebbf7bf2b29479dd1d6b9c3925539419f701f06600d4d41c70715e6b1f",
+    "docs/verification/adaptive_actual_cli_receipt_prefix_30_20261002.json": "9fcfd1a61e31a0df4332959909ee415a4a4bd67aeb083ce85f9d72ae107cb693",
+    "output/adaptive-cli-prefix-audits-20261002/prefix-30/completed-prefix.json": "2df05dba751c27a1cf541c2ed048be9bd86800e5a0cf40fc3787efcfe5337e05",
+    "output/adaptive-road-order-cli-delivery-20261002/protocol.json": "95c0c766785fa9b190f380bf82c0109bb6aa4ccc562d2d39907ee1c775c00146",
+    "output/adaptive-cli-rigid-copy-20261002/audit.py": "f63c9e80194dbe13d381e7b24fbfbd2ece6bd2d4fe7ba165a0dedeea20934130"
+  },
+  "limits": [
+    "One previously observed synthetic geometric base and one rigid copy; four CLI calls are repeated coverage",
+    "Existing completed road and physical reports are bound, not newly simulated",
+    "New geometric check compares official review polygons under inverse transform; DXF/SVG bindings rely on unchanged previously verified exports",
+    "Does not require or assert identical vehicle trajectory choices after rotation",
+    "No general rotational invariance, optimal capacity, new-site generalization or field qualification claim"
+  ]
+}

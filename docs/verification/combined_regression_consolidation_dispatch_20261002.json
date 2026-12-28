@@ -1,0 +1,49 @@
+{
+  "status": "waiting_controller_safely_superseded_and_unified1102_successor_observed_live",
+  "prior_waiting_controller_absent": true,
+  "original_cli_and_pilot_owner_preserved": true,
+  "successor_actual_identity": {
+    "ProcessId": 52680,
+    "ParentProcessId": 57760,
+    "CreationTicks": "639265460336227190",
+    "CommandLine": "\"D:\\anaconda\\python.exe\" -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\lateral-regression-serial-v2-20261002\\run.py"
+  },
+  "observed_successor_processes": [
+    {
+      "ProcessId": 57760,
+      "CommandLine": "\"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Scripts\\python.exe\" -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\lateral-regression-serial-v2-20261002\\run.py",
+      "CreationTicks": "639265460335425040"
+    },
+    {
+      "ProcessId": 52680,
+      "CommandLine": "\"D:\\anaconda\\python.exe\" -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\lateral-regression-serial-v2-20261002\\run.py",
+      "CreationTicks": "639265460336227190"
+    }
+  ],
+  "physical_steps_preserved": 3,
+  "physical_cells_pending": 121,
+  "pilot_cells_preserved": 6,
+  "unified_full_regression_expected_tests": 1102,
+  "all1095_algorithm_identities_preserved": true,
+  "repeated1095_run_not_launched": true,
+  "heavy_children_interrupted": 0,
+  "heavy_jobs_launched_by_successor": 0,
+  "source_inputs": 275,
+  "root_source_inputs_unchanged": 271,
+  "integration_qualified": false,
+  "artifacts": {
+    "output/combined-regression-consolidation-20261002/audit_dispatch.py": "514e1f523bfffcfbd8cbad84642cabd185d3f64805630f9649d6ef26f7095dc7",
+    "docs/verification/combined_regression_consolidation_preflight_20261002.json": "56cfe1418d242f0556ffcea96a2582f178c67e6933d9fe96581929e73ecc3d9b",
+    "output/combined-regression-consolidation-20261002/supersession.json": "44a3e875c70edab1d7ab8ea95f1970b19b6b565ded906d16a36712b8261ae476",
+    "output/combined-regression-consolidation-20261002/prior-controller-state-before-supersede.json": "29592f81e68db9b83e4db90c3053e9cfc50ad8f4064d83d5e135ab0083076640",
+    "output/lateral-regression-serial-v2-20261002/protocol.json": "3c34d4184682e6bf54a75c6afe669e106d8a31c6fd70869cc6472ca7933a1b9c",
+    "output/lateral-regression-serial-v2-20261002/manager-process-identities.json": "d70aeb9a94c96f9fb63425f84286db9ad674addbe8f683eaf11e0d2255cfa028",
+    "output/lateral-regression-serial-v2-20261002/initial-live-confirmation.json": "84d83adb491ca1b81113d09bcc6fead01f3166d28544dd3bb91ceaf65dc6531d",
+    "output/lateral-diagnostic-combined-regression-v2-20261002/protocol.json": "d0e7b2483be4e58873c36a29e49c4223a0f924b1c3325fe3f453558e7fabdad3"
+  },
+  "limits": [
+    "This records controller ownership and unchanged future admission; no new physical/full-regression result is claimed.",
+    "Old prepared1095 and subsequent1102 helpers remain immutable historical preparation and must not be dispatched.",
+    "The live successor will stop on retained losses or execution failure, without automatic root integration or Goal completion."
+  ]
+}

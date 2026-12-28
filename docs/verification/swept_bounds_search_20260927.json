@@ -1,0 +1,144 @@
+{
+  "status": "conservative_obstacle_bounds_screen_qualified_on_synthetic_evidence",
+  "scope": "exact_swept_envelope_collision_filter_before_buffer_intersection",
+  "source_change_vs_previous_full_regression": [
+    "openparkcad/swept_path.py"
+  ],
+  "default_corpus": {
+    "cases": 12,
+    "valid": 10,
+    "rejected_controls": 2,
+    "accepted_capacity_road_coverage_and_official_identity_unchanged": true,
+    "results": {
+      "offset_left": {
+        "outcome": "valid",
+        "accepted_stalls": 42,
+        "road_coverage": 42,
+        "official_identity_unchanged": true,
+        "old_elapsed_seconds": 51.8778561999934,
+        "current_elapsed_seconds": 50.23477649999404
+      },
+      "clipped_corner": {
+        "outcome": "valid",
+        "accepted_stalls": 36,
+        "road_coverage": 36,
+        "official_identity_unchanged": true,
+        "old_elapsed_seconds": 51.782328599998436,
+        "current_elapsed_seconds": 64.27486289999797
+      },
+      "tapered": {
+        "outcome": "valid",
+        "accepted_stalls": 50,
+        "road_coverage": 50,
+        "official_identity_unchanged": true,
+        "old_elapsed_seconds": 68.98330859999987,
+        "current_elapsed_seconds": 87.80094780000218
+      },
+      "interior_obstacle": {
+        "outcome": "valid",
+        "accepted_stalls": 48,
+        "road_coverage": 48,
+        "official_identity_unchanged": true,
+        "old_elapsed_seconds": 84.29437049999979,
+        "current_elapsed_seconds": 93.63257270000031
+      },
+      "offset_right": {
+        "outcome": "valid",
+        "accepted_stalls": 48,
+        "road_coverage": 48,
+        "official_identity_unchanged": true,
+        "old_elapsed_seconds": 79.07901330000459,
+        "current_elapsed_seconds": 72.27506079999876
+      },
+      "rear_notch": {
+        "outcome": "valid",
+        "accepted_stalls": 18,
+        "road_coverage": 18,
+        "official_identity_unchanged": true,
+        "old_elapsed_seconds": 44.93452080000134,
+        "current_elapsed_seconds": 41.2866056999992
+      },
+      "two_obstacles": {
+        "outcome": "valid",
+        "accepted_stalls": 39,
+        "road_coverage": 39,
+        "official_identity_unchanged": true,
+        "old_elapsed_seconds": 39.06319390000135,
+        "current_elapsed_seconds": 42.94957920000161
+      },
+      "oblique_parcel": {
+        "outcome": "valid",
+        "accepted_stalls": 54,
+        "road_coverage": 54,
+        "official_identity_unchanged": true,
+        "old_elapsed_seconds": 86.28291190000164,
+        "current_elapsed_seconds": 109.6970461000019
+      },
+      "too_narrow": {
+        "outcome": "not_accepted",
+        "accepted_stalls": 0,
+        "road_coverage": 0,
+        "official_identity_unchanged": true,
+        "old_elapsed_seconds": 0.0033962000015890226,
+        "current_elapsed_seconds": 0.005723800000851043
+      },
+      "gate_barrier": {
+        "outcome": "not_accepted",
+        "accepted_stalls": 0,
+        "road_coverage": 0,
+        "official_identity_unchanged": true,
+        "old_elapsed_seconds": 0.012805699996533804,
+        "current_elapsed_seconds": 0.020506799999566283
+      },
+      "fresh_oblique47": {
+        "outcome": "valid",
+        "accepted_stalls": 36,
+        "road_coverage": 36,
+        "official_identity_unchanged": true,
+        "old_elapsed_seconds": 78.63499379999848,
+        "current_elapsed_seconds": 70.82096159999492
+      },
+      "fresh_taper113": {
+        "outcome": "valid",
+        "accepted_stalls": 60,
+        "road_coverage": 60,
+        "official_identity_unchanged": true,
+        "old_elapsed_seconds": 120.053533600003,
+        "current_elapsed_seconds": 91.19802779999736
+      }
+    }
+  },
+  "paired_direct_48_stall": {
+    "order": [
+      "old",
+      "current",
+      "current",
+      "old"
+    ],
+    "old_elapsed_seconds": [
+      27.011556600002223,
+      28.777892400001292
+    ],
+    "current_elapsed_seconds": [
+      21.674442300005467,
+      23.747357100000954
+    ],
+    "old_median_seconds": 27.894724500001757,
+    "current_median_seconds": 22.71089970000321,
+    "same_pose_graph_and_journey_transition_ids": true,
+    "complete_journeys": 48
+  },
+  "artifacts": {
+    "output/road-local-20260927/default-corpus/summary.json": "1ef19c7e6d9e32b05a4308dd1a66380b73b77c68cbde111ee0e25e89809f632e",
+    "output/swept-bounds-20260927/default-corpus/summary.json": "972459e0f3ab21baee403c5e38d210f3617b56dc4f1a3ff752fcfbc05b2653dc",
+    "output/swept-bounds-20260927/summary.json": "e90414e1142d17bcaf1340f9cc6751756895ce26e8f97937846ab9f771eeae88",
+    "output/swept-bounds-20260927/plan.json": "47487070c7eb4ee4b098c905f2fb2cd448787c4d36ee9e7790d2c767c4de0225",
+    "output/swept-bounds-20260927/default-corpus/plan.json": "f7615b3b1c2f35b670615861cac8adca2c366425bf53f98a4e38542d993a0774",
+    "output/swept-bounds-20260927/default-corpus/source.zip": "41b3b2ff7ef6081102220ab623308601f78c96f9dcce70afbc6f5b1cb162c918"
+  },
+  "limits": [
+    "Previously used synthetic fixtures; no independent surveyed parcel or human CAD reference",
+    "One default-corpus run per case and two direct repeats per mode on a shared Windows host",
+    "Direct candidate timings support only a local performance observation, not a general speed guarantee"
+  ]
+}

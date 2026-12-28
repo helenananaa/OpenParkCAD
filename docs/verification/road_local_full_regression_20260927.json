@@ -1,0 +1,27 @@
+{
+  "status": "full_regression_passed",
+  "tests": 739,
+  "test_failures": 0,
+  "test_errors": 0,
+  "coverage_percent_combined_lines_branches": 84.40060420194992,
+  "coverage_requirement_percent": 80,
+  "source_files_verified": 223,
+  "source_files_unchanged": true,
+  "template_revision": "orthogonal-tangents-scoped-exclusions-5",
+  "artifacts": {
+    "full-source-hashes.json": "0cf6b88d3f3163b67e908c1233460b56f65b661143f269c0a8125792622a2b0d",
+    "full-source.zip": "3761f760d15bc1c935134daead71a018b31fd85f3b37139e00fe7438daa31f38",
+    "full-tests.xml": "1d10f2484ea841c3d3b2b4753a205fec161a493785dd1f74d6a664a06ee77d94",
+    "full-coverage.json": "5a0c199e8a070f38c9bc0f081e98e3f433bef046ba968d023884548b35f0ad52"
+  },
+  "limits": [
+    "single local Windows/Python environment",
+    "full regression is not real-site or human CAD qualification",
+    "installed wheel and live browser interaction were not checked by this suite"
+  ],
+  "repair_version": "ladder-conflict-repair-4",
+  "spacing_version": "ladder-spacing-search-2",
+  "candidate_schedule": "first_three_then_raw_module_priority-1",
+  "module_version": "ladder-modules-2",
+  "connection_search_version": "local_parking_edges_with_full_fallback-1"
+}

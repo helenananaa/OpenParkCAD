@@ -1,0 +1,28 @@
+{
+  "status": "isolated_flared_exit_fallback_full_regression_passed_new_paired_corpus_and_delivery_pending",
+  "source_inputs": 270,
+  "tests": 1075,
+  "new_flared_tests": 10,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "coverage_percent_combined_lines_branches": 84.86973503173405,
+  "root_control_269_unchanged": true,
+  "artifacts": {
+    "output/flared-exit-fallback-20261002/run_full_regression.py": "431e5f04c49a235289f336c9dd33254338f7ab1eddc42f73f512cd73056ad4c6",
+    "output/flared-exit-fallback-20261002/paired-protocol.json": "d85db1913af4055c703114856ba3a637050d3dd239ce0d736daa8222c7100dbc",
+    "docs/verification/flared_exit_fallback_structural_contracts_20261002.json": "2e748951759a0f9340fef40c577c627926c1e059701622e53d2f09e38da2159b",
+    "output/flared-exit-fallback-20261002/preparation.json": "e8b0a1d7bb465d1ffec59fe3bd12c009f382c90140de6c8ecef1edd8b738e209",
+    "output/flared-exit-fallback-20261002/full-tests.xml": "8876f5eea292bbb564205fceafc762e1558c565cf18746fb894cc9c1d5ba8151",
+    "output/flared-exit-fallback-20261002/full-coverage.json": "49dc29f55edfce707edf1dab88c29253a7799dd9b7f19b2fe654b512f16d0a37",
+    "output/flared-exit-fallback-20261002/full-tests.log": "7d2b6283a21c0e2b1606e6ad58ae96308161c7f90dfcd35aa6004a72d9aade96",
+    "output/flared-exit-fallback-20261002/control-source-hashes.json": "79fac47aefb3e1ebee04a05f83c1b85346e531f927afabada74ff6c799860630",
+    "output/flared-exit-fallback-20261002/prototype-source-hashes.json": "b90a2c5ba5c0f69baf168665549874fdca7e7b4460c30ec4896c856bacbb2f2f",
+    "output/flared-exit-fallback-20261002/runtime-asset-hashes.json": "dcb21b4d8104fbcd258f45521d12e909363386d8840051e036e5973e642af665",
+    "output/flared-exit-fallback-20261002/support-hashes.json": "8ff4b6282e5b3cef746b54b64384076a20e01116002f4892c2b8bc7d4c119629"
+  },
+  "limits": [
+    "Frozen isolated source; no integration or installed qualification",
+    "Purpose-designed synthetic admission is not broad-corpus or real-site quality evidence"
+  ]
+}

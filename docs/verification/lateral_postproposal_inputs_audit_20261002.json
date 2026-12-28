@@ -1,0 +1,75 @@
+{
+  "status": "postproposal_synthetic_input_schema_geometry_policy_and_transforms_independently_audited",
+  "input_cases": 22,
+  "distinct_geometric_bases": 18,
+  "ordinary_geometric_bases": 16,
+  "declared_negative_bases": 2,
+  "transformed_copies": 4,
+  "controls": [
+    "blocked_shared_gate_control",
+    "subclearance_exit_control"
+  ],
+  "transform_reviews": [
+    {
+      "base": "single_island_1",
+      "copy": "single_island_1_rotated23",
+      "inverse_boundary_error_m": 2.1965718133287737e-10
+    },
+    {
+      "base": "long_vertical_bar_1",
+      "copy": "long_vertical_bar_1_rotated101",
+      "inverse_boundary_error_m": 1.4210854715202004e-14
+    },
+    {
+      "base": "rear_notch_2",
+      "copy": "rear_notch_2_rotated197",
+      "inverse_boundary_error_m": 1.2214911547834175e-10
+    },
+    {
+      "base": "diagonal_island_2",
+      "copy": "diagonal_island_2_rotated311",
+      "inverse_boundary_error_m": 7.944109290391274e-15
+    }
+  ],
+  "candidate_or_capacity_evaluations": 0,
+  "ordinary_physical_feasibility": "unknown before complete vehicle evaluation",
+  "vehicle_rules_locks_and_budgets_preserved": true,
+  "manifest_sha256": "7d8ee85df7a04c70edc03959e7f97f5966739f0f1bac468ad86810af7c02dc5e",
+  "artifacts": {
+    "output/lateral-postproposal-inputs-20261002/audit.py": "a45549ee5d6b41223390fb3ad8008207a094968984951af61263e7a4d526291f",
+    "output/lateral-postproposal-inputs-20261002/manifest.json": "7d8ee85df7a04c70edc03959e7f97f5966739f0f1bac468ad86810af7c02dc5e",
+    "output/lateral-postproposal-inputs-20261002/freeze.py": "f40b4f09545472424e65573e700d3d22dfff93d801eea18c03db79ecf80fc956",
+    "output/schedule-prospective-inputs-20261002/cases/sloping_rear.json": "6a9baca3dd9621c153f6f74e54699d083ebf608821984da042a7841261830fd9",
+    "output/lateral-postproposal-inputs-20261002/cases/single_island_1.json": "6b8d69615bac850d42748baf23a1e0a3857b17cfe6b24fcbae70610edb2b20e0",
+    "output/lateral-postproposal-inputs-20261002/cases/single_island_2.json": "eb196356b18bc9f100b1064cfbc5548ea84413d2698a0b031d0e45b21f2a4836",
+    "output/lateral-postproposal-inputs-20261002/cases/staggered_pair_1.json": "826203796f0f9d1462d9bb377656ed097111a4e36340182fe71360da04aaa9cd",
+    "output/lateral-postproposal-inputs-20261002/cases/staggered_pair_2.json": "83ef7a67330555672d058809f2b68cea5db1582d178bb817b9d67902e8ba202d",
+    "output/lateral-postproposal-inputs-20261002/cases/long_vertical_bar_1.json": "64f78bd4da4bbf42e23120bfaa9f8efd6a2c25c1046405899e9672f0bd8e84b4",
+    "output/lateral-postproposal-inputs-20261002/cases/long_vertical_bar_2.json": "967ea080f9802c085db2d4e500dfa6a2904826fee493eaf7c8bbe84fd5ef034b",
+    "output/lateral-postproposal-inputs-20261002/cases/wide_horizontal_bar_1.json": "9c1a10e77bd02442dc255e5e2fce4027bf9ed88cfc35ec9e12d4f2b7b7cb91b0",
+    "output/lateral-postproposal-inputs-20261002/cases/wide_horizontal_bar_2.json": "1846764a7f8ad939dcee0c83215da1feee0558ebda04fd00d929617c6910e8ef",
+    "output/lateral-postproposal-inputs-20261002/cases/diagonal_island_1.json": "5ce941b8c20ba6c1c8a976a86d6101f9015eb2ea97777842a08b0c30cbe31956",
+    "output/lateral-postproposal-inputs-20261002/cases/diagonal_island_2.json": "cce8c83f1b2ec896f1d6ad2f759c9fadebb4367dbb7eb00cec3f738f0b44b3ab",
+    "output/lateral-postproposal-inputs-20261002/cases/triangular_island_1.json": "407992e5362545375d67410c93a4150481efde223a47fcf4b63aed7dd84ceda6",
+    "output/lateral-postproposal-inputs-20261002/cases/triangular_island_2.json": "88bbba6db6714c341322f8b16644a069746c2396b55f5163e0036b003f05de00",
+    "output/lateral-postproposal-inputs-20261002/cases/rear_notch_1.json": "00a227f0bcad2c099dcd3cc12a2ee58ad767d77833ab4bc83bbe0fa57a0f9858",
+    "output/lateral-postproposal-inputs-20261002/cases/rear_notch_2.json": "c71a95424371a6114d558c3712383f499bef2f39279e0cc664ef94082bb4b393",
+    "output/lateral-postproposal-inputs-20261002/cases/clipped_rear_1.json": "08616d7d88cec88a352e56c2bd38959790c1227357fe1e39d1ea8035fd78998d",
+    "output/lateral-postproposal-inputs-20261002/cases/clipped_rear_2.json": "0e23e752e98e38926f0d15d01b3c156887e6000412da5e3e91d78a256304bf0e",
+    "output/lateral-postproposal-inputs-20261002/cases/blocked_shared_gate_control.json": "734dfb61d4fea3d45aab3a8f0bd5703f1b19dda22a0cd7e6065dd132fb335589",
+    "output/lateral-postproposal-inputs-20261002/cases/subclearance_exit_control.json": "0e036ad47989cee9f79484ab29f23ef26b7cb87e20b55bd0ade41045c9bae2e0",
+    "output/lateral-postproposal-inputs-20261002/cases/single_island_1_rotated23.json": "5995f6d966cf63cf65d46a402792da73c1fe23c19817ac8914b9bf8e54f55663",
+    "output/lateral-postproposal-inputs-20261002/cases/long_vertical_bar_1_rotated101.json": "d84188af108273dd4c50bc73a0e71f4dec85fd7c70235faeb6fc3fd7f6fd9c1d",
+    "output/lateral-postproposal-inputs-20261002/cases/rear_notch_2_rotated197.json": "04d2e4c009e9f9a083ef53d3da36a5c0fa106071ebb749b6e60daa2c506f6446",
+    "output/lateral-postproposal-inputs-20261002/cases/diagonal_island_2_rotated311.json": "175c951ac00756782e6984bdd58c8adafa0358bf5e01d5ca94ea2511af96ce0b"
+  },
+  "limits": [
+    "Inputs frozen after prototype273 and before its outcomes on these cases; not a pre-existing external field benchmark",
+    "Sixteen ordinary geometric bases with unknown physical feasibility, two declared controls and four rigid copies",
+    "Profiles and ranges reflect project engineering coverage, not unbiased parking-site population sampling",
+    "No road skeleton construction, raw catalogue, complete vehicle solve, accepted capacity or whole-site optimum is established by freezing",
+    "Do not repeatedly replace difficult draws, lower expectations or label transformed copies as independent sites",
+    "Vehicle, margins, rules, locks, optimization and budgets remain byte-equivalent to the original template",
+    "Broader older corpus and complete installed delivery remain separate requirements"
+  ]
+}

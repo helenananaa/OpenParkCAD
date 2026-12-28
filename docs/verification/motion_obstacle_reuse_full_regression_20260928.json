@@ -1,0 +1,65 @@
+{
+  "status": "full_regression_passed",
+  "tests": 804,
+  "test_failures": 0,
+  "test_errors": 0,
+  "coverage_percent_combined_lines_branches": 84.52703924760354,
+  "coverage_requirement_percent": 80,
+  "source_files_verified": 237,
+  "source_files_unchanged": true,
+  "artifact_directory": "output/motion-obstacle-reuse-20260928",
+  "qualification_date": "2026-09-28",
+  "suite_elapsed_seconds": 1440.764,
+  "test_adjustment": "exact obstacle-buffer reuse parity, collision indices, changed radii, changed obstacles and layout isolation",
+  "template_revision": "orthogonal-tangents-scoped-exclusions-5",
+  "artifacts": {
+    "full-source-hashes.json": "d537424751c52ae95237fafa658d9bce05f16e6bb752d723039197ab422761e5",
+    "full-source.zip": "c07a0e8439692c2ea56ee8fc4ab5f0b74d1ecb803340f1fef5664b24f02c6f21",
+    "full-tests.xml": "4352d0148224b74fffbd2fead1fdf2c1696e590f12bcbc96eeb49c93fcb738d0",
+    "full-coverage.json": "467ad74e4d76284509f9e870e6df6f1dc4a4740706d1bbb47c26130738094b1f"
+  },
+  "limits": [
+    "single local Windows/Python environment",
+    "full regression is not real-site or human CAD qualification",
+    "installed wheel and live browser interaction were not checked by this suite"
+  ],
+  "repair_version": "ladder-conflict-repair-4",
+  "spacing_version": "ladder-spacing-search-2",
+  "candidate_schedule": "first_three_then_raw_module_priority-1",
+  "module_version": "ladder-modules-2",
+  "connection_search_version": "local_parking_edges_with_full_fallback-1",
+  "obstacle_broad_phase": "conservative_bbox_before_exact_buffer_intersection-1",
+  "obstacle_buffer_reuse": "occupancy_local_exact_geometry_identity_and_sagitta_snapshot-1",
+  "preceding_tests": 784,
+  "new_obstacle_reuse_tests": 20,
+  "default_stall_start_phases": [
+    0.0,
+    0.5,
+    0.75
+  ],
+  "topology_variant_fallback": "paired-side-wing-loops-2",
+  "asymmetric_wing_functional_test_budget_seconds": {
+    "refinement": 300,
+    "repair": 180,
+    "reason": "coverage tracing made unchanged product budgets expire; this suite checks functional gates",
+    "product_budget_evidence": "docs/verification/asymmetric_wing_search_20260928.json",
+    "product_refinement": 120,
+    "product_repair": 60
+  },
+  "instrumented_initial_attempt": {
+    "path": "output/asymmetric-wing-final-20260928/full-tests.xml",
+    "result": "39 passed, 1 new fixed-budget functional check failed; official retained 12 rather than 40 under tracing",
+    "source_changes_after_attempt": "test-only headroom for coverage; production sources and corpus unchanged"
+  },
+  "existing_phase_test_adjustment": {
+    "reason": "verified uniform-loop improvement changes rear-notch result from 23 at phase .5 to 24 at phase .75",
+    "kept_checks": "four-evaluation cap, complete stall coverage, phase ordering and accepted repair before promotion",
+    "explicit_half_phase_three_variant_control": "still 23 and passed without expectation changes"
+  },
+  "terminal_test_adjustment": {
+    "reason": "uniform side-wing loops fit at station 54; ordinary concave ladders remain shortened at 35",
+    "kept_checks": "exact skeleton geometry, configured widths, declared gate movements, rigid transforms and complete journeys",
+    "targeted_regressions": 22,
+    "artifact": "output/asymmetric-wing-20260928/terminal-regressions.xml"
+  }
+}

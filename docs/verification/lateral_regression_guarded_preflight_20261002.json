@@ -1,0 +1,15 @@
+{
+  "status": "guarded_lateral_incumbent_and_full_regression_frozen_not_launched",
+  "logical_cases": 47,
+  "unique_inputs": 46,
+  "expected_full_tests": 1095,
+  "source_inputs": {
+    "control": 271,
+    "prototype": 273
+  },
+  "tests_launched": false,
+  "vehicle_solves_launched": false,
+  "root_integrated": false,
+  "incumbent_protocol_sha256": "41c688807280b89e1e8ae4ab99f4eaf03f6aa8b5fe9ed31a7494a3a44f731f30",
+  "full_protocol_sha256": "ab9ce7b56bfbbaf4f5c601dc92290db009432aba253636f2db8262466f50df28"
+}

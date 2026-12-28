@@ -1,0 +1,88 @@
+{
+  "status": "isolated_admission_geometry_audited_not_integrated",
+  "cases": 28,
+  "changed_shortlists": [
+    {
+      "case_id": "gate_inboard_16",
+      "before_ids": [
+        "road-skeleton-1:4aaaf77faef2cf7daf731f8b36d3420daf2e31532d5a9f79b33b6ef28396b246",
+        "road-skeleton-1:1c1b532f43eee8ae457684ae2e6700a68596d0b5fe166edb70a9a3cf8386b525"
+      ],
+      "after_ids": [
+        "road-skeleton-1:4aaaf77faef2cf7daf731f8b36d3420daf2e31532d5a9f79b33b6ef28396b246",
+        "road-skeleton-1:9801df4a4c5ada09d747edec3062e402fbf6096bb531c8cf4468f106bddb7322"
+      ]
+    },
+    {
+      "case_id": "skinny_deep_wing_24",
+      "before_ids": [
+        "road-skeleton-1:3126003cb0932103ff733ab1a8d7dc8a76617ad9a3683da25f43997bc1b1877f",
+        "road-skeleton-1:ac9886b5e382a84f34c0cfed1edb3a7da58cdc8e2aa8fb837de0a120d472497d"
+      ],
+      "after_ids": [
+        "road-skeleton-1:3126003cb0932103ff733ab1a8d7dc8a76617ad9a3683da25f43997bc1b1877f",
+        "road-skeleton-1:a97955a8b97c9821e6c5b95add4f398d830936743f16509ad4bff7876dc873e8"
+      ]
+    },
+    {
+      "case_id": "clipped_corner",
+      "before_ids": [
+        "road-skeleton-1:9c4e2f51d4fc73dba3edbeb3eee6a559ec6717e27b1199996c382317b0482f3a",
+        "road-skeleton-1:c5d0916d3f7e917a72d28fca601b91bfb2718cc7fe6e83643eb782250d9b17cb"
+      ],
+      "after_ids": [
+        "road-skeleton-1:9c4e2f51d4fc73dba3edbeb3eee6a559ec6717e27b1199996c382317b0482f3a",
+        "road-skeleton-1:4df23baeb307a3053c6b2a5d7bd4264e3d5d8a4373c8d5f828a43b1560f410be"
+      ]
+    },
+    {
+      "case_id": "interior_obstacle",
+      "before_ids": [
+        "road-skeleton-1:7d50df821f9e52343568de68bbf525eca084129f3b7574de79f218fd3bc7236b",
+        "road-skeleton-1:006a7f5a93498a06120d779b56b2010dec83123e5c876505adc1e00aaf82b780"
+      ],
+      "after_ids": [
+        "road-skeleton-1:7d50df821f9e52343568de68bbf525eca084129f3b7574de79f218fd3bc7236b",
+        "road-skeleton-1:465e37e057f3f8ee150ec367c00f0d8e650a422aa3a4fb23b7fb7ccc8d3b7d9a"
+      ]
+    },
+    {
+      "case_id": "two_obstacles",
+      "before_ids": [
+        "road-skeleton-1:7f1b56716818b7b5b9a262c9d43768171b3daed4e2df02babe7eddf75b873698",
+        "road-skeleton-1:4d5f7f9db41bdacc2fab19d61f9dbab3c8f18d13e89763b8f0a75f1916d68549"
+      ],
+      "after_ids": [
+        "road-skeleton-1:7f1b56716818b7b5b9a262c9d43768171b3daed4e2df02babe7eddf75b873698",
+        "road-skeleton-1:055796e591c90859e00dee6848403f3c2a4485803fca84d887cd1c449f820ada"
+      ]
+    },
+    {
+      "case_id": "offset_neck",
+      "before_ids": [
+        "road-skeleton-1:9c4e2f51d4fc73dba3edbeb3eee6a559ec6717e27b1199996c382317b0482f3a",
+        "road-skeleton-1:12e4f51f8a64ea3ce350c72053d12d51f9f3db8abfcdcab9a648c92edf5e26ae"
+      ],
+      "after_ids": [
+        "road-skeleton-1:9c4e2f51d4fc73dba3edbeb3eee6a559ec6717e27b1199996c382317b0482f3a",
+        "road-skeleton-1:c8ebed28cd6944303637e3a5a31de906c62ae15c56ea0160de5d42e1cfd85e38"
+      ]
+    }
+  ],
+  "unchanged_shortlists": 22,
+  "first_incumbents_preserved": true,
+  "previously_empty_geometry_controls_preserved": true,
+  "main_source_inputs_unchanged": 237,
+  "limits": [
+    "Raw skeleton geometry and caps only; complete vehicle checks remain pending",
+    "Keeping the first seed does not prove retention of the best formerly second seed",
+    "Six changed shortlists require before/after validation before integration",
+    "Used synthetic cases, no human CAD or capacity oracle"
+  ],
+  "artifacts": {
+    "output/motion-obstacle-reuse-20260928/admission-before-geometry.json": "ddd9a178717a9dbeaa43e9d88e3c331b9927771ed0ead056ad50a3f2eed5ebef",
+    "output/motion-obstacle-reuse-20260928/admission-after-geometry.json": "f64522ed144c0c7323a931af66aed7a868914544da2f1144627b3a26ae125ea0",
+    "output/motion-obstacle-reuse-20260928/admission-prototype.patch": "4ccd9ada86750079191569a11476f3fcf5071728fe8560f65c44f0625ac51a56",
+    "output/motion-obstacle-reuse-20260928/admission-prototype-source/openparkcad/topology_generators/parallel_ladder.py": "c01861ec175a67fc2ee9d03c24939be27d1a8db2c455e27ee320346cd93ae872"
+  }
+}

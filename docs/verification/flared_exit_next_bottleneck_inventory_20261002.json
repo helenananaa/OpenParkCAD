@@ -1,0 +1,2959 @@
+{
+  "status": "audited_existing_corpus_search_bottleneck_inventory",
+  "source_inputs": 270,
+  "summary": {
+    "cases": 39,
+    "accepted": 35,
+    "rejected": 4,
+    "exhausted_cases": 34,
+    "exhausted_accepted": 34,
+    "exhaustion_reasons_cases": {
+      "full_evaluation_limit": 34
+    },
+    "candidate_failure_classes": {
+      "budget_exhausted": 130,
+      "repair_failed": 2
+    },
+    "elapsed_median_seconds": 37.61604339999758,
+    "elapsed_max_seconds": 93.11547570000039,
+    "slowest_cases": [
+      {
+        "case_id": "clipped_corner",
+        "stall_count": 80,
+        "seconds": 93.11547570000039,
+        "cpu_seconds": 91.671875,
+        "counts": {
+          "generated": 14,
+          "deduplicated": 0,
+          "prefilter_passed": 11,
+          "retained": 8,
+          "terminal_attempts": 3,
+          "terminal_fallback_retained": 1,
+          "entry_station_attempts": 0,
+          "entry_station_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 92.78858489999766,
+          "max_full_evaluations": 4
+        }
+      },
+      {
+        "case_id": "left_deeper_step",
+        "stall_count": 86,
+        "seconds": 83.09140259999913,
+        "cpu_seconds": 81.5625,
+        "counts": {
+          "generated": 19,
+          "deduplicated": 0,
+          "prefilter_passed": 9,
+          "retained": 8,
+          "terminal_attempts": 4,
+          "terminal_fallback_retained": 2,
+          "entry_station_attempts": 4,
+          "entry_station_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 82.85245450000002,
+          "max_full_evaluations": 4
+        }
+      },
+      {
+        "case_id": "unseen_wide_two_shared",
+        "stall_count": 55,
+        "seconds": 57.31168909999906,
+        "cpu_seconds": 56.25,
+        "counts": {
+          "generated": 18,
+          "deduplicated": 0,
+          "prefilter_passed": 11,
+          "retained": 8,
+          "terminal_attempts": 3,
+          "terminal_fallback_retained": 1,
+          "entry_station_attempts": 2,
+          "entry_station_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 57.12548169999718,
+          "max_full_evaluations": 4
+        }
+      },
+      {
+        "case_id": "unseen_wide_entry_only",
+        "stall_count": 17,
+        "seconds": 56.9770709000004,
+        "cpu_seconds": 54.265625,
+        "counts": {
+          "generated": 26,
+          "deduplicated": 0,
+          "prefilter_passed": 13,
+          "retained": 8,
+          "terminal_attempts": 6,
+          "terminal_fallback_retained": 1,
+          "entry_station_attempts": 4,
+          "entry_station_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 56.450634400000126,
+          "max_full_evaluations": 4
+        }
+      },
+      {
+        "case_id": "tapered_boundary",
+        "stall_count": 99,
+        "seconds": 52.47377609999967,
+        "cpu_seconds": 51.734375,
+        "counts": {
+          "generated": 11,
+          "deduplicated": 0,
+          "prefilter_passed": 8,
+          "retained": 8,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "entry_station_attempts": 0,
+          "entry_station_retained": 0,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 52.33765530000164,
+          "max_full_evaluations": 4
+        }
+      }
+    ],
+    "rejected_cases": [
+      {
+        "case_id": "blocked_gate_control",
+        "declared_infeasible_control": true,
+        "counts": {
+          "generated": 9,
+          "deduplicated": 0,
+          "prefilter_passed": 0,
+          "retained": 0,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "entry_station_attempts": 4,
+          "entry_station_retained": 0,
+          "fully_evaluated": 0,
+          "attempted_evaluations": 0,
+          "verified": 0,
+          "incomplete": 0,
+          "not_evaluated": 0
+        },
+        "budget": {
+          "exhausted": false,
+          "exhaustion_reasons": [],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 0.002028999999311054,
+          "max_full_evaluations": 4
+        }
+      },
+      {
+        "case_id": "primary_shared_blocked_side",
+        "declared_infeasible_control": false,
+        "counts": {
+          "generated": 5,
+          "deduplicated": 0,
+          "prefilter_passed": 0,
+          "retained": 0,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "entry_station_attempts": 0,
+          "entry_station_retained": 0,
+          "fully_evaluated": 0,
+          "attempted_evaluations": 0,
+          "verified": 0,
+          "incomplete": 0,
+          "not_evaluated": 0
+        },
+        "budget": {
+          "exhausted": false,
+          "exhaustion_reasons": [],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 0.001950300000316929,
+          "max_full_evaluations": 4
+        }
+      },
+      {
+        "case_id": "blocked_exit_rotated17",
+        "declared_infeasible_control": false,
+        "counts": {
+          "generated": 5,
+          "deduplicated": 0,
+          "prefilter_passed": 0,
+          "retained": 0,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "entry_station_attempts": 0,
+          "entry_station_retained": 0,
+          "fully_evaluated": 0,
+          "attempted_evaluations": 0,
+          "verified": 0,
+          "incomplete": 0,
+          "not_evaluated": 0
+        },
+        "budget": {
+          "exhausted": false,
+          "exhaustion_reasons": [],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 0.002721400000154972,
+          "max_full_evaluations": 4
+        }
+      },
+      {
+        "case_id": "blocked_shared_side_exit",
+        "declared_infeasible_control": false,
+        "counts": {
+          "generated": 10,
+          "deduplicated": 0,
+          "prefilter_passed": 0,
+          "retained": 0,
+          "terminal_attempts": 0,
+          "terminal_fallback_retained": 0,
+          "entry_station_attempts": 0,
+          "entry_station_retained": 0,
+          "fully_evaluated": 0,
+          "attempted_evaluations": 0,
+          "verified": 0,
+          "incomplete": 0,
+          "not_evaluated": 0
+        },
+        "budget": {
+          "exhausted": false,
+          "exhaustion_reasons": [],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 0.0020707000003312714,
+          "max_full_evaluations": 4
+        }
+      }
+    ]
+  },
+  "rows": [
+    {
+      "case_id": "offset_rectangle",
+      "accepted": true,
+      "stall_count": 66,
+      "declared_infeasible_control": false,
+      "seconds": 39.3431505999979,
+      "cpu_seconds": 38.625,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 39.169413800002076,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 11,
+        "deduplicated": 0,
+        "prefilter_passed": 9,
+        "retained": 8,
+        "terminal_attempts": 0,
+        "terminal_fallback_retained": 0,
+        "entry_station_attempts": 0,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:f8dddff41682d5b1d20a930ec8f5dad2ce506c4503f597ba1d79a9ab0b1ce2c1",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:639fc7bf68451833865b16879b57a7fa622d556e60d747e8746dc01c306462e1",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:639fc7bf68451833865b16879b57a7fa622d556e60d747e8746dc01c306462e1",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:639fc7bf68451833865b16879b57a7fa622d556e60d747e8746dc01c306462e1",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "clipped_corner",
+      "accepted": true,
+      "stall_count": 80,
+      "declared_infeasible_control": false,
+      "seconds": 93.11547570000039,
+      "cpu_seconds": 91.671875,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 92.78858489999766,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 14,
+        "deduplicated": 0,
+        "prefilter_passed": 11,
+        "retained": 8,
+        "terminal_attempts": 3,
+        "terminal_fallback_retained": 1,
+        "entry_station_attempts": 0,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:1f07a33b5fbfb1275a81d73f4f1c4f8296dafe16847318368f0b3d0d6755e217",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:46b6399ea7dd239edeeaecc610c390d95ddc6ea4eef9444ea0aa9667dae0bc7f",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:95af1f710396cb6d8e5d65e9ea7754a8a57154cf075df6f73a4fb8519cad0740",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:95af1f710396cb6d8e5d65e9ea7754a8a57154cf075df6f73a4fb8519cad0740",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "tapered_boundary",
+      "accepted": true,
+      "stall_count": 99,
+      "declared_infeasible_control": false,
+      "seconds": 52.47377609999967,
+      "cpu_seconds": 51.734375,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 52.33765530000164,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 11,
+        "deduplicated": 0,
+        "prefilter_passed": 8,
+        "retained": 8,
+        "terminal_attempts": 0,
+        "terminal_fallback_retained": 0,
+        "entry_station_attempts": 0,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:b65760fa17d492dadb5e627d52ecf4389cab96773d4cceb0099f97e531ae402b",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:8fc5aea13ed6481aa63abab2ed876c5154184c822131479a9fdd879f12e712e2",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:8fc5aea13ed6481aa63abab2ed876c5154184c822131479a9fdd879f12e712e2",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:8fc5aea13ed6481aa63abab2ed876c5154184c822131479a9fdd879f12e712e2",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "left_deeper_step",
+      "accepted": true,
+      "stall_count": 86,
+      "declared_infeasible_control": false,
+      "seconds": 83.09140259999913,
+      "cpu_seconds": 81.5625,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 82.85245450000002,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 19,
+        "deduplicated": 0,
+        "prefilter_passed": 9,
+        "retained": 8,
+        "terminal_attempts": 4,
+        "terminal_fallback_retained": 2,
+        "entry_station_attempts": 4,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:9a0ee294b5aeb9e79a464bc1e6524854bd364fc3d1a1672c60798f0a8dc7e247",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:8465d28b665a55c881fb7f36903f160d15f08213c5afede452d66681fc7a000c",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:07d2b0f86a36e1aa938aa55ee49bc2309679e44009485bc07bfb909a5c97c6b6",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:07d2b0f86a36e1aa938aa55ee49bc2309679e44009485bc07bfb909a5c97c6b6",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "right_deeper_step",
+      "accepted": true,
+      "stall_count": 48,
+      "declared_infeasible_control": false,
+      "seconds": 51.47738749999917,
+      "cpu_seconds": 50.765625,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 51.290841799997,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 19,
+        "deduplicated": 0,
+        "prefilter_passed": 9,
+        "retained": 8,
+        "terminal_attempts": 4,
+        "terminal_fallback_retained": 2,
+        "entry_station_attempts": 4,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:c888cecd7759ff152be07053b33f797b6347a8d033dfc5c9909b1de0c029adde",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:c888cecd7759ff152be07053b33f797b6347a8d033dfc5c9909b1de0c029adde",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:bf63914bc5a9b61b41d6a45129bee84f6178675daea252df90bc3037fed4caa0",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:6ca7150763b610bc890c99fd9f2792397ea18aa9153019abfb88f9c2701d0b9e",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "rear_central_notch",
+      "accepted": true,
+      "stall_count": 46,
+      "declared_infeasible_control": false,
+      "seconds": 38.440998999998556,
+      "cpu_seconds": 37.796875,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 38.27729179999733,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 19,
+        "deduplicated": 0,
+        "prefilter_passed": 9,
+        "retained": 8,
+        "terminal_attempts": 4,
+        "terminal_fallback_retained": 2,
+        "entry_station_attempts": 4,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 3,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:d25bb081eb6c168641f2f40895b9794dc708f13b1bdc7ae4ddb8769b3f66cbad",
+          "failure_class": "repair_failed",
+          "elapsed_seconds": 6.230948000000353,
+          "budget_reasons": [],
+          "valid": false,
+          "incomplete": false
+        },
+        {
+          "skeleton_id": "road-skeleton-1:744dba040978e60e5d33bddae828d62385780c07ca8c4cd131bd15d7143595f8",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:7cc778a1053de7f8f2aa81989106cf0045ec0bf1796ef8cce7af01a722c8ec09",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:7cc778a1053de7f8f2aa81989106cf0045ec0bf1796ef8cce7af01a722c8ec09",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:7cc778a1053de7f8f2aa81989106cf0045ec0bf1796ef8cce7af01a722c8ec09",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "entrance_neck",
+      "accepted": true,
+      "stall_count": 58,
+      "declared_infeasible_control": false,
+      "seconds": 30.486312199998792,
+      "cpu_seconds": 30.015625,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 30.394408600001043,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 21,
+        "deduplicated": 0,
+        "prefilter_passed": 8,
+        "retained": 8,
+        "terminal_attempts": 4,
+        "terminal_fallback_retained": 0,
+        "entry_station_attempts": 6,
+        "entry_station_retained": 2,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:e4dfb5813a74a043888ed474b650a6f44824104b05d4d5c679f6a0edda0afd33",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:684091eddc5203918ba6cea1f1ad959288f3d985edc46450f4cda7d891be06d9",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:684091eddc5203918ba6cea1f1ad959288f3d985edc46450f4cda7d891be06d9",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:684091eddc5203918ba6cea1f1ad959288f3d985edc46450f4cda7d891be06d9",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "oblique_side_bite",
+      "accepted": true,
+      "stall_count": 60,
+      "declared_infeasible_control": false,
+      "seconds": 44.70668260000093,
+      "cpu_seconds": 43.71875,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 44.50935450000179,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 13,
+        "deduplicated": 0,
+        "prefilter_passed": 11,
+        "retained": 8,
+        "terminal_attempts": 2,
+        "terminal_fallback_retained": 1,
+        "entry_station_attempts": 0,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:2edb07477466e15f55e6b6fb8a27334335c44b1df8db1cbb0f89dc0dcc062883",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:0e05b87a6280d0684ac8a400d8eb1a50f9dea9d0fd5d1ff97cdbe1a8fe6fe2d6",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:0e05b87a6280d0684ac8a400d8eb1a50f9dea9d0fd5d1ff97cdbe1a8fe6fe2d6",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:d25ed0d1506258299fb7649aa34c3919f4e316e7b3e616fab27c70e7a900945f",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "central_island",
+      "accepted": true,
+      "stall_count": 42,
+      "declared_infeasible_control": false,
+      "seconds": 20.184873199999856,
+      "cpu_seconds": 19.828125,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 20.023115299998608,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 22,
+        "deduplicated": 0,
+        "prefilter_passed": 10,
+        "retained": 8,
+        "terminal_attempts": 5,
+        "terminal_fallback_retained": 1,
+        "entry_station_attempts": 6,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 3,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:e6116136b8008b668c0c11fce9990859e7f5ba7ef5e2d4961ade3e61f8557ca2",
+          "failure_class": "repair_failed",
+          "elapsed_seconds": 4.674337600001309,
+          "budget_reasons": [],
+          "valid": false,
+          "incomplete": false
+        },
+        {
+          "skeleton_id": "road-skeleton-1:863d632cfdeb8e2114b6e0bacffa9d6644da6a62e04736ce7c30865041c87416",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:13f036100f92046455060c42ec1453479192f2891bb1461de196e781e572a355",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:13f036100f92046455060c42ec1453479192f2891bb1461de196e781e572a355",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:13f036100f92046455060c42ec1453479192f2891bb1461de196e781e572a355",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "oblique_two_islands",
+      "accepted": true,
+      "stall_count": 24,
+      "declared_infeasible_control": false,
+      "seconds": 19.17081440000038,
+      "cpu_seconds": 18.765625,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 18.833780200002366,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 54,
+        "deduplicated": 0,
+        "prefilter_passed": 9,
+        "retained": 8,
+        "terminal_attempts": 16,
+        "terminal_fallback_retained": 2,
+        "entry_station_attempts": 27,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:f7b292f164ef2e8c8ba7941746e3383f4ebb19a6b5b5a32a8a15e1da0e053f6c",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:f5b40ace07cf300d56f877efc7e066ebddd30f27e7f4e63d47253a17d8e2e2aa",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:f5b40ace07cf300d56f877efc7e066ebddd30f27e7f4e63d47253a17d8e2e2aa",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:f5b40ace07cf300d56f877efc7e066ebddd30f27e7f4e63d47253a17d8e2e2aa",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "separate_entry_exit",
+      "accepted": true,
+      "stall_count": 62,
+      "declared_infeasible_control": false,
+      "seconds": 34.089846700000635,
+      "cpu_seconds": 33.25,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 33.91730309999912,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 11,
+        "deduplicated": 0,
+        "prefilter_passed": 9,
+        "retained": 8,
+        "terminal_attempts": 0,
+        "terminal_fallback_retained": 0,
+        "entry_station_attempts": 0,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:d777926f4fb796a62ab371f9dd893480c794dcbd601bfbece271e9bb5975b239",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:757007c469464f281a51053049ec9b50db0281df27e7fb969e8235c3dcdd6f70",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:757007c469464f281a51053049ec9b50db0281df27e7fb969e8235c3dcdd6f70",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:757007c469464f281a51053049ec9b50db0281df27e7fb969e8235c3dcdd6f70",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "blocked_gate_control",
+      "accepted": false,
+      "stall_count": 0,
+      "declared_infeasible_control": true,
+      "seconds": 0.017210300000442658,
+      "cpu_seconds": 0.015625,
+      "budget": {
+        "exhausted": false,
+        "exhaustion_reasons": [],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 0.002028999999311054,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 9,
+        "deduplicated": 0,
+        "prefilter_passed": 0,
+        "retained": 0,
+        "terminal_attempts": 0,
+        "terminal_fallback_retained": 0,
+        "entry_station_attempts": 4,
+        "entry_station_retained": 0,
+        "fully_evaluated": 0,
+        "attempted_evaluations": 0,
+        "verified": 0,
+        "incomplete": 0,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": []
+    },
+    {
+      "case_id": "primary_shared_side_shared",
+      "accepted": true,
+      "stall_count": 72,
+      "declared_infeasible_control": false,
+      "seconds": 39.70427159999963,
+      "cpu_seconds": 38.78125,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 39.566391100001056,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 13,
+        "deduplicated": 0,
+        "prefilter_passed": 11,
+        "retained": 8,
+        "terminal_attempts": 0,
+        "terminal_fallback_retained": 0,
+        "entry_station_attempts": 0,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:4b9cd52d72be0c77f2b334c5976a3a0998a76aebb63f2e0c4524181e38756702",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:4b9cd52d72be0c77f2b334c5976a3a0998a76aebb63f2e0c4524181e38756702",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:83e8e8b678cf2b3aee0f3f68c6d171b1349a7f4a38116a756dbe98c540660a85",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:fbbd773335960e8231cdfc24e2a21d4417f2e91bea4ea7bf56482945fe43c09a",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "primary_shared_narrow_side",
+      "accepted": true,
+      "stall_count": 72,
+      "declared_infeasible_control": false,
+      "seconds": 41.5481577999999,
+      "cpu_seconds": 40.84375,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 41.3956057999967,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 11,
+        "deduplicated": 0,
+        "prefilter_passed": 9,
+        "retained": 8,
+        "terminal_attempts": 0,
+        "terminal_fallback_retained": 0,
+        "entry_station_attempts": 0,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:8b71f35c8c959df04f21e88dea1c0538e12c59c98f032e15ebd14c5f751222ae",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:4b9cd52d72be0c77f2b334c5976a3a0998a76aebb63f2e0c4524181e38756702",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:4b9cd52d72be0c77f2b334c5976a3a0998a76aebb63f2e0c4524181e38756702",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:4b9cd52d72be0c77f2b334c5976a3a0998a76aebb63f2e0c4524181e38756702",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "primary_shared_blocked_side",
+      "accepted": false,
+      "stall_count": 0,
+      "declared_infeasible_control": false,
+      "seconds": 0.04092360000140616,
+      "cpu_seconds": 0.046875,
+      "budget": {
+        "exhausted": false,
+        "exhaustion_reasons": [],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 0.001950300000316929,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 5,
+        "deduplicated": 0,
+        "prefilter_passed": 0,
+        "retained": 0,
+        "terminal_attempts": 0,
+        "terminal_fallback_retained": 0,
+        "entry_station_attempts": 0,
+        "entry_station_retained": 0,
+        "fully_evaluated": 0,
+        "attempted_evaluations": 0,
+        "verified": 0,
+        "incomplete": 0,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": []
+    },
+    {
+      "case_id": "three_shared_gates",
+      "accepted": true,
+      "stall_count": 72,
+      "declared_infeasible_control": false,
+      "seconds": 40.81297409999752,
+      "cpu_seconds": 39.796875,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 40.65259330000117,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 13,
+        "deduplicated": 0,
+        "prefilter_passed": 11,
+        "retained": 8,
+        "terminal_attempts": 0,
+        "terminal_fallback_retained": 0,
+        "entry_station_attempts": 0,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:4b9cd52d72be0c77f2b334c5976a3a0998a76aebb63f2e0c4524181e38756702",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:4b9cd52d72be0c77f2b334c5976a3a0998a76aebb63f2e0c4524181e38756702",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:7e1ec0ae61ef0c319d39d684ef1a8d639ca0c453fd0317c776e2f2566ddc83bc",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:afcc81d9ea5f0b38bcbb6c85cec6ec2d6e36a05787e6290948cd0fc988f9dde0",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "three_shared_gates_rotated217",
+      "accepted": true,
+      "stall_count": 72,
+      "declared_infeasible_control": false,
+      "seconds": 42.29653220000182,
+      "cpu_seconds": 41.125,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 42.16384370000014,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 13,
+        "deduplicated": 0,
+        "prefilter_passed": 11,
+        "retained": 8,
+        "terminal_attempts": 0,
+        "terminal_fallback_retained": 0,
+        "entry_station_attempts": 0,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:ce4fd603b8e4866366d0891b0982095a759008f85c685bfe448ad2b976c89a95",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:ce4fd603b8e4866366d0891b0982095a759008f85c685bfe448ad2b976c89a95",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:88a165f3a400b5b9631f7eebb4e02861b75f758aa5e58d2e44af363fea49c2ac",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:45335b5a0d6495f3db4c236113e424d92b629996eae3bbf61638de13d6a49c9d",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "separate_exit_rotated37",
+      "accepted": true,
+      "stall_count": 62,
+      "declared_infeasible_control": false,
+      "seconds": 36.0344877000025,
+      "cpu_seconds": 35.3125,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 35.88795939999909,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 11,
+        "deduplicated": 0,
+        "prefilter_passed": 9,
+        "retained": 8,
+        "terminal_attempts": 0,
+        "terminal_fallback_retained": 0,
+        "entry_station_attempts": 0,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:8b44f708fc7b57ba09a12387e5617c426cc3ca5a13cbdf4c0653b6d2da4da85e",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:480ac0059a84c330806d02ed8bffb324f8274954c301455b19f449761230987d",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:480ac0059a84c330806d02ed8bffb324f8274954c301455b19f449761230987d",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:480ac0059a84c330806d02ed8bffb324f8274954c301455b19f449761230987d",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "exit_first_rotated217",
+      "accepted": true,
+      "stall_count": 62,
+      "declared_infeasible_control": false,
+      "seconds": 37.61604339999758,
+      "cpu_seconds": 36.84375,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 37.46685819999766,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 11,
+        "deduplicated": 0,
+        "prefilter_passed": 9,
+        "retained": 8,
+        "terminal_attempts": 0,
+        "terminal_fallback_retained": 0,
+        "entry_station_attempts": 0,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:e06fb84cd758b45f441ec8b0fc3f902353b52b590be8427da1f7635ba1f05b14",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:143abb4a8b72866c5b9fc249ea250a0652cb8b2361ecca15755428b81efbc2ea",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:143abb4a8b72866c5b9fc249ea250a0652cb8b2361ecca15755428b81efbc2ea",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:143abb4a8b72866c5b9fc249ea250a0652cb8b2361ecca15755428b81efbc2ea",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "dual_exit_rotated113",
+      "accepted": true,
+      "stall_count": 74,
+      "declared_infeasible_control": false,
+      "seconds": 44.2157901999999,
+      "cpu_seconds": 43.03125,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 44.03517770000326,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 11,
+        "deduplicated": 0,
+        "prefilter_passed": 9,
+        "retained": 8,
+        "terminal_attempts": 0,
+        "terminal_fallback_retained": 0,
+        "entry_station_attempts": 0,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:99c76ed8ee3a2293cf39b0881f9a0637fc3d34a1683b1dcea948dcdba9f4f0dd",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:aa668df76388ecffcd45171a5a0b28d0a1bea7f5b3ef9482aefde3dd695b2559",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:aa668df76388ecffcd45171a5a0b28d0a1bea7f5b3ef9482aefde3dd695b2559",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:aa668df76388ecffcd45171a5a0b28d0a1bea7f5b3ef9482aefde3dd695b2559",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "blocked_exit_rotated17",
+      "accepted": false,
+      "stall_count": 0,
+      "declared_infeasible_control": false,
+      "seconds": 0.0446537999996508,
+      "cpu_seconds": 0.046875,
+      "budget": {
+        "exhausted": false,
+        "exhaustion_reasons": [],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 0.002721400000154972,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 5,
+        "deduplicated": 0,
+        "prefilter_passed": 0,
+        "retained": 0,
+        "terminal_attempts": 0,
+        "terminal_fallback_retained": 0,
+        "entry_station_attempts": 0,
+        "entry_station_retained": 0,
+        "fully_evaluated": 0,
+        "attempted_evaluations": 0,
+        "verified": 0,
+        "incomplete": 0,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": []
+    },
+    {
+      "case_id": "narrow_exit_rotated323",
+      "accepted": true,
+      "stall_count": 19,
+      "declared_infeasible_control": false,
+      "seconds": 48.03260769999906,
+      "cpu_seconds": 46.953125,
+      "budget": {
+        "exhausted": false,
+        "exhaustion_reasons": [],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 47.940304300002026,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 8,
+        "deduplicated": 0,
+        "prefilter_passed": 4,
+        "retained": 4,
+        "terminal_attempts": 0,
+        "terminal_fallback_retained": 1,
+        "entry_station_attempts": 0,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 0,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": []
+    },
+    {
+      "case_id": "shared_side_exit",
+      "accepted": true,
+      "stall_count": 62,
+      "declared_infeasible_control": false,
+      "seconds": 36.60431779999999,
+      "cpu_seconds": 35.796875,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 36.33077760000015,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 16,
+        "deduplicated": 0,
+        "prefilter_passed": 12,
+        "retained": 8,
+        "terminal_attempts": 0,
+        "terminal_fallback_retained": 0,
+        "entry_station_attempts": 0,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:83e8e8b678cf2b3aee0f3f68c6d171b1349a7f4a38116a756dbe98c540660a85",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:fbbd773335960e8231cdfc24e2a21d4417f2e91bea4ea7bf56482945fe43c09a",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:fbbd773335960e8231cdfc24e2a21d4417f2e91bea4ea7bf56482945fe43c09a",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:fbbd773335960e8231cdfc24e2a21d4417f2e91bea4ea7bf56482945fe43c09a",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "shared_side_exit_rotated37",
+      "accepted": true,
+      "stall_count": 62,
+      "declared_infeasible_control": false,
+      "seconds": 40.47444220000034,
+      "cpu_seconds": 40.03125,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 40.12721950000196,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 16,
+        "deduplicated": 0,
+        "prefilter_passed": 12,
+        "retained": 8,
+        "terminal_attempts": 0,
+        "terminal_fallback_retained": 0,
+        "entry_station_attempts": 0,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:a0e5d266fb83d70d5ae056b17147e919fa87bbb8e96fdb292f0448bd8cc55f76",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:8837eccf5dcaea638db98cfb41e48b0f2e3c4e38226039aee8734284036123b2",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:8837eccf5dcaea638db98cfb41e48b0f2e3c4e38226039aee8734284036123b2",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:8837eccf5dcaea638db98cfb41e48b0f2e3c4e38226039aee8734284036123b2",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "blocked_shared_side_exit",
+      "accepted": false,
+      "stall_count": 0,
+      "declared_infeasible_control": false,
+      "seconds": 0.07748600000195438,
+      "cpu_seconds": 0.078125,
+      "budget": {
+        "exhausted": false,
+        "exhaustion_reasons": [],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 0.0020707000003312714,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 10,
+        "deduplicated": 0,
+        "prefilter_passed": 0,
+        "retained": 0,
+        "terminal_attempts": 0,
+        "terminal_fallback_retained": 0,
+        "entry_station_attempts": 0,
+        "entry_station_retained": 0,
+        "fully_evaluated": 0,
+        "attempted_evaluations": 0,
+        "verified": 0,
+        "incomplete": 0,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": []
+    },
+    {
+      "case_id": "narrow_wing_shared_low",
+      "accepted": true,
+      "stall_count": 13,
+      "declared_infeasible_control": false,
+      "seconds": 41.90363040000011,
+      "cpu_seconds": 41.28125,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 41.77319010000065,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 18,
+        "deduplicated": 0,
+        "prefilter_passed": 8,
+        "retained": 6,
+        "terminal_attempts": 3,
+        "terminal_fallback_retained": 1,
+        "entry_station_attempts": 2,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 2,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:f4148bebd8144ca94d76005b6274c0c20946b2035ba3ef191816ec771b8cda4b",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:063745ccf5417269ea2ee429b93a425c0079a15061b1a84c4f196e1a85ea05f3",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "narrow_wing_shared_mid",
+      "accepted": true,
+      "stall_count": 13,
+      "declared_infeasible_control": false,
+      "seconds": 37.54778609999994,
+      "cpu_seconds": 36.640625,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 37.3757712000006,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 18,
+        "deduplicated": 0,
+        "prefilter_passed": 9,
+        "retained": 6,
+        "terminal_attempts": 3,
+        "terminal_fallback_retained": 1,
+        "entry_station_attempts": 2,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 2,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:ba3d9256fb658991208ba7702140fcba8b8986b4e467f0e3121e606038eca9c7",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:d93ca72c112fa8b08810b841f2924b8a768eba182e3fc0c890fb82988fe991bc",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "wide_wing_shared_two",
+      "accepted": true,
+      "stall_count": 42,
+      "declared_infeasible_control": false,
+      "seconds": 45.183120900001086,
+      "cpu_seconds": 44.265625,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 44.98641419999694,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 18,
+        "deduplicated": 0,
+        "prefilter_passed": 11,
+        "retained": 8,
+        "terminal_attempts": 3,
+        "terminal_fallback_retained": 1,
+        "entry_station_attempts": 2,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:3539a48ffda2096ad83c2a28cf10535186ab0b884c59c801913cfdd4dcc1f82c",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:6888024afd6f8088c64f30a1ebbaa6614cb63f75768cf711123231e0769f4e40",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:2d031cfff3d283450072b7ccde7460ddf1515a05db3970d12d4db14990e28f45",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:a4e262bc9f3fe3e26d8382ee3ef0e309c57fd6c62b3c95818161997eb22d75a4",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "wide_wing_entry_only_two",
+      "accepted": true,
+      "stall_count": 12,
+      "declared_infeasible_control": false,
+      "seconds": 36.674764700001106,
+      "cpu_seconds": 36.015625,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 36.297241200001736,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 26,
+        "deduplicated": 0,
+        "prefilter_passed": 13,
+        "retained": 8,
+        "terminal_attempts": 6,
+        "terminal_fallback_retained": 1,
+        "entry_station_attempts": 4,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:1bcc72e5cb9b8c3221aca05e6c3785ec2fa71cef59036e711bede326d93e3607",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:1bcc72e5cb9b8c3221aca05e6c3785ec2fa71cef59036e711bede326d93e3607",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:a4e262bc9f3fe3e26d8382ee3ef0e309c57fd6c62b3c95818161997eb22d75a4",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:a4e262bc9f3fe3e26d8382ee3ef0e309c57fd6c62b3c95818161997eb22d75a4",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "narrow_wing_shared_low_rotated29",
+      "accepted": true,
+      "stall_count": 13,
+      "declared_infeasible_control": false,
+      "seconds": 35.75062990000151,
+      "cpu_seconds": 34.890625,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 35.617216599999665,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 18,
+        "deduplicated": 0,
+        "prefilter_passed": 8,
+        "retained": 6,
+        "terminal_attempts": 3,
+        "terminal_fallback_retained": 1,
+        "entry_station_attempts": 2,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 2,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:213b7d3bcce1859671baa962a817835a9c28374cd241f164d477c21bba761fe7",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:726b286ac375568a9a48e0cc0e906343b000b1810da5bd6f14ea75b793aae62a",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "wide_wing_shared_two_rotated134",
+      "accepted": true,
+      "stall_count": 42,
+      "declared_infeasible_control": false,
+      "seconds": 45.24215650000042,
+      "cpu_seconds": 44.203125,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 45.08996909999769,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 18,
+        "deduplicated": 0,
+        "prefilter_passed": 11,
+        "retained": 8,
+        "terminal_attempts": 3,
+        "terminal_fallback_retained": 1,
+        "entry_station_attempts": 2,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:d75dd3ececcb0517f3be8af5da7941afc7e59ac307262018f0e446a6c281785e",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:fe0f6e3bd4296d5ae4d62f89fa3324702eb616f57fa487d60b0ce77e1beee28b",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:60d42ed67bf362d06d9146da22d680ac60384a99080d72d065bf3e79a2ec559d",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:b3ffb3c0a1b7ee5c7204ecb176b0b0b2c65a46539d359f98994260e524f136a2",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "unseen_narrow_shared",
+      "accepted": true,
+      "stall_count": 30,
+      "declared_infeasible_control": false,
+      "seconds": 27.253089800000453,
+      "cpu_seconds": 26.53125,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 27.110054000000673,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 18,
+        "deduplicated": 0,
+        "prefilter_passed": 12,
+        "retained": 8,
+        "terminal_attempts": 3,
+        "terminal_fallback_retained": 1,
+        "entry_station_attempts": 2,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:6c2510c20783376cf091b0a931d5f35e29ee92e1866165eda5b67bf2f085140c",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:6c2510c20783376cf091b0a931d5f35e29ee92e1866165eda5b67bf2f085140c",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:a3c0c56a1251928d4b8d090ebddea16309b01f1192943f6060d85e995e9cd226",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:9273719afc1768dfe4be52aa08f88bbaea76514de168d64440783f6ad1f35a1f",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "unseen_wide_two_shared",
+      "accepted": true,
+      "stall_count": 55,
+      "declared_infeasible_control": false,
+      "seconds": 57.31168909999906,
+      "cpu_seconds": 56.25,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 57.12548169999718,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 18,
+        "deduplicated": 0,
+        "prefilter_passed": 11,
+        "retained": 8,
+        "terminal_attempts": 3,
+        "terminal_fallback_retained": 1,
+        "entry_station_attempts": 2,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:635642fa0b3a29c7621780ea93449dc52b8e157189c21c4003931fcfc447c824",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:d88b06a2ee69824769d72537fa264952eafc553c2afcc80c1a3052af8e0dfe9d",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:f1c35d50aaef94ea9e4d29990614e7cc9738ed99c66584dabf338711737942dc",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:db697c617dff3f056d9932943ff50d4957d02b108fd8dbe82b7e13513af3500c",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "unseen_wide_entry_only",
+      "accepted": true,
+      "stall_count": 17,
+      "declared_infeasible_control": false,
+      "seconds": 56.9770709000004,
+      "cpu_seconds": 54.265625,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 56.450634400000126,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 26,
+        "deduplicated": 0,
+        "prefilter_passed": 13,
+        "retained": 8,
+        "terminal_attempts": 6,
+        "terminal_fallback_retained": 1,
+        "entry_station_attempts": 4,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:6b60bcb9d5d535d8ecf1aeb7111496c0dc66f254c37e916916c1c586fc4605f4",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:53530166b22b93d0d11ff5cc87915923f85461b6885b08636c145c051bf2d540",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:53530166b22b93d0d11ff5cc87915923f85461b6885b08636c145c051bf2d540",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:53530166b22b93d0d11ff5cc87915923f85461b6885b08636c145c051bf2d540",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "unseen_narrow_wing_obstacle",
+      "accepted": true,
+      "stall_count": 17,
+      "declared_infeasible_control": false,
+      "seconds": 31.50969289999921,
+      "cpu_seconds": 30.3125,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 31.28352779999841,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 32,
+        "deduplicated": 0,
+        "prefilter_passed": 12,
+        "retained": 8,
+        "terminal_attempts": 11,
+        "terminal_fallback_retained": 2,
+        "entry_station_attempts": 8,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:f0bab3242079217380229137464d46378cad526fbebdf3b063fe861ba32732e6",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:f0bab3242079217380229137464d46378cad526fbebdf3b063fe861ba32732e6",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:6ffe81264718939c337596dc2a7726cef87f1dd2671cebb93963a9924db085da",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:6d0bd3fc0b2ff59f02102d3b2f5e9cf3d6b6da091a8d0e6e012f94f599ea855d",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "unseen_wide_two_obstacles",
+      "accepted": true,
+      "stall_count": 56,
+      "declared_infeasible_control": false,
+      "seconds": 24.753436499999225,
+      "cpu_seconds": 24.21875,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 24.578543400002673,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 21,
+        "deduplicated": 0,
+        "prefilter_passed": 12,
+        "retained": 8,
+        "terminal_attempts": 8,
+        "terminal_fallback_retained": 1,
+        "entry_station_attempts": 0,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:dcc9afeb6e39baccd399d061ac44d3df288cd0f8ceafe996d6295e48c1631ee3",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:dcc9afeb6e39baccd399d061ac44d3df288cd0f8ceafe996d6295e48c1631ee3",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:73e38f2a38738019a36ad7c170e26c94882b1a644bd2797a719eab06dde98fed",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:15b94b9ffbf057ff14a910ad5dfdc1b0840be496ee8f3c08360450584462ead1",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "unseen_offset_entry_only",
+      "accepted": true,
+      "stall_count": 8,
+      "declared_infeasible_control": false,
+      "seconds": 18.706651799999236,
+      "cpu_seconds": 18.28125,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 18.413823399998364,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 32,
+        "deduplicated": 0,
+        "prefilter_passed": 11,
+        "retained": 8,
+        "terminal_attempts": 8,
+        "terminal_fallback_retained": 2,
+        "entry_station_attempts": 8,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:31759c59f3702582dbf83f8f7e6d929501e55380f33302ddd490e7910c19b9f1",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:31759c59f3702582dbf83f8f7e6d929501e55380f33302ddd490e7910c19b9f1",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:076979a6db84c89a008137205847e3bfec0af74c5d75c7f30a9af82e5e6095f7",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:076979a6db84c89a008137205847e3bfec0af74c5d75c7f30a9af82e5e6095f7",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "unseen_narrow_wing_obstacle_rotated61",
+      "accepted": true,
+      "stall_count": 17,
+      "declared_infeasible_control": false,
+      "seconds": 21.362817799999902,
+      "cpu_seconds": 21.09375,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 21.171986000001198,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 32,
+        "deduplicated": 0,
+        "prefilter_passed": 12,
+        "retained": 8,
+        "terminal_attempts": 11,
+        "terminal_fallback_retained": 2,
+        "entry_station_attempts": 8,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:b72ccfb0a38bdc4bf7eaa4159f1bc5d0a2096e1af73c2d5037558b999c7ce6f2",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:b72ccfb0a38bdc4bf7eaa4159f1bc5d0a2096e1af73c2d5037558b999c7ce6f2",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:ef66dea47cedfbba32d40b967e12c7951250bbb2657a9e92423c3d15e97baa0a",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:edfa9da11daed7197d9063d1de35779ecc74caef76346e2f9f2e6917ba78598c",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    },
+    {
+      "case_id": "unseen_wide_entry_only_rotated147",
+      "accepted": true,
+      "stall_count": 17,
+      "declared_infeasible_control": false,
+      "seconds": 26.42935479999869,
+      "cpu_seconds": 25.734375,
+      "budget": {
+        "exhausted": true,
+        "exhaustion_reasons": [
+          "full_evaluation_limit"
+        ],
+        "configured_seconds": 120.0,
+        "elapsed_seconds": 26.10947049999959,
+        "max_full_evaluations": 4
+      },
+      "counts": {
+        "generated": 26,
+        "deduplicated": 0,
+        "prefilter_passed": 13,
+        "retained": 8,
+        "terminal_attempts": 6,
+        "terminal_fallback_retained": 1,
+        "entry_station_attempts": 4,
+        "entry_station_retained": 0,
+        "fully_evaluated": 4,
+        "attempted_evaluations": 4,
+        "verified": 4,
+        "incomplete": 4,
+        "not_evaluated": 0
+      },
+      "rejected_candidates": [
+        {
+          "skeleton_id": "road-skeleton-1:20a515ef62575a973b3fecbec05c6f7320077d747fa2f41c5a1933f10d540eb0",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:3fff0aa6a950551e75b39ff0a42cc1f28269df92f84bfabfbaff681545723e1c",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:3fff0aa6a950551e75b39ff0a42cc1f28269df92f84bfabfbaff681545723e1c",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        },
+        {
+          "skeleton_id": "road-skeleton-1:3fff0aa6a950551e75b39ff0a42cc1f28269df92f84bfabfbaff681545723e1c",
+          "failure_class": "budget_exhausted",
+          "elapsed_seconds": 0.0,
+          "budget_reasons": [
+            "full_evaluation_limit"
+          ],
+          "valid": false,
+          "incomplete": true
+        }
+      ]
+    }
+  ],
+  "artifacts": {
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/offset_rectangle.json": "303b9ef1c13977a761b2450a03aa0dc76871341f20919d606f82c6939bdc409c",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/clipped_corner.json": "702250b6c9b33a691b8a5061b6882bf8c90e8b3cbf2ad52ec4802b881a5e1f24",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/tapered_boundary.json": "3e03435d4d52cf566f5e9381b8297c6ef2a86cb1520b5e389448bacc66e96345",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/left_deeper_step.json": "02c8e6ab32d036cbe485d14fd3923dea9239c96fad296ace8752e8d7b8475d17",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/right_deeper_step.json": "ed58ae3797bd605c516ab7fcaa95d79bca9a81d05835b7fc36b671fa182d6137",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/rear_central_notch.json": "26392e4ef9c1ebc29c3156bf1cac4e622499201bec370988a30c24ff021e7e00",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/entrance_neck.json": "baf5e5b15721353d5c183e4350463a7b279091dbc5061e584187113c65110e25",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/oblique_side_bite.json": "f1d54332744808b6aa62ce92db30bb205272e19fcd6061ba330e01552b6b0a21",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/central_island.json": "dcddec10c9dd0d663a822fcc4c24e9c260a4f5b01bbd20459584cd315823dde7",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/oblique_two_islands.json": "b3f947afdbfd4500653e455a55910fc9bff793dbbcc5d30cb44e0d0ef8c508dc",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/separate_entry_exit.json": "2cd0069a08228ba2cdda7a9ee52e53a373b036fcf033285d9f1ccc2da1105856",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/blocked_gate_control.json": "29a239f71589527f5159cf4a51c430c36dec73a7f7840456187cde3977caa0fd",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/primary_shared_side_shared.json": "1c3e0908717dc15e8247bf08030f706ea0961b1f33f09e8808bdfc712b48737f",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/primary_shared_narrow_side.json": "31e40c531485bdb6c999967b9535a3b33a43310f0d7998ba58b6f47c7fad3a8e",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/primary_shared_blocked_side.json": "e1bd4a4b980c297301e6f11671e8de2b465632ffe3709b0bc03bba9075e2c023",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/three_shared_gates.json": "2e70848359db726354e49288fdcf24147412c0c373d9367835057771eec2c39b",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/three_shared_gates_rotated217.json": "a7539c0eaf6d4e7ba85e6fccd5115e337849b36bf1d1ef89745a3c4b6eca2d9e",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/separate_exit_rotated37.json": "01c9b77ea27e8f6db42324e4cb5ffe5aa430cc21fecf07e83bfe276a05f1156c",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/exit_first_rotated217.json": "4cc4cfdb03672ebe40bb3fe5ee3a50141e2204de52fc70a80d24f0c2e9ebde0e",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/dual_exit_rotated113.json": "4ee2f4edc177c7314f67a91285e9868b7cf8b958f0563b8d23674b1870a38745",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/blocked_exit_rotated17.json": "d62a8ab6e7a9a2ccec80cb5cb0d852ac399467182858b6f2704bb5adac70dabd",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/narrow_exit_rotated323.json": "fcb2e3f37b0e278dab75cd0090e9acbfe30ff5348217b4cae76a030f9d53ffcc",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/shared_side_exit.json": "76e9f8e29ab4ce6fa77f2c908469557f2514225c4aa6f0f54b332ea7429670f4",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/shared_side_exit_rotated37.json": "3235e71ffe0a74c480f6accc7776ba9a3e5bc369fcffcef92233183d8838c209",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/blocked_shared_side_exit.json": "b4210b756538e5b00c60cf824b063d0ae6caa93d26f9084b556e6f4b0f82d1e9",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/narrow_wing_shared_low.json": "6c131db50da5f41ecfb5fc9b0822787a7d194c287c494716ed0e36ecd3334ff6",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/narrow_wing_shared_mid.json": "a3c1665d2374651042b7fb8a241b3e0ec443b927844d8c38751ec132762a79b3",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/wide_wing_shared_two.json": "36a02ff741d50d34195f7b1b81537f3c4ecc6f727a9e0a0c0d4044239c05c901",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/wide_wing_entry_only_two.json": "dff9f14d3036cddb774748df546867d398d6c11c65396af6e364859350c4e750",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/narrow_wing_shared_low_rotated29.json": "8acf8e20d339ced9e8b29b6ca583a906d5d57b942e7a2ad8f0815527c3123fbe",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/wide_wing_shared_two_rotated134.json": "0de77c64e811050f505b488569844426e89af0283762bb9bafc6a5c38f5e46bd",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/unseen_narrow_shared.json": "0530a909efa40a22fec2675842b0d977e92edf2fd84d00a49062efc4a075d149",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/unseen_wide_two_shared.json": "a34dbe6cf87036107c5e09e694f3bee7c2a71544bf066607c22899cbef344c1d",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/unseen_wide_entry_only.json": "0c007a3cb43322ac5a50e1343eae8445178018b05c42b92caf4dfae3f767e6d9",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/unseen_narrow_wing_obstacle.json": "c0891010ba1c1d73393d10b88c1fc744952216e9bfc27704669c77fcf0766aaf",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/unseen_wide_two_obstacles.json": "fcbb60fd110191152a48c96f71421e282e5103229b5e5d8757a2b2e1cc754535",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/unseen_offset_entry_only.json": "52a99b33f43fe394f1e8ac7834ed628bce47b22a150a91162760ec28f69ee8ca",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/unseen_narrow_wing_obstacle_rotated61.json": "d7fc152db06ffedac5daf8a8852af34f8eee0082f9f4bb59faf88b95d887e210",
+    "output/flared-exit-fallback-corpus-final-resume-20261002/results/unseen_wide_entry_only_rotated147.json": "5af7804306a1ffc4efad8aa7a95995f943b5580c59108f323051b3858f145175"
+  },
+  "inspector_sha256": "30181282941409a76bb821bd33517518c8f5e0e5b771e1e4158ff00e41101239",
+  "prerequisite_hashes": {
+    "docs/verification/flared_exit_fallback_corpus_final_20261002.json": "0c149b54f2675e56f2c400c3c95c7e63fdad9c5b6b02aa0243c319e877cb6b26",
+    "docs/verification/flared_exit_fallback_corpus_final_audit_20261002.json": "49a9e5c9e43828bda69fe9c9711f472567e1d3ee8c2a8ceea978f7f2895ba29e"
+  },
+  "limitations": [
+    "Historical search-only timings; not current CLI or controlled performance comparison",
+    "Synthetic development inputs with no whole-site capacity oracle",
+    "Budget exhaustion suggests unassessed work, not proven capacity improvement",
+    "Blocked case names do not prove infeasibility; only one of four was declared a negative control"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "status": "integrated_pending_current_full_qualification",
+  "changed_or_added_files": [
+    "openparkcad/topology_generators/parallel_ladder.py",
+    "tests/test_exit_gate_admission.py",
+    "tests/fixtures/exit_admission/usable_exit_first.json",
+    "tests/fixtures/exit_admission/usable_exit_third.json",
+    "tests/fixtures/exit_admission/third_exit_blocked.json"
+  ],
+  "current_inputs_matched_to_prototype": 250,
+  "comparison_receipts": [
+    "docs/verification/exit_gate_admission_initial_20260930.json",
+    "docs/verification/exit_gate_admission_comparison_20260930.json",
+    "docs/verification/exit_gate_admission_supplemental_20260930.json"
+  ],
+  "limits": [
+    "Synthetic development evidence only; no real-site or human-layout capacity reference",
+    "Preceding 920-test qualification belongs to the unchanged baseline archive",
+    "No commit, push or publication performed"
+  ]
+}

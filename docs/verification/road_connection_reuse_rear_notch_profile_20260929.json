@@ -1,0 +1,74 @@
+{
+  "status": "bottleneck_profile_and_exact_repetition_measured",
+  "frozen_inputs_unchanged": 241,
+  "profile_result": {
+    "valid": true,
+    "stall_count": 23,
+    "elapsed_seconds": 114.44854140000098
+  },
+  "profile_warning": "cProfile timings are diagnostic, not product latency; cumulative times overlap",
+  "dominant_functions": [
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\openparkcad\\swept_path.py",
+      "line": 212,
+      "function": "conservative_swept_envelope",
+      "primitive_calls": 12225,
+      "calls": 12225,
+      "own_seconds": 1.297058,
+      "cumulative_seconds": 73.35766290000001
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\openparkcad\\road_traversal.py",
+      "line": 330,
+      "function": "_build_pose_graph",
+      "primitive_calls": 8,
+      "calls": 8,
+      "own_seconds": 0.5220973,
+      "cumulative_seconds": 62.88586420000001
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\openparkcad\\parking_motion_adapter.py",
+      "line": 107,
+      "function": "parking_motion_for_stall",
+      "primitive_calls": 289,
+      "calls": 289,
+      "own_seconds": 0.050905200000000005,
+      "cumulative_seconds": 34.360361700000006
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\openparkcad\\swept_path.py",
+      "line": 118,
+      "function": "vehicle_footprint",
+      "primitive_calls": 520730,
+      "calls": 520730,
+      "own_seconds": 3.2357511000000003,
+      "cumulative_seconds": 33.2085
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\openparkcad\\vehicle_kinematics.py",
+      "line": 712,
+      "function": "simulate_bicycle_path",
+      "primitive_calls": 16523,
+      "calls": 16523,
+      "own_seconds": 1.0523654,
+      "cumulative_seconds": 5.4427406000000005
+    }
+  ],
+  "repetition_scope": "fresh cache opportunity per validate_road_traversal invocation; no cross-layout reuse",
+  "totals": {
+    "calls": 10420,
+    "sampled_footprints": 404925,
+    "exact_repeated_envelopes": 1913,
+    "repeated_sampled_footprints": 65277
+  },
+  "bounded_2048_hits": 1913,
+  "interpretation": "Per-validation exact repeated envelopes account for only part of the hotspot. Repetition alone is not a cache correctness or performance proof. Full-suite rear-notch failure remains unresolved.",
+  "artifacts": {
+    "output/road-connection-qualified-20260929/rear-notch-product-profile.json": "f15ed0e0e9b53742a2928c7cf811ae306e525aa4ea9b3952072e0fd301904c7a",
+    "output/road-connection-qualified-20260929/rear-notch-product.prof": "9a3cb2b2afe28def3a5708959e7c55e28f34a9029dff90b265fece22b8951164",
+    "output/road-connection-qualified-20260929/rear-notch-envelope-repetition.json": "4467e1255657e37cdd89c5905d5c140a51f676c3edff5df52ae45e798a7274c5",
+    "output/road-connection-qualified-20260929/rear-notch-envelope-measured-search.json": "2af2c48f741cb15a3027c02d9881e86c6d75ec0b9713a2557367f16233cd0c19",
+    "output/road-connection-qualified-20260929/profile_rear_notch.py": "b592fc4051460d5f9c072931410ac7d891de610a18991c2e6250c84064bdb2e1",
+    "output/road-connection-qualified-20260929/measure_envelope_repetition.py": "68a3b0a96f6c7d7f1833f9597020130ecf3bf1dbae459b7a8567c30c30f63404"
+  }
+}

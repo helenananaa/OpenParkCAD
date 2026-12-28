@@ -1,0 +1,432 @@
+{
+  "status": "resumed_corpus_admission_failed_not_integrated",
+  "source_inputs": 265,
+  "retained_prefix_count": 21,
+  "resumed_suffix_count": 18,
+  "rows": [
+    {
+      "case": "offset_rectangle",
+      "returncode": 0,
+      "count": 66,
+      "floor": 66,
+      "seconds": 51.065307299999404
+    },
+    {
+      "case": "clipped_corner",
+      "returncode": 0,
+      "count": 72,
+      "floor": 80,
+      "seconds": 120.3579652000044
+    },
+    {
+      "case": "tapered_boundary",
+      "returncode": 0,
+      "count": 99,
+      "floor": 99,
+      "seconds": 91.07043379999959
+    },
+    {
+      "case": "left_deeper_step",
+      "returncode": 0,
+      "count": 60,
+      "floor": 86,
+      "seconds": 120.28551340000558
+    },
+    {
+      "case": "right_deeper_step",
+      "returncode": 0,
+      "count": 48,
+      "floor": 48,
+      "seconds": 91.88825769999676
+    },
+    {
+      "case": "rear_central_notch",
+      "returncode": 0,
+      "count": 46,
+      "floor": 46,
+      "seconds": 66.44101979999687
+    },
+    {
+      "case": "entrance_neck",
+      "returncode": 0,
+      "count": 58,
+      "floor": 58,
+      "seconds": 65.7583158999987
+    },
+    {
+      "case": "oblique_side_bite",
+      "returncode": 0,
+      "count": 60,
+      "floor": 60,
+      "seconds": 86.77038910000556
+    },
+    {
+      "case": "central_island",
+      "returncode": 0,
+      "count": 42,
+      "floor": 42,
+      "seconds": 39.31717919999937
+    },
+    {
+      "case": "oblique_two_islands",
+      "returncode": 0,
+      "count": 24,
+      "floor": 24,
+      "seconds": 28.455940799998643
+    },
+    {
+      "case": "separate_entry_exit",
+      "returncode": 0,
+      "count": 62,
+      "floor": 62,
+      "seconds": 60.11199580000539
+    },
+    {
+      "case": "blocked_gate_control",
+      "returncode": 0,
+      "count": 0,
+      "floor": 0,
+      "seconds": 0.018193399999290705
+    },
+    {
+      "case": "primary_shared_side_shared",
+      "returncode": 0,
+      "count": 72,
+      "floor": 72,
+      "seconds": 65.21897460000037
+    },
+    {
+      "case": "primary_shared_narrow_side",
+      "returncode": 0,
+      "count": 72,
+      "floor": 72,
+      "seconds": 65.45880619999662
+    },
+    {
+      "case": "primary_shared_blocked_side",
+      "returncode": 0,
+      "count": 0,
+      "floor": 0,
+      "seconds": 0.06495170000562211
+    },
+    {
+      "case": "three_shared_gates",
+      "returncode": 0,
+      "count": 72,
+      "floor": 72,
+      "seconds": 70.08092439999746
+    },
+    {
+      "case": "three_shared_gates_rotated217",
+      "returncode": 0,
+      "count": 72,
+      "floor": 72,
+      "seconds": 71.5851318999994
+    },
+    {
+      "case": "separate_exit_rotated37",
+      "returncode": 0,
+      "count": 62,
+      "floor": 62,
+      "seconds": 58.68115029999899
+    },
+    {
+      "case": "exit_first_rotated217",
+      "returncode": 0,
+      "count": 62,
+      "floor": 62,
+      "seconds": 56.4740471000041
+    },
+    {
+      "case": "dual_exit_rotated113",
+      "returncode": 0,
+      "count": 74,
+      "floor": 74,
+      "seconds": 64.20153249999566
+    },
+    {
+      "case": "blocked_exit_rotated17",
+      "returncode": 0,
+      "count": 0,
+      "floor": 0,
+      "seconds": 0.05764410000119824
+    },
+    {
+      "case": "narrow_exit_rotated323",
+      "returncode": 0,
+      "count": 0,
+      "floor": 0,
+      "seconds": 120.2490600000001
+    },
+    {
+      "case": "shared_side_exit",
+      "returncode": 0,
+      "count": 62,
+      "floor": 62,
+      "seconds": 67.30648360000123
+    },
+    {
+      "case": "shared_side_exit_rotated37",
+      "returncode": 0,
+      "count": 62,
+      "floor": 62,
+      "seconds": 61.967517600000065
+    },
+    {
+      "case": "blocked_shared_side_exit",
+      "returncode": 0,
+      "count": 0,
+      "floor": 0,
+      "seconds": 0.12863060000017867
+    },
+    {
+      "case": "narrow_wing_shared_low",
+      "returncode": 0,
+      "count": 13,
+      "floor": 13,
+      "seconds": 82.11041529999966
+    },
+    {
+      "case": "narrow_wing_shared_mid",
+      "returncode": 0,
+      "count": 13,
+      "floor": 13,
+      "seconds": 94.98564579999947
+    },
+    {
+      "case": "wide_wing_shared_two",
+      "returncode": 0,
+      "count": 42,
+      "floor": 42,
+      "seconds": 94.51354879999963
+    },
+    {
+      "case": "wide_wing_entry_only_two",
+      "returncode": 0,
+      "count": 12,
+      "floor": 12,
+      "seconds": 64.09440919999906
+    },
+    {
+      "case": "narrow_wing_shared_low_rotated29",
+      "returncode": 0,
+      "count": 13,
+      "floor": 13,
+      "seconds": 90.89255260000027
+    },
+    {
+      "case": "wide_wing_shared_two_rotated134",
+      "returncode": 0,
+      "count": 42,
+      "floor": 42,
+      "seconds": 89.75310059999902
+    },
+    {
+      "case": "unseen_narrow_shared",
+      "returncode": 0,
+      "count": 30,
+      "floor": 30,
+      "seconds": 51.49568540000109
+    },
+    {
+      "case": "unseen_wide_two_shared",
+      "returncode": 0,
+      "count": 55,
+      "floor": 55,
+      "seconds": 120.29785269999957
+    },
+    {
+      "case": "unseen_wide_entry_only",
+      "returncode": 0,
+      "count": 17,
+      "floor": 17,
+      "seconds": 46.65051859999949
+    },
+    {
+      "case": "unseen_narrow_wing_obstacle",
+      "returncode": 0,
+      "count": 17,
+      "floor": 17,
+      "seconds": 50.287169400000494
+    },
+    {
+      "case": "unseen_wide_two_obstacles",
+      "returncode": 0,
+      "count": 56,
+      "floor": 56,
+      "seconds": 75.47963500000151
+    },
+    {
+      "case": "unseen_offset_entry_only",
+      "returncode": 0,
+      "count": 8,
+      "floor": 8,
+      "seconds": 40.404424699998344
+    },
+    {
+      "case": "unseen_narrow_wing_obstacle_rotated61",
+      "returncode": 0,
+      "count": 17,
+      "floor": 17,
+      "seconds": 45.30242960000032
+    },
+    {
+      "case": "unseen_wide_entry_only_rotated147",
+      "returncode": 0,
+      "count": 17,
+      "floor": 17,
+      "seconds": 51.1007996999997
+    }
+  ],
+  "floor_failures": [
+    {
+      "case": "clipped_corner",
+      "returncode": 0,
+      "count": 72,
+      "floor": 80,
+      "seconds": 120.3579652000044
+    },
+    {
+      "case": "left_deeper_step",
+      "returncode": 0,
+      "count": 60,
+      "floor": 86,
+      "seconds": 120.28551340000558
+    }
+  ],
+  "transform_count_differences": [],
+  "artifacts": {
+    "output/rotation-corpus-resumed-20261001/manifest.json": "45c89e7e92c135f6a251d1de46b5320671fac214fd84f562388748ecb6b6791c",
+    "output/rotation-corpus-resumed-20261001/run.py": "153a4eda97714a2537b46866f6a99bd3a02cbf61e08c03ad60330f3ffe021ae5",
+    "output/synthetic-characterization-next-20260929/evaluate_worker_v2.py": "26ed9cd6eb4039f3cf9dbe9ee71bb8e1ff7a1450406f0c6751cd0b3c3ae27075",
+    "output/shared-gate-prototype-20260930/evaluate_shared_worker.py": "af907c571e70c5d6e4ea6c7726e15980fb07a6c32d3665f2a2edba21059338f4",
+    "output/rotation-stable-fallback-20260930/prototype-hashes.json": "7dee0e49bdd98bc106c35ae60c71139665a97dbca0db7f5c948590291f7a04ba",
+    "docs/verification/straight_sweep_union_validation_20260930.json": "03bd3e463e9792c2ccde098453754d3c9769429da9364e2b4245bad539c66652",
+    "output/goal-recovery-20261001/recovery.json": "43648339c2acea269309c0f7b1971e89fa2f2e93fa7fd8cc2e686d33f7fcce7d",
+    "output/rotation-corpus-resumed-20261001/results/blocked_exit_rotated17.json": "521239f90e8633e6f58e634b1481be6489991801feb5ed31f977c9ffbcf2d7d9",
+    "output/rotation-corpus-resumed-20261001/results/blocked_exit_rotated17.log": "b21541d7b368793bc6b1f91df077ffe8050a58f197be624401b2236f707adc44",
+    "output/rotation-corpus-resumed-20261001/results/blocked_gate_control.json": "929412354abe2778c04c9a00932105c855e776850aa2e28b99e469dffb4191bf",
+    "output/rotation-corpus-resumed-20261001/results/blocked_gate_control.log": "402c385dabaed8aa1beb8702c75f15388a0d57b407002b7425d3fa7df80a8fe9",
+    "output/rotation-corpus-resumed-20261001/results/blocked_shared_side_exit.json": "394aaafa7b9b4652ef0b6dda7cb5c10316e9ab72abbe18a4b8541e2a65ccaba6",
+    "output/rotation-corpus-resumed-20261001/results/blocked_shared_side_exit.log": "a21dc10620ab5671463fa9bfa09a2c82a04a75d4601beda64bcaaf7c6337f90b",
+    "output/rotation-corpus-resumed-20261001/results/central_island.json": "81a1ab5bc2a71c5b3cb94e1e09429b6e1299c66af8ae3202a705ed4d17bb61e1",
+    "output/rotation-corpus-resumed-20261001/results/central_island.log": "5c87a4717ee8d22875d981b24bf090359d8852bef3e9eb287c8933400a1c8601",
+    "output/rotation-corpus-resumed-20261001/results/clipped_corner.json": "716dd1430841e77ce2b5a21f87b94af5a73c5353ffb1da52fd98c1e270becc03",
+    "output/rotation-corpus-resumed-20261001/results/clipped_corner.log": "e9491a4d011ec7086c7b02d01a058f036f0171d80cb35e69aba3ba8ee1e71ca1",
+    "output/rotation-corpus-resumed-20261001/results/dual_exit_rotated113.json": "7f325ce2204b581f71200b1a7d3859e3046ff3552c5b65a145ca3b5609532e7a",
+    "output/rotation-corpus-resumed-20261001/results/dual_exit_rotated113.log": "f8da865c1cb98063c3e5a1ad3f98acea61acfa59c29b5d5052e87bbdd39973c0",
+    "output/rotation-corpus-resumed-20261001/results/entrance_neck.json": "08e5dc5301feb257734a80ecfdb4f9c771b0da2d993187ec7d91cbe8332c495c",
+    "output/rotation-corpus-resumed-20261001/results/entrance_neck.log": "6242a7c0d7ac6f33bfe5990fce64b2f74f041e129416d64fbe3348ab80201e65",
+    "output/rotation-corpus-resumed-20261001/results/exit_first_rotated217.json": "5578f55c062fd78ee973acb7f6fad85134e8306857e853380b9707ad051eed01",
+    "output/rotation-corpus-resumed-20261001/results/exit_first_rotated217.log": "e321c59a638ec35947914c98a5ead292b9a05cc5dc3a5b061e3a3cacb1a44dfc",
+    "output/rotation-corpus-resumed-20261001/results/left_deeper_step.json": "b7c0161154415769593514a897504cf76d4f567063d3c51dbb20ba5a4df2e6f9",
+    "output/rotation-corpus-resumed-20261001/results/left_deeper_step.log": "3c29f48c1a1ae65bf41fa770c2c86d2c6d6ff9f80701e7751b72f2e02aaaa176",
+    "output/rotation-corpus-resumed-20261001/results/narrow_exit_rotated323.json": "cb7e296e54eda0ee2b53088caf8452e84a332e4ba3709d8def8e17d0d0681a7d",
+    "output/rotation-corpus-resumed-20261001/results/narrow_exit_rotated323.log": "9c8d7ddd154f24bd099008c81f69a9704422725dd87db376a140f19389786716",
+    "output/rotation-corpus-resumed-20261001/results/narrow_wing_shared_low.json": "9914a26365a066ac229b4d4248537b2ff1f2c44fb0aadbc22b5403f8dab14e84",
+    "output/rotation-corpus-resumed-20261001/results/narrow_wing_shared_low.log": "8559ecb09d5a822369a85d44a9747359f1e191b020d5c6366b588bab1f6988bc",
+    "output/rotation-corpus-resumed-20261001/results/narrow_wing_shared_low_rotated29.json": "318d858816e1cb13d6effeaf9a3c0048735904125859abc87fdab703051a25f7",
+    "output/rotation-corpus-resumed-20261001/results/narrow_wing_shared_low_rotated29.log": "18c7b4fd06b9597079dc8267e5b46ab20fe86077aba99ab369282bd1205f0630",
+    "output/rotation-corpus-resumed-20261001/results/narrow_wing_shared_mid.json": "4d70744a2918605653093458d13996f3daa6abdc1d49d78a0690ee860960c75b",
+    "output/rotation-corpus-resumed-20261001/results/narrow_wing_shared_mid.log": "e6c655e568d7de134c741c1d64cda8b7e58bed5cb3d487f78d7a9c5e9c6d0ef2",
+    "output/rotation-corpus-resumed-20261001/results/oblique_side_bite.json": "260b75bd1dc0d9c5674c9a40947de19707cf5a8d2360228149ef76db73d20543",
+    "output/rotation-corpus-resumed-20261001/results/oblique_side_bite.log": "4e77b0d7376c890da7e8bad7d61ecd1824c0fd04b3d62cbfa64cc740d9777c80",
+    "output/rotation-corpus-resumed-20261001/results/oblique_two_islands.json": "a1553a8ec0b6a36ea46c202e5a4e41dc3c2a2c6e1f88403482015900ebb8c939",
+    "output/rotation-corpus-resumed-20261001/results/oblique_two_islands.log": "aa144a7d728f8bfbaf250255aee990da399877e21209c032779aff5dba474c8a",
+    "output/rotation-corpus-resumed-20261001/results/offset_rectangle.json": "f8629b9a6495f409db0f02d787a4faed2fbb288d3b267f88d27f389762abfefa",
+    "output/rotation-corpus-resumed-20261001/results/offset_rectangle.log": "55079b7e55d2526a4c4d94a11efff5afcb53f74090951b661ef06298ace31917",
+    "output/rotation-corpus-resumed-20261001/results/primary_shared_blocked_side.json": "69d70758a07fdfb6705ab09e6ed85d5d49d232e382daf99a4e6d7a167900ed01",
+    "output/rotation-corpus-resumed-20261001/results/primary_shared_blocked_side.log": "06358e20e8b27457385f1d0acf90af3593ec48bb003c66cf38fbde5b21f4c789",
+    "output/rotation-corpus-resumed-20261001/results/primary_shared_narrow_side.json": "9f1aef5305905a101060ead242694f4a0edce29988c93c5efe5bcb1fca236310",
+    "output/rotation-corpus-resumed-20261001/results/primary_shared_narrow_side.log": "91b4f54b597c9e4b76c74149b9a9264dab65bd67cc1f904baec04e47f8c8eae9",
+    "output/rotation-corpus-resumed-20261001/results/primary_shared_side_shared.json": "6da13fb071c4e1532862d679eb4d429dc6ee422f2ba442c7a9fded5a9bd27389",
+    "output/rotation-corpus-resumed-20261001/results/primary_shared_side_shared.log": "9365d583bf44222243dcc8491416d3de467cd42024096e1b7386820d99e05de6",
+    "output/rotation-corpus-resumed-20261001/results/rear_central_notch.json": "f404230da3adfb92ecb2f4b7dc73af67366dcedf35df3acd3f9295c465952b48",
+    "output/rotation-corpus-resumed-20261001/results/rear_central_notch.log": "1383a8b08a14fd6ca04b781ef1b63341496813283ce39294227c4020175a499c",
+    "output/rotation-corpus-resumed-20261001/results/right_deeper_step.json": "8a2ae849ff9f10604d93b50735ffc6a659d1a09c67bf13ceaaae221881ad12a0",
+    "output/rotation-corpus-resumed-20261001/results/right_deeper_step.log": "91b516137ea9350fb8b5387202c542d734e84fa34840bac503d3cb6c8b045363",
+    "output/rotation-corpus-resumed-20261001/results/separate_entry_exit.json": "0163cf4e6200bad7726896720d39294d72817bee780f48dfd2950d8c05d4d2b3",
+    "output/rotation-corpus-resumed-20261001/results/separate_entry_exit.log": "05f9d4b89e52c8d6e6151288ce5c41877276b1e7d85c187e31d83a98317e8234",
+    "output/rotation-corpus-resumed-20261001/results/separate_exit_rotated37.json": "c1106f3dff317930743c034035a35192dc7867a710707692068c0a8662ce99d7",
+    "output/rotation-corpus-resumed-20261001/results/separate_exit_rotated37.log": "9387a18bef78b8c2eac556b5a234fb7c759782f4e479b36592ba551f500cdf59",
+    "output/rotation-corpus-resumed-20261001/results/shared_side_exit.json": "691cf723586fa5c8f2817d848de86a2ba66b61e548f4b3cbe6f6ddc6bc58ccdb",
+    "output/rotation-corpus-resumed-20261001/results/shared_side_exit.log": "3ba8d13b8848fd3c1ca0c42f73065c9b89dcc07b66fe4e4496dc71b681789b1e",
+    "output/rotation-corpus-resumed-20261001/results/shared_side_exit_rotated37.json": "9231bfcac3568813fa44e218f3ba75e3a3b22f0b428e869cda65efbe60fe2d6e",
+    "output/rotation-corpus-resumed-20261001/results/shared_side_exit_rotated37.log": "3cd91753802f8b00a7c8707401684edbd9c23f0f3df5738d782c57b1b25b8474",
+    "output/rotation-corpus-resumed-20261001/results/tapered_boundary.json": "f6f4ad50d76eef9d954b03445d34ee31b7124a3ee98e307e15eb29a0a8b8a2ea",
+    "output/rotation-corpus-resumed-20261001/results/tapered_boundary.log": "3a277273d38774c4f4c6f793f54fee8a98d26fe6a7f8f5b98048197f52bd26d1",
+    "output/rotation-corpus-resumed-20261001/results/three_shared_gates.json": "6e532f8c68c0bb6289a85f36983d99e9af1a452f68c5d27afa5d54d8c5a04259",
+    "output/rotation-corpus-resumed-20261001/results/three_shared_gates.log": "9c6801d4ce82830796db1b261b7568675a458c79dd093352c424a7255a66e838",
+    "output/rotation-corpus-resumed-20261001/results/three_shared_gates_rotated217.json": "ef2e88b1bf388e3085a21333c12b8735d177ef7e08612627d4c388de3c14b69f",
+    "output/rotation-corpus-resumed-20261001/results/three_shared_gates_rotated217.log": "b318274a76867e9a94e44987c24e78cde9e061643a4a2797ff8d4ec77046ae1b",
+    "output/rotation-corpus-resumed-20261001/results/unseen_narrow_shared.json": "2af45b4fc5a7a03f956e67880b614ce43fa6dace810f45bacffed4dae4779a9c",
+    "output/rotation-corpus-resumed-20261001/results/unseen_narrow_shared.log": "9b14233dbca5a50ba1f27d73c92ccac09d0be67ea9af63cba14396f082902bf2",
+    "output/rotation-corpus-resumed-20261001/results/unseen_narrow_wing_obstacle.json": "2d3c2fe42d28a09690477bfba517929a0b6e355b360e590b27ff65c3a4581858",
+    "output/rotation-corpus-resumed-20261001/results/unseen_narrow_wing_obstacle.log": "e8ad6556071f017b7fc20d2b6b213446247c6266ddce7e98d1d8d17fcc15ba84",
+    "output/rotation-corpus-resumed-20261001/results/unseen_narrow_wing_obstacle_rotated61.json": "7a2ba852543c358ca1c71abb421f74608fcebe9b241524b18985a54cd5932482",
+    "output/rotation-corpus-resumed-20261001/results/unseen_narrow_wing_obstacle_rotated61.log": "260158fa91a57e147957226643d26644a340f29048476905f349a23c02b5bfc1",
+    "output/rotation-corpus-resumed-20261001/results/unseen_offset_entry_only.json": "3f1ee29fe1c86a43e59f7b9f1d34b8a815e1593c92e293824b80cda3166740b6",
+    "output/rotation-corpus-resumed-20261001/results/unseen_offset_entry_only.log": "9b82b0760b2b2e064d092e8501ad3efc5f4586c6628178c8eb9d4a937a45e848",
+    "output/rotation-corpus-resumed-20261001/results/unseen_wide_entry_only.json": "09b8d338051600ad97f1b8640801e9b4f9981851eaede894e18dbd272e775cc7",
+    "output/rotation-corpus-resumed-20261001/results/unseen_wide_entry_only.log": "9312494a24e8a6de058fb997315cbe98f2af589d250e0402ce6d12131db6dfaf",
+    "output/rotation-corpus-resumed-20261001/results/unseen_wide_entry_only_rotated147.json": "295f1cb31862cf61fe4430bd37110136ed211a1aa97e4f83fa4f6ddba5c50658",
+    "output/rotation-corpus-resumed-20261001/results/unseen_wide_entry_only_rotated147.log": "9ae35d82e5a37588f3b7e574d60bc3dc3f1afa199e54649e13cc67f53e0413a4",
+    "output/rotation-corpus-resumed-20261001/results/unseen_wide_two_obstacles.json": "064a491a57eb99e2929856ffcd4faa8e78fd72a0f398a7fb90f39664c8872170",
+    "output/rotation-corpus-resumed-20261001/results/unseen_wide_two_obstacles.log": "ae010b9919208cb114bdfa40ca7b939cda24ba5044c7f0d04f872d65f1c7ba95",
+    "output/rotation-corpus-resumed-20261001/results/unseen_wide_two_shared.json": "6bda3f27ccdc87ab9cc1beaba80601aaf5fabe5c9ae77a7663b8fed526a787da",
+    "output/rotation-corpus-resumed-20261001/results/unseen_wide_two_shared.log": "5c7617018dc3b22bee11810eacf3869b7cd7d8df82bfdbb02405c88bc46425d5",
+    "output/rotation-corpus-resumed-20261001/results/wide_wing_entry_only_two.json": "928b8552371c679451742c5ceac92cab33941c8133a82e2a5330fe036f9ac576",
+    "output/rotation-corpus-resumed-20261001/results/wide_wing_entry_only_two.log": "57cac30125ca5d12884eb879a53679d8e5bffb1c1fefa97fdc26d350ec72dbde",
+    "output/rotation-corpus-resumed-20261001/results/wide_wing_shared_two.json": "0f1b0dd16635d88a5fbcb26b3417ef32569f90fdd66e95113fba1b1e9ec8e68e",
+    "output/rotation-corpus-resumed-20261001/results/wide_wing_shared_two.log": "ebf938777f7ea88f840aa02fb9f2c7e32a361df9a7dcd12e2e3c5a91bcc6d7ea",
+    "output/rotation-corpus-resumed-20261001/results/wide_wing_shared_two_rotated134.json": "2eead89f5a93df2c69d1352efb91c68993da97be640bfe844aa69f6f59510449",
+    "output/rotation-corpus-resumed-20261001/results/wide_wing_shared_two_rotated134.log": "cca0838ecf4bf225ff122946e18c1618a9d98a05a0dc215ed2131b6fc66b019d",
+    "output/rotation-corpus-resumed-20261001/results/shared-only-proofs/shared_side_exit.json": "edc25efe39c41cbd60d483e5f3c08eb3b8f5f674dbd630c546d335046456776e",
+    "output/rotation-corpus-resumed-20261001/results/shared-only-proofs/shared_side_exit_rotated37.json": "f46d9d1319db3bd7a8b684cad4621f98bcac2c40af3432660dea580076dee57f",
+    "output/synthetic-characterization-next-20260929/cases/offset_rectangle.json": "82e66e136a9e69d4ac41cbfaa8643e2523408ebd86b9ea03ea9dc6a41085faa6",
+    "output/synthetic-characterization-next-20260929/cases/clipped_corner.json": "25e4d30b57085ff8d106f8e106a85e64782bf2c238049cb227cc8ee44ac4ec39",
+    "output/synthetic-characterization-next-20260929/cases/tapered_boundary.json": "fd11b80cd80f3a6ca7ea1b452be174ddde06eab3c8d1f9f253c6f9fded6c4fc9",
+    "output/synthetic-characterization-next-20260929/cases/left_deeper_step.json": "fab5ae6076eb7343f62bef79fa33716cf870a799b06d3fe848401c6c0100617b",
+    "output/synthetic-characterization-next-20260929/cases/right_deeper_step.json": "406f571201abd215aa449b24b2081271678e0ac717492ccb39f93cf486abca55",
+    "output/synthetic-characterization-next-20260929/cases/rear_central_notch.json": "9aa49ab8b2ae8c597742301ee4da49108aabb58fa5459f0c745e9aac402ac3a9",
+    "output/synthetic-characterization-next-20260929/cases/entrance_neck.json": "a764f6b5c7568f30e72f1d96da0ba24edff34e6f8bead1f3557d5a08c9e401c7",
+    "output/synthetic-characterization-next-20260929/cases/oblique_side_bite.json": "600dae916c61f643a6ece145435541d2b3ede4ffe426e5351b83484b26a64028",
+    "output/synthetic-characterization-next-20260929/cases/central_island.json": "85f511cea8104d46355557ce5fd04e10b6b012ca3b4c242e2746c738b5864d48",
+    "output/synthetic-characterization-next-20260929/cases/oblique_two_islands.json": "713f3f596fff681e758ce5b07d63a5e589c7569969bf8ddb63e4482ade1e712f",
+    "output/synthetic-characterization-next-20260929/cases/separate_entry_exit.json": "8061b0f1c9a53cb0351fbcbcdd37f024ddf6a1b6ac839c6be582e6b51edcf6f4",
+    "output/synthetic-characterization-next-20260929/cases/blocked_gate_control.json": "51378fbb3576b9e7e3cbac786cf214fe9e1e35577dfa75dcd9bb7791aca7f437",
+    "output/shared-gate-portfolio-20260930/gate-checks/primary_shared_side_shared.json": "733c835b3207b0838af6ee6679847959d08cdda39a365a88b67897d545de003b",
+    "output/shared-gate-portfolio-20260930/gate-checks/primary_shared_narrow_side.json": "5d3886a5a82630c8a90e7c39126b14b931c24415cb6c7dc6006447ae68ea571e",
+    "output/shared-gate-portfolio-20260930/gate-checks/primary_shared_blocked_side.json": "f612f60c7736c4fcdd93f3c1092b0fea45df275a5aa1ba6adc5805b1cbbbc006",
+    "output/shared-gate-portfolio-20260930/gate-checks/three_shared_gates.json": "155024eadd3573dcceaf2f89a6e99f9b01a74dc849d5a68ec65fe6589d3cdda5",
+    "output/shared-gate-portfolio-20260930/gate-checks/three_shared_gates_rotated217.json": "7b1e7525c896ea24472808e0acc42f63f99ea2af6bf08215c11e15060df7586a",
+    "output/shared-gate-portfolio-20260930/gate-checks/separate_exit_rotated37.json": "8f8e53bca4fcd018be4b3228a06d51ee7d20edd8175ed716ea14c7115a3337ad",
+    "output/shared-gate-portfolio-20260930/gate-checks/exit_first_rotated217.json": "7dcf04e9d31fcf971fd115140bda107c0253cc150f3ef51f478f94d38d268bbb",
+    "output/shared-gate-portfolio-20260930/gate-checks/dual_exit_rotated113.json": "31b15efff99a7ae61653681ddeda10f2c5764f96af740d46da2e5c77490cbbfd",
+    "output/shared-gate-portfolio-20260930/gate-checks/blocked_exit_rotated17.json": "92e694b5b6c3a0c4b76673618a4f2b88186ef256822166b8548102a823109e6a",
+    "output/shared-gate-portfolio-20260930/gate-checks/narrow_exit_rotated323.json": "07f3f6d096bd2998f34637cb23203b4dfda7eeee4493391b737426f8feb75f11",
+    "output/shared-exit-inputs-20260930/shared_side_exit.json": "decde08a29aa5b92fe1828e923501124971918c94f2fba7754b282608a725018",
+    "output/shared-exit-inputs-20260930/shared_side_exit_rotated37.json": "8d52eb6f228cefc7c586395f3ae3caa35159a8788a4677e80039b9bd5480cec1",
+    "output/shared-exit-inputs-20260930/blocked_shared_side_exit.json": "f9a6ec7163c13c40b67d4978c7f527b4799dfc5abfeab91fc8ba6456fd5b20b2",
+    "output/prospective-wing-shared-20260930/cases/narrow_wing_shared_low.json": "028c666105dfe01e58c4b2f769c4f74ceb17aac123c7980587876f08335db09c",
+    "output/prospective-wing-shared-20260930/cases/narrow_wing_shared_mid.json": "7177989519ceaddebeed0623fff8d80df17d266f3678074056a9b5fed1c2ea88",
+    "output/prospective-wing-shared-20260930/cases/wide_wing_shared_two.json": "f4ac4f5763a0d621b79ca623d749045f9c2acb34930b0786890645c89223260e",
+    "output/prospective-wing-shared-20260930/cases/wide_wing_entry_only_two.json": "cfc55b3f3f310655121a75d7ab561d90d11de771535d05581230450afddfc62c",
+    "output/prospective-wing-shared-20260930/cases/narrow_wing_shared_low_rotated29.json": "ba6236831a2c6144372423dc5ae3b2667f2d3d21284009e6e02bc0c7fcddaf4c",
+    "output/prospective-wing-shared-20260930/cases/wide_wing_shared_two_rotated134.json": "937b30d9c63624ba99850ec4ae8620f8c92b4deec08d1f067cee25b454261d18",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_narrow_shared.json": "4d4e49915ebb45e4ae74c637f8e57701218c4a2e2baf507901182081fceeaed5",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_wide_two_shared.json": "593a6bee02397cf366fd6c42b3eaeea27df3d6df014f8072ff16cbc577616d03",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_wide_entry_only.json": "4f3dae3fdf133cb36ad9f906022c21bc9aef1404764c49d2203d5fd753f4556c",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_narrow_wing_obstacle.json": "6fc25583c92a9cd6676eb53ffd3e663b1c1d7503aeb13092cf6ca28a92548706",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_wide_two_obstacles.json": "1804d667fe5d38c1506d0d650b71c272822409032ef1f756420a048251ada77c",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_offset_entry_only.json": "6990f333c8a27df935521de3973f07bd54771d6842ed3a03e8d8db492809d67e",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_narrow_wing_obstacle_rotated61.json": "95bd7d15576559ae7b8443ccad8c2bcdf9c75ad3159a8e41a457f9802d433ba2",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_wide_entry_only_rotated147.json": "d5d98c8c5650cd70f8b72c72995fb2f54171be047bf8349cf0fc478d6e3f0489"
+  },
+  "limitations": [
+    "Observed synthetic development corpus",
+    "21 measurements before interruption, 18 after; no pooled timing claim",
+    "historical capacity references; no fresh paired control timing",
+    "no human benchmark or global optimum"
+  ]
+}

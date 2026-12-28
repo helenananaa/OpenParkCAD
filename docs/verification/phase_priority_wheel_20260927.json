@@ -1,0 +1,29 @@
+{
+  "status": "local_development_wheel_verified",
+  "wheel": "output/phase-priority-20260927/dist/openparkcad-0.3.0-py3-none-any.whl",
+  "wheel_sha256": "8b4521fdc06723acf53c31eb0673dae465529e0c5a66e0da028a01a579699b73",
+  "package_modules_and_assets_matched": 61,
+  "schema_files_matched": 4,
+  "installed_import_verified": true,
+  "installed_source": "isolated target directory with existing virtualenv dependencies, --no-deps",
+  "installed_solve": {
+    "stall_count": 23,
+    "complete_journeys": 23,
+    "layout_identity_matches_current_source_corpus": true,
+    "delivery_geometry_verified": true,
+    "human_review": "not_reviewed"
+  },
+  "artifacts": {
+    "output/phase-priority-20260927/installed-delivery/layout.dxf": "fbd6456f0198a51c1d5b806378b003a048a488dc96a469e96a6cc84fa382d436",
+    "output/phase-priority-20260927/installed-delivery/layout.svg": "f07628dd755eb5df3747eaf4f923c8858a02f815903ff1c1965d43828298d831",
+    "output/phase-priority-20260927/installed-delivery/report.json": "9c526fb49dd90d940bf2af55257e73074f256cc9e2e0db85edc06324b866e25b",
+    "output/phase-priority-20260927/installed-delivery/review.json": "814847d0e5fc5c740a2650a1b146b95b61bca2465c300d892c432caf67977070",
+    "output/phase-priority-20260927/installed-delivery/manifest.json": "e5fe747b7b28ed5f3876b8255caaeb40fb5a5c9e7aa5b98eec32a19adfd6a9fb"
+  },
+  "full_regression_receipt": "docs/verification/phase_priority_full_regression_20260927.json",
+  "limits": [
+    "local development wheel, not a published release",
+    "existing development dependencies were reused; this does not test a clean dependency resolution",
+    "one synthetic delivery is not real-site qualification or human approval"
+  ]
+}

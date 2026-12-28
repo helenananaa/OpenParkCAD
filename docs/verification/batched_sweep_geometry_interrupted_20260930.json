@@ -1,0 +1,15 @@
+{
+  "status": "interrupted_without_terminal_full_suite_result",
+  "expected_tests": 904,
+  "frozen_inputs_unchanged": 242,
+  "observed_process_state": "Original manager PID 55868 absent; original pytest PID 10996 reused with a different creation time; no matching qualification Python command remains.",
+  "partial_log_is_not_qualification": true,
+  "targeted_tests_passed": 106,
+  "installed_delivery": "not_started",
+  "artifacts": {
+    "output/batch-geometry-qualified-20260929/full-tests.log": "519ff382c74b182ef8a680162de304f2f5f3c3a1b8f18769a4a12653d5806316",
+    "output/batch-geometry-qualified-20260929/state.json": "fffd35ae8ac376fe2dc0cbc07de06fd0b3ff9db526d62b6f8c266b123fdd73b4",
+    "output/batch-geometry-qualified-20260929/full-source.zip": "b55fb1fb6bc01eac81ab9251aafa87b76efdd4d1361f1ea732957349da873021",
+    "output/batch-geometry-qualified-20260929/full-source-hashes.json": "04e3d1b45f56a0ee85b7aa16a9080532ba3763fbf2b37bf23501b23820bdf2e2"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "status": "isolated_lateral_proposal_canonical_static_geometry_audited_capacity_pending",
+  "control_source_inputs": 271,
+  "prototype_source_inputs": 273,
+  "root_source_inputs_unchanged": 270,
+  "original_first_incumbent_preserved": true,
+  "retained_seed_skeletons": 2,
+  "static_proposals_verified": [
+    {
+      "skeleton_id": "road-skeleton-1:f4ee14e4a6572e71c217e790c1d201dbb0cc294ea3b2999069887ce8529737d7",
+      "lateral_shift_m": 0.0,
+      "raw_stall_catalog_count": 17,
+      "max_road_y_m": 40.19316,
+      "static_skeleton_valid": true
+    },
+    {
+      "skeleton_id": "road-skeleton-1:eb1405d0ef158d0ece97fcf030b8b35107de1f0447a6d9e2be080ce045e7473e",
+      "lateral_shift_m": 0.887385,
+      "raw_stall_catalog_count": 50,
+      "max_road_y_m": 65.137,
+      "static_skeleton_valid": true
+    }
+  ],
+  "tests_prepared": 8,
+  "tests_executed": 0,
+  "complete_vehicle_solves": 0,
+  "admitted_for_product_integration": false,
+  "artifacts": {
+    "output/lateral-road-placement-20261002/audit_construction.py": "574bb43c4f314daa39f8c2e0da831be92c46cfb4ba76200bf444571d1ffaee10",
+    "output/lateral-road-placement-20261002/construction-protocol.json": "d0179733c51d5e9198c63ba63c8efafd7a196f21a432875dfca6b259cf7005ad",
+    "output/lateral-road-placement-20261002/construction-result.json": "037199b429e33b8fa5d0ba0e428c70ad50e54dd45ba1f6189f98f719023dca08",
+    "output/lateral-road-placement-20261002/prototype-source/tests/fixtures/lateral_road_placement/offset_islands.json": "62e6b531d2fe8406081ae08461047e6f364cbbff49bbfa659ab62a3be3836ef4",
+    "output/adaptive-road-order-paired-20261002/results/offset_island_pair-prototype.json": "da5f4cfb1590138d4455e35e1f5765aab178a093ea9678c82ca38fd4d46a321f"
+  },
+  "limits": [
+    "Separate experimental source; running source270/source271 qualification unchanged",
+    "Only geometric skeleton validation and raw greedy catalog construction; no complete vehicle, capacity or speed admission",
+    "Original two seed skeletons, three parking aisles, four evaluations and 120/60-second solve/repair budgets retained",
+    "Eight new geometric safety tests prepared but not executed during the existing heavy qualification",
+    "Previously observed synthetic tuning case; whole-site optimum, field quality, integration and installed delivery unproven"
+  ]
+}

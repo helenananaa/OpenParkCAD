@@ -1,0 +1,29 @@
+{
+  "status": "fallback_corpus_preparation_independently_verified_waiting_for_full_and_paired_qualification",
+  "cases": 39,
+  "positive_capacity_floors": 34,
+  "source_inputs": 270,
+  "root_control_inputs": 269,
+  "synthetic_inputs_byte_identical_to_existing_corpus": true,
+  "historical_capacity_floors_preserved": true,
+  "search_budget_seconds": 120,
+  "repair_budget_seconds": 60,
+  "max_full_evaluations": 4,
+  "solves_started": false,
+  "artifacts": {
+    "output/flared-exit-fallback-corpus-20261002/manifest.json": "f1117ba012b1d41487780cd89d3652f154b3a020b405ed4ea889a95ae85940f4",
+    "output/flared-exit-fallback-corpus-20261002/prepare_pipeline.py": "3cd1ed7f9f8866a104304515024e55fbfb46fe7ba14c669d9f6044a74bedf6a2",
+    "output/flared-exit-fallback-corpus-20261002/prepare.py": "2fb34ef2ac4665386125326669e3806519f4e48bbce524b259b8b424af233408",
+    "output/flared-exit-fallback-corpus-20261002/run_corpus.py": "2410c105dbe4bd636527d27830f93f49e6eb902d6981dc297345c5706b14468e",
+    "output/flared-exit-fallback-corpus-20261002/audit.py": "facc7ee2113924f5164ae634de66f6ee507d27b405fac55f44f235374e5d93bb",
+    "output/flared-exit-fallback-corpus-20261002/run_after_full_regression.py": "50002d3ac38394e068ffd6a345b72f0957e97a522468cae019707b57dd7239ea",
+    "output/flared-exit-fallback-corpus-20261002/preceding-process-identities.json": "c75ddaefebc1066efa46b7c483863f645324dad00915277a48ebbbce8d27eafb",
+    "output/flared-exit-fallback-corpus-20261002/follow-on-hashes.json": "1cd3f96ce6c4284de36fe07afd1ec78cb9657fa1804e54e57f9f2fe8ea5ac019",
+    "output/flared-exit-fallback-20261002/follow-on-hashes.json": "7d75270459c38bfb37ce8a2cf10fe0d46d070999a0fbe19fe3241716396f66c2"
+  },
+  "limits": [
+    "Previously observed synthetic development cases, not independent holdouts or real sites",
+    "No completed regression, paired capacity, corpus or installed delivery claim for revised source",
+    "Serial waiting wrappers are live; results remain pending"
+  ]
+}

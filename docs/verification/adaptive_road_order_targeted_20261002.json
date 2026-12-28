@@ -1,0 +1,19 @@
+{
+  "status": "isolated_adaptive_order_targeted_regressions_passed_capacity_probe_pending",
+  "tests": 28,
+  "new_safety_tests": 12,
+  "control_source_inputs": 270,
+  "prototype_source_inputs": 271,
+  "main_source_unchanged": true,
+  "artifacts": {
+    "output/adaptive-road-order-20261002/targeted-tests.xml": "9e616dc640f7c7f82f90dc2a707bfacce227ccb6f901c4dd25d8770b702d98b4",
+    "output/adaptive-road-order-20261002/targeted-tests.log": "59d5fa1dc6299bdb5ea57b55f72dae4d748445706d13a452d9c3fedb0018b819",
+    "output/adaptive-road-order-20261002/probe-protocol.json": "63f3a1bad3ac0bc0210448ddbe85204e91f92a48cc15b82e87622b2f2c4f0843"
+  },
+  "limits": [
+    "One prospective synthetic diagnostic input; not broad qualification or source integration",
+    "Original120/60 budgets and four evaluations; all original acceptance gates retained",
+    "Historical baseline timing is not a controlled current performance comparison",
+    "Reorder retains all proposals; observed bounded failure is not an infeasibility proof"
+  ]
+}

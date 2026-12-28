@@ -1,0 +1,82 @@
+{
+  "version": "generation-shapes-v3-1",
+  "source": "synthetic",
+  "human_reference": "not_available",
+  "scope": "parallel_ladder_search_with_complete_vehicle_checks",
+  "frozen_before_search_tuning": "2026-09-28",
+  "budget": {
+    "full_evaluations": 4,
+    "seconds": 120
+  },
+  "limits": [
+    "new synthetic shapes, not surveyed sites or human CAD references",
+    "vehicle, dimensions and search configuration reused from prior corpus",
+    "mirrored and related shapes are correlated; counts are characterization, not optimality bounds"
+  ],
+  "cases": [
+    {
+      "id": "stepped_left",
+      "split": "development_v3",
+      "scenario": "stepped_left",
+      "path": "tests/fixtures/generation_shapes_v3/stepped_left.json",
+      "sha256": "f0f4b228ca2db1e9605215e75876988592c4c1e615b85b3fbac7f683deed6bb2",
+      "expectation": "characterize"
+    },
+    {
+      "id": "stepped_right",
+      "split": "development_v3",
+      "scenario": "stepped_right",
+      "path": "tests/fixtures/generation_shapes_v3/stepped_right.json",
+      "sha256": "6e1295efab4561e7cd57b03cf1aee6bdfe51be4d883ea13a2d389b48c474e72a",
+      "expectation": "characterize"
+    },
+    {
+      "id": "deep_rear_court",
+      "split": "development_v3",
+      "scenario": "deep_rear_court",
+      "path": "tests/fixtures/generation_shapes_v3/deep_rear_court.json",
+      "sha256": "ae801c6aadd31ee17eb89f9ecef112546851797a204fb80c1c4a2226c794c44c",
+      "expectation": "characterize"
+    },
+    {
+      "id": "central_pillar",
+      "split": "development_v3",
+      "scenario": "central_pillar",
+      "path": "tests/fixtures/generation_shapes_v3/central_pillar.json",
+      "sha256": "43348a368d9ca0eaf0aea5b9406317194cbcd487e56a7695fb2276d62b238079",
+      "expectation": "characterize"
+    },
+    {
+      "id": "offset_neck",
+      "split": "holdout_v3",
+      "scenario": "offset_neck",
+      "path": "tests/fixtures/generation_shapes_v3/offset_neck.json",
+      "sha256": "f8e099bb2742fc2357805590ce3358cb58f225a2b9bcc18f610bb7024e55c4e1",
+      "expectation": "characterize"
+    },
+    {
+      "id": "rotated_taper",
+      "split": "holdout_v3",
+      "scenario": "rotated_taper",
+      "path": "tests/fixtures/generation_shapes_v3/rotated_taper.json",
+      "sha256": "d46435408557e40a4567e75402ac16bebe7aea092923c4105b79b6f01f3841fa",
+      "expectation": "characterize"
+    },
+    {
+      "id": "narrow_strip",
+      "split": "negative",
+      "scenario": "narrow_strip",
+      "path": "tests/fixtures/generation_shapes_v3/narrow_strip.json",
+      "sha256": "18eeabd118f6275d873872680f3793eeaf576575715e2008264b09c1d1a56b5d",
+      "expectation": "reject"
+    },
+    {
+      "id": "gate_blocked",
+      "split": "negative",
+      "scenario": "gate_blocked",
+      "path": "tests/fixtures/generation_shapes_v3/gate_blocked.json",
+      "sha256": "7079de0fd06e4431e30b031534320ad3a7639fa9da5e9f05306eb25bcd1de672",
+      "expectation": "reject"
+    }
+  ]
+}

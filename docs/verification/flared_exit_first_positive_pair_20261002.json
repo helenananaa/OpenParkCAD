@@ -1,0 +1,51 @@
+{
+  "status": "first_flared_exit_positive_pair_independently_verified_complete_comparison_pending",
+  "case": "exit_width_3_angle_0",
+  "paired_outcomes_verified": 2,
+  "planned_total_outcomes": 16,
+  "capacity_gain_on_this_input": 19,
+  "outcomes": {
+    "control": {
+      "accepted_stalls": 0,
+      "gates": {
+        "graph": false,
+        "maneuver": false,
+        "site_constraints": false,
+        "engineering": false,
+        "operational": false,
+        "road_complete": false,
+        "vehicle_stall_and_site_preserved": true,
+        "locks": true
+      },
+      "layout_identity": "68556f555cde88ceda4ab07e9ad283569faad041cb4121e9495cf439045c30f4"
+    },
+    "prototype": {
+      "accepted_stalls": 19,
+      "gates": {
+        "graph": true,
+        "maneuver": true,
+        "site_constraints": true,
+        "engineering": true,
+        "operational": true,
+        "road_complete": true,
+        "vehicle_stall_and_site_preserved": true,
+        "locks": true
+      },
+      "layout_identity": "ad9fe97fa0d61dc957dbb2bb0256b523649415c3a9e831460f8f2c5192ca1edf"
+    }
+  },
+  "artifacts": {
+    "output/flared-exit-proposal-20261002/paired-protocol.json": "5890c426fd66396fad381559f22c24bf14dff3072ce85b7baeee6214cc654718",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_3_angle_0.json": "c49ddcf84637442f5e4e9803532222228c03e0ad4ad6790f15c1e6395a7d1f45",
+    "output/flared-exit-proposal-20261002/paired-results/exit_width_3_angle_0--control.json": "cb666d1192ecd098fb6881d2daf59b9f9a3aad46e6b98a974eed60225247687b",
+    "output/flared-exit-proposal-20261002/control-source-hashes.json": "79fac47aefb3e1ebee04a05f83c1b85346e531f927afabada74ff6c799860630",
+    "output/flared-exit-proposal-20261002/paired-results/exit_width_3_angle_0--prototype.json": "9df26485c390e13373ba2078ef12b01f6606f7e337f84afeeb18a5abe7568458",
+    "output/flared-exit-proposal-20261002/prototype-source-hashes.json": "9933620a9e4ad62c82094b6ea3a2486972af084713ed61bc8127ed45031aee84"
+  },
+  "limits": [
+    "Same known synthetic development input and equal declared budget, one pair only",
+    "No independent capacity optimum, speedup or real-site quality conclusion",
+    "Other cases, rotation admission, full regression and delivery qualification remain pending",
+    "No integration"
+  ]
+}

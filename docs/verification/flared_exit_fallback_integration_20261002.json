@@ -1,0 +1,34 @@
+{
+  "status": "qualified_flared_exit_fallback_integrated_exact_source_installed_delivery_pending",
+  "source_inputs": 270,
+  "changed_production_files": [
+    "openparkcad/topology_generators/parallel_ladder.py"
+  ],
+  "added_test_files": [
+    "tests/test_flared_dedicated_exit.py"
+  ],
+  "full_tests": 1075,
+  "coverage_percent_combined_lines_branches": 84.86973503173405,
+  "paired_outcomes": 16,
+  "corpus_cases": 39,
+  "corpus_accepted_cases": 35,
+  "capacity_floor_regressions": 0,
+  "transform_count_differences": 0,
+  "root_bytes_match_fully_qualified_source": true,
+  "artifacts": {
+    "output/flared-exit-integrated-20261002/integrate.py": "5963a88ae5409127852a0d914f4f3ecda56f4de70e42c638f45e5dc8bfca60fe",
+    "docs/verification/flared_exit_fallback_full_regression_audit_20261002.json": "b34201e0731ed0a59600b236402e7b9b296c48e088448312dc75c08f672d7b03",
+    "docs/verification/flared_exit_fallback_paired_audit_20261002.json": "cb6ea2e7e60341c7257e62cc672dc791c34d5bd59c2a7a7752ab76ab71badf79",
+    "docs/verification/flared_exit_fallback_corpus_final_audit_20261002.json": "49a9e5c9e43828bda69fe9c9711f472567e1d3ee8c2a8ceea978f7f2895ba29e",
+    "docs/verification/flared_exit_fallback_corpus_final_20261002.json": "0c149b54f2675e56f2c400c3c95c7e63fdad9c5b6b02aa0243c319e877cb6b26",
+    "output/flared-exit-integrated-20261002/before-source-hashes.json": "79fac47aefb3e1ebee04a05f83c1b85346e531f927afabada74ff6c799860630",
+    "output/flared-exit-integrated-20261002/qualified-source-hashes.json": "b90a2c5ba5c0f69baf168665549874fdca7e7b4460c30ec4896c856bacbb2f2f",
+    "output/flared-exit-integrated-20261002/git-status-before.txt": "8bd636a4f250774c903ef520e6ba42be37879d81931b7d600cd8c8797e0a92d4",
+    "output/flared-exit-integrated-20261002/backup/openparkcad/topology_generators/parallel_ladder.py": "56da5d2f95aa905e1f554d19d3116ae9cb66b4ef798fb7868ed9e27a7b857d27"
+  },
+  "limits": [
+    "Exact source transfer after independent qualification; updated installed package and CLI solves still pending",
+    "Previously observed synthetic corpus, no field or independent optimum oracle",
+    "Unrelated working tree preserved; no commit, push or publication"
+  ]
+}

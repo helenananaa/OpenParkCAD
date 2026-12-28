@@ -1,0 +1,35 @@
+{
+  "status": "rotation_pair_independently_audited_passed_not_integrated",
+  "source_inputs": 265,
+  "targeted_tests": 12,
+  "rows": [
+    {
+      "case": "unseen_narrow_wing_obstacle",
+      "count": 17,
+      "seconds": 34.53627599999891
+    },
+    {
+      "case": "unseen_narrow_wing_obstacle_rotated61",
+      "count": 17,
+      "seconds": 29.251968699994904
+    }
+  ],
+  "artifacts": {
+    "output/rotation-stable-fallback-20260930/probe.py": "c945f987bd96bd68ad93c66d8130f73c6ba0c35ebbe915b3bfbf3498aa57e876",
+    "output/rotation-stable-fallback-20260930/audit_probes.py": "d57321a428183fb0047bb49bf325b5ba50b78142acabdffe67214f840caffb37",
+    "output/rotation-stable-fallback-20260930/prototype-hashes.json": "7dee0e49bdd98bc106c35ae60c71139665a97dbca0db7f5c948590291f7a04ba",
+    "output/rotation-stable-fallback-20260930/contracts-final.xml": "fcefa299892b2ee90ca5a74bf54b3d90b6f06220454c495002af5d4c2f6c64db",
+    "output/shared-gate-portfolio-20260930/baseline-hashes.json": "76947ab5c6fb4b96c034a59c13b9f4b475ba8b8e974c816189c4500d262ee286",
+    "output/rotation-stable-fallback-20260930/probe-results/unseen_narrow_wing_obstacle.json": "a2bdcff0d17a31a06b94d11290a2ba7821fa8da809f36cc84ce4e10fb765a61f",
+    "output/rotation-stable-fallback-20260930/probe-results/unseen_narrow_wing_obstacle.log": "7743b44f7adfe805c6b9f6de73919e0ee29b55e962fcd72b8e3ec7500870aca3",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_narrow_wing_obstacle.json": "6fc25583c92a9cd6676eb53ffd3e663b1c1d7503aeb13092cf6ca28a92548706",
+    "output/rotation-stable-fallback-20260930/probe-results/unseen_narrow_wing_obstacle_rotated61.json": "c2958a925cb9472c4415eb0895e681794bd7a244e4ff2702be1ba2f5c6116d9b",
+    "output/rotation-stable-fallback-20260930/probe-results/unseen_narrow_wing_obstacle_rotated61.log": "558ac21d0c0064b8bda24a2372ed883fc5ae9d2d91e04b86370fb456a22e0911",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_narrow_wing_obstacle_rotated61.json": "95bd7d15576559ae7b8443ccad8c2bcdf9c75ad3159a8e41a457f9802d433ba2"
+  },
+  "limits": [
+    "observed synthetic development pair",
+    "no capacity optimum",
+    "broader admission and installed qualification pending"
+  ]
+}

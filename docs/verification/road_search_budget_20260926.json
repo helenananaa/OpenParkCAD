@@ -1,0 +1,112 @@
+{
+  "status": "targeted_regression_and_two_frozen_corpus_cases_passed",
+  "scope": "truthful attempted/completed counts and distinct search-limit causes; additive report fields",
+  "regression": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "56",
+    "time": "159.759",
+    "timestamp": "2026-09-26T12:15:52.556385+08:00",
+    "hostname": "DESKTOP-K6P66JD"
+  },
+  "source_hashes": {
+    "openparkcad/road_network_search.py": "690cac0b5a91ed2adfbc298165328bedc940fc0de532ce2d6c74c149a48822aa",
+    "tests/test_road_search_budget_reporting.py": "b4c0284e9b635e38a9c2bed719b5187da9297262b3e70a33f06547a3ad033035",
+    "tests/test_ladder_spacing.py": "bc1fd4c3ac91405fea5227de385aacc80d7ffeb6caf528f8db83f48156765af8"
+  },
+  "corpus": {
+    "scope": "parallel_ladder_search_with_complete_vehicle_checks",
+    "source": "synthetic",
+    "human_reference": "not_available",
+    "cells": 2,
+    "execution_errors": 0,
+    "negative_control_failures": 0,
+    "results": [
+      {
+        "case_id": "rear_notch",
+        "split": "holdout",
+        "repeat": 1,
+        "outcome": "valid",
+        "accepted_stalls": 18,
+        "road_status": "passed",
+        "road_coverage": 18,
+        "layout_identity": "d75fb8a7c67650fbef68b37f1ecd5b1203117a4182a3f37d82a6c7a0cf75bc87",
+        "elapsed_seconds": 48.3077616999999,
+        "counts": {
+          "generated": 14,
+          "deduplicated": 0,
+          "prefilter_passed": 8,
+          "retained": 8,
+          "terminal_attempts": 4,
+          "terminal_fallback_retained": 2,
+          "fully_evaluated": 4,
+          "attempted_evaluations": 4,
+          "verified": 4,
+          "incomplete": 4,
+          "not_evaluated": 0
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 48.25225209999917,
+          "max_full_evaluations": 4
+        },
+        "failures": {
+          "budget_exhausted": 4
+        }
+      },
+      {
+        "case_id": "gate_barrier",
+        "split": "negative",
+        "repeat": 1,
+        "outcome": "not_accepted",
+        "accepted_stalls": 0,
+        "road_status": null,
+        "road_coverage": 0,
+        "layout_identity": null,
+        "elapsed_seconds": 0.009752199999638833,
+        "counts": {
+          "generated": 12,
+          "deduplicated": 0,
+          "prefilter_passed": 0,
+          "retained": 0,
+          "terminal_attempts": 8,
+          "terminal_fallback_retained": 0,
+          "fully_evaluated": 0,
+          "attempted_evaluations": 0,
+          "verified": 0,
+          "incomplete": 0,
+          "not_evaluated": 0
+        },
+        "budget": {
+          "exhausted": false,
+          "exhaustion_reasons": [],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 0.0015647999989596428,
+          "max_full_evaluations": 4
+        },
+        "failures": {}
+      }
+    ]
+  },
+  "artifacts": {
+    "output/road-search-budget-20260926/tests.xml": "9774830ba164af4f55f450de986534f463c6f00d096a98f37c5e69e3eec9180d",
+    "output/road-search-budget-20260926/corpus/gate_barrier-1.json": "23f7339577de72dd9eb565603f44bc2addd3f639e71113d64600ae0a50c74034",
+    "output/road-search-budget-20260926/corpus/plan.json": "150532fb0ff3aeb94eecc43955825165ce74dcb5fc4fd6a99fa0a1127b55d8da",
+    "output/road-search-budget-20260926/corpus/progress.json": "4b5f7b1f39abcec39c38171e8b3ccec0d7e110303d9f54ec85f8478e3c058827",
+    "output/road-search-budget-20260926/corpus/rear_notch-1.json": "36ff6a301b2c4a116bc5f03ad7187778905f36cff81f6443698378b69bc56bcf",
+    "output/road-search-budget-20260926/corpus/summary.json": "505068ba799836626bdf2288708d7af00479d78ac7fe8f18486a1bf3a173ad7c",
+    "output/road-search-budget-20260926/corpus/source.zip": "50162a6ce83d6892d38f02ceb130ca3a6c120d64d46ca9df9f259456ef481053"
+  },
+  "limits": [
+    "synthetic cases; historical holdout labels are consumed development evidence",
+    "corpus run overlapped regression tests; no performance comparison claimed",
+    "previous 705-test full-suite and wheel predate these changes",
+    "no browser interaction qualification; raw report and review bundle retain fields"
+  ]
+}

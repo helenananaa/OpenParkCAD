@@ -1,0 +1,43 @@
+{
+  "status": "two_case_installed_original_cli_phase_profile_preflight_and_viewer_smoke_independently_verified",
+  "root_source_inputs": 271,
+  "root_bytes_unchanged": true,
+  "installed_package_inputs": 61,
+  "installed_schemas": 4,
+  "prepared_case_ids": [
+    "clipped_corner",
+    "sloping_rear"
+  ],
+  "planned_actual_solves": 2,
+  "actual_solves_executed": 0,
+  "smoke_nested_calls": 3,
+  "exclusive_wall_partition_verified": true,
+  "predecessor_identity_verified": true,
+  "predecessor_identity": {
+    "ProcessId": 52680,
+    "CommandLine": "\"D:\\anaconda\\python.exe\" -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\lateral-regression-serial-v2-20261002\\run.py",
+    "CreationTicks": "639265460336227190"
+  },
+  "predecessor_state": {
+    "stage": "postproposal-pairs",
+    "worker_pid": 55576,
+    "helper": "output/lateral-postproposal-pairs-20261002/run.py"
+  },
+  "artifacts": {
+    "output/whole-cli-phase-profile-v2-20261002/preflight.py": "73ed7067f6481a5f3ecff03294058c9a57d034bd4277d95be2bad27f74191c66",
+    "output/whole-cli-phase-profile-v2-20261002/protocol.json": "554cdb52667e75436f6d2c3618cad108bdbeb08ff5bd609dc3ae7d1e0916c55c",
+    "output/whole-cli-phase-profile-v2-20261002/smoke-result.json": "21d4e89669167a84c373824013720a033310e298fd624c5825e359dae0d49211",
+    "output/whole-cli-phase-profile-v2-20261002/smoke/spans.json": "3398779347945cf128c1d721ccb48b35ec9ca9eadd54d290930c9dbe1c5dc6b1",
+    "output/whole-cli-phase-profile-v2-20261002/smoke/review.html": "e40fda29e96fe3fdcf45048eac19f7082edc7b8d6ee46e00b3eae647400851ee"
+  },
+  "limits": [
+    "Two known synthetic inputs selected after previous results; diagnostic development evidence, no field or general latency claim",
+    "One invocation per input; no ABBA speed comparison or new performance improvement claim",
+    "Installed qualified271 baseline is measured regardless of whether isolated lateral275 is admitted",
+    "Original argument/result objects, vehicle geometry, margins, requested gates and120/60-second budgets with max4 evaluations",
+    "Span overhead may affect budget boundaries; fresh capacities and official identities are compared with retained historical results",
+    "Inclusive nested function timings overlap and must not be summed; exclusive wall partition is independently reconciled",
+    "Process CPU includes native worker threads; host is shared and unrelated system load is not controlled",
+    "No full solves while the existing qualification owner or any known heavy worker remains active; execution failure stops without retry"
+  ]
+}

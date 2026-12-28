@@ -1,0 +1,37 @@
+{
+  "status": "integrated_ux_wheel_and_installed_contracts_verified_browser_delivery_pending",
+  "source_inputs": 269,
+  "full_tests": 1065,
+  "installed_targeted_tests": 15,
+  "package_files_matched": 61,
+  "schemas_matched": 4,
+  "runtime_assets": 2,
+  "cli_view_exports": 2,
+  "installed_viewer_bytes_equal_browser_verified_source": true,
+  "wheel": "output/review-budget-complete-20261002/dist/openparkcad-0.3.0-py3-none-any.whl",
+  "wheel_sha256": "19553f89bc4c730b724cfc9bea55ef4fa18cd70e54bb0f35d9d4c06c886b44ab",
+  "artifacts": {
+    "output/review-budget-complete-20261002/qualify_wheel.py": "63a908f4e84f8e3f044c5cf487d4488663864ba9ecb6ea6c9c8274b4fceaa011",
+    "docs/verification/review_budget_viewer_integration_20261002.json": "d734533621fa05594e2658db64bd712454df5424b80dbea9ebf9aaeb0661bacf",
+    "docs/verification/review_budget_viewer_full_regression_20261002.json": "52214322f8b6e2f4ac58c502183c79f3420bba5ff7350f10362b8789cfbbd617",
+    "output/review-budget-complete-20261002/dist/openparkcad-0.3.0-py3-none-any.whl": "19553f89bc4c730b724cfc9bea55ef4fa18cd70e54bb0f35d9d4c06c886b44ab",
+    "output/review-budget-complete-20261002/installed-contracts.xml": "e9b6e1fdaa99f51d06f7a358a92d2d96ea4d7e94dc665ce4e551feef49dc365e",
+    "output/review-budget-complete-20261002/ux-wheel-build.log": "3ec5a663683612afcf227e91123810ab639879db7e2378deb280cad0db44abc4",
+    "output/review-budget-complete-20261002/ux-wheel-install.log": "bf361e50a13507dcf61ba1147a187b2e6e0deafc03867447c5937db22c3f1ee8",
+    "output/review-budget-complete-20261002/installed-review-contracts.log": "c58d0204bca92b2f29b4d69fec3f8adb9783edd446a81804b020bc9c895d054f",
+    "output/review-budget-complete-20261002/installed-view-current.log": "8b6fc37c84244dd5bdab43fc7afa07ba1732ad6175fe8e45f8a7d30bb9e4a0b7",
+    "output/review-budget-complete-20261002/installed-view-stale.log": "cc38921a395367baeeeeb22b1115dafaaac2e0e8c58783205b4e9164c3ff97f1",
+    "output/review-budget-complete-20261002/installed-viewer/current/index.html": "ae60c1200c4f9dc56e4587a51c078fa3cd98349b99329d5946af6fdae7fc98ec",
+    "output/review-budget-complete-20261002/installed-viewer/current/review.css": "4e2e2f8df2c8378ac9893167fddd77301f1342b910bb89f08ff485dbd9fd0538",
+    "output/review-budget-complete-20261002/installed-viewer/current/review.js": "95c87a4b607112c2f62aba4d68f0d6c62776fd573082aa616b6f54f8235bf478",
+    "output/review-budget-complete-20261002/installed-viewer/stale/index.html": "24328535834a80f451889b0dbbd05ab2de1d91841c3874d1299cfe57f8980920",
+    "output/review-budget-complete-20261002/installed-viewer/stale/review.css": "4e2e2f8df2c8378ac9893167fddd77301f1342b910bb89f08ff485dbd9fd0538",
+    "output/review-budget-complete-20261002/installed-viewer/stale/review.js": "95c87a4b607112c2f62aba4d68f0d6c62776fd573082aa616b6f54f8235bf478"
+  },
+  "limits": [
+    "Single development environment with existing dependencies reused",
+    "Controlled status fixtures; no new 16-case algorithm delivery run",
+    "Installed viewer live rendering remains pending",
+    "No real-site benchmark, clean-machine qualification, commit or publication"
+  ]
+}

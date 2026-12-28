@@ -1,0 +1,77 @@
+{
+  "status": "current_source_characterization_completed_no_prototype",
+  "source_inputs_unchanged": 246,
+  "cases": [
+    {
+      "case_id": "usable_exit_first",
+      "valid": true,
+      "accepted_stall_count": 62,
+      "seconds": 29.20609350000086,
+      "layout_identity": "6f46aff75d177a4c7dfc383520d4a59a14e611ae0455d2a539ab0c923948fc8d",
+      "gates": {
+        "graph": true,
+        "maneuver": true,
+        "site_constraints": true,
+        "engineering": true,
+        "operational": true,
+        "road_complete": true,
+        "vehicle_stall_and_site_preserved": true,
+        "locks": true
+      }
+    },
+    {
+      "case_id": "usable_exit_third",
+      "valid": false,
+      "accepted_stall_count": 0,
+      "seconds": 45.73016869999992,
+      "layout_identity": "fc5995dd1f01eadfdc42d51d72b23cfb372769ec5b957a9fd33df8f869d70ed6",
+      "gates": {
+        "graph": false,
+        "maneuver": false,
+        "site_constraints": false,
+        "engineering": false,
+        "operational": false,
+        "road_complete": false,
+        "vehicle_stall_and_site_preserved": true,
+        "locks": true
+      }
+    },
+    {
+      "case_id": "third_exit_blocked",
+      "valid": false,
+      "accepted_stall_count": 0,
+      "seconds": 0.02815819999887026,
+      "layout_identity": "ad9c4667caff3fb44857e96120e8bfad979a1d4b03b04c6fefa17fbf0ed777a9",
+      "gates": {
+        "graph": false,
+        "maneuver": false,
+        "site_constraints": false,
+        "engineering": false,
+        "operational": false,
+        "road_complete": false,
+        "vehicle_stall_and_site_preserved": true,
+        "locks": true
+      }
+    }
+  ],
+  "artifacts": {
+    "output/exit-admission-inputs-20260930/usable_exit_first.json": "6826e0d759ac7e2c25c349f881b569f6b5c6e5c94662a1fd7a58f929180ab6c0",
+    "output/exit-admission-inputs-20260930/baseline-results/usable_exit_first.json": "30e875db0dcbba372ed32f0787016b5cc1e6a4e6c54f4985a5798ce36fb16987",
+    "output/exit-admission-inputs-20260930/baseline-results/usable_exit_first.log": "5682954238142cf6fa4a6031c83b95bbb6a9c6b996e9f076541d6d3163443815",
+    "output/exit-admission-inputs-20260930/usable_exit_third.json": "3af63e8b77d262826442e285efbf76ed7770b009530de0c3047ef5e607a8aa88",
+    "output/exit-admission-inputs-20260930/baseline-results/usable_exit_third.json": "062c8c53a36b74fa448763832e3cd89aa763464272d2849ec2ebec3976540bb6",
+    "output/exit-admission-inputs-20260930/baseline-results/usable_exit_third.log": "2bfd702c431558b90bc6c74ef8c573ea65108d5ec4c39d8af1e78da0d0f7e0cf",
+    "output/exit-admission-inputs-20260930/third_exit_blocked.json": "5ef612247fe5e82442d40310dc88f749c680ca7418511d9e55b8123c12635b4c",
+    "output/exit-admission-inputs-20260930/baseline-results/third_exit_blocked.json": "a7cd7147bbf6093609849c038ff9ef0b1fa71bd3003977f1f31c1c4e177cac36",
+    "output/exit-admission-inputs-20260930/baseline-results/third_exit_blocked.log": "1c9c539e0f1af283404075bec398e1adf427f6acf961c2fc5783e220bc49cd72",
+    "output/exit-admission-inputs-20260930/manifest.json": "8a66c541476bdbb66254a807a5fae5a8fc6d6d241b696207a059363d7e3d8a6a",
+    "output/exit-admission-inputs-20260930/state.json": "a6795f79f5e49a739997b97a59d87e2c9da574694e6cb8ceedd8d2b28a3fdaad",
+    "output/exit-admission-inputs-20260930/characterize.py": "1b11821a85c3a2982b7ce7baf8e2f203ba60cd5f099d5c19a47d08cc1f6f78d6",
+    "output/dedicated-exit-qualified-20260930/full-source-hashes.json": "8d84db98f462e931543a2729c2cd723f525aec97e8423cdf0f95c9e35175e713"
+  },
+  "limits": [
+    "Algorithm-informed synthetic development cases; no human or real-site capacity oracle.",
+    "Single bounded solve per case; rejection is not an infeasibility proof.",
+    "No proposed change, capacity optimality or timing improvement is implied."
+  ]
+}

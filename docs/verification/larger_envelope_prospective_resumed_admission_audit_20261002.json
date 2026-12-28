@@ -1,0 +1,90 @@
+{
+  "status": "prospective_neighborhood_independently_audited_passed_not_integrated",
+  "pairs": [
+    {
+      "case": "neighbor_clipped_gate_offset",
+      "control": 75,
+      "prototype": 75
+    },
+    {
+      "case": "neighbor_left_step_offset",
+      "control": 54,
+      "prototype": 89
+    },
+    {
+      "case": "neighbor_wing_obstacle",
+      "control": 25,
+      "prototype": 25
+    },
+    {
+      "case": "neighbor_mixed_gate_wing",
+      "control": 0,
+      "prototype": 19
+    },
+    {
+      "case": "neighbor_wing_obstacle_rotated47",
+      "control": 25,
+      "prototype": 25
+    },
+    {
+      "case": "neighbor_mixed_gate_wing_rotated193",
+      "control": 0,
+      "prototype": 19
+    }
+  ],
+  "accepted_cases": {
+    "control": 4,
+    "prototype": 6
+  },
+  "capacity_losses": [],
+  "transform_count_differences": [],
+  "admission_policy": "After prior contracts and repeated probes, compare fixed root and candidate sources serially under identical budgets; retain all positive control capacities and all physical acceptance gates; require each rigid transform pair to match counts within each lane. No predeclared optimum.",
+  "artifacts": {
+    "output/prospective-repair-neighborhood-20261001/cases/neighbor_clipped_gate_offset.json": "362e481a053be6b2065e3c0e3b8c699eb13ac65a9ded0252f052c2b790b8de67",
+    "output/larger-envelope-prospective-20261001/control-hashes.json": "76947ab5c6fb4b96c034a59c13b9f4b475ba8b8e974c816189c4500d262ee286",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_clipped_gate_offset-control.json": "970301302aaa9d77efe2ee29f2ecf2cd097e6779455ef86fbec77a2a15599cda",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_clipped_gate_offset-control.log": "46bff8d61db7ed6fa0767c6128f02f5db63acf19062476e1466946d575914cdb",
+    "output/larger-envelope-cache-20261001/prototype-hashes.json": "7d64ea1d05121945678b665c65488477bb776d2f894d6377deb5a56060453075",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_clipped_gate_offset-prototype.json": "be8dd3f5bb52720ac71f124e84f8275f146dba8be0479b377630bb8517121591",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_clipped_gate_offset-prototype.log": "391992547b640a714409eace812513361635dd7cad6db86d84ad47b02b185dfd",
+    "output/prospective-repair-neighborhood-20261001/cases/neighbor_left_step_offset.json": "608fa425a133632e31e10e0f54deb010e55f8f85da4505f288a7730bcb47f428",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_left_step_offset-prototype.json": "357b8c0133f8b4c7cbfec6ee5bf68ab9a8d8c6a6687320712558245527c77600",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_left_step_offset-prototype.log": "7564fe01253489e74d3d4f77963fe18d57c11d9ebdd1762a3fae231c2c54753b",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_left_step_offset-control.json": "fbe73f980e4b8784be4beb975ade0f6a39f1c0fbc9ff0cc0820cd896bed8ea6f",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_left_step_offset-control.log": "eb8b3e51f7401f0e700cebcb6232730970f9ede97eb73f4770b358e5cdb4ec5f",
+    "output/prospective-repair-neighborhood-20261001/cases/neighbor_wing_obstacle.json": "fefdac7f595e91e0cd9089d17cb2872970744cf4bcc95ea5aa0b3d8038477f3d",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_wing_obstacle-control.json": "75b1d11987d9b9decf881827e96d8200ec026a811d52d4a6d353ad236b1d72bc",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_wing_obstacle-control.log": "2abacccfa006ec5e53f04f1978e14636c6ddf7adac9c6c71779a8362900a7ce8",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_wing_obstacle-prototype.json": "5717cf93eddd0400c6975ed830610b534b95972ea0f1977f42cd731cb92e66b6",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_wing_obstacle-prototype.log": "ee4a7e2cdcdc9649dfa71c4268f693c4507a25fb5c9b542b094b39c236c917f5",
+    "output/prospective-repair-neighborhood-20261001/cases/neighbor_mixed_gate_wing.json": "d6e7a9ad36cecfce6ad5473001f322b0d0282a466751271a747124edeb1dd735",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_mixed_gate_wing-prototype.json": "ffbbb81495ca559fa525bdf8207ddc5f2e3aa208e9bb3ad1915185abdcc13372",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_mixed_gate_wing-prototype.log": "d11a6de0e5207fd64a7e173e67ba97000def8e91203c1f5aaeaa3031aa21f90d",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_mixed_gate_wing-control.json": "2b46c26acc12e54052a8d078c51547358557d7f99e2a9800af9da78017dff062",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_mixed_gate_wing-control.log": "6179f7f3edecc0e0da3fc28ba2448428fbf17f67d667609fec2ea6fae5477c8c",
+    "output/prospective-repair-neighborhood-20261001/cases/neighbor_wing_obstacle_rotated47.json": "bc1caae87cb352b85af41f04b238ac16aead7487a16963a67d5ed802e05940e4",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_wing_obstacle_rotated47-control.json": "0d89f811efdd45f883b090f7dbac1e0cbeb4272a5f9608dcaed82e6446f71f0f",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_wing_obstacle_rotated47-control.log": "633b76cac2adbbb4e20f009a37a1abfda572a14d5e64c36681d0317654639367",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_wing_obstacle_rotated47-prototype.json": "7b8fbc66ad3272b550d53e5ecdd89b50569d3f11913434d2b5021df9f0bfdbe4",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_wing_obstacle_rotated47-prototype.log": "76fcfd4d310198a23d07a33b49666f7642da56b55a03d725e0ce856fb2583e96",
+    "output/prospective-repair-neighborhood-20261001/cases/neighbor_mixed_gate_wing_rotated193.json": "7b0098c1b7dbbb43e18599ff7e44997d2d74014f49a7541ac1b08454f77e7a8e",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_mixed_gate_wing_rotated193-prototype.json": "59fcefbaeabfa90b8d116631551e1337ed53a7be0d40a6114649c17ef787f1e8",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_mixed_gate_wing_rotated193-prototype.log": "ed5fdca80ffef94aeefb81026232bcd1165b1d310a400e1162228b56f75bb3a2",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_mixed_gate_wing_rotated193-control.json": "985fde46679f8144dd88f46ebeb46da7a516bef7b07045846a81bf7ac5af1c19",
+    "output/larger-envelope-prospective-resumed-20261002/results/neighbor_mixed_gate_wing_rotated193-control.log": "63193b376058a08f0dd93fcab54252108f96d1a831bdb776bad5301365f39fd4",
+    "output/larger-envelope-prospective-resumed-20261002/manifest.json": "65842ad2245ed8c5f8917d1f768ac71bb44f94b7207e52f71eed6f695f6bee39",
+    "output/larger-envelope-prospective-resumed-20261002/outcomes.json": "3e557e29e3913e51ce0a608d5ccb62bab0926bb8906551888bb3f0aac936b8e8",
+    "output/larger-envelope-prospective-resumed-20261002/queue-hashes.json": "4af61275d72aba201247b09484b6889315211aa4c50337cf4017686d72a23535",
+    "output/shared-gate-portfolio-20260930/baseline-hashes.json": "76947ab5c6fb4b96c034a59c13b9f4b475ba8b8e974c816189c4500d262ee286",
+    "output/larger-envelope-prospective-resumed-20261002/audit.py": "85430c1c37c87ede17999eac11a106014088bac9c7dce0568ff24ffbbd776ac7",
+    "output/larger-envelope-prospective-resumed-20261002/run.py": "796507dd462dcd7dcc31732b5af9e2942edbc0ffcd480a781591a3f89a53e440",
+    "output/larger-envelope-prospective-resumed-20261002/recovery.json": "a6dd02c2d08e6080593fae76ab627c0bbc559e9f856e8b7c7e04c5b2c0c46ee2"
+  },
+  "limits": [
+    "Six purpose-designed synthetic derivatives; no independent field or human benchmark",
+    "Both lanes subject to the predeclared transform-count policy; control defects retained",
+    "One run per lane per case; no general speedup or repeat stability claim",
+    "Production physical gates audited; no independent physics implementation",
+    "No global optimum, full product qualification or integration claim"
+  ]
+}

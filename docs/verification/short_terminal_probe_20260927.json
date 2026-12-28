@@ -1,0 +1,33 @@
+{
+  "status": "synthetic_probe_complete_no_capacity_lift",
+  "scope": "boundary-derived shorter terminal geometries omitted after valid full-depth seeds",
+  "cases": {
+    "rear_notch": {
+      "shorter_geometries": 2,
+      "accepted_complete_journeys": [8, 6],
+      "current_official_complete_journeys": 18
+    },
+    "two_obstacles": {
+      "shorter_geometries": 5,
+      "accepted_complete_journeys": [11, 7, 2],
+      "rejected_empty_catalogs": 2,
+      "current_official_complete_journeys": 39
+    }
+  },
+  "artifacts_sha256": {
+    "output/generation-trigger-20260927/short_terminal_probe.py": "4c0d9173bcf6fc5d25eb73218be64b335feb88f0283eb2ab22981cd9aff90f50",
+    "output/generation-trigger-20260927/short-terminal-probe.json": "30f753871a9b7f85fb61f9cc310938d0c7301fb83650e72a8ae7f36749defcef"
+  },
+  "input_sha256": {
+    "tests/fixtures/generation_quality/rear_notch.json": "7767d7197644c1d606a66e6c3b2232b343755c785f246d8283ef7c21835d57ce",
+    "tests/fixtures/generation_quality/two_obstacles.json": "93cacc8a192c63d2ab643601efd04310655989633313dc4ca934fdc8a8b60293",
+    "openparkcad/topology_generators/parallel_ladder.py": "da715bb9fd37371a6b9fd66e48fe53175bef01acc4aeda19f7b851340e3c69d3",
+    "openparkcad/ladder_repair.py": "a9bd050cf2c32dad4001c22516d453ff83d6c416d0f26c7862e04c3546d475d9"
+  },
+  "limits": [
+    "two previously consumed synthetic fixtures, not independent real sites",
+    "only the first four boundary-derived terminal positions per retained base candidate were considered",
+    "shorter layouts were evaluated individually, outside the normal candidate cap and shared refinement budget",
+    "no general conclusion that shorter terminals cannot help other geometries"
+  ]
+}

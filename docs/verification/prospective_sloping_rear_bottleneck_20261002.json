@@ -1,0 +1,128 @@
+{
+  "status": "prospective_sloping_rear_road_connectivity_bottleneck_observed_not_optimized",
+  "case_id": "sloping_rear",
+  "accepted_stalls": 39,
+  "source_inputs": 270,
+  "complete_candidates": 4,
+  "failed_connectivity_candidates": 3,
+  "failed_candidate_seconds": 99.91294769999877,
+  "same_road_skeleton_spacing_variant_slots": [
+    2,
+    4
+  ],
+  "rows": [
+    {
+      "slot": 1,
+      "skeleton_id": "road-skeleton-1:0ab4d1d2bce45ed7e8b483f1dcfb74b4256ae953cbd93bb7b4131e8cccb6080a",
+      "candidate_id": "skeleton-road-skeleton-1:0ab4d1d2bce45ed7e8b483f1dcfb74b4256ae953cbd93bb7b4131e8cccb6080a",
+      "spacing": null,
+      "valid": false,
+      "returned_stalls": 44,
+      "accepted_stalls": 0,
+      "seconds": 24.099594600000273,
+      "repair_reason": "full_layout_validation_failed",
+      "final_validation": {
+        "geometry_preserved": true,
+        "road_status": "failed",
+        "stall_coverage": 0,
+        "stall_count": 44,
+        "pose_graph_entry_to_exit_reachable": false,
+        "pose_graph_entry_reachable_parking_start_count": 12,
+        "pose_graph_exit_reachable_parking_exit_count": 23,
+        "pose_graph_stall_count_with_both_road_legs": 0,
+        "engineering_valid": false
+      },
+      "parking_failures_in_last_round": 0
+    },
+    {
+      "slot": 2,
+      "skeleton_id": "road-skeleton-1:380f53fc602adf997329c3f19ac0c6cf2272f1d86c317cb15d2144e85be7b826",
+      "candidate_id": "spacing-de791e46597a6978ccc1dba9",
+      "spacing": {
+        "base_skeleton_id": "road-skeleton-1:0ab4d1d2bce45ed7e8b483f1dcfb74b4256ae953cbd93bb7b4131e8cccb6080a",
+        "inter_aisle_gap_m": 0.65,
+        "stall_gap_m": 0.65
+      },
+      "valid": false,
+      "returned_stalls": 102,
+      "accepted_stalls": 0,
+      "seconds": 37.774538499998016,
+      "repair_reason": "full_layout_validation_failed",
+      "final_validation": {
+        "geometry_preserved": true,
+        "road_status": "failed",
+        "stall_coverage": 0,
+        "stall_count": 102,
+        "pose_graph_entry_to_exit_reachable": false,
+        "pose_graph_entry_reachable_parking_start_count": 32,
+        "pose_graph_exit_reachable_parking_exit_count": 36,
+        "pose_graph_stall_count_with_both_road_legs": 0,
+        "engineering_valid": false
+      },
+      "parking_failures_in_last_round": 0
+    },
+    {
+      "slot": 3,
+      "skeleton_id": "road-skeleton-1:9ad57a43291aea029c7de86a5de17e1099cc87acb4219482d3cac39f776db756",
+      "candidate_id": "skeleton-road-skeleton-1:9ad57a43291aea029c7de86a5de17e1099cc87acb4219482d3cac39f776db756",
+      "spacing": null,
+      "valid": true,
+      "returned_stalls": 39,
+      "accepted_stalls": 39,
+      "seconds": 14.321619700000156,
+      "repair_reason": null,
+      "final_validation": {
+        "geometry_preserved": true,
+        "road_status": "passed",
+        "stall_coverage": 39,
+        "stall_count": 39,
+        "pose_graph_entry_to_exit_reachable": true,
+        "pose_graph_entry_reachable_parking_start_count": 39,
+        "pose_graph_exit_reachable_parking_exit_count": 39,
+        "pose_graph_stall_count_with_both_road_legs": 39,
+        "engineering_valid": true
+      },
+      "parking_failures_in_last_round": 0
+    },
+    {
+      "slot": 4,
+      "skeleton_id": "road-skeleton-1:380f53fc602adf997329c3f19ac0c6cf2272f1d86c317cb15d2144e85be7b826",
+      "candidate_id": "spacing-93bb3d3482506d9ffd93303b",
+      "spacing": {
+        "base_skeleton_id": "road-skeleton-1:0ab4d1d2bce45ed7e8b483f1dcfb74b4256ae953cbd93bb7b4131e8cccb6080a",
+        "inter_aisle_gap_m": 0.65,
+        "stall_gap_m": 0.65,
+        "stall_start_phase": 0.75
+      },
+      "valid": false,
+      "returned_stalls": 102,
+      "accepted_stalls": 0,
+      "seconds": 38.03881460000048,
+      "repair_reason": "full_layout_validation_failed",
+      "final_validation": {
+        "geometry_preserved": true,
+        "road_status": "failed",
+        "stall_coverage": 0,
+        "stall_count": 102,
+        "pose_graph_entry_to_exit_reachable": false,
+        "pose_graph_entry_reachable_parking_start_count": 34,
+        "pose_graph_exit_reachable_parking_exit_count": 34,
+        "pose_graph_stall_count_with_both_road_legs": 0,
+        "engineering_valid": false
+      },
+      "parking_failures_in_last_round": 0
+    }
+  ],
+  "artifacts": {
+    "output/schedule-prospective-baseline-20261002/results/sloping_rear.json": "0cbea79c8b0bd71dbb3e81b9386f6b418689976a9275898a4d8d685a6e175a3f",
+    "output/schedule-prospective-baseline-20261002/results/sloping_rear.log": "b97dbae74c864be6d2d202855b5a92b2b105a8f2e83175a918096a6e55e0b6ad",
+    "output/schedule-prospective-baseline-20261002/protocol.json": "f8dd0ca06117fd65cb35b36c5439fca8fcf191067ed04058dbb90eee0f458288"
+  },
+  "next_diagnostic": "After serialized baseline completes, inspect whether unchanged vehicle road-only connectivity checks can prioritize candidates or safely reuse repeated road checks; retain original acceptance and compare equal-budget solves",
+  "limits": [
+    "One purpose-designed synthetic input; not a whole-site capacity oracle",
+    "Road search failure does not prove mathematical infeasibility or justify hard pruning by itself",
+    "Same skeleton identity is evidence of repeated road geometry, not sufficient cache validity",
+    "No production algorithm, budgets or physical gates modified"
+  ]
+}

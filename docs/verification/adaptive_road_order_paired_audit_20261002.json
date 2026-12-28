@@ -1,0 +1,260 @@
+{
+  "status": "adaptive_prospective_pairs_independently_audited",
+  "cells_verified": 30,
+  "total_cells": 30,
+  "accepted_cells": 26,
+  "rejected_cells": 4,
+  "complete_case_pairs": 14,
+  "abba": {
+    "control": {
+      "wall_seconds": [
+        84.37346329999855,
+        76.17055949999849
+      ],
+      "cpu_seconds": [
+        77.3125,
+        74.703125
+      ],
+      "stall_counts": [
+        39,
+        39
+      ],
+      "mean_wall_seconds": 80.27201139999852
+    },
+    "prototype": {
+      "wall_seconds": [
+        65.60739169999943,
+        65.29587360000005
+      ],
+      "cpu_seconds": [
+        63.578125,
+        63.78125
+      ],
+      "stall_counts": [
+        90,
+        90
+      ],
+      "mean_wall_seconds": 65.45163264999974
+    }
+  },
+  "capacity_comparisons": [
+    {
+      "case_id": "sloping_rear",
+      "control_counts": [
+        39,
+        39
+      ],
+      "prototype_counts": [
+        90,
+        90
+      ],
+      "conservative_capacity_delta": 51
+    },
+    {
+      "case_id": "two_rear_notches",
+      "control_counts": [
+        84
+      ],
+      "prototype_counts": [
+        84
+      ],
+      "conservative_capacity_delta": 0
+    },
+    {
+      "case_id": "unequal_three_steps",
+      "control_counts": [
+        36
+      ],
+      "prototype_counts": [
+        36
+      ],
+      "conservative_capacity_delta": 0
+    },
+    {
+      "case_id": "long_island",
+      "control_counts": [
+        34
+      ],
+      "prototype_counts": [
+        34
+      ],
+      "conservative_capacity_delta": 0
+    },
+    {
+      "case_id": "offset_island_pair",
+      "control_counts": [
+        8
+      ],
+      "prototype_counts": [
+        8
+      ],
+      "conservative_capacity_delta": 0
+    },
+    {
+      "case_id": "offset_neck",
+      "control_counts": [
+        84
+      ],
+      "prototype_counts": [
+        84
+      ],
+      "conservative_capacity_delta": 0
+    },
+    {
+      "case_id": "narrow_exit_junction",
+      "control_counts": [
+        77
+      ],
+      "prototype_counts": [
+        77
+      ],
+      "conservative_capacity_delta": 0
+    },
+    {
+      "case_id": "asymmetric_shared",
+      "control_counts": [
+        37
+      ],
+      "prototype_counts": [
+        37
+      ],
+      "conservative_capacity_delta": 0
+    },
+    {
+      "case_id": "blocked_entry_control",
+      "control_counts": [
+        0
+      ],
+      "prototype_counts": [
+        0
+      ],
+      "conservative_capacity_delta": 0
+    },
+    {
+      "case_id": "subvehicle_exit_control",
+      "control_counts": [
+        0
+      ],
+      "prototype_counts": [
+        0
+      ],
+      "conservative_capacity_delta": 0
+    },
+    {
+      "case_id": "sloping_rear_rotated41",
+      "control_counts": [
+        39
+      ],
+      "prototype_counts": [
+        90
+      ],
+      "conservative_capacity_delta": 51
+    },
+    {
+      "case_id": "offset_island_pair_rotated127",
+      "control_counts": [
+        8
+      ],
+      "prototype_counts": [
+        8
+      ],
+      "conservative_capacity_delta": 0
+    },
+    {
+      "case_id": "narrow_exit_junction_rotated233",
+      "control_counts": [
+        77
+      ],
+      "prototype_counts": [
+        77
+      ],
+      "conservative_capacity_delta": 0
+    },
+    {
+      "case_id": "asymmetric_shared_rotated307",
+      "control_counts": [
+        37
+      ],
+      "prototype_counts": [
+        37
+      ],
+      "conservative_capacity_delta": 0
+    }
+  ],
+  "capacity_floor_failures": [],
+  "replication_floor_failures": [],
+  "fresh_pair_regressions": [],
+  "transform_count_differences": [],
+  "admitted_for_further_qualification": true,
+  "protocol_sha256": "1490e9a4a0f93bac3634129c81eff3926683860d1e0dd530e880023c290a42be",
+  "auditor_sha256": "e6790da3e21ae987c13ff83e3fcd625e10b548476aacec30a68bb99e1f9f2a44",
+  "artifacts": {
+    "output/adaptive-road-order-paired-20261002/results/sloping_rear-control-a1.json": "6e02e77ad57b53b7adb4e4e2a6404699aed5d9a6a638b95747f5c9789a277051",
+    "output/adaptive-road-order-paired-20261002/results/sloping_rear-control-a1.log": "5dd02925c7e2deeefd66f89ff3474c2908c4a6b058923b8763890c94145de592",
+    "output/adaptive-road-order-paired-20261002/results/sloping_rear-prototype-b1.json": "d6c9cb66988ca8c0feb6bf52cbe6d2986bcb439650397dbd8dcbd13e96df3715",
+    "output/adaptive-road-order-paired-20261002/results/sloping_rear-prototype-b1.log": "6098a6de158aee5e7fd56e51f65eb03a1a83868207900854b6a50f515840e9b8",
+    "output/adaptive-road-order-paired-20261002/results/sloping_rear-prototype-b2.json": "b93fc1ba38b04458db8bca35ea967e54bc11cc8ee82da08c86f6115821e4191b",
+    "output/adaptive-road-order-paired-20261002/results/sloping_rear-prototype-b2.log": "5d8edf85fc4442ac254560b160cc434e8fa6c0de8b4f30a8ce0177716bd760dc",
+    "output/adaptive-road-order-paired-20261002/results/sloping_rear-control-a2.json": "881538f86fe1860a0e3694b5c13e7d3d04f9c7eea07ff8f2e487f122ba564909",
+    "output/adaptive-road-order-paired-20261002/results/sloping_rear-control-a2.log": "91c42c7d74df1b2046521bf40599d198d49aaa5859ec2cb670b30145cdae02a0",
+    "output/adaptive-road-order-paired-20261002/results/two_rear_notches-prototype.json": "1cc2d9b77af434c243cd648ff0f3652c33c6c9c6259e4fd6ff4ba83f33b1c444",
+    "output/adaptive-road-order-paired-20261002/results/two_rear_notches-prototype.log": "eed921c8b2e54c828abb76ef45899d2b258efe61ec23cbd78c494612973f318c",
+    "output/adaptive-road-order-paired-20261002/results/two_rear_notches-control.json": "74c6e3acd73a41ef3491e79f275551af0818722ba2675d97d24e10f954b70422",
+    "output/adaptive-road-order-paired-20261002/results/two_rear_notches-control.log": "c657d02ace3cb5b8d000cc411fae3c9aab342f41e0d4708206b90f6cb38d48bd",
+    "output/adaptive-road-order-paired-20261002/results/unequal_three_steps-control.json": "f73cf5e44bbdc2729e4ac7f9594aa85602d6448b50473c5f31cbab3b838f6269",
+    "output/adaptive-road-order-paired-20261002/results/unequal_three_steps-control.log": "3ca72073a6082aa02b095957753708e3a0ed3f1baadfb8543f5a19225e6f0b28",
+    "output/adaptive-road-order-paired-20261002/results/unequal_three_steps-prototype.json": "34533b2f669896abf4a952dd2e9a93ee6035f3dee934dbe99e1db5db1c6c1861",
+    "output/adaptive-road-order-paired-20261002/results/unequal_three_steps-prototype.log": "f8918a6ec2dc41cb049bd942636315a982a37c152391eb8f74f2acfd7dab5a5a",
+    "output/adaptive-road-order-paired-20261002/results/long_island-prototype.json": "2248cd572447f87a6fef660450c7db21e7e792f461cd0f5cab1a5f0eaf973f2c",
+    "output/adaptive-road-order-paired-20261002/results/long_island-prototype.log": "06d2d484e605fc74032c33d0cbc586bbc2cce3dba6e66e86585d0b0f48ea5478",
+    "output/adaptive-road-order-paired-20261002/results/long_island-control.json": "c104087bf21e4622057407a90a67b06869baf587829d6ecbf55ff8b84b01651e",
+    "output/adaptive-road-order-paired-20261002/results/long_island-control.log": "d68aced305237b68f2da2d90ae3af7997f0766bab3952910bc7fab5e5dd1e9cb",
+    "output/adaptive-road-order-paired-20261002/results/offset_island_pair-control.json": "b4061ebcef589b355ad0a1ee2b367dd5ae537e143aba80f6f83cd349f5b0680e",
+    "output/adaptive-road-order-paired-20261002/results/offset_island_pair-control.log": "fdafda439abaf7383c91157c3e0cf19bd1fe38131c0cc0f3a3127df290df0a52",
+    "output/adaptive-road-order-paired-20261002/results/offset_island_pair-prototype.json": "da5f4cfb1590138d4455e35e1f5765aab178a093ea9678c82ca38fd4d46a321f",
+    "output/adaptive-road-order-paired-20261002/results/offset_island_pair-prototype.log": "79a9df42c8e5ac0cedd2d725f6d26d2e26b159cae7985725e38eb60823f763ed",
+    "output/adaptive-road-order-paired-20261002/results/offset_neck-prototype.json": "38a78b04b68f44cbead3fe57a53b1f13fecb96e79acf96c1627f8944c83b5c61",
+    "output/adaptive-road-order-paired-20261002/results/offset_neck-prototype.log": "05762ee394008d8b1e76b267b727c77f03e1d89352a75d7a8b148c7095de0804",
+    "output/adaptive-road-order-paired-20261002/results/offset_neck-control.json": "eccc4d07ddfee99e636c19adce1efc48d02e8072f13bbde624956a3f76619caa",
+    "output/adaptive-road-order-paired-20261002/results/offset_neck-control.log": "723eb1605861ae7a3f2045c9c9b6fbcb1298b4973b4b0ad2c14df4e7c3a54392",
+    "output/adaptive-road-order-paired-20261002/results/narrow_exit_junction-control.json": "8a01015cca89f0164d86b301dd78b4dc88f0c99441c42c77cf759fff650cc373",
+    "output/adaptive-road-order-paired-20261002/results/narrow_exit_junction-control.log": "4b7b47f62039c973768bdf2ebfffc7668369e7bb04a2584e857f71a302cfa344",
+    "output/adaptive-road-order-paired-20261002/results/narrow_exit_junction-prototype.json": "00e0c3cd3b1e0e0588924a55f78cfe62a803301c22c5de773221cbb2b635f86b",
+    "output/adaptive-road-order-paired-20261002/results/narrow_exit_junction-prototype.log": "1209992bfefcc55b9c4e629e9c9e5967c476bef4a332fe4ad279fc293e37ac43",
+    "output/adaptive-road-order-paired-20261002/results/asymmetric_shared-prototype.json": "d0df39abb3d7fa3673b04729ea08029154e457f4b10ab24319000f4169ff46ed",
+    "output/adaptive-road-order-paired-20261002/results/asymmetric_shared-prototype.log": "7d97774b33dd4a7bd157a98aab82537c65114d3949738733710238dee70c5829",
+    "output/adaptive-road-order-paired-20261002/results/asymmetric_shared-control.json": "4efad9a6e0fc201ea5901a6df0ebb721a42b99e0ba8c7c53693f0a2c87617fc8",
+    "output/adaptive-road-order-paired-20261002/results/asymmetric_shared-control.log": "cc88bc11ac7ff72d1e5869ce05f5927d62972d0bd69013010163abe268067ae4",
+    "output/adaptive-road-order-paired-20261002/results/blocked_entry_control-control.json": "c12b79087840f6078f7bfccb4f8013e1f834a1b428816e015e14fde4dd3c4de6",
+    "output/adaptive-road-order-paired-20261002/results/blocked_entry_control-control.log": "eb7337cd12ec747881f9ca3d87b7b149f4db4c6dac7064eae9726f45224916f7",
+    "output/adaptive-road-order-paired-20261002/results/blocked_entry_control-prototype.json": "150aa0beed18555ab6549889d1ff149c7dd6ff0b7842d96a9714fbca3571772b",
+    "output/adaptive-road-order-paired-20261002/results/blocked_entry_control-prototype.log": "a6e90b67972f25f9388236c23ee751842bb310fcd0ae53a48491685466bfaa0d",
+    "output/adaptive-road-order-paired-20261002/results/subvehicle_exit_control-prototype.json": "01556620eb49cdedfda6d47546923fadd37b50df0688e240597211e09694cb7d",
+    "output/adaptive-road-order-paired-20261002/results/subvehicle_exit_control-prototype.log": "2e1e8dd1313dc7cf8dd7a769aff28cc5edd137d54d08e26593d787365ce150e5",
+    "output/adaptive-road-order-paired-20261002/results/subvehicle_exit_control-control.json": "c0700f236e58e9385e042447ae09381937a40a8770bab9988a0dc6a04c8bf2fa",
+    "output/adaptive-road-order-paired-20261002/results/subvehicle_exit_control-control.log": "f37460ace0474d637c73bdae2d4389cd605dd40887b73c175248a78c44199694",
+    "output/adaptive-road-order-paired-20261002/results/sloping_rear_rotated41-control.json": "2db646abf02bc097cfcba5abde0655ed50a82c97fa994e59ef0533b435c91750",
+    "output/adaptive-road-order-paired-20261002/results/sloping_rear_rotated41-control.log": "a0cbd4d23e7c3056a9b1fda232f9be5959221a75bf5f793f39066f510b327425",
+    "output/adaptive-road-order-paired-20261002/results/sloping_rear_rotated41-prototype.json": "b442f5893681f128f0d69cfaba79f6a6e2170733ce09500e3b0b675f934bd803",
+    "output/adaptive-road-order-paired-20261002/results/sloping_rear_rotated41-prototype.log": "50c2d7ea28d6bd1800a9779a5aaae4e2b300966a30d5a212e2df2dfbb6e66ff1",
+    "output/adaptive-road-order-paired-20261002/results/offset_island_pair_rotated127-prototype.json": "66d9ea7b7cdd03eb53664ec283da98acc81c406985fa6f7e55dea92e1d25bc54",
+    "output/adaptive-road-order-paired-20261002/results/offset_island_pair_rotated127-prototype.log": "31f77c5735b6a9d656060750c8ad5ee03c83376b48b6f042c6557f5379238192",
+    "output/adaptive-road-order-paired-20261002/results/offset_island_pair_rotated127-control.json": "fda455a17592c9902079dd1d0d93b0f371915d484776aa9e11d9c3d80aad3a27",
+    "output/adaptive-road-order-paired-20261002/results/offset_island_pair_rotated127-control.log": "48dfa045ff6907e7b929f5619e5e4973f6dc6768231a59775c5cb45c0dfe1841",
+    "output/adaptive-road-order-paired-20261002/results/narrow_exit_junction_rotated233-control.json": "23e3a7b0fc02b664206addd8f147a2005ed5f3353ff718df6df2a42aa04f49ba",
+    "output/adaptive-road-order-paired-20261002/results/narrow_exit_junction_rotated233-control.log": "67b96f798790a2c51a592a47f5a2aa0ae20351bf783b5d51828492452d9f8b35",
+    "output/adaptive-road-order-paired-20261002/results/narrow_exit_junction_rotated233-prototype.json": "c6d8e29c62eebefdbf7ba55ced81381bcabd6fb745a1692d6b13401363572ede",
+    "output/adaptive-road-order-paired-20261002/results/narrow_exit_junction_rotated233-prototype.log": "d04c898471b6ba02e2d1f35423666717adfa69446594a04062dd04432aecefe0",
+    "output/adaptive-road-order-paired-20261002/results/asymmetric_shared_rotated307-prototype.json": "8613f869a3c6a6f453f0116de2e9519ba3a85bad95eda3ff74eb6138e5753e7b",
+    "output/adaptive-road-order-paired-20261002/results/asymmetric_shared_rotated307-prototype.log": "547b07a01636b26893962cb170ab744eedd3869af90a709cdeff96bfa94c6ccb",
+    "output/adaptive-road-order-paired-20261002/results/asymmetric_shared_rotated307-control.json": "2a6d34a7fc3844c1049162c95f4391a2747dbacd65297ce4e4caf7d6873fc2e7",
+    "output/adaptive-road-order-paired-20261002/results/asymmetric_shared_rotated307-control.log": "508ed51c3ef86233ab122c6cf47fd88d4a86b9cc7b777d0f473bc2a92362e9cf"
+  },
+  "limits": [
+    "Algorithm-aware synthetic validation; sloping rear and its rotation are tuning cases",
+    "Original120/60 budgets and four evaluations; original acceptance gates preserved",
+    "Normal capacity/replication losses are retained while all planned cells continue",
+    "Two controls and two prototypes in contiguous ABBA characterize one case only; no broad latency claim",
+    "Main integration, 39-case incumbent corpus, full regression and installed delivery not qualified for this new prototype"
+  ]
+}

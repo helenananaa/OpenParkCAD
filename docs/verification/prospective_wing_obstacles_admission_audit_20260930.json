@@ -1,0 +1,52 @@
+{
+  "status": "prospective_admission_independently_audited_failed",
+  "pairs": 8,
+  "runs": 16,
+  "source_inputs": {
+    "baseline": 250,
+    "prototype": 262
+  },
+  "summary": {
+    "pairs": 8,
+    "capacity_regressions": [],
+    "capacity_gains": [
+      "unseen_wide_two_shared",
+      "unseen_wide_entry_only",
+      "unseen_offset_entry_only",
+      "unseen_wide_entry_only_rotated147"
+    ],
+    "transform_capacity_differences": [
+      {
+        "case": "unseen_narrow_wing_obstacle_rotated61",
+        "origin": "unseen_narrow_wing_obstacle",
+        "lane": "baseline",
+        "accepted": 17,
+        "origin_accepted": 12
+      },
+      {
+        "case": "unseen_narrow_wing_obstacle_rotated61",
+        "origin": "unseen_narrow_wing_obstacle",
+        "lane": "prototype",
+        "accepted": 17,
+        "origin_accepted": 12
+      }
+    ],
+    "accepted_cases": {
+      "baseline": 5,
+      "prototype": 8
+    }
+  },
+  "receipt": "docs/verification/prospective_wing_obstacles_comparison_20260930.json",
+  "receipt_sha256": "9c13ef18bde7e20f8bece9fdf7b5299ab1eef2f99adcface8644e7349c59fa6e",
+  "artifacts": {
+    "docs/verification/prospective_wing_obstacles_comparison_20260930.json": "9c13ef18bde7e20f8bece9fdf7b5299ab1eef2f99adcface8644e7349c59fa6e",
+    "output/prospective-wing-obstacles-20260930/audit.py": "e92f03eb9d5d5305a3875ecbac3f221b69b42ab708c17c3474ecfdbf8fb2672d",
+    "output/prospective-wing-obstacles-20260930/manifest.json": "6969729107e2a04deb2f432490f8fed8cca96e593f59a7da8a4c5783600403b3"
+  },
+  "limits": [
+    "Six derived geometric/gate/obstacle configurations and two rigid-transform controls",
+    "No real-site/human reference, capacity oracle or physical-infeasibility inference",
+    "Audit inspects original physical checks; not an independent physics model",
+    "Full suite and installed delivery are separate qualification gates"
+  ]
+}

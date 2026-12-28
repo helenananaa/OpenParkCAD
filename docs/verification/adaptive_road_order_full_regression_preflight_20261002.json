@@ -1,0 +1,20 @@
+{
+  "status": "adaptive_full_regression_protocol_preflight_verified_not_launched",
+  "existing_test_identities_preserved": 1075,
+  "new_ordering_tests": 12,
+  "expected_tests": 1087,
+  "prototype_source_files_verified": 271,
+  "root_source_files_verified": 270,
+  "prototype_support_files_verified": 6,
+  "minimum_combined_coverage_percent": 80,
+  "complete_incumbent_admission_required": true,
+  "all_helpers_syntax_checked": true,
+  "pytest_launched": false,
+  "admitted_for_root_integration": false,
+  "protocol_sha256": "17d1e1d08b1a53559104aee5abaf9fece8f623f355121ea0faf22628cd459933",
+  "limits": [
+    "Frozen isolated prototype; main integration and installed delivery remain pending",
+    "Every existing test identity plus the 12 new ordering tests is required; count alone is insufficient",
+    "Unit and controlled fixtures do not establish field quality, optimal capacity or general solve latency"
+  ]
+}

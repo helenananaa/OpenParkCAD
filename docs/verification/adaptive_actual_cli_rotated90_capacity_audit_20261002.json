@@ -1,0 +1,90 @@
+{
+  "status": "actual90_stall_capacity_and_official_geometry_preserved_under_declared_rigid_copy",
+  "base_case": "sloping_rear",
+  "copy_case": "sloping_rear_rotated41",
+  "rotation_degrees": 41,
+  "translation_m": [
+    1800000,
+    -900000
+  ],
+  "completed_cli_calls": 4,
+  "geometric_bases": 1,
+  "input_coordinate_comparisons": 5,
+  "maximum_inverse_input_error_m": 1.1507220300968815e-10,
+  "noncoordinate_policy_fields_preserved": true,
+  "observations": [
+    {
+      "lane": "source",
+      "accepted_stalls_each_input": 90,
+      "complete_journeys_each_input": 90,
+      "compared_objects": {
+        "aisles": 6,
+        "stalls": 90
+      },
+      "maximum_inverse_polygon_hausdorff_m": {
+        "aisles": 8.597023141480923e-10,
+        "stalls": 9.990987824385995e-10
+      }
+    },
+    {
+      "lane": "installed",
+      "accepted_stalls_each_input": 90,
+      "complete_journeys_each_input": 90,
+      "compared_objects": {
+        "aisles": 6,
+        "stalls": 90
+      },
+      "maximum_inverse_polygon_hausdorff_m": {
+        "aisles": 8.597023141480923e-10,
+        "stalls": 9.990987824385995e-10
+      }
+    }
+  ],
+  "additional_vehicle_solves": 0,
+  "export_geometry_verification_repeated": false,
+  "full76_delivery_qualified": false,
+  "artifacts": {
+    "output/adaptive-cli-rotated-capacity-review-20261002/audit_v2.py": "beb8ba7f3b399ec688be7211d0b5db61197e51ec71c38ddce52637ddd891012a",
+    "output/adaptive-cli-rotated-capacity-review-20261002/audit.py": "c2d92f5cd6514b514b77285855004b3cdb5ccadbb1ca8da218e56740422fa598",
+    "output/adaptive-cli-rotated-capacity-review-20261002/prepare_schema_repair.py": "95d65f6e5a13fe011ca0cb5e5e7f36b2dab37b163fb795968183b9884a6abac3",
+    "output/adaptive-cli-rotated-capacity-review-20261002/first-audit-review.json": "f332130cc035494c186411caa0c0892085a98ffd0f7001a1cb1e6b20feff8569",
+    "output/adaptive-road-order-cli-delivery-20261002/protocol.json": "95c0c766785fa9b190f380bf82c0109bb6aa4ccc562d2d39907ee1c775c00146",
+    "output/schedule-prospective-inputs-20261002/cases/sloping_rear.json": "6a9baca3dd9621c153f6f74e54699d083ebf608821984da042a7841261830fd9",
+    "output/schedule-prospective-inputs-20261002/cases/sloping_rear_rotated41.json": "4f57877d8a2b3762b6466f3adceb44f3167bb14d2a7444d2f8f2c61287422ff8",
+    "output/adaptive-cli-rotated-capacity-review-20261002/completed-base-and-copy.json": "43ad18f0412b304d48c99903b323f6b714d66dfc38a0f9c1adead13c0234a82b",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear/source/layout.dxf": "3dade465d464b14bb897c1d1d70a83dbf44347c090430b4ad8dbaa53ceb34866",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear/source/layout.svg": "62d4477924a48ec4a654a889c50f449becb39bff8e436d2d374220593d46b165",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear/source/report.json": "0bff9a94ba92597fc0b2c1507cd026cc85de278a5015254d01b853a746ecadc7",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear/source/review.json": "2ace39d0a78b19885aa6a1d098c98e4e2ddd7c71b7b1c7d9d032c0bda65f7216",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear/source/manifest.json": "eb5bacfb0ebdbc65c0296212074011ae2e3570ff22f4f9430be5616a29d17986",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear/source/result.json": "f561b45af4a03e8629b923bfda50673e8ce1c1aeb6a3c15a8b3e71431d51c99f",
+    "output/adaptive-road-order-cli-delivery-20261002/logs/sloping_rear-source.log": "ab0ee348fc7fcabd4f1f92f57c7adc1d58bf5ef956cce44939044c2ef6bbc9dc",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear/installed/layout.dxf": "9fd42577330f5092f03b34968a2105bfc4f3cdae728d378c8ef0ebaffbc562a2",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear/installed/layout.svg": "62d4477924a48ec4a654a889c50f449becb39bff8e436d2d374220593d46b165",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear/installed/report.json": "8505660e97e0b6116a67abec709f8b1ee529743af83be59a5435eeb61d0df7e1",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear/installed/review.json": "56c048e048d75427a4713194d18aa001e7bae3a8b457b467aa766e8f5723570b",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear/installed/manifest.json": "6b581bb55fa20b10804f9e9d2a82804903a534a9026286d9f0216008a65a1f8a",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear/installed/result.json": "28b724b009b8197ec1f44a3056dfaa536857cae510f833cb0cc0eba8ada40de9",
+    "output/adaptive-road-order-cli-delivery-20261002/logs/sloping_rear-installed.log": "ad521816bb4b5931e84765c0aa763583a37a0283f1afdd2c378663a7c412693f",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear_rotated41/source/layout.dxf": "7ba63322b0e78000936dad972bed2991d1b3d7c60a0faa843c7b80553e9ae725",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear_rotated41/source/layout.svg": "a564c6d919a4046208489f69e7e517a49ddf8922b020183b60fe3874b90d684e",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear_rotated41/source/report.json": "90ab3d9cc5a1a1db0c6698383f0ad2e88bc03d0cf2e5e4e7f90ae8475f6b213f",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear_rotated41/source/review.json": "abb1548032c77c3aec6cc42aec409510a9494c6e0561a9e6d2e5d39a29a44b08",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear_rotated41/source/manifest.json": "c7fba7a85efca880547a70cfeb28af63bac1635d96a802903fe66ae29d338782",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear_rotated41/source/result.json": "304e9c90c7cbca7d2e690fc2382ef8590a15e5db5953fbe2af4f4f065b2ae2cb",
+    "output/adaptive-road-order-cli-delivery-20261002/logs/sloping_rear_rotated41-source.log": "8dd76fa8c50a97dc39df9dfca01605e0c9b54cdb150a7e4c3d55ed4a5d3fc92a",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear_rotated41/installed/layout.dxf": "388a2a42b50303c4c4e80f9de8f0aa0fa9ebd67b036715c48d44402b4060dae0",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear_rotated41/installed/layout.svg": "a564c6d919a4046208489f69e7e517a49ddf8922b020183b60fe3874b90d684e",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear_rotated41/installed/report.json": "e61c6c669d329b9e9ad172a7f69a17515d5a2a9c6057a455f4b48e38c950e2a1",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear_rotated41/installed/review.json": "2e1207ecb5608f1c63aeb126ce8d656498658adecf3761ea34632daa40aef4ce",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear_rotated41/installed/manifest.json": "e7f467717c94c888f8ae230fe0ed67f4866129eefe15a3c61d7ffed156eeb4f2",
+    "output/adaptive-road-order-cli-delivery-20261002/deliveries/sloping_rear_rotated41/installed/result.json": "155d80a63f2ec9ebb67c013ef0471e422bcb84b5cf3c439c4750f97a848b9cc5",
+    "output/adaptive-road-order-cli-delivery-20261002/logs/sloping_rear_rotated41-installed.log": "418928bc039bc85bca94794586747093a9d2a71b63cdabbf28a3d8ad561dfd88"
+  },
+  "limits": [
+    "One previously observed synthetic geometric base plus its large-coordinate rigid copy; not an additional independent site.",
+    "Existing complete physical and export checks are bound to unchanged bytes; inverse-polygon comparison is newly measured.",
+    "Vehicle trajectories are required to pass for all90 stalls on each input but are not asserted to have identical route choices after rotation.",
+    "No universal rotation invariance, global capacity optimum, new-site generalization or field-product qualification is claimed."
+  ]
+}

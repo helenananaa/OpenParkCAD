@@ -1,0 +1,24 @@
+{
+  "status": "larger_cache_corpus_independently_audited_passed_not_integrated",
+  "source_inputs": 268,
+  "cases": 39,
+  "accepted_cases": 34,
+  "floor_failures": [],
+  "transform_count_differences": [],
+  "secondary_only_proofs": [
+    "output/larger-envelope-corpus-20261001/results/shared-only-proofs/shared_side_exit.json",
+    "output/larger-envelope-corpus-20261001/results/shared-only-proofs/shared_side_exit_rotated37.json"
+  ],
+  "artifacts": {
+    "docs/verification/larger_envelope_cache_corpus_20261001.json": "050f5fec4e9e8c3d7b5881f24944e8110d02c3b3e127fe86d90a08614031521f",
+    "output/larger-envelope-corpus-20261001/audit.py": "42dd6187fb06ca5e5639892dd7f469ca464926e607fbd11cf4a7e0005ab6c751",
+    "output/larger-envelope-corpus-20261001/manifest.json": "7f991799309e05f6a057a8509145ca4a76f26261407e7bb7c84ee3183a6ce2cc"
+  },
+  "limits": [
+    "Observed synthetic development corpus",
+    "Capacity comparison only; no fresh paired timing",
+    "Audit of production physical checks; no independent physics implementation",
+    "No human capacity benchmark or global optimum",
+    "Full regression and installed delivery remain pending"
+  ]
+}

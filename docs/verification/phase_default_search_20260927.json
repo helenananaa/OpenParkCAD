@@ -1,0 +1,162 @@
+{
+  "status": "default_phase_candidates_qualified_on_used_synthetic_corpus",
+  "change": "enabled_spacing_search_defaults_to_phases_0_0.5_0.75",
+  "explicit_zero_only_opt_out": [
+    0
+  ],
+  "budget": {
+    "max_full_evaluations": 4,
+    "refinement_budget_seconds": 120
+  },
+  "default_corpus": {
+    "cases": 12,
+    "positive": 10,
+    "negative": 2,
+    "improved": 6,
+    "tied": 4,
+    "regressed": 0,
+    "results": {
+      "offset_left": {
+        "old_accepted_stalls": 42,
+        "current_accepted_stalls": 48,
+        "current_road_coverage": 48,
+        "old_identity": "51ff075849e99c647d128eb0bfbb44d2025f88385b2ec11cf40014ac12989a81",
+        "current_identity": "af26ada8fb661af114a0d59d556b8f4b3afadc2e60633f97630e58f08a5558ac",
+        "outcome": "valid"
+      },
+      "clipped_corner": {
+        "old_accepted_stalls": 36,
+        "current_accepted_stalls": 36,
+        "current_road_coverage": 36,
+        "old_identity": "f7497497b6d4a529822734ccedf7bdc67d1bb600d1a43d81962af27c45e4cae9",
+        "current_identity": "f7497497b6d4a529822734ccedf7bdc67d1bb600d1a43d81962af27c45e4cae9",
+        "outcome": "valid"
+      },
+      "tapered": {
+        "old_accepted_stalls": 50,
+        "current_accepted_stalls": 56,
+        "current_road_coverage": 56,
+        "old_identity": "13142a081ece98b2723514e81227908a6061f5f50249fb1e779faf797f8c545d",
+        "current_identity": "6fa4e0a721458a07cb3fdfc15d56013f943cfd0af5fe2ebb97a95fc32c082912",
+        "outcome": "valid"
+      },
+      "interior_obstacle": {
+        "old_accepted_stalls": 48,
+        "current_accepted_stalls": 48,
+        "current_road_coverage": 48,
+        "old_identity": "7f0f315890891eb025a7ee2d87e48fde73af70a3e14a4f26c896e0d1e2fd3557",
+        "current_identity": "7f0f315890891eb025a7ee2d87e48fde73af70a3e14a4f26c896e0d1e2fd3557",
+        "outcome": "valid"
+      },
+      "offset_right": {
+        "old_accepted_stalls": 48,
+        "current_accepted_stalls": 53,
+        "current_road_coverage": 53,
+        "old_identity": "a254ff45a6196954ab41f719b173747b3dadafd6ef5713da328676f0d5e3754c",
+        "current_identity": "275e14560f8258924044066714b7f4d0f1622c8662c3fd3f5c6620f2a23843ec",
+        "outcome": "valid"
+      },
+      "rear_notch": {
+        "old_accepted_stalls": 18,
+        "current_accepted_stalls": 23,
+        "current_road_coverage": 23,
+        "old_identity": "7846b6eba59ec560785a56d1ab892e2cca19fa877bb66ac8bee8493b968f9237",
+        "current_identity": "3cbd18a3e823ffaed3997cad15c18636b8e6b9d437a683c82b60b5b905cec251",
+        "outcome": "valid"
+      },
+      "two_obstacles": {
+        "old_accepted_stalls": 39,
+        "current_accepted_stalls": 39,
+        "current_road_coverage": 39,
+        "old_identity": "430dd43f76d7cce46eeb2109a019cc7fc0055ec0b796e8a822f9728c0f6a9144",
+        "current_identity": "430dd43f76d7cce46eeb2109a019cc7fc0055ec0b796e8a822f9728c0f6a9144",
+        "outcome": "valid"
+      },
+      "oblique_parcel": {
+        "old_accepted_stalls": 54,
+        "current_accepted_stalls": 56,
+        "current_road_coverage": 56,
+        "old_identity": "098556b6e278674a2f96a791e1ee228a9d7621430c9bd0971eec0902a5bb4888",
+        "current_identity": "e217a06c10c86c189a6e7e3338b49a01e724bd27eae78bec29debe18cf7ffb60",
+        "outcome": "valid"
+      },
+      "too_narrow": {
+        "old_accepted_stalls": 0,
+        "current_accepted_stalls": 0,
+        "current_road_coverage": 0,
+        "old_identity": null,
+        "current_identity": null,
+        "outcome": "not_accepted"
+      },
+      "gate_barrier": {
+        "old_accepted_stalls": 0,
+        "current_accepted_stalls": 0,
+        "current_road_coverage": 0,
+        "old_identity": null,
+        "current_identity": null,
+        "outcome": "not_accepted"
+      },
+      "fresh_oblique47": {
+        "old_accepted_stalls": 36,
+        "current_accepted_stalls": 42,
+        "current_road_coverage": 42,
+        "old_identity": "a491081d2a4361c4f16a034fea09a2bfc61fc22140dca0e38f4bba6ce0ff78d1",
+        "current_identity": "29a263b403a15c2bf5bc8ce3322c96aa46841d0d8cf278b9b7b1cd3bb931bb6f",
+        "outcome": "valid"
+      },
+      "fresh_taper113": {
+        "old_accepted_stalls": 60,
+        "current_accepted_stalls": 60,
+        "current_road_coverage": 60,
+        "old_identity": "ed13ee152d3a695eedabdd881f54b8963772f0d4a17672653fec9c6d518b1b05",
+        "current_identity": "ed13ee152d3a695eedabdd881f54b8963772f0d4a17672653fec9c6d518b1b05",
+        "outcome": "valid"
+      }
+    }
+  },
+  "same_source_explicit_phase_probe": "ten positive capacities and identities match",
+  "repeated_current_cases": {
+    "rear_notch": {
+      "accepted_stalls": 23,
+      "road_coverage": 23,
+      "same_identity_two_runs": true,
+      "elapsed_seconds": [
+        51.844829599998775,
+        48.28866649999691
+      ]
+    },
+    "fresh_taper113": {
+      "accepted_stalls": 60,
+      "road_coverage": 60,
+      "same_identity_two_runs": true,
+      "elapsed_seconds": [
+        111.29270170000382,
+        113.89609249999921
+      ]
+    }
+  },
+  "explicit_zero_only_control": {
+    "case": "rear_notch",
+    "accepted_stalls": 18,
+    "road_coverage": 18,
+    "old_identity_restored": true
+  },
+  "artifacts": {
+    "output/swept-bounds-20260927/default-corpus/summary.json": "972459e0f3ab21baee403c5e38d210f3617b56dc4f1a3ff752fcfbc05b2653dc",
+    "output/phase-default-20260927/default-corpus/summary.json": "96db69bc859d0433ed3ba62dd5f02b80473e0834961b3967f6427c07c08788c9",
+    "output/phase-auto-probe-20260927/summary.json": "854e76b7c8f3b17daed98d0702d375a743e613ba1c71fb59cf597ff2ef57aec1",
+    "output/phase-default-20260927/default-corpus/plan.json": "493a06ea7319565ffa404b382688acbe26937266a8ab8192c2e11ba4a0679b8b",
+    "output/phase-default-20260927/default-corpus/source.zip": "ba3d3e05f6e542eee7ce5310bedc786c8784dfa8a699e365eef88c5187be4759",
+    "output/phase-default-20260927/rear_notch-repeat.json": "79146d80b8074d757351f71bf3b2b9accf252e775fc0cb96ae72416cc1899771",
+    "output/phase-default-20260927/fresh_taper113-repeat.json": "a871f955f6c036a601fe29864a06dc15c4d5b81b01d79677c8eb17ecda8ad703",
+    "output/phase-default-20260927/rear_notch-zero-only.json": "54a7bf9f25e4613c9bc209313ce5726e3b09a41b0d01102d45bc515efbcf97e8",
+    "output/phase-default-20260927/rear_notch-zero-only-input.json": "c1cd4c0d16df153e3957051b93d1df94b751d62dd7aaad05661e1ac749757f15"
+  },
+  "limits": [
+    "All inputs are previously used synthetic fixtures; no independent surveyed site or human CAD reference",
+    "One default corpus run per case and one additional current repeat on two selected cases",
+    "The 120-second fresh_taper113 result has little time margin and does not prove stability on a slower host",
+    "Extra phase candidates replace some single-gap proposals under max_variants=4; omitted variants are unassessed",
+    "Raw greedy module count ranks candidates but is not verified capacity or a global-optimum bound"
+  ]
+}

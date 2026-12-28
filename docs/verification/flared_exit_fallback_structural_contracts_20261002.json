@@ -1,0 +1,17 @@
+{
+  "status": "flared_exit_structural_contracts_passed_paired_solves_pending",
+  "tests": 33,
+  "new_flared_exit_tests": 10,
+  "source_inputs": 270,
+  "artifacts": {
+    "output/flared-exit-fallback-20261002/run_structural_contracts.py": "59ed3d7b41f505c3cc745a871cb9f4c6bc2baef087a59c47316a610876cb1368",
+    "output/flared-exit-fallback-20261002/paired-protocol.json": "d85db1913af4055c703114856ba3a637050d3dd239ce0d736daa8222c7100dbc",
+    "output/flared-exit-fallback-20261002/structural-tests.xml": "0bc0a4424127107cfc1d42ab63875bc57f810ca63d1a7654a266fd1fd37e6d00",
+    "output/flared-exit-fallback-20261002/structural-tests.log": "d11817b9d873192b9ed110979c7da28a39e8561a7f13038ebb83cd41eb6391a1",
+    "docs/verification/review_budget_viewer_delivery_audit_20261002.json": "694dfb2581cd4f892891225e0a6d564b5a758c0b771195da48b45144de094624"
+  },
+  "limits": [
+    "Structural contracts only; no new physical solve or capacity result",
+    "Proposal remains isolated; main contains only audited UX change"
+  ]
+}

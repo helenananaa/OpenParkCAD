@@ -1,0 +1,55 @@
+{
+  "status": "current_adaptive_root_and_installed_wheel_independently_rechecked_actual_cli_pending",
+  "root_source_inputs": 271,
+  "qualified_source_inputs": 271,
+  "full_tests": 1087,
+  "new_ordering_tests": 12,
+  "installed_tests": 37,
+  "package_files_matched": 61,
+  "schemas_matched": 4,
+  "covered_lines_and_branches": 19159,
+  "total_lines_and_branches": 22572,
+  "coverage_percent": 84.87949672160198,
+  "wheel_sha256": "f2c62738e0d1804b3afc5286fa88f8678a1543f2462cfe5ab04631c17665b1a9",
+  "root_bytes_match_fully_qualified_prototype": true,
+  "prerequisite_receipts": {
+    "paired": {
+      "path": "docs/verification/adaptive_road_order_paired_audit_20261002.json",
+      "sha256": "4fd53158fbc94aa334dad12a8372775952fd8333b38ad53a37d1e630d73d90d2"
+    },
+    "incumbent": {
+      "path": "docs/verification/adaptive_road_order_incumbent_audit_20261002.json",
+      "sha256": "6459f5883b6cbb1a6cd354e11f876de61e20ae922840e67a8cc7acd8264875cd"
+    },
+    "full": {
+      "path": "docs/verification/adaptive_road_order_full_regression_20261002.json",
+      "sha256": "c3f44ebbbe98847914a4262780af9ddeccda5b4d1bdbd8795e9c868f1a7f18f9"
+    },
+    "integration": {
+      "path": "docs/verification/adaptive_road_order_integration_20261002.json",
+      "sha256": "2d7b4e7856fc5a8588d3626ef42e44240188fbca9699f88cc30858610c2a2792"
+    },
+    "wheel": {
+      "path": "docs/verification/adaptive_road_order_wheel_20261002.json",
+      "sha256": "c59a524f7d93546ab2b45737c1e661761faded259bbc074f3a4d6a11038a703b"
+    }
+  },
+  "artifacts": {
+    "output/adaptive-integrated-review-20261002/review.py": "5fa7198ecf2da4e6628257df0a46adba87d56832103731f4666cd975933fd12f",
+    "output/adaptive-road-order-integration-20261002/protocol.json": "c33279ade32c0d8bc8805211bf2090c754392d342618a3ae51273f039f79a440",
+    "output/adaptive-road-order-full-regression-20261002/protocol.json": "17d1e1d08b1a53559104aee5abaf9fece8f623f355121ea0faf22628cd459933",
+    "output/adaptive-road-order-wheel-20261002/protocol.json": "87debc60ce058e66fb06df31745c7f0b83aebef00e65ad20e5468f141d0d1fca",
+    "output/adaptive-road-order-wheel-20261002/dist/openparkcad-0.3.0-py3-none-any.whl": "f2c62738e0d1804b3afc5286fa88f8678a1543f2462cfe5ab04631c17665b1a9",
+    "output/adaptive-road-order-full-regression-20261002/full-tests.xml": "8279733165cce00419c03f4a04e9e5ac826b9dee13e076538a4124211f56abbb",
+    "output/adaptive-road-order-full-regression-20261002/full-coverage.json": "161a1305ec0d108810b1df404be54e7872e3510da9173be5459b12f17185498b",
+    "output/adaptive-road-order-wheel-20261002/installed-contracts.xml": "a5b5b44788f01ecf42b65a510f0f57a7bb2daab13819d3ed9736dc66bec59fb7"
+  },
+  "actual_cli_terminal_qualification": false,
+  "lateral_root_integration": false,
+  "goal_complete": false,
+  "limits": [
+    "Read-only recheck does not rerun tests, change root or produce a release qualification",
+    "Actual CLI76 remains a separate ongoing delivery gate",
+    "Synthetic qualification only; no field CAD, human reference or global capacity oracle"
+  ]
+}

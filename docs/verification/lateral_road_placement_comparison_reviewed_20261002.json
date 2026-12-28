@@ -1,0 +1,18 @@
+{
+  "status": "lateral_comparison_visual_review_passed_capacity_unverified",
+  "reviewed_png": "output/lateral-road-placement-20261002/lateral-placement-comparison.png",
+  "titles_and_verdicts_legible": true,
+  "legend_and_footer_separate": true,
+  "same_scale": true,
+  "accepted_blue_and_raw_amber_distinguished": true,
+  "raw_capacity_explicitly_unverified": true,
+  "static_proposal_accepted_capacity": null,
+  "no_new_vehicle_or_export_validation": true,
+  "artifacts": {
+    "docs/verification/lateral_road_placement_comparison_20261002.json": "f93159f2c3cc1654e6251d1469e49951754faac5dcad17696da5af4928e05a2d",
+    "output/lateral-road-placement-20261002/render_comparison.py": "3855be6016a56f89e0875b52222dfa0f343ba5ab67da48c546cb83ed2a3698b5"
+  },
+  "limits": [
+    "Visual review is not feasibility acceptance; eight verified stalls and fifty raw catalogue stalls have different evidence levels"
+  ]
+}

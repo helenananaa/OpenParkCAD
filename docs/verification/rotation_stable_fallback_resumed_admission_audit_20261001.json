@@ -1,0 +1,40 @@
+{
+  "status": "resumed_corpus_independently_audited_failed_not_integrated",
+  "cases": 39,
+  "accepted_cases": 34,
+  "source_inputs": 265,
+  "retained_prefix_count": 21,
+  "resumed_suffix_count": 18,
+  "floor_failures": [
+    {
+      "case": "clipped_corner",
+      "returncode": 0,
+      "count": 72,
+      "floor": 80,
+      "seconds": 120.3579652000044
+    },
+    {
+      "case": "left_deeper_step",
+      "returncode": 0,
+      "count": 60,
+      "floor": 86,
+      "seconds": 120.28551340000558
+    }
+  ],
+  "transform_count_differences": [],
+  "secondary_only_proofs": [
+    "output/rotation-corpus-resumed-20261001/results/shared-only-proofs/shared_side_exit.json",
+    "output/rotation-corpus-resumed-20261001/results/shared-only-proofs/shared_side_exit_rotated37.json"
+  ],
+  "artifacts": {
+    "docs/verification/rotation_stable_fallback_corpus_resumed_20261001.json": "c186a5548d2809857a5a869d90777f5907174e8713dbea5077350f5cef9652a2",
+    "output/rotation-corpus-resumed-20261001/audit.py": "b3c18e8a935fc37bab0bfdf6b13ea0a27c1ab21c3a184e17927033414d239c9c",
+    "output/rotation-corpus-resumed-20261001/manifest.json": "45c89e7e92c135f6a251d1de46b5320671fac214fd84f562388748ecb6b6791c"
+  },
+  "limits": [
+    "Observed synthetic development corpus",
+    "Interrupted measurements preserved; no pooled timing claim",
+    "Audit of production checks; no independent physics implementation",
+    "no human benchmark or capacity optimum"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "status": "fallback_full_regression_and_known_arc_preflight_independently_verified_new_capacity_pending",
+  "tests": 1075,
+  "new_flared_tests": 10,
+  "incumbent_exit_admission_tests": 7,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "coverage_percent_combined_lines_branches": 84.86973503173405,
+  "coverage_numerator": 19122,
+  "coverage_denominator": 22531,
+  "known_arcs_passed": 4,
+  "unique_known_arcs": 2,
+  "source_inputs": 270,
+  "root_control_269_unchanged": true,
+  "artifacts": {
+    "output/flared-exit-fallback-review-20261002/audit_full_regression.py": "0a526638a2a49c4eb9f54f324f8ee32c353287407ed7b7d9d2c5317b9007f888",
+    "docs/verification/flared_exit_fallback_full_regression_20261002.json": "edb599703d374e32fb9a150a3bb95b400f46f220b28bcb4eb5526d79ed6b15b0",
+    "output/flared-exit-fallback-20261002/full-tests.xml": "8876f5eea292bbb564205fceafc762e1558c565cf18746fb894cc9c1d5ba8151",
+    "output/flared-exit-fallback-20261002/full-coverage.json": "49dc29f55edfce707edf1dab88c29253a7799dd9b7f19b2fe654b512f16d0a37",
+    "docs/verification/flared_exit_fallback_sweep_preflight_20261002.json": "172188290d845702386f14282e2e0f0236d57ef3582094669a7e56327f68270a"
+  },
+  "limits": [
+    "Known paths and full repository regression; revised paired capacity and broad corpus still pending",
+    "No source integration, installed qualification, field evidence or release readiness claim"
+  ]
+}

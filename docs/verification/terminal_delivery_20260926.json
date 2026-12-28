@@ -1,0 +1,110 @@
+{
+  "verified": true,
+  "scope": "delivery_identity_dxf_and_svg_geometry_not_new_feasibility_validation",
+  "stall_count": 18,
+  "road_coverage": 18,
+  "dxf_objects": 24,
+  "dxf_trajectory_stalls": 18,
+  "svg_stalls": 18,
+  "layout_identity": "d75fb8a7c67650fbef68b37f1ecd5b1203117a4182a3f37d82a6c7a0cf75bc87",
+  "human_review": "not_reviewed",
+  "computation_source_archive_sha256": "beb4b9a6317aae6e2b70700762ecdf99b9a6086c849e4e91e8820e9bfb3a5d53",
+  "source_hashes_match_characterization": true,
+  "verifier_sha256": "55418280fb047ee3ca396b5420a58a63ba94aeb24e636cdcd06c9a488453b699",
+  "manifest": {
+    "version": "delivery-manifest-1",
+    "package_version": "0.3.0",
+    "rule_profile": {
+      "id": "private_surface_lot_v1",
+      "version": "rule-profile-1",
+      "scene": "private surface parking lot, rigid passenger car, JSON or support-range DXF",
+      "jurisdiction": "unspecified_synthetic",
+      "source": "software-executed-checks-only",
+      "executes": [
+        "geometry_containment",
+        "traffic_graph",
+        "maneuver_validation",
+        "site_hard_exclusions",
+        "quotas_if_declared",
+        "road_traversal_if_requested",
+        "operational_quality_proxies"
+      ],
+      "unsupported": [
+        "slope_or_elevation",
+        "statutory_accessible_ratio",
+        "fire_apparatus_swept_path",
+        "charging_equipment_design",
+        "permit_or_code_certification"
+      ],
+      "human_review_required": [
+        "jurisdiction_compliance",
+        "construction_documents",
+        "field_survey_confirmation"
+      ]
+    },
+    "input_digest": "7767d7197644c1d606a66e6c3b2232b343755c785f246d8283ef7c21835d57ce",
+    "site_name": "Generation quality: rear_notch",
+    "official_layout": {
+      "generation_mode": "parallel_ladder",
+      "stall_count": 18,
+      "aisle_ids": [
+        "S-CROSS-ENTRY",
+        "S-THROAT",
+        "S-PARK-0",
+        "S-PARK-1",
+        "S-PARK-2",
+        "S-CROSS-FAR"
+      ],
+      "stall_ids": [
+        "S-PARK-0-P-007",
+        "S-PARK-0-P-008",
+        "S-PARK-0-P-009",
+        "S-PARK-0-P-010",
+        "S-PARK-0-P-011",
+        "S-PARK-0-P-012",
+        "S-PARK-1-P-007",
+        "S-PARK-1-P-008",
+        "S-PARK-1-P-009",
+        "S-PARK-1-P-010",
+        "S-PARK-1-P-011",
+        "S-PARK-1-P-012",
+        "S-PARK-2-P-007",
+        "S-PARK-2-P-008",
+        "S-PARK-2-P-009",
+        "S-PARK-2-P-010",
+        "S-PARK-2-P-011",
+        "S-PARK-2-P-012"
+      ],
+      "geometry_digest": "6ffd8eac0b280d3f5bb38e45707022b893ada452809e3aed595eed5a56a05c49",
+      "road_traversal_status": "passed",
+      "engineering_valid": true
+    },
+    "output_hashes": {
+      "dxf": {
+        "path": "output\\goal-terminal-delivery-20260926\\layout.dxf",
+        "sha256": "78b9aa3fd8066e558ee95e5ac059d5570addfebc02682daaea6d0edd50ad60c3"
+      },
+      "svg": {
+        "path": "output\\goal-terminal-delivery-20260926\\layout.svg",
+        "sha256": "4f94b9babeb2dbacf9d2ae2ff89cd9c68ed3dbe492f6d5d73e82c99de3e9541c"
+      },
+      "report": {
+        "path": "output\\goal-terminal-delivery-20260926\\report.json",
+        "sha256": "6a0afc4e71fd4bb100e4315a6f126a6608d5c0f27cf39326cd6bcbf8d0c52a48"
+      },
+      "review_bundle": {
+        "path": "output\\goal-terminal-delivery-20260926\\review.json",
+        "sha256": "106b92d062ca92707469cf954a47b595c6338868d978e40b0ff39c946eff2464"
+      }
+    },
+    "human_review": {
+      "status": "not_reviewed",
+      "reviewer": null,
+      "notes": null,
+      "algorithm_pass_is_not_human_approval": true
+    },
+    "synthetic_trial": true,
+    "field_effect_claimed": false
+  },
+  "scope_note": "One synthetic rear-notch CLI delivery; not real-site qualification or global optimality."
+}

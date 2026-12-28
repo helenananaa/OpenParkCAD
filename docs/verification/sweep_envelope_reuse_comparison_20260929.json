@@ -1,0 +1,215 @@
+{
+  "status": "prototype_rejected_no_main_integration",
+  "scope": "Serial ABBA, two repeats per lane, used synthetic configurations; not unfamiliar-site quality evidence",
+  "search_runs": [
+    {
+      "lane": "baseline",
+      "elapsed_seconds": 66.28466770000523,
+      "cpu_seconds": 64.171875,
+      "counts": {
+        "envelope_requests": 12225,
+        "envelope_builds": 12225
+      },
+      "layout_identity": "3cbd18a3e823ffaed3997cad15c18636b8e6b9d437a683c82b60b5b905cec251",
+      "allocated_road_budget_seconds": 58.1165250999984,
+      "road_proof_excluding_timings_and_allocated_budget_sha256": "2762f33c289d29e7c871fce40aa8cd177762f95289385ee088233af86c096aa1"
+    },
+    {
+      "lane": "prototype",
+      "elapsed_seconds": 82.76815669999633,
+      "cpu_seconds": 81.0625,
+      "counts": {
+        "envelope_requests": 12225,
+        "envelope_builds": 10312
+      },
+      "layout_identity": "3cbd18a3e823ffaed3997cad15c18636b8e6b9d437a683c82b60b5b905cec251",
+      "allocated_road_budget_seconds": 58.15344550000009,
+      "road_proof_excluding_timings_and_allocated_budget_sha256": "2762f33c289d29e7c871fce40aa8cd177762f95289385ee088233af86c096aa1"
+    },
+    {
+      "lane": "prototype",
+      "elapsed_seconds": 87.19488249999995,
+      "cpu_seconds": 84.984375,
+      "counts": {
+        "envelope_requests": 12225,
+        "envelope_builds": 10312
+      },
+      "layout_identity": "3cbd18a3e823ffaed3997cad15c18636b8e6b9d437a683c82b60b5b905cec251",
+      "allocated_road_budget_seconds": 57.81848889999674,
+      "road_proof_excluding_timings_and_allocated_budget_sha256": "2762f33c289d29e7c871fce40aa8cd177762f95289385ee088233af86c096aa1"
+    },
+    {
+      "lane": "baseline",
+      "elapsed_seconds": 65.07673259999865,
+      "cpu_seconds": 63.234375,
+      "counts": {
+        "envelope_requests": 12225,
+        "envelope_builds": 12225
+      },
+      "layout_identity": "3cbd18a3e823ffaed3997cad15c18636b8e6b9d437a683c82b60b5b905cec251",
+      "allocated_road_budget_seconds": 58.5344363999975,
+      "road_proof_excluding_timings_and_allocated_budget_sha256": "2762f33c289d29e7c871fce40aa8cd177762f95289385ee088233af86c096aa1"
+    }
+  ],
+  "search_mean_wall_seconds": {
+    "baseline": 65.68070015000194,
+    "prototype": 84.98151959999814
+  },
+  "road_runs": [
+    {
+      "lane": "baseline",
+      "results": [
+        {
+          "geometry": "raw41",
+          "seconds": 19.98678099999961,
+          "cpu_seconds": 19.484375,
+          "calls": {
+            "connect_states": 8846,
+            "try_arc_turn": 11188
+          },
+          "graph_attempts": [
+            12.0,
+            22.0
+          ],
+          "record_without_timings_sha256": "a286a7a85c9310909c886f41cec09c279bd7d41bcaf14e37a181d2100318a8d3"
+        },
+        {
+          "geometry": "retained40",
+          "seconds": 11.006216900001164,
+          "cpu_seconds": 10.71875,
+          "calls": {
+            "connect_states": 3446,
+            "try_arc_turn": 11188
+          },
+          "graph_attempts": [
+            12.0
+          ],
+          "record_without_timings_sha256": "33279f3da2f4c428e76465edb8632056acb086a765af3eca05ee6e741d1f56fc"
+        }
+      ]
+    },
+    {
+      "lane": "prototype",
+      "results": [
+        {
+          "geometry": "raw41",
+          "seconds": 24.790486199999577,
+          "cpu_seconds": 24.296875,
+          "calls": {
+            "connect_states": 8846,
+            "try_arc_turn": 11188
+          },
+          "graph_attempts": [
+            12.0,
+            22.0
+          ],
+          "record_without_timings_sha256": "a286a7a85c9310909c886f41cec09c279bd7d41bcaf14e37a181d2100318a8d3"
+        },
+        {
+          "geometry": "retained40",
+          "seconds": 10.99925059999805,
+          "cpu_seconds": 10.8125,
+          "calls": {
+            "connect_states": 3446,
+            "try_arc_turn": 11188
+          },
+          "graph_attempts": [
+            12.0
+          ],
+          "record_without_timings_sha256": "33279f3da2f4c428e76465edb8632056acb086a765af3eca05ee6e741d1f56fc"
+        }
+      ]
+    },
+    {
+      "lane": "prototype",
+      "results": [
+        {
+          "geometry": "raw41",
+          "seconds": 24.89906310000515,
+          "cpu_seconds": 24.484375,
+          "calls": {
+            "connect_states": 8846,
+            "try_arc_turn": 11188
+          },
+          "graph_attempts": [
+            12.0,
+            22.0
+          ],
+          "record_without_timings_sha256": "a286a7a85c9310909c886f41cec09c279bd7d41bcaf14e37a181d2100318a8d3"
+        },
+        {
+          "geometry": "retained40",
+          "seconds": 11.454248000001826,
+          "cpu_seconds": 11.171875,
+          "calls": {
+            "connect_states": 3446,
+            "try_arc_turn": 11188
+          },
+          "graph_attempts": [
+            12.0
+          ],
+          "record_without_timings_sha256": "33279f3da2f4c428e76465edb8632056acb086a765af3eca05ee6e741d1f56fc"
+        }
+      ]
+    },
+    {
+      "lane": "baseline",
+      "results": [
+        {
+          "geometry": "raw41",
+          "seconds": 19.342575900001975,
+          "cpu_seconds": 18.90625,
+          "calls": {
+            "connect_states": 8846,
+            "try_arc_turn": 11188
+          },
+          "graph_attempts": [
+            12.0,
+            22.0
+          ],
+          "record_without_timings_sha256": "a286a7a85c9310909c886f41cec09c279bd7d41bcaf14e37a181d2100318a8d3"
+        },
+        {
+          "geometry": "retained40",
+          "seconds": 10.154476199997589,
+          "cpu_seconds": 9.71875,
+          "calls": {
+            "connect_states": 3446,
+            "try_arc_turn": 11188
+          },
+          "graph_attempts": [
+            12.0
+          ],
+          "record_without_timings_sha256": "33279f3da2f4c428e76465edb8632056acb086a765af3eca05ee6e741d1f56fc"
+        }
+      ]
+    }
+  ],
+  "road_mean_wall_seconds": {
+    "baseline": {
+      "raw41": 19.664678450000793,
+      "retained40": 10.580346549999376
+    },
+    "prototype": {
+      "raw41": 24.844774650002364,
+      "retained40": 11.226749299999938
+    }
+  },
+  "identical_geometry_road_evidence_equal_excluding_only_elapsed_and_duration_fields": true,
+  "search_road_proof_equal_excluding_elapsed_duration_and_top_level_allocated_time_budget": true,
+  "search_evidence_limit": "The outer deadline changes the allocated road time budget. Exact search road records differ on that field; its values are retained here and raw artifacts preserve every field.",
+  "decision": "Reject this exact-envelope ContextVar/LRU implementation. Despite 1913 fewer envelope builds per search, whole-search mean is higher, and neither tested road-validation geometry establishes a benefit. Main source unchanged; rear-notch full-suite failure unresolved.",
+  "artifacts": {
+    "output/sweep-envelope-reuse-20260929/0-baseline-search.json": "28cd97c82829c34f246c79594993e52abba836e719cf9edd7e5824affc96c0c7",
+    "output/sweep-envelope-reuse-20260929/0-baseline-road.json": "7e4c930d332f49e9ba7c5c4836e53bc42c1c7a827586e7e87d6add2a7d1fedba",
+    "output/sweep-envelope-reuse-20260929/1-prototype-search.json": "f2a6b498b0f1a7c656b798189b816e6d4f5b54084de4179d98137c2f69ec5797",
+    "output/sweep-envelope-reuse-20260929/1-prototype-road.json": "56335bcf977481d3d507dfe8107d5a270cb7c91b2ea8fb27244a8f06a9772db4",
+    "output/sweep-envelope-reuse-20260929/2-prototype-search.json": "7321ff2a6b7adf7f3560eaefba296104707cb2d0dc61de64e65776d5f75cc5b0",
+    "output/sweep-envelope-reuse-20260929/2-prototype-road.json": "c29163e8735c36078f067c3c00b8c321528d1aee445183688b9df704c2c71f21",
+    "output/sweep-envelope-reuse-20260929/3-baseline-search.json": "f4b37a632a6a93fe0a9d9974114503e466e2740ecbe191fe92e83e3132ee89cb",
+    "output/sweep-envelope-reuse-20260929/3-baseline-road.json": "9770794aca6feac1292f403f4459aa83bf5d76029ab904b035c21f4f8515b425",
+    "output/sweep-envelope-reuse-20260929/baseline-hashes.json": "80428d235390cb5b91eb0f00c2e09d7f1592a13826c7acf0a4fa0630399bd8cb",
+    "output/sweep-envelope-reuse-20260929/prototype-hashes.json": "2d9302d3dc110fc72c09b52f5b87623b4bb14a0fc60edd5398d842a3cae3e8c0",
+    "output/sweep-envelope-reuse-20260929/comparison-state-r2.json": "5357b049d50857bf1cfb6a3d93cb5292da4b6b23071a148fc8db4fa1f6520104"
+  }
+}

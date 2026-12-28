@@ -1,0 +1,21 @@
+{
+  "status": "isolated_flared_full_regression_failure_independently_verified_no_integration",
+  "planned_tests": 1074,
+  "executed_tests": 211,
+  "passed_tests": 210,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "failure_name": "test_narrow_exits_before_usable_gate_preserve_the_same_road_geometry",
+  "root_269_unchanged": true,
+  "broader_corpus_started": false,
+  "old_paired_capacity_results_do_not_qualify_revised_source": true,
+  "artifacts": {
+    "output/flared-exit-proposal-20261002/full-tests.xml": "5f93a81c9a75aabc11af2d9862153d8054cb3fa5cb1d2de93a4d6cdf848f3550",
+    "output/flared-exit-proposal-20261002/full-tests.log": "6320e044e5fcee80a9408d43256be377675d3b1c9b77cbd264b890e528f26bce",
+    "output/flared-exit-proposal-20261002/full-regression-state.json": "ac4ca0c7225a6a23098b3c5d27846fcb2479fd2abb09d6b20605c4cdd3013e5f",
+    "output/flared-exit-proposal-20261002/control-source-hashes.json": "79fac47aefb3e1ebee04a05f83c1b85346e531f927afabada74ff6c799860630",
+    "output/flared-exit-proposal-20261002/prototype-source-hashes.json": "9933620a9e4ad62c82094b6ea3a2486972af084713ed61bc8127ed45031aee84",
+    "output/flared-exit-proposal-20261002/run_full_regression.py": "37ae443104c67b1d22738e3ccbc452834262687e5479d86416aa5a2855c8a7f1"
+  }
+}

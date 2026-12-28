@@ -1,0 +1,106 @@
+{
+  "version": "generation-quality-corpus-1",
+  "source": "synthetic",
+  "human_reference": "not_available",
+  "scope": "parallel_ladder_search_with_complete_vehicle_checks",
+  "frozen_before_search_tuning": "2026-09-26",
+  "cases": [
+    {
+      "id": "offset_left",
+      "split": "development",
+      "scenario": "entrance_offset",
+      "path": "tests/fixtures/generation_quality/offset_left.json",
+      "sha256": "c50eeecf07366ff62ce8e08d42df7dcb03815800a27ccd0e0fece2ad2ff8dc30",
+      "expectation": "characterize"
+    },
+    {
+      "id": "clipped_corner",
+      "split": "development",
+      "scenario": "oblique_boundary",
+      "path": "tests/fixtures/generation_quality/clipped_corner.json",
+      "sha256": "2ea33df058b1e00565de46e4253af1ed057dfbd646f26a45c700c2c353699baa",
+      "expectation": "characterize"
+    },
+    {
+      "id": "tapered",
+      "split": "development",
+      "scenario": "tapered_boundary",
+      "path": "tests/fixtures/generation_quality/tapered.json",
+      "sha256": "cf1f5b2ff3e9f5b508ee6e4f84d82853c9e014f4041c4d2866615a133f0fe555",
+      "expectation": "characterize"
+    },
+    {
+      "id": "interior_obstacle",
+      "split": "development",
+      "scenario": "hard_obstacle",
+      "path": "tests/fixtures/generation_quality/interior_obstacle.json",
+      "sha256": "cac4c570bfb3160fe4f8afb1da409f35ae45c87611924d0055855c0b971d2c16",
+      "expectation": "characterize"
+    },
+    {
+      "id": "offset_right",
+      "split": "holdout",
+      "scenario": "entrance_offset",
+      "path": "tests/fixtures/generation_quality/offset_right.json",
+      "sha256": "098e10324497d3446c0bd8c059f16b652b799d1620461a2cb6b2164731957904",
+      "expectation": "characterize"
+    },
+    {
+      "id": "rear_notch",
+      "split": "holdout",
+      "scenario": "concavity",
+      "path": "tests/fixtures/generation_quality/rear_notch.json",
+      "sha256": "7767d7197644c1d606a66e6c3b2232b343755c785f246d8283ef7c21835d57ce",
+      "expectation": "characterize"
+    },
+    {
+      "id": "two_obstacles",
+      "split": "holdout",
+      "scenario": "multiple_obstacles",
+      "path": "tests/fixtures/generation_quality/two_obstacles.json",
+      "sha256": "93cacc8a192c63d2ab643601efd04310655989633313dc4ca934fdc8a8b60293",
+      "expectation": "characterize"
+    },
+    {
+      "id": "oblique_parcel",
+      "split": "holdout",
+      "scenario": "oblique_entrance",
+      "path": "tests/fixtures/generation_quality/oblique_parcel.json",
+      "sha256": "109b7d7caec7336c9a1befb1a543b8c25e143b3f478d4591163ca8712259e4b9",
+      "expectation": "characterize"
+    },
+    {
+      "id": "too_narrow",
+      "split": "negative",
+      "scenario": "no_two_aisle_corridor",
+      "path": "tests/fixtures/generation_quality/too_narrow.json",
+      "sha256": "5359ed8ba82b685b6e9cde288a318391be19b144c022ea2b3aa0745d67ee8e1b",
+      "expectation": "reject"
+    },
+    {
+      "id": "gate_barrier",
+      "split": "negative",
+      "scenario": "disconnected_interior",
+      "path": "tests/fixtures/generation_quality/gate_barrier.json",
+      "sha256": "e530bd3e3d40f19b4f21f83feb968de24e4ccafd777fc7aa31589275130bc00b",
+      "expectation": "reject"
+    },
+    {
+      "id": "fresh_oblique47",
+      "split": "holdout_v2",
+      "scenario": "fresh_oblique_geometry",
+      "path": "tests/fixtures/generation_quality/fresh_oblique47.json",
+      "sha256": "1ae10dfaf77ee06921b8738da427ae62e9c6e49684a8f1346b8fe704291b0f97",
+      "expectation": "characterize"
+    },
+    {
+      "id": "fresh_taper113",
+      "split": "holdout_v2",
+      "scenario": "fresh_oblique_geometry",
+      "path": "tests/fixtures/generation_quality/fresh_taper113.json",
+      "sha256": "dc020ce0b013d78fef977d0d84100896265aab2dd5a1f489f965089ecf3a9a6b",
+      "expectation": "characterize"
+    }
+  ],
+  "holdout_v2_frozen_before": "access edge distance tie fix, 2026-09-26"
+}

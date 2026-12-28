@@ -1,0 +1,105 @@
+{
+  "status": "targeted_probe_admission_failed_not_integrated",
+  "source_inputs": 256,
+  "contracts_passed": 51,
+  "probes_completed": [
+    {
+      "index": 0,
+      "case": "dual_exit_rotated113",
+      "lane": "baseline",
+      "returncode": 0,
+      "accepted_stall_count": 74,
+      "floor": null
+    },
+    {
+      "index": 1,
+      "case": "dual_exit_rotated113",
+      "lane": "prototype",
+      "returncode": 0,
+      "accepted_stall_count": 74,
+      "floor": 74
+    },
+    {
+      "index": 2,
+      "case": "dual_exit_rotated113",
+      "lane": "prototype",
+      "returncode": 0,
+      "accepted_stall_count": 74,
+      "floor": 74
+    },
+    {
+      "index": 3,
+      "case": "dual_exit_rotated113",
+      "lane": "baseline",
+      "returncode": 0,
+      "accepted_stall_count": 74,
+      "floor": null
+    },
+    {
+      "index": 4,
+      "case": "primary_shared_side_shared",
+      "lane": "prototype",
+      "returncode": 0,
+      "accepted_stall_count": 72,
+      "floor": 72
+    },
+    {
+      "index": 5,
+      "case": "three_shared_gates",
+      "lane": "prototype",
+      "returncode": 0,
+      "accepted_stall_count": 72,
+      "floor": 72
+    },
+    {
+      "index": 6,
+      "case": "three_shared_gates_rotated217",
+      "lane": "prototype",
+      "returncode": 0,
+      "accepted_stall_count": 72,
+      "floor": 72
+    },
+    {
+      "index": 7,
+      "case": "clipped_corner",
+      "lane": "prototype",
+      "returncode": 0,
+      "accepted_stall_count": 72,
+      "floor": 80
+    }
+  ],
+  "failed_case": "clipped_corner",
+  "observed_accepted_stalls": 72,
+  "preceding_observed_floor": 80,
+  "mechanism": "Raw-count sorting displaced the existing asymmetric-wing clearance-phase priority with a dense 103-stall proposal that exhausted its 60-second repair budget; the following 81-stall phase did not finish before the global deadline.",
+  "main_250_inputs_unchanged": true,
+  "artifacts": {
+    "output/spacing-window-20260930/state.json": "6c17e2f095cf70b5281739794215efd6908bfe495a311f37a86263abe3c430c0",
+    "output/spacing-window-20260930/prototype-hashes.json": "3c5fcdfc4d9f1a00aee169d4f7f03e85d181982df96567832dcba87d1b37a5e7",
+    "output/spacing-window-20260930/prototype-source.zip": "fb3ddb31befe78a77b18f12887ee69ac21e837d0fb4028d576d33f1082347b57",
+    "output/spacing-window-20260930/contracts-final.xml": "34279c1051e981e0b1387cf815b03936a6539ddc8143ca22849dbf7f4014f570",
+    "output/spacing-window-20260930/run_probes.py": "76179a0b607663f8018f09e5805ccd8a3e45f68ecc94ad05cab04ae52e108e78",
+    "output/spacing-window-20260930/probe-results/00-dual_exit_rotated113-baseline.json": "24f0a7c06562786777236c3a44fcc8917ad0e2d3107e32977bc38c227efa1912",
+    "output/spacing-window-20260930/probe-results/00-dual_exit_rotated113-baseline.log": "62853a0ff7b89518751f5d536ba27ad66592169634e0fa2767eaf32b30c5520a",
+    "output/spacing-window-20260930/probe-results/01-dual_exit_rotated113-prototype.json": "d7405c7dbae5a034aad58851d87f91c61f1031a9de37c45ab34712619a6524b9",
+    "output/spacing-window-20260930/probe-results/01-dual_exit_rotated113-prototype.log": "7503ee918e654332c572cf951401fb9de7e86f21b6d24e797ebed7bb093d5404",
+    "output/spacing-window-20260930/probe-results/02-dual_exit_rotated113-prototype.json": "bf72d86addf40aa15d35a6fe00b9dd1008c3eac68d36f4bdd4ed172c042759f9",
+    "output/spacing-window-20260930/probe-results/02-dual_exit_rotated113-prototype.log": "7c673fdf9efc9212c7c78bb60eacb9c32e466ea249efd8616258566c76aac430",
+    "output/spacing-window-20260930/probe-results/03-dual_exit_rotated113-baseline.json": "dbc3bca7da65eba9583cb8ea5aa7481225df76091f1d4e87a6d5e046f95aeacc",
+    "output/spacing-window-20260930/probe-results/03-dual_exit_rotated113-baseline.log": "ee7c165cabda08f02b1f09ec620cd6ccd41c8e9d8a614659676c6004dce79e82",
+    "output/spacing-window-20260930/probe-results/04-primary_shared_side_shared-prototype.json": "f1e940ab172a4e02ec45bbee9caa5cb40c815a1c45e9055f5429e92688d72abf",
+    "output/spacing-window-20260930/probe-results/04-primary_shared_side_shared-prototype.log": "0ec340005b264a01ad13ce524a9133cf5978a28039915b27d41b92be46a84ae2",
+    "output/spacing-window-20260930/probe-results/05-three_shared_gates-prototype.json": "e6179bea08a8b4d14bf8b8dc5a85d53b19944fbadf2823df46c8af4902a83b64",
+    "output/spacing-window-20260930/probe-results/05-three_shared_gates-prototype.log": "0eb2356f3362f068aa3fce334e32740fc0e6734b3f14f214574404a2eb681b5c",
+    "output/spacing-window-20260930/probe-results/06-three_shared_gates_rotated217-prototype.json": "2ecd2af2f5dbe8f29fa599a5a117b575b80a05a187b58b0db95dc1dbeb09dabf",
+    "output/spacing-window-20260930/probe-results/06-three_shared_gates_rotated217-prototype.log": "4ef72c989c74af0c2c6e5741faab6a6a05cbc025adca8ed144b0546ed7ba7cd4",
+    "output/spacing-window-20260930/probe-results/07-clipped_corner-prototype.json": "dd3cf4afd0dab680df4ca770b3632917657c348e0ba2cd055a7d5fad3af4e791",
+    "output/spacing-window-20260930/probe-results/07-clipped_corner-prototype.log": "09c9a39b2a964ea6e1696e049d47eaa6fb040fa6b1e26e721857fb46733dd08a"
+  },
+  "limits": [
+    "Raw module counts are not verified capacity or validation-cost estimates",
+    "Structural passes and one restored case cannot establish broad stability",
+    "Unchanged capacities are regression floors, not global optima",
+    "No broad comparison, integration, full-suite or delivery qualification started"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "status": "full_regression_passed",
+  "tests": 920,
+  "preceding_tests": 912,
+  "new_dedicated_exit_tests": 8,
+  "test_failures": 0,
+  "test_errors": 0,
+  "skipped": 0,
+  "coverage_percent_combined_lines_branches": 84.67622343054869,
+  "source_files_verified": 246,
+  "source_files_unchanged": true,
+  "integrated_prototype_bytes_matched": true,
+  "source_full_cli_exit_delivery": {
+    "verified": true,
+    "scope": "delivery_identity_dxf_and_svg_geometry_not_new_feasibility_validation",
+    "stall_count": 62,
+    "road_coverage": 62,
+    "dxf_objects": 69,
+    "dxf_trajectory_stalls": 62,
+    "svg_stalls": 62,
+    "layout_identity": "69e3e72bec63cedc48de941120d0cb087263af19d56bc83327bf02fb10531479",
+    "human_review": "not_reviewed",
+    "case_id": "separate_entry_exit",
+    "import_root_verified": true
+  },
+  "limits": [
+    "Synthetic evidence only; no human or real-site capacity oracle",
+    "Single local environment",
+    "Existing functional test headroom retained; product search/repair budgets unchanged"
+  ],
+  "artifacts": {
+    "output/dedicated-exit-qualified-20260930/full-source.zip": "9876f5aace5c069dea22e6600793d723d19fcbcbee605a0163ab48f9697b4fdf",
+    "output/dedicated-exit-qualified-20260930/full-source-hashes.json": "8d84db98f462e931543a2729c2cd723f525aec97e8423cdf0f95c9e35175e713",
+    "output/dedicated-exit-qualified-20260930/full-tests.xml": "4e1f5372d26ece7f6ed754ecf50dc80dd63988267f4c04147c11cde28859966b",
+    "output/dedicated-exit-qualified-20260930/full-coverage.json": "1baf6f4e447e768d99c52147522226c6eea7d22420ac31a8ff174985cc29f0b7",
+    "output/dedicated-exit-qualified-20260930/source-exit-audit.json": "56bb5a122b4d463228034b12a9dd069ea3866cd0f93e2289a2c3eab2ce47d2bd"
+  }
+}

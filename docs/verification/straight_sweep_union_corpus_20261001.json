@@ -1,0 +1,439 @@
+{
+  "status": "straight_corpus_admission_failed_not_integrated",
+  "source_inputs": 266,
+  "rows": [
+    {
+      "case": "offset_rectangle",
+      "returncode": 0,
+      "count": 66,
+      "floor": 66,
+      "seconds": 63.32049720000032
+    },
+    {
+      "case": "clipped_corner",
+      "returncode": 0,
+      "count": 72,
+      "floor": 80,
+      "seconds": 120.42197379999925
+    },
+    {
+      "case": "tapered_boundary",
+      "returncode": 0,
+      "count": 99,
+      "floor": 99,
+      "seconds": 60.497036599999774
+    },
+    {
+      "case": "left_deeper_step",
+      "returncode": 0,
+      "count": 86,
+      "floor": 86,
+      "seconds": 119.94066439999915
+    },
+    {
+      "case": "right_deeper_step",
+      "returncode": 0,
+      "count": 48,
+      "floor": 48,
+      "seconds": 65.10017010000047
+    },
+    {
+      "case": "rear_central_notch",
+      "returncode": 0,
+      "count": 46,
+      "floor": 46,
+      "seconds": 50.161957500000426
+    },
+    {
+      "case": "entrance_neck",
+      "returncode": 0,
+      "count": 58,
+      "floor": 58,
+      "seconds": 58.32014909999998
+    },
+    {
+      "case": "oblique_side_bite",
+      "returncode": 0,
+      "count": 60,
+      "floor": 60,
+      "seconds": 84.50479919999998
+    },
+    {
+      "case": "central_island",
+      "returncode": 0,
+      "count": 42,
+      "floor": 42,
+      "seconds": 44.770632199999454
+    },
+    {
+      "case": "oblique_two_islands",
+      "returncode": 0,
+      "count": 24,
+      "floor": 24,
+      "seconds": 35.03664699999899
+    },
+    {
+      "case": "separate_entry_exit",
+      "returncode": 0,
+      "count": 62,
+      "floor": 62,
+      "seconds": 57.38265030000002
+    },
+    {
+      "case": "blocked_gate_control",
+      "returncode": 0,
+      "count": 0,
+      "floor": 0,
+      "seconds": 0.02018060000045807
+    },
+    {
+      "case": "primary_shared_side_shared",
+      "returncode": 0,
+      "count": 72,
+      "floor": 72,
+      "seconds": 51.51915360000021
+    },
+    {
+      "case": "primary_shared_narrow_side",
+      "returncode": 0,
+      "count": 72,
+      "floor": 72,
+      "seconds": 47.749465200000486
+    },
+    {
+      "case": "primary_shared_blocked_side",
+      "returncode": 0,
+      "count": 0,
+      "floor": 0,
+      "seconds": 0.06018649999896297
+    },
+    {
+      "case": "three_shared_gates",
+      "returncode": 0,
+      "count": 72,
+      "floor": 72,
+      "seconds": 59.93174840000029
+    },
+    {
+      "case": "three_shared_gates_rotated217",
+      "returncode": 0,
+      "count": 72,
+      "floor": 72,
+      "seconds": 62.763271100000566
+    },
+    {
+      "case": "separate_exit_rotated37",
+      "returncode": 0,
+      "count": 62,
+      "floor": 62,
+      "seconds": 62.8425473999996
+    },
+    {
+      "case": "exit_first_rotated217",
+      "returncode": 0,
+      "count": 62,
+      "floor": 62,
+      "seconds": 61.23267490000035
+    },
+    {
+      "case": "dual_exit_rotated113",
+      "returncode": 0,
+      "count": 74,
+      "floor": 74,
+      "seconds": 71.70024919999923
+    },
+    {
+      "case": "blocked_exit_rotated17",
+      "returncode": 0,
+      "count": 0,
+      "floor": 0,
+      "seconds": 0.05655459999979939
+    },
+    {
+      "case": "narrow_exit_rotated323",
+      "returncode": 0,
+      "count": 0,
+      "floor": 0,
+      "seconds": 109.68927240000085
+    },
+    {
+      "case": "shared_side_exit",
+      "returncode": 0,
+      "count": 62,
+      "floor": 62,
+      "seconds": 76.38661359999969
+    },
+    {
+      "case": "shared_side_exit_rotated37",
+      "returncode": 0,
+      "count": 62,
+      "floor": 62,
+      "seconds": 83.7467730999997
+    },
+    {
+      "case": "blocked_shared_side_exit",
+      "returncode": 0,
+      "count": 0,
+      "floor": 0,
+      "seconds": 0.15360970000074303
+    },
+    {
+      "case": "narrow_wing_shared_low",
+      "returncode": 0,
+      "count": 13,
+      "floor": 13,
+      "seconds": 110.15573199999926
+    },
+    {
+      "case": "narrow_wing_shared_mid",
+      "returncode": 0,
+      "count": 13,
+      "floor": 13,
+      "seconds": 120.42813990000104
+    },
+    {
+      "case": "wide_wing_shared_two",
+      "returncode": 0,
+      "count": 42,
+      "floor": 42,
+      "seconds": 120.45540869999968
+    },
+    {
+      "case": "wide_wing_entry_only_two",
+      "returncode": 0,
+      "count": 12,
+      "floor": 12,
+      "seconds": 87.15615969999999
+    },
+    {
+      "case": "narrow_wing_shared_low_rotated29",
+      "returncode": 0,
+      "count": 13,
+      "floor": 13,
+      "seconds": 119.51941400000032
+    },
+    {
+      "case": "wide_wing_shared_two_rotated134",
+      "returncode": 0,
+      "count": 33,
+      "floor": 42,
+      "seconds": 121.04469979999885
+    },
+    {
+      "case": "unseen_narrow_shared",
+      "returncode": 0,
+      "count": 30,
+      "floor": 30,
+      "seconds": 68.55936939999992
+    },
+    {
+      "case": "unseen_wide_two_shared",
+      "returncode": 0,
+      "count": 55,
+      "floor": 55,
+      "seconds": 120.64820279999913
+    },
+    {
+      "case": "unseen_wide_entry_only",
+      "returncode": 0,
+      "count": 17,
+      "floor": 17,
+      "seconds": 57.21069669999997
+    },
+    {
+      "case": "unseen_narrow_wing_obstacle",
+      "returncode": 0,
+      "count": 17,
+      "floor": 17,
+      "seconds": 58.479720199999065
+    },
+    {
+      "case": "unseen_wide_two_obstacles",
+      "returncode": 0,
+      "count": 56,
+      "floor": 56,
+      "seconds": 110.16467399999965
+    },
+    {
+      "case": "unseen_offset_entry_only",
+      "returncode": 0,
+      "count": 8,
+      "floor": 8,
+      "seconds": 45.423604600000544
+    },
+    {
+      "case": "unseen_narrow_wing_obstacle_rotated61",
+      "returncode": 0,
+      "count": 17,
+      "floor": 17,
+      "seconds": 55.909284399998796
+    },
+    {
+      "case": "unseen_wide_entry_only_rotated147",
+      "returncode": 0,
+      "count": 17,
+      "floor": 17,
+      "seconds": 56.32418469999902
+    }
+  ],
+  "floor_failures": [
+    {
+      "case": "clipped_corner",
+      "returncode": 0,
+      "count": 72,
+      "floor": 80,
+      "seconds": 120.42197379999925
+    },
+    {
+      "case": "wide_wing_shared_two_rotated134",
+      "returncode": 0,
+      "count": 33,
+      "floor": 42,
+      "seconds": 121.04469979999885
+    }
+  ],
+  "transform_count_differences": [
+    {
+      "original": "wide_wing_shared_two",
+      "copy": "wide_wing_shared_two_rotated134",
+      "counts": [
+        42,
+        33
+      ]
+    }
+  ],
+  "artifacts": {
+    "output/straight-sweep-corpus-20261001/manifest.json": "3df2c24dda67f37769d99123098620dcf6164c658a104974cba6aead332087da",
+    "output/straight-sweep-corpus-20261001/run.py": "de34a4ef35cdb4693f868c3b537e76e3065d6091455494770174f192870f4b57",
+    "output/synthetic-characterization-next-20260929/evaluate_worker_v2.py": "26ed9cd6eb4039f3cf9dbe9ee71bb8e1ff7a1450406f0c6751cd0b3c3ae27075",
+    "output/shared-gate-prototype-20260930/evaluate_shared_worker.py": "af907c571e70c5d6e4ea6c7726e15980fb07a6c32d3665f2a2edba21059338f4",
+    "output/straight-sweep-contract-review-20260930/prototype-hashes.json": "cf391056149383a478d11b4e1ac692165ad1b5daf0d87e2445a1bfa816fe131a",
+    "docs/verification/rotation_stable_fallback_corpus_resumed_20261001.json": "c186a5548d2809857a5a869d90777f5907174e8713dbea5077350f5cef9652a2",
+    "docs/verification/rotation_stable_fallback_resumed_admission_audit_20261001.json": "f8166af2f3d522464636b68328009b70cf62ab994c226828cf23862f176159f9",
+    "docs/verification/straight_sweep_union_validation_20260930.json": "03bd3e463e9792c2ccde098453754d3c9769429da9364e2b4245bad539c66652",
+    "output/straight-sweep-corpus-20261001/results/blocked_exit_rotated17.json": "1a78937ebd3a6ff99bb9d12f19932e3c29c0e1d0cd493e06c7817facda6fd4bf",
+    "output/straight-sweep-corpus-20261001/results/blocked_exit_rotated17.log": "128fcacbdc8b55cb4223f17149a56f6d208f57c32e5b8a635de630fe1515b3f3",
+    "output/straight-sweep-corpus-20261001/results/blocked_gate_control.json": "b1b4d390d4f65d2b0e9514cd252fefe252aad6f254b91d98d0368916499b0ef8",
+    "output/straight-sweep-corpus-20261001/results/blocked_gate_control.log": "093343170903569f894995be504c38e48e9291c87da0c17d5b7810700270efd5",
+    "output/straight-sweep-corpus-20261001/results/blocked_shared_side_exit.json": "01f9b7ff537b0d1d42a167389ee7db0648747257c77ac5a4b0cba7d25f78f9b9",
+    "output/straight-sweep-corpus-20261001/results/blocked_shared_side_exit.log": "67cb549d2df9f122b93e8b3d0330c04cccd1b2d5091044df2cdf1574b5adcf3f",
+    "output/straight-sweep-corpus-20261001/results/central_island.json": "b0fac5333ab5ab5a34f0403e0d3ebd483e9582b4ad243231bd7f1419f0a4fd68",
+    "output/straight-sweep-corpus-20261001/results/central_island.log": "8644951c26b1bfedfdcea5532313c5a878996bae385fc8512f7cba17f92102af",
+    "output/straight-sweep-corpus-20261001/results/clipped_corner.json": "7317caaf4fffa8e16167e267599f829cd41481ef72ead7d2ecbcdb0ac343dba8",
+    "output/straight-sweep-corpus-20261001/results/clipped_corner.log": "328284fc50fff440235d75d2c6ac8ec6f5a25a56d2723b27e282df2cdd99f525",
+    "output/straight-sweep-corpus-20261001/results/dual_exit_rotated113.json": "b800dd0cff120ff7a974c9ae7642fc63b86f0a8e610d23741b45d995a7a65bd6",
+    "output/straight-sweep-corpus-20261001/results/dual_exit_rotated113.log": "cab927561026824a8f86fcb3865d21418d44c4d1dbc28998b46cbc65b66cb382",
+    "output/straight-sweep-corpus-20261001/results/entrance_neck.json": "f761fae93908df86391ae6e47614c7fdd945efe0d995bb0759f200fdf9697699",
+    "output/straight-sweep-corpus-20261001/results/entrance_neck.log": "0afd78c33d85d7fddc5b3f58053f0f0707452cee719b1769473b619a51c95209",
+    "output/straight-sweep-corpus-20261001/results/exit_first_rotated217.json": "953ea9dba24839eabdddd59a6a131c92c82f31eca7d4936c256931e4e6c022e0",
+    "output/straight-sweep-corpus-20261001/results/exit_first_rotated217.log": "f0a8aa0dc7d5ac2557c5aad0bceff90fa7e1de3419eba0c695be1a4f662cd075",
+    "output/straight-sweep-corpus-20261001/results/left_deeper_step.json": "2796fd281d17a3a5b262f24e79b7d8fa6bffc38839ce4c896be5ae9b46171839",
+    "output/straight-sweep-corpus-20261001/results/left_deeper_step.log": "6f9c6103f7e77bc53b3635ad1b0233662a47caff8a654dac3932fc14d4ae163e",
+    "output/straight-sweep-corpus-20261001/results/narrow_exit_rotated323.json": "6be751367f54f492b791ed7fced120ed79fa9fccc93f39b74c2fb765316b3862",
+    "output/straight-sweep-corpus-20261001/results/narrow_exit_rotated323.log": "3a862153b5d42fc16e6e4461c0ccf326b1cf7a6ffc5c99c93c3c4485ecbb8b23",
+    "output/straight-sweep-corpus-20261001/results/narrow_wing_shared_low.json": "2480004b365f1e799074416520e7b4adfbbc0fe2ea9ca4504be18aa53e041877",
+    "output/straight-sweep-corpus-20261001/results/narrow_wing_shared_low.log": "f6a8e861d2e31ecca5199c85b75d069bcb0ae84f6be3abc271ccc0a5456d1eac",
+    "output/straight-sweep-corpus-20261001/results/narrow_wing_shared_low_rotated29.json": "629cf62bbe747c53de6acc28b6ad64d9d60f7013408788ef7aa49728089acb9c",
+    "output/straight-sweep-corpus-20261001/results/narrow_wing_shared_low_rotated29.log": "266551319e17fdea9c502492eb05e1fd250bb488a7e4909687816d8e7517faf7",
+    "output/straight-sweep-corpus-20261001/results/narrow_wing_shared_mid.json": "4044a93f156da3d2ccfa02b27a983d9294c6241cce7397ea91405d9d91db8688",
+    "output/straight-sweep-corpus-20261001/results/narrow_wing_shared_mid.log": "5e45f0ca37c8a69d0128f489af311946f0f93c3db7a95eb1e313881ba6803f4e",
+    "output/straight-sweep-corpus-20261001/results/oblique_side_bite.json": "536df2419a9d673c0870545efa802961784696ee621bf25f60caeb812306c343",
+    "output/straight-sweep-corpus-20261001/results/oblique_side_bite.log": "0451616ffdf3a9af9cee7ec478b951638b1eb0e539b68c26cca3fef1005276a1",
+    "output/straight-sweep-corpus-20261001/results/oblique_two_islands.json": "8eba9b2dbd022c2e5262300fe56df20a9df41d6be15160a3ffa61bd45815e4be",
+    "output/straight-sweep-corpus-20261001/results/oblique_two_islands.log": "d778b2915c5089df7a8f3d734c231c386bd935a388231483963d9434c2a441b1",
+    "output/straight-sweep-corpus-20261001/results/offset_rectangle.json": "7ea7148a58c349d43bcc955642983c9cde77f161f058da182fb7a623b36b3609",
+    "output/straight-sweep-corpus-20261001/results/offset_rectangle.log": "af939008ba8a80e2415837258746054129db1ed7845cadae31956cd9131be2ad",
+    "output/straight-sweep-corpus-20261001/results/primary_shared_blocked_side.json": "e11e6738fa7479dd03869fee2fe9974cc76661a26590cbc9e91e0be6352316d7",
+    "output/straight-sweep-corpus-20261001/results/primary_shared_blocked_side.log": "62fbe8c0f4234d5bb487ef68d0b9e80b04d1fc19c0136a6f76387f550990bccf",
+    "output/straight-sweep-corpus-20261001/results/primary_shared_narrow_side.json": "173784057b0846825bc9a34e2e01de41ee1c652b503f3a306d5726a616dad1aa",
+    "output/straight-sweep-corpus-20261001/results/primary_shared_narrow_side.log": "0010b7ed8620c86098418164451f74c1f5c1e41e80969dbc27264709a2b81af1",
+    "output/straight-sweep-corpus-20261001/results/primary_shared_side_shared.json": "1aee90405779852c3e2ff037ac89597804468a63c1ead01cf82d8af9ee1be6ba",
+    "output/straight-sweep-corpus-20261001/results/primary_shared_side_shared.log": "42bd0153f2ef6b3c0067f3729cade8f194ab5c1936baf0f89240ace9b559bfb5",
+    "output/straight-sweep-corpus-20261001/results/rear_central_notch.json": "7508266d7fdfea9ca1eb05630be137b22607d9926ffcc052d1025f406fca32a2",
+    "output/straight-sweep-corpus-20261001/results/rear_central_notch.log": "bd874aa459b09d28f11501095f70174dbfa0dc3f86d6791b56df9990d616d65e",
+    "output/straight-sweep-corpus-20261001/results/right_deeper_step.json": "5e4a2253b03c115643bea917b1f15fda7d254d43c31c286e864a92aaf8b6518b",
+    "output/straight-sweep-corpus-20261001/results/right_deeper_step.log": "f082c9931b70af65eae9a3f49310b07d47ffd1207293ac00348633c913d1f777",
+    "output/straight-sweep-corpus-20261001/results/separate_entry_exit.json": "3c561a728cb9bbff5af97e5b2da52e7b1357aad0531f6d284565539a6b49d0f0",
+    "output/straight-sweep-corpus-20261001/results/separate_entry_exit.log": "dd72b5a9a5ff8d5b955674fa979f12939693ceaadc9fb064269a21a284e9990b",
+    "output/straight-sweep-corpus-20261001/results/separate_exit_rotated37.json": "b21c70e0287b265bab46c3fdc94508aa6b94289a0a5bdea6210c6aa10e4c9929",
+    "output/straight-sweep-corpus-20261001/results/separate_exit_rotated37.log": "635840e918d116e7055daf491ceb0486f88d30ade08a292ef6733850d7092925",
+    "output/straight-sweep-corpus-20261001/results/shared_side_exit.json": "91737f901024af6a05ae6386553d5c8e6537608a148f59be8bd51650675efbf6",
+    "output/straight-sweep-corpus-20261001/results/shared_side_exit.log": "1e34b7af898a192a105e8f14bba0cbdf361a89155efbf589cb96d97c60d50f54",
+    "output/straight-sweep-corpus-20261001/results/shared_side_exit_rotated37.json": "2827e02674a27592b6e083fb8664ab6580516bc551d3f147035018a4739d0aa3",
+    "output/straight-sweep-corpus-20261001/results/shared_side_exit_rotated37.log": "ea69496dc4f3cd5e03019b9bd032686b82e09cc75f09d16bd6f2be991857a6af",
+    "output/straight-sweep-corpus-20261001/results/tapered_boundary.json": "55880f41e9f5436a1a8f42b068be4c1d4d1ec0bf7d25958fb85a7d2fa0b0e7e4",
+    "output/straight-sweep-corpus-20261001/results/tapered_boundary.log": "4c1caf923011dea17d27073479d21e88d361c92cf404eeed9194f1e7d8605671",
+    "output/straight-sweep-corpus-20261001/results/three_shared_gates.json": "09962849904b6346d3393068d3d55b00a52f1294771668a5152b093cd4af9447",
+    "output/straight-sweep-corpus-20261001/results/three_shared_gates.log": "e36ed9e9653055d6064f5fad33f845d2b4ff3efd2bc92d53ded74e5327d4596d",
+    "output/straight-sweep-corpus-20261001/results/three_shared_gates_rotated217.json": "c0254c804c2df9fced6148a418467c43283bde417012b29d0e18af570e6f69f4",
+    "output/straight-sweep-corpus-20261001/results/three_shared_gates_rotated217.log": "6aee47094052856cd4ae96cc57b1463496366b6ff081ce0a9567536f1c4c16f6",
+    "output/straight-sweep-corpus-20261001/results/unseen_narrow_shared.json": "32d50d8065e0554da3abbb2a61ef6f4725f29b152fd5edb23dfdbc2fbf651711",
+    "output/straight-sweep-corpus-20261001/results/unseen_narrow_shared.log": "730d0cce1ac9f37e49eea0bd24bc25be338a6752d5eca193e8af28adc29dcb8e",
+    "output/straight-sweep-corpus-20261001/results/unseen_narrow_wing_obstacle.json": "76009f2cc53c6b40e7a1ed6b14e0ad3c9969200589a7178306d4b6fe5d9fc3aa",
+    "output/straight-sweep-corpus-20261001/results/unseen_narrow_wing_obstacle.log": "754b73b8b799492adcdd96b5137e3c502f803057195b81051a366d86ed1fcf31",
+    "output/straight-sweep-corpus-20261001/results/unseen_narrow_wing_obstacle_rotated61.json": "fa0402b783eb931b14fd29a773c64b742af44564dd28c0cdccbcf291a698acd1",
+    "output/straight-sweep-corpus-20261001/results/unseen_narrow_wing_obstacle_rotated61.log": "fc3a76f61ead52a1eb7b827512359f14c6372a0fa858363e3f36bbdd5c01d34e",
+    "output/straight-sweep-corpus-20261001/results/unseen_offset_entry_only.json": "0e1c552d8f8a0137335664651247f009332f334d06f2fed814c8143cfee20e45",
+    "output/straight-sweep-corpus-20261001/results/unseen_offset_entry_only.log": "3c52e3f58f5db2650bd6ece99b2aa72c84f9448fad498cba965c79cbfa6a2b39",
+    "output/straight-sweep-corpus-20261001/results/unseen_wide_entry_only.json": "20b1ebf58a6a7b4fc782c707a2671f08d08d4aa97bcd31cc4ea118bcbf93648a",
+    "output/straight-sweep-corpus-20261001/results/unseen_wide_entry_only.log": "b2a2bd3a100852c2604d565b3680b3bd51838fe70038529b8b47b7ecedebcbaf",
+    "output/straight-sweep-corpus-20261001/results/unseen_wide_entry_only_rotated147.json": "ebaab456ae4677180ad703915e476cfa81127dafab1b5271beaeaaa7e8de2d1b",
+    "output/straight-sweep-corpus-20261001/results/unseen_wide_entry_only_rotated147.log": "15a3197639728fa58925df5a32b6d5f0f209bddc54f08051379e7dd7d60734bb",
+    "output/straight-sweep-corpus-20261001/results/unseen_wide_two_obstacles.json": "8cda2866aa281876683b18436b60ab500029dd9036ccd80f8c8b496fe03357be",
+    "output/straight-sweep-corpus-20261001/results/unseen_wide_two_obstacles.log": "a7285215c745c71ce80f50cb534a3c141488009e32dcc9062f2a96fd57014d3a",
+    "output/straight-sweep-corpus-20261001/results/unseen_wide_two_shared.json": "954d338b1c2c84cc3698d0c3a50d26b34c6f274802807fb8a656947fb99661e5",
+    "output/straight-sweep-corpus-20261001/results/unseen_wide_two_shared.log": "720f5de75900f2d8186a90787d77a42e266d3365ec63c6cca6f2b131c16d9fe2",
+    "output/straight-sweep-corpus-20261001/results/wide_wing_entry_only_two.json": "11e623f18641d6cb1938c591bc19d85fcace355f78a7f81e444231b5e8aa2f06",
+    "output/straight-sweep-corpus-20261001/results/wide_wing_entry_only_two.log": "bd829e30e0aeccf4ddf6bc610fa2ba661f2c016638b0b0a975115ed8aa9eaa39",
+    "output/straight-sweep-corpus-20261001/results/wide_wing_shared_two.json": "1a68dc7f7c946862a05fdcd30081aeb03be53140c30340a3610e2e734a96c60d",
+    "output/straight-sweep-corpus-20261001/results/wide_wing_shared_two.log": "1195a1e5d7e7dd6928395d43c3ba34372c5aceb4374d1582151879992cdc878f",
+    "output/straight-sweep-corpus-20261001/results/wide_wing_shared_two_rotated134.json": "eda6a25414d5c761116b0302594304ce7daef3b772f145ec9585517516452556",
+    "output/straight-sweep-corpus-20261001/results/wide_wing_shared_two_rotated134.log": "49be393c5700dda71c30b54cbca751edc2c79a32e9be3f45793d56032b289041",
+    "output/straight-sweep-corpus-20261001/results/shared-only-proofs/shared_side_exit.json": "4673d1e3dd95bfbd0ac52d9e1115d4bd67b2c4c46ec2ebb224d7effbd6ae9bd0",
+    "output/straight-sweep-corpus-20261001/results/shared-only-proofs/shared_side_exit_rotated37.json": "b86e62bf630422473aa5f13a9414d6221558460773db69014aeec690a11c9bd7",
+    "output/synthetic-characterization-next-20260929/cases/offset_rectangle.json": "82e66e136a9e69d4ac41cbfaa8643e2523408ebd86b9ea03ea9dc6a41085faa6",
+    "output/synthetic-characterization-next-20260929/cases/clipped_corner.json": "25e4d30b57085ff8d106f8e106a85e64782bf2c238049cb227cc8ee44ac4ec39",
+    "output/synthetic-characterization-next-20260929/cases/tapered_boundary.json": "fd11b80cd80f3a6ca7ea1b452be174ddde06eab3c8d1f9f253c6f9fded6c4fc9",
+    "output/synthetic-characterization-next-20260929/cases/left_deeper_step.json": "fab5ae6076eb7343f62bef79fa33716cf870a799b06d3fe848401c6c0100617b",
+    "output/synthetic-characterization-next-20260929/cases/right_deeper_step.json": "406f571201abd215aa449b24b2081271678e0ac717492ccb39f93cf486abca55",
+    "output/synthetic-characterization-next-20260929/cases/rear_central_notch.json": "9aa49ab8b2ae8c597742301ee4da49108aabb58fa5459f0c745e9aac402ac3a9",
+    "output/synthetic-characterization-next-20260929/cases/entrance_neck.json": "a764f6b5c7568f30e72f1d96da0ba24edff34e6f8bead1f3557d5a08c9e401c7",
+    "output/synthetic-characterization-next-20260929/cases/oblique_side_bite.json": "600dae916c61f643a6ece145435541d2b3ede4ffe426e5351b83484b26a64028",
+    "output/synthetic-characterization-next-20260929/cases/central_island.json": "85f511cea8104d46355557ce5fd04e10b6b012ca3b4c242e2746c738b5864d48",
+    "output/synthetic-characterization-next-20260929/cases/oblique_two_islands.json": "713f3f596fff681e758ce5b07d63a5e589c7569969bf8ddb63e4482ade1e712f",
+    "output/synthetic-characterization-next-20260929/cases/separate_entry_exit.json": "8061b0f1c9a53cb0351fbcbcdd37f024ddf6a1b6ac839c6be582e6b51edcf6f4",
+    "output/synthetic-characterization-next-20260929/cases/blocked_gate_control.json": "51378fbb3576b9e7e3cbac786cf214fe9e1e35577dfa75dcd9bb7791aca7f437",
+    "output/shared-gate-portfolio-20260930/gate-checks/primary_shared_side_shared.json": "733c835b3207b0838af6ee6679847959d08cdda39a365a88b67897d545de003b",
+    "output/shared-gate-portfolio-20260930/gate-checks/primary_shared_narrow_side.json": "5d3886a5a82630c8a90e7c39126b14b931c24415cb6c7dc6006447ae68ea571e",
+    "output/shared-gate-portfolio-20260930/gate-checks/primary_shared_blocked_side.json": "f612f60c7736c4fcdd93f3c1092b0fea45df275a5aa1ba6adc5805b1cbbbc006",
+    "output/shared-gate-portfolio-20260930/gate-checks/three_shared_gates.json": "155024eadd3573dcceaf2f89a6e99f9b01a74dc849d5a68ec65fe6589d3cdda5",
+    "output/shared-gate-portfolio-20260930/gate-checks/three_shared_gates_rotated217.json": "7b1e7525c896ea24472808e0acc42f63f99ea2af6bf08215c11e15060df7586a",
+    "output/shared-gate-portfolio-20260930/gate-checks/separate_exit_rotated37.json": "8f8e53bca4fcd018be4b3228a06d51ee7d20edd8175ed716ea14c7115a3337ad",
+    "output/shared-gate-portfolio-20260930/gate-checks/exit_first_rotated217.json": "7dcf04e9d31fcf971fd115140bda107c0253cc150f3ef51f478f94d38d268bbb",
+    "output/shared-gate-portfolio-20260930/gate-checks/dual_exit_rotated113.json": "31b15efff99a7ae61653681ddeda10f2c5764f96af740d46da2e5c77490cbbfd",
+    "output/shared-gate-portfolio-20260930/gate-checks/blocked_exit_rotated17.json": "92e694b5b6c3a0c4b76673618a4f2b88186ef256822166b8548102a823109e6a",
+    "output/shared-gate-portfolio-20260930/gate-checks/narrow_exit_rotated323.json": "07f3f6d096bd2998f34637cb23203b4dfda7eeee4493391b737426f8feb75f11",
+    "output/shared-exit-inputs-20260930/shared_side_exit.json": "decde08a29aa5b92fe1828e923501124971918c94f2fba7754b282608a725018",
+    "output/shared-exit-inputs-20260930/shared_side_exit_rotated37.json": "8d52eb6f228cefc7c586395f3ae3caa35159a8788a4677e80039b9bd5480cec1",
+    "output/shared-exit-inputs-20260930/blocked_shared_side_exit.json": "f9a6ec7163c13c40b67d4978c7f527b4799dfc5abfeab91fc8ba6456fd5b20b2",
+    "output/prospective-wing-shared-20260930/cases/narrow_wing_shared_low.json": "028c666105dfe01e58c4b2f769c4f74ceb17aac123c7980587876f08335db09c",
+    "output/prospective-wing-shared-20260930/cases/narrow_wing_shared_mid.json": "7177989519ceaddebeed0623fff8d80df17d266f3678074056a9b5fed1c2ea88",
+    "output/prospective-wing-shared-20260930/cases/wide_wing_shared_two.json": "f4ac4f5763a0d621b79ca623d749045f9c2acb34930b0786890645c89223260e",
+    "output/prospective-wing-shared-20260930/cases/wide_wing_entry_only_two.json": "cfc55b3f3f310655121a75d7ab561d90d11de771535d05581230450afddfc62c",
+    "output/prospective-wing-shared-20260930/cases/narrow_wing_shared_low_rotated29.json": "ba6236831a2c6144372423dc5ae3b2667f2d3d21284009e6e02bc0c7fcddaf4c",
+    "output/prospective-wing-shared-20260930/cases/wide_wing_shared_two_rotated134.json": "937b30d9c63624ba99850ec4ae8620f8c92b4deec08d1f067cee25b454261d18",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_narrow_shared.json": "4d4e49915ebb45e4ae74c637f8e57701218c4a2e2baf507901182081fceeaed5",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_wide_two_shared.json": "593a6bee02397cf366fd6c42b3eaeea27df3d6df014f8072ff16cbc577616d03",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_wide_entry_only.json": "4f3dae3fdf133cb36ad9f906022c21bc9aef1404764c49d2203d5fd753f4556c",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_narrow_wing_obstacle.json": "6fc25583c92a9cd6676eb53ffd3e663b1c1d7503aeb13092cf6ca28a92548706",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_wide_two_obstacles.json": "1804d667fe5d38c1506d0d650b71c272822409032ef1f756420a048251ada77c",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_offset_entry_only.json": "6990f333c8a27df935521de3973f07bd54771d6842ed3a03e8d8db492809d67e",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_narrow_wing_obstacle_rotated61.json": "95bd7d15576559ae7b8443ccad8c2bcdf9c75ad3159a8e41a457f9802d433ba2",
+    "output/prospective-wing-obstacles-20260930/cases/unseen_wide_entry_only_rotated147.json": "d5d98c8c5650cd70f8b72c72995fb2f54171be047bf8349cf0fc478d6e3f0489"
+  },
+  "limitations": [
+    "Observed synthetic development corpus",
+    "Capacity comparison to historical controls; no paired timing claim",
+    "no human benchmark or global capacity optimum"
+  ]
+}

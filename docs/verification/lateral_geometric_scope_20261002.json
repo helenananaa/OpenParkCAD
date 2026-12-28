@@ -1,0 +1,340 @@
+{
+  "status": "lateral_geometric_scope_on_observed_prospective_inputs_audited_capacity_unverified",
+  "input_cases": 14,
+  "geometric_bases": 10,
+  "positive_geometric_bases": 8,
+  "transformed_copies": 4,
+  "source_isolated_constructions": 28,
+  "changed_case_ids": [
+    "long_island",
+    "offset_island_pair",
+    "offset_island_pair_rotated127"
+  ],
+  "unchanged_case_ids": [
+    "sloping_rear",
+    "two_rear_notches",
+    "unequal_three_steps",
+    "offset_neck",
+    "narrow_exit_junction",
+    "asymmetric_shared",
+    "blocked_entry_control",
+    "subvehicle_exit_control",
+    "sloping_rear_rotated41",
+    "narrow_exit_junction_rotated233",
+    "asymmetric_shared_rotated307"
+  ],
+  "first_incumbent_differences": [],
+  "comparisons": [
+    {
+      "case_id": "sloping_rear",
+      "all_candidate_records_unchanged": true,
+      "first_incumbent_unchanged": true,
+      "control_raw_counts": [
+        130,
+        112
+      ],
+      "prototype_raw_counts": [
+        130,
+        112
+      ],
+      "prototype_shifts": [
+        0.0,
+        0.0
+      ],
+      "accepted_capacity": null
+    },
+    {
+      "case_id": "two_rear_notches",
+      "all_candidate_records_unchanged": true,
+      "first_incumbent_unchanged": true,
+      "control_raw_counts": [
+        105,
+        95
+      ],
+      "prototype_raw_counts": [
+        105,
+        95
+      ],
+      "prototype_shifts": [
+        0.0,
+        0.0
+      ],
+      "accepted_capacity": null
+    },
+    {
+      "case_id": "unequal_three_steps",
+      "all_candidate_records_unchanged": true,
+      "first_incumbent_unchanged": true,
+      "control_raw_counts": [
+        39,
+        24
+      ],
+      "prototype_raw_counts": [
+        39,
+        24
+      ],
+      "prototype_shifts": [
+        0.0,
+        0.0
+      ],
+      "accepted_capacity": null
+    },
+    {
+      "case_id": "long_island",
+      "all_candidate_records_unchanged": false,
+      "first_incumbent_unchanged": true,
+      "control_raw_counts": [
+        5,
+        44
+      ],
+      "prototype_raw_counts": [
+        5,
+        97
+      ],
+      "prototype_shifts": [
+        0.0,
+        4.46485
+      ],
+      "accepted_capacity": null
+    },
+    {
+      "case_id": "offset_island_pair",
+      "all_candidate_records_unchanged": false,
+      "first_incumbent_unchanged": true,
+      "control_raw_counts": [
+        17,
+        17
+      ],
+      "prototype_raw_counts": [
+        17,
+        50
+      ],
+      "prototype_shifts": [
+        0.0,
+        0.887385
+      ],
+      "accepted_capacity": null
+    },
+    {
+      "case_id": "offset_neck",
+      "all_candidate_records_unchanged": true,
+      "first_incumbent_unchanged": true,
+      "control_raw_counts": [
+        104,
+        71
+      ],
+      "prototype_raw_counts": [
+        104,
+        71
+      ],
+      "prototype_shifts": [
+        0.0,
+        0.0
+      ],
+      "accepted_capacity": null
+    },
+    {
+      "case_id": "narrow_exit_junction",
+      "all_candidate_records_unchanged": true,
+      "first_incumbent_unchanged": true,
+      "control_raw_counts": [
+        97
+      ],
+      "prototype_raw_counts": [
+        97
+      ],
+      "prototype_shifts": [
+        0.0
+      ],
+      "accepted_capacity": null
+    },
+    {
+      "case_id": "asymmetric_shared",
+      "all_candidate_records_unchanged": true,
+      "first_incumbent_unchanged": true,
+      "control_raw_counts": [
+        47,
+        53
+      ],
+      "prototype_raw_counts": [
+        47,
+        53
+      ],
+      "prototype_shifts": [
+        0.0,
+        0.0
+      ],
+      "accepted_capacity": null
+    },
+    {
+      "case_id": "blocked_entry_control",
+      "all_candidate_records_unchanged": true,
+      "first_incumbent_unchanged": true,
+      "control_raw_counts": [],
+      "prototype_raw_counts": [],
+      "prototype_shifts": [],
+      "accepted_capacity": null
+    },
+    {
+      "case_id": "subvehicle_exit_control",
+      "all_candidate_records_unchanged": true,
+      "first_incumbent_unchanged": true,
+      "control_raw_counts": [
+        117,
+        79
+      ],
+      "prototype_raw_counts": [
+        117,
+        79
+      ],
+      "prototype_shifts": [
+        0.0,
+        0.0
+      ],
+      "accepted_capacity": null
+    },
+    {
+      "case_id": "sloping_rear_rotated41",
+      "all_candidate_records_unchanged": true,
+      "first_incumbent_unchanged": true,
+      "control_raw_counts": [
+        130,
+        112
+      ],
+      "prototype_raw_counts": [
+        130,
+        112
+      ],
+      "prototype_shifts": [
+        0.0,
+        0.0
+      ],
+      "accepted_capacity": null
+    },
+    {
+      "case_id": "offset_island_pair_rotated127",
+      "all_candidate_records_unchanged": false,
+      "first_incumbent_unchanged": true,
+      "control_raw_counts": [
+        17,
+        17
+      ],
+      "prototype_raw_counts": [
+        17,
+        50
+      ],
+      "prototype_shifts": [
+        0.0,
+        0.887385
+      ],
+      "accepted_capacity": null
+    },
+    {
+      "case_id": "narrow_exit_junction_rotated233",
+      "all_candidate_records_unchanged": true,
+      "first_incumbent_unchanged": true,
+      "control_raw_counts": [
+        97
+      ],
+      "prototype_raw_counts": [
+        97
+      ],
+      "prototype_shifts": [
+        0.0
+      ],
+      "accepted_capacity": null
+    },
+    {
+      "case_id": "asymmetric_shared_rotated307",
+      "all_candidate_records_unchanged": true,
+      "first_incumbent_unchanged": true,
+      "control_raw_counts": [
+        47,
+        53
+      ],
+      "prototype_raw_counts": [
+        47,
+        53
+      ],
+      "prototype_shifts": [
+        0.0,
+        0.0
+      ],
+      "accepted_capacity": null
+    }
+  ],
+  "complete_vehicle_solves": 0,
+  "tests_run": 0,
+  "product_integration_admitted": false,
+  "protocol_sha256": "e38a4d85496ab4d337735d48a48a2459e2bfe725e871c84fbd5882235b52437b",
+  "artifacts": {
+    "output/lateral-geometric-scope-20261002/results/sloping_rear-control.json": "3b3c077c2d80d9d79458ecfded4f8131d3c71349416b268a12bf8a1cb06f09c7",
+    "output/lateral-geometric-scope-20261002/results/sloping_rear-control.log": "9284afd6c90a71ff7d4dd09657313bf462dd4cf5f6c79d04b4054092cecd88da",
+    "output/lateral-geometric-scope-20261002/results/sloping_rear-prototype.json": "70cdc0a7eb0b171fb82338ed48b108fb22a1985f79fd88c5a37e5cf00a2e18af",
+    "output/lateral-geometric-scope-20261002/results/sloping_rear-prototype.log": "68fff6b7ed4531cebbe2511c740d89cd7daaff11a0250c148c7fb01f13c08432",
+    "output/lateral-geometric-scope-20261002/results/two_rear_notches-control.json": "7f980efb1d3ab431a3e84fb300f296dbb074a701e6f15c916ea9e714d39b53fc",
+    "output/lateral-geometric-scope-20261002/results/two_rear_notches-control.log": "66d203603cf570007f3fcbdc1edb758a3f6f1081beb5553aab154da91a84c46d",
+    "output/lateral-geometric-scope-20261002/results/two_rear_notches-prototype.json": "728017d687dc62cb615cd549e937ca1d5a67d2b0e3755fcd9fd4e6787dc68c73",
+    "output/lateral-geometric-scope-20261002/results/two_rear_notches-prototype.log": "8738addf1429817cdbc0d8df826be0ca193f45caa8701043371bdf1372a9b27b",
+    "output/lateral-geometric-scope-20261002/results/unequal_three_steps-control.json": "d4c5a6cc03ddf0d0e35b6a5e9117e629895a07819f580b25f2396f7b50b1522f",
+    "output/lateral-geometric-scope-20261002/results/unequal_three_steps-control.log": "e6d27c39f735b784619184731ccea71a62f55d02c87eeeef8ab0a49fb44096e9",
+    "output/lateral-geometric-scope-20261002/results/unequal_three_steps-prototype.json": "8c3fbd30c62c1a584b0a9b848719b78214b61fafa041e47a6cd0e010f00478da",
+    "output/lateral-geometric-scope-20261002/results/unequal_three_steps-prototype.log": "cdcfd876e355d6fe2909930375708b73292d0db4539c1327f423e055582e8682",
+    "output/lateral-geometric-scope-20261002/results/long_island-control.json": "41d141d9fcb65d909f43eb4c0debd4a1895cf9df6e52fcb6c34abe5f060417aa",
+    "output/lateral-geometric-scope-20261002/results/long_island-control.log": "833947d8d793d48960176fdec6144d476b89162c835203fcd3aa71ed7bc4be54",
+    "output/lateral-geometric-scope-20261002/results/long_island-prototype.json": "d93de4f7f21299874f80b00805513239271eba357ec1db9cb449e52b73054036",
+    "output/lateral-geometric-scope-20261002/results/long_island-prototype.log": "9fe9efc46971a8658c07dce5d4f5bda18cde9bbd1596f1f60ef4587e34db58c1",
+    "output/lateral-geometric-scope-20261002/results/offset_island_pair-control.json": "a85dcd3d9ff3d08ce4a543b534be089e77a97a94a6e78747ab94864ebc2e64ec",
+    "output/lateral-geometric-scope-20261002/results/offset_island_pair-control.log": "0583420c85d55f81f7574bd76f9708700dc79f0389cdd554eb0f5a9378d9e1d5",
+    "output/lateral-geometric-scope-20261002/results/offset_island_pair-prototype.json": "5292b31208af4dec05cd69d8ca294879fc1630451ca7582dd36015190f5bf694",
+    "output/lateral-geometric-scope-20261002/results/offset_island_pair-prototype.log": "ba4bd4abb9d902ae93fcceeb2f788c3e88c534e7d2fc216bd3baae629adda5fb",
+    "output/lateral-geometric-scope-20261002/results/offset_neck-control.json": "33d2b3fad61c1f16a9f6d040cd2479fe70da6d4280c6c807c794f5260ecb2cc6",
+    "output/lateral-geometric-scope-20261002/results/offset_neck-control.log": "8f7046861e40cf99ef25a266d60c648e3ae49d96333197e40aad3631ec8f97a4",
+    "output/lateral-geometric-scope-20261002/results/offset_neck-prototype.json": "d88b35ac8b0084d6a9686935b62b7793bb9e4116c1af62402799f69f48775757",
+    "output/lateral-geometric-scope-20261002/results/offset_neck-prototype.log": "f8a02407150a26174062dd6eff116ca3fc8af8c7b818d8a7ec4f1a4d959030fc",
+    "output/lateral-geometric-scope-20261002/results/narrow_exit_junction-control.json": "7266e4ac365ce97005c51828ed3fd5948658104fcb4f6ba5acc6856898f1ef1b",
+    "output/lateral-geometric-scope-20261002/results/narrow_exit_junction-control.log": "f74c2b55885c11cb593d76b9eb1c52f2f0d6754054d6ae0a1f9b38c89ee8353e",
+    "output/lateral-geometric-scope-20261002/results/narrow_exit_junction-prototype.json": "9096c62cf01f39ac0406df03f69b03d0c41975ddaadc9bc7d68beefe72db1d18",
+    "output/lateral-geometric-scope-20261002/results/narrow_exit_junction-prototype.log": "33d70510728200d70254f7c74272de271b68d20614e74cd652c16ad6b9111ac9",
+    "output/lateral-geometric-scope-20261002/results/asymmetric_shared-control.json": "5d1c45ed46b4436d259d209de6c57057f81f6671ee6ba3b488204c909d67dde9",
+    "output/lateral-geometric-scope-20261002/results/asymmetric_shared-control.log": "c25bad8f87eb4c089721c03399618c07e108b9ca1b21dd24e6274ccf564757a5",
+    "output/lateral-geometric-scope-20261002/results/asymmetric_shared-prototype.json": "55f99e7e354db33ce91f075072bd7b0a66c36f21c7355617037ea123844aac1c",
+    "output/lateral-geometric-scope-20261002/results/asymmetric_shared-prototype.log": "434a9b7cb03d2bd040e943e71d46b86a1f64dcc6b2668881189717e8442fb23a",
+    "output/lateral-geometric-scope-20261002/results/blocked_entry_control-control.json": "92f19e09d39e55964c76ad1ffec3b87ca4d6628b99e7851fd620e20305e7fede",
+    "output/lateral-geometric-scope-20261002/results/blocked_entry_control-control.log": "6c2855edd703f14adad1ae91e128ef53a419ee47bee39b43380417e2cc90c1c6",
+    "output/lateral-geometric-scope-20261002/results/blocked_entry_control-prototype.json": "70acb53dabba5a111ed782a82217e10efebc55389eba60690b3eef032d7f1d2f",
+    "output/lateral-geometric-scope-20261002/results/blocked_entry_control-prototype.log": "60420934b33a902ae5d5ed47e8a95b845a1a03cc895edb9700a12b9b000f3559",
+    "output/lateral-geometric-scope-20261002/results/subvehicle_exit_control-control.json": "702ba333ef8e1dd5787faadf3e057dba654a3eafad6d4beaa396ba56cf1491c9",
+    "output/lateral-geometric-scope-20261002/results/subvehicle_exit_control-control.log": "f900b190669eefef6382ea26247e1ac23d7ceec161367df9739598c637313427",
+    "output/lateral-geometric-scope-20261002/results/subvehicle_exit_control-prototype.json": "167e2934176936369b3254e05c7193572f85e4ad44436d70484382c5e82cdb09",
+    "output/lateral-geometric-scope-20261002/results/subvehicle_exit_control-prototype.log": "0bdfb8b62d80e4dac508fd6d068390b4d0628990adf62d003ddc437bac2d93bb",
+    "output/lateral-geometric-scope-20261002/results/sloping_rear_rotated41-control.json": "ec868bebcb46c7387271986430a586de0283a86c981f2262d2fac4946f854bc7",
+    "output/lateral-geometric-scope-20261002/results/sloping_rear_rotated41-control.log": "8124129916106cdcd6799e38fc09ea0f2673412540e0c48835dfa37f4d199a88",
+    "output/lateral-geometric-scope-20261002/results/sloping_rear_rotated41-prototype.json": "53d67b8d0b6e688bb70d67595b8681222c41d9980c446506e72a8b289529e888",
+    "output/lateral-geometric-scope-20261002/results/sloping_rear_rotated41-prototype.log": "20a5416f474257fd0462f3d04ffbd68822e85172160ededc10800cd4b2699036",
+    "output/lateral-geometric-scope-20261002/results/offset_island_pair_rotated127-control.json": "296db231335e4811a9effabcca1314bcd740465250e496b8d6c9f698bd50494f",
+    "output/lateral-geometric-scope-20261002/results/offset_island_pair_rotated127-control.log": "d61c55232559e1cff604ff62630b5600d4ca4f43f5fdcb9e62e014059e00641d",
+    "output/lateral-geometric-scope-20261002/results/offset_island_pair_rotated127-prototype.json": "1b216f477311e442ed6648c0957abf75fe80b07a6af8a8a2ca226c1d89279bad",
+    "output/lateral-geometric-scope-20261002/results/offset_island_pair_rotated127-prototype.log": "7d26fb0a1a3ab856cc696d4a4b68143421ee9292ae1168082d1ca1aeb21efa5f",
+    "output/lateral-geometric-scope-20261002/results/narrow_exit_junction_rotated233-control.json": "eeb6d72743e50ef46b125414d7a75def27af96c38d44249c2893fe990e51709b",
+    "output/lateral-geometric-scope-20261002/results/narrow_exit_junction_rotated233-control.log": "809a11d3f32101a098f7ee44d222f619d67617e897846b2edc8af7f5cbf07e75",
+    "output/lateral-geometric-scope-20261002/results/narrow_exit_junction_rotated233-prototype.json": "c71e4d1e682cc8a9b7f0f030b112c96cd9dfa96c2fe4a6e434a90a7a56ff20fc",
+    "output/lateral-geometric-scope-20261002/results/narrow_exit_junction_rotated233-prototype.log": "cab5329ec2c639cb8f3caf271eda1feba78daa5f3fd4a33d3efd18beb14bfbdc",
+    "output/lateral-geometric-scope-20261002/results/asymmetric_shared_rotated307-control.json": "f8e9b5948b7ea15210082751869aac160c9c5466f924c95c7e5282892b78fa74",
+    "output/lateral-geometric-scope-20261002/results/asymmetric_shared_rotated307-control.log": "a2b24f9944c2749fb121210ec23e21e2a37ea69635eb4b59d0c85431a8ae9bfb",
+    "output/lateral-geometric-scope-20261002/results/asymmetric_shared_rotated307-prototype.json": "8d288776c2ef23c30ef4c408efd14268922bacb82dee30f7bafd59f3e8833892",
+    "output/lateral-geometric-scope-20261002/results/asymmetric_shared_rotated307-prototype.log": "e1d9f54ed21aa56132e4c71366c368382b8549e1d8694f761675332dd0035c60",
+    "output/lateral-geometric-scope-20261002/protocol.json": "e38a4d85496ab4d337735d48a48a2459e2bfe725e871c84fbd5882235b52437b",
+    "output/lateral-geometric-scope-20261002/run.py": "a4214daacd66edf979eaf0248316bd38b748c238ae043387fd3898df2837007f",
+    "output/lateral-geometric-scope-20261002/audit.py": "7523b7f9e5892e1082226fd9a89fa7a11dd5138be1baea29fbebac46cce21510",
+    "output/lateral-geometric-scope-20261002/completed.json": "3f4b13d643975649264caf8347a4c12f43cfce2bd7352b8a8698e30734fa3389"
+  },
+  "limits": [
+    "Fourteen already observed synthetic inputs; ten geometric bases including eight positive bases and two controls",
+    "Pure geometric construction and raw greedy catalogues only, no complete vehicle solves or pytest",
+    "Raw catalogue sizes are not accepted capacities, upper bounds or optimum estimates",
+    "First-incumbent preservation and static geometry do not establish physical regression compatibility",
+    "No live root import or mutation; archive271 and isolated prototype273 only; no additional heavy qualification overlaps",
+    "Broader physical qualification and field evidence remain separate requirements"
+  ]
+}

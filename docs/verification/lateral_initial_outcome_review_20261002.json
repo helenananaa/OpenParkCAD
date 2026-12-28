@@ -1,0 +1,97 @@
+{
+  "status": "neutral_lateral_pilot_and_long_island_abba_prefix_independently_reviewed",
+  "pilot_cells": 6,
+  "targeted_tests": 46,
+  "pilot_capacity_delta": 0,
+  "pilot_replacement": {
+    "raw_selected_stalls": 50,
+    "repaired_returned_stalls": 20,
+    "parking_actions_passed": 20,
+    "entry_reachable_starts": 8,
+    "exit_reachable_ends": 12,
+    "complete_journeys": 0,
+    "accepted": false,
+    "official_incumbent_stalls": 8
+  },
+  "long_island_completed_cells": 4,
+  "control_counts": [
+    34,
+    34
+  ],
+  "prototype_counts": [
+    36,
+    36
+  ],
+  "conservative_long_island_capacity_delta": 2,
+  "observations": [
+    {
+      "cell_id": "long-island-control-a1",
+      "lane": "control",
+      "accepted_stalls": 34,
+      "proposal": null
+    },
+    {
+      "cell_id": "long-island-prototype-b1",
+      "lane": "prototype",
+      "accepted_stalls": 36,
+      "proposal": {
+        "candidate_id": "skeleton-road-skeleton-1:1b5d7abd3c7004d08e9776b8a504f6f90063f7c6c3c570113cfae47767fa9a5f",
+        "raw_selected_stalls": 97,
+        "repaired_accepted_stalls": 36,
+        "removed_stalls_by_reason": {
+          "occupied_stall_motion_conflict": 61
+        },
+        "complete_entry_exit_journeys": 36,
+        "site_global_optimum_claimed": false
+      }
+    },
+    {
+      "cell_id": "long-island-prototype-b2",
+      "lane": "prototype",
+      "accepted_stalls": 36,
+      "proposal": {
+        "candidate_id": "skeleton-road-skeleton-1:1b5d7abd3c7004d08e9776b8a504f6f90063f7c6c3c570113cfae47767fa9a5f",
+        "raw_selected_stalls": 97,
+        "repaired_accepted_stalls": 36,
+        "removed_stalls_by_reason": {
+          "occupied_stall_motion_conflict": 61
+        },
+        "complete_entry_exit_journeys": 36,
+        "site_global_optimum_claimed": false
+      }
+    },
+    {
+      "cell_id": "long-island-control-a2",
+      "lane": "control",
+      "accepted_stalls": 34,
+      "proposal": null
+    }
+  ],
+  "broader_matrix_total_cells": 30,
+  "full_broader_matrix_admitted": false,
+  "root_integrated": false,
+  "additional_vehicle_solves": 0,
+  "artifacts": {
+    "output/lateral-initial-outcome-review-20261002/audit.py": "08d3c4a7615221204619251b72ab4ba344e6f3844b8ed2a4cdb913e897d096fb",
+    "docs/verification/lateral_road_placement_physical_probe_20261002.json": "c30e8d88a18b7d12165b79ebe921c564db4fb1e1d448554c758c1ced10dea37d",
+    "output/lateral-road-placement-20261002/probe-results/offset-prototype-b1.json": "1af7fb637dec3974327f272e1b14a7f5f5ea4c8d60ee0c2c588ed7de822c6fc9",
+    "output/lateral-prospective-pairs-20261002/protocol.json": "53b4b6460d16a80dc3c1ae5458dd762ff1da1e8db08a5f1f7abebcaf723cba6e",
+    "output/lateral-initial-outcome-review-20261002/completed-long-island-abba.json": "6ba63440867e968d40e0fbaa4d72ac6b42b7700e80bae09878b239092277b4ab",
+    "output/schedule-prospective-inputs-20261002/cases/long_island.json": "4cbd8816dcf250106a43b91dab14fbe78ef820422f5ca8375e29ccb906c9c90e",
+    "output/lateral-prospective-pairs-20261002/results/long-island-control-a1.json": "be0141cca2efb10b73dc639568730d9880a5a7c79e3eabade82ee9b290485e9a",
+    "output/lateral-prospective-pairs-20261002/results/long-island-control-a1.log": "00ca29c3055e72bb098982e343a48d3d612e658b47a77bdbc6009c3df26acc63",
+    "output/lateral-prospective-pairs-20261002/results/long-island-prototype-b1.json": "123b101638baf5547619ee436e5b6a819ced2e744d32abe2a915cf9a8e7d4d50",
+    "output/lateral-prospective-pairs-20261002/results/long-island-prototype-b1.log": "123a0f731c320d1d04af55a4addc3503beb0191f8be3576da4c57182fc9e149a",
+    "output/lateral-prospective-pairs-20261002/results/long-island-prototype-b2.json": "ee7f1c30b89290bc4f4d27cfb0c37499cd185ca62a8804c2851be0095047b622",
+    "output/lateral-prospective-pairs-20261002/results/long-island-prototype-b2.log": "736de21c3029b230f64be42e0465586125f2b99fbc23693a2a7b7aa4611c9f1e",
+    "output/lateral-prospective-pairs-20261002/results/long-island-control-a2.json": "fca0dc7c83a833ebab579bee0411b63dd716e71936bb29d4cdd1d0a14414b762",
+    "output/lateral-prospective-pairs-20261002/results/long-island-control-a2.log": "8ff812d562ee713c4c03d2f576f8b21d17b0201a5128e88434a5cc9e0a214ff3"
+  },
+  "limits": [
+    "The pilot is neutral on one previously observed base plus a copy; the ABBA gain is a second previously observed base, not new-site or field generalization.",
+    "Raw97 is reduced to36 through learned occupied-stall conflicts; CP-SAT optimality is scoped to that fixed learned conflict problem.",
+    "The rejected20-stall lateral snapshot has no complete entry-to-exit journeys and contributes zero accepted capacity.",
+    "Bounded road-search failure is not mathematical infeasibility; partial prefix success does not admit the30-cell matrix or root integration.",
+    "The ongoing matrix and subsequent frozen postproposal/incumbent/full gates remain authoritative; no thresholds or vehicle policies were changed."
+  ]
+}

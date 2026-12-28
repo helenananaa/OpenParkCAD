@@ -1,0 +1,33 @@
+{
+  "status": "adaptive_incumbent_protocol_preflight_verified_not_launched",
+  "logical_cases": 47,
+  "unique_inputs": 46,
+  "source_files_verified": {
+    "control": 270,
+    "prototype": 271
+  },
+  "positive_capacity_floors": 42,
+  "declared_negative_controls": 2,
+  "shared_secondary_only_proofs_required": 2,
+  "transform_groups": 9,
+  "current_narrow_exit_floor": 19,
+  "syntax_checked_helpers": 3,
+  "all_source_assets_and_inputs_sha256_verified": true,
+  "paired_terminal_admission_required": true,
+  "workers_launched": false,
+  "admitted_for_integration": false,
+  "artifacts": {
+    "output/adaptive-road-order-incumbent-ready-20261002/freeze.py": "f66e43d365dcce143a9c9c326831f0841c0f8e1a1250e6a7053d171f982482a7",
+    "output/adaptive-road-order-incumbent-ready-20261002/run.py": "d59dcc7102e45332c194e6e1c1ced16849f2097628c26f2328f510e7a3844adf",
+    "output/adaptive-road-order-incumbent-ready-20261002/audit.py": "a5c5004a11065e8529e587f009f005df9d928ad5c5063da4a2706cbe3db1e801",
+    "output/adaptive-road-order-incumbent-ready-20261002/protocol.json": "dbf56c808c943c6e58033f6fe1a2a8406def85137a863983c0eb5284b435a412",
+    "output/adaptive-road-order-incumbent-20261002/freeze-failure.json": "f9f37d957eb7ac5e4d3a01bd8b4116bee18d5763eb792f7d61c0c007228c9ce7"
+  },
+  "limits": [
+    "Previously observed synthetic development inputs; no new independent holdout or field evidence",
+    "47 logical inputs but 46 unique byte sequences; duplicate is a repeat, not independent coverage",
+    "Current qualified source capacities are floors, not optimal capacity or fresh paired speed evidence",
+    "Search 120 seconds, repair 60 seconds, maximum four full evaluations; no physical policy relaxation",
+    "Search-only qualification; main integration, full tests and installed CLI delivery remain separate"
+  ]
+}

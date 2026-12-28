@@ -1,0 +1,38 @@
+{
+  "status": "failed_cache_instrumented_diagnostic_audited_not_admission",
+  "accepted_diagnostic_count_not_admission": 72,
+  "statistics": {
+    "hits": 4627,
+    "misses": 13606,
+    "evictions": 9510,
+    "resolve_calls": 18233,
+    "envelope_calls": 18233,
+    "envelope_elapsed_seconds": 68.44574200006718,
+    "resolve_elapsed_seconds": 64.59047749991078,
+    "builder_calls": 13606,
+    "builder_elapsed_seconds": 62.79031900011432,
+    "scope": "Instrumented diagnostic; nested durations overlap; no qualification or speedup timing claim",
+    "result": "clipped-failed-instrumented-diagnostic.json"
+  },
+  "hit_percent": 25.377063566061537,
+  "limits": [
+    "Instrumented times; nested durations overlap; no speedup or qualification timing claim",
+    "Evictions do not prove every evicted shape would be reused",
+    "Normal repeated-probe admission remains failed; root unchanged"
+  ],
+  "artifacts": {
+    "output/repair-envelope-reuse-20261001/clipped-failed-instrumented-diagnostic.json": "6585a369f4b117f7e4899e7dc4e416e005feb2f60ce70038e379ec3dd4891b1e",
+    "output/repair-envelope-reuse-20261001/clipped-failed-instrumented-diagnostic.log": "a163f5ed4991d7e0d0aecded8ce149b2d23d63b25fe3006612ad73d9eafd47ba",
+    "output/repair-envelope-reuse-20261001/clipped-failed-instrumented-diagnostic.shape-stats.json": "11691ff34996651a992a4ea1f222caac6a417f788727ed7b1733eabbfc0b3d7a",
+    "docs/verification/repair_envelope_reuse_repeat_probes_20261001.json": "537b3dbb3a6f6252fb904e9fe640565d64f6d83f6fad6306c0780d60edd830c8",
+    "output/synthetic-characterization-next-20260929/cases/clipped_corner.json": "25e4d30b57085ff8d106f8e106a85e64782bf2c238049cb227cc8ee44ac4ec39",
+    "output/straight-sweep-corpus-20261001/manifest.json": "3df2c24dda67f37769d99123098620dcf6164c658a104974cba6aead332087da",
+    "output/repair-envelope-reuse-20261001/prototype-hashes.json": "5980082604a2e7dd9cab7459f84f051cb483af9c4dd167a04a63c6f5679499ca",
+    "output/shared-gate-portfolio-20260930/baseline-hashes.json": "76947ab5c6fb4b96c034a59c13b9f4b475ba8b8e974c816189c4500d262ee286",
+    "output/repair-envelope-reuse-20261001/failed-diagnostic-state.json": "9173408da965a95c0fd74c2679f7905dbf3acad171acfd1b1b07979bbe74848b",
+    "output/repair-envelope-reuse-20261001/failed-diagnostic-queue-hashes.json": "dd9a1c5d7b40b31de32805e75af37fecfafa4870d4ec9e0937647cd33f9ac7f9",
+    "output/repair-envelope-reuse-20261001/audit_failed_diagnostic.py": "da1ad0b79688b6b3335c4d1354a75d191ffc70277b6d8e32958a93fc6615a80d",
+    "output/repair-envelope-reuse-20261001/diagnose_failed_after_probes.py": "e2e78d898d92bbe5bdaf87a56035a67240e61e893055e3985c103c60b69f5b71",
+    "output/repair-envelope-reuse-20261001/failed_diagnostic_worker.py": "c6a67c4e6fbc0db8630b488492ef87c749686add6fcb128c6a986c0ee3825791"
+  }
+}

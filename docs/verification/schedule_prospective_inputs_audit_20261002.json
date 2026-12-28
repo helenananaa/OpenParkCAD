@@ -1,0 +1,32 @@
+{
+  "status": "prospective_inputs_bytes_template_and_transforms_independently_audited_not_evaluated",
+  "cases": 14,
+  "geometric_bases": 10,
+  "transformed_copies": 4,
+  "negative_bases": 2,
+  "unchanged_source_inputs": 270,
+  "manifest_sha256": "2b4886716139a8773dcc0707b9a90ac47ed3ae73ed94b6aea0edc840f380cc80",
+  "input_hashes": {
+    "sloping_rear": "6a9baca3dd9621c153f6f74e54699d083ebf608821984da042a7841261830fd9",
+    "two_rear_notches": "e0af63e0be99850113807b87ca71737444b583846bc2b9df58c173039f471c9d",
+    "unequal_three_steps": "6a34e2f42821d48ebda5edefae9ebe32685c0c21dbd1e29809a13be081aad93b",
+    "long_island": "4cbd8816dcf250106a43b91dab14fbe78ef820422f5ca8375e29ccb906c9c90e",
+    "offset_island_pair": "62e6b531d2fe8406081ae08461047e6f364cbbff49bbfa659ab62a3be3836ef4",
+    "offset_neck": "d75c7d0e96be1e3f64d394cf44e96fbccd37be3b2001cbbc8b1ce27182d0d2cf",
+    "narrow_exit_junction": "f3b791400caffa5dbba843d1b6fd2611f292ce50ea1dc1bdf8e261a6b2c2dffc",
+    "asymmetric_shared": "b8cfc09e1cb769649fd225d87624cb1a9a8683f043b56b5732991c04a2ce3a20",
+    "blocked_entry_control": "87b112989bf4472e630d357c024a73df360adbeafafb4f1678628e5ede131de5",
+    "subvehicle_exit_control": "d86049b590fda5397652ca052d2371d9f0db9bef6f81c11be5197ea0f349ac44",
+    "sloping_rear_rotated41": "4f57877d8a2b3762b6466f3adceb44f3167bb14d2a7444d2f8f2c61287422ff8",
+    "offset_island_pair_rotated127": "07c6266d252e9675fbd7aaa73efa962f5459021fee841f86347478099bff4671",
+    "narrow_exit_junction_rotated233": "8f7c04e55b5879dbfd771b7ad63f487b66e24e81da5d41aaf56c650f29367bbd",
+    "asymmetric_shared_rotated307": "e62c894cfe35a392b8bc71edba5e5424f9977829800189c8160665cbeeccc0c2"
+  },
+  "vehicle_and_optimization_template_unchanged": true,
+  "limits": [
+    "No generated capacity or accepted-layout claim before evaluation",
+    "Algorithm-aware synthetic stress inputs, not an independent field/population benchmark",
+    "Transformed copies test representation robustness, not independent geometric bases",
+    "No real site, human reference, global capacity oracle or release qualification"
+  ]
+}

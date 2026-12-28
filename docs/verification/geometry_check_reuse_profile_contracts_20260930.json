@@ -1,0 +1,230 @@
+{
+  "status": "profile_and_170_contracts_audited_not_integrated",
+  "main_unchanged_inputs": 250,
+  "profile_source_inputs": 261,
+  "prototype_source_inputs": 262,
+  "instrumented_seconds": 124.07536070000042,
+  "accepted_instrumented_stalls": 72,
+  "hotspots": [
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\geometry-seed-gates-20260930\\prototype-source\\openparkcad\\generator.py",
+      "line": 392,
+      "function": "_finalize_candidate",
+      "primitive_calls": 3,
+      "calls": 3,
+      "self_seconds": 0.0006715,
+      "cumulative_seconds": 90.6459298
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\geometry-seed-gates-20260930\\prototype-source\\openparkcad\\road_traversal.py",
+      "line": 260,
+      "function": "apply_road_traversal",
+      "primitive_calls": 3,
+      "calls": 3,
+      "self_seconds": 0.039689,
+      "cumulative_seconds": 90.0200681
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\geometry-seed-gates-20260930\\prototype-source\\openparkcad\\road_traversal.py",
+      "line": 68,
+      "function": "validate_road_traversal",
+      "primitive_calls": 3,
+      "calls": 3,
+      "self_seconds": 0.0228731,
+      "cumulative_seconds": 89.9799895
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Lib\\site-packages\\shapely\\decorators.py",
+      "line": 73,
+      "function": "wrapped",
+      "primitive_calls": 3401991,
+      "calls": 3412643,
+      "self_seconds": 9.8303179,
+      "cumulative_seconds": 82.2054741
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\geometry-seed-gates-20260930\\prototype-source\\openparkcad\\road_transitions.py",
+      "line": 249,
+      "function": "evaluate_motion",
+      "primitive_calls": 7706,
+      "calls": 7706,
+      "self_seconds": 0.3136378,
+      "cumulative_seconds": 73.013249
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\geometry-seed-gates-20260930\\prototype-source\\openparkcad\\swept_path.py",
+      "line": 253,
+      "function": "validate_swept_path",
+      "primitive_calls": 7706,
+      "calls": 7706,
+      "self_seconds": 1.8030691,
+      "cumulative_seconds": 66.7219074
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\geometry-seed-gates-20260930\\prototype-source\\openparkcad\\road_traversal.py",
+      "line": 330,
+      "function": "_build_pose_graph",
+      "primitive_calls": 4,
+      "calls": 4,
+      "self_seconds": 0.4549965,
+      "cumulative_seconds": 56.983842800000005
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\geometry-seed-gates-20260930\\prototype-source\\openparkcad\\swept_path.py",
+      "line": 226,
+      "function": "conservative_swept_envelope",
+      "primitive_calls": 12040,
+      "calls": 12040,
+      "self_seconds": 1.0508636,
+      "cumulative_seconds": 48.817750600000004
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Lib\\site-packages\\shapely\\decorators.py",
+      "line": 171,
+      "function": "wrapper",
+      "primitive_calls": 170263,
+      "calls": 222137,
+      "self_seconds": 0.4917615,
+      "cumulative_seconds": 48.40038860000001
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\geometry-seed-gates-20260930\\prototype-source\\openparkcad\\road_traversal.py",
+      "line": 498,
+      "function": "_try_add_connection",
+      "primitive_calls": 59254,
+      "calls": 59254,
+      "self_seconds": 0.3358531,
+      "cumulative_seconds": 47.5254628
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\geometry-seed-gates-20260930\\prototype-source\\openparkcad\\road_transitions.py",
+      "line": 577,
+      "function": "connect_states",
+      "primitive_calls": 17912,
+      "calls": 17912,
+      "self_seconds": 0.22896000000000002,
+      "cumulative_seconds": 45.0182008
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\geometry-seed-gates-20260930\\prototype-source\\openparkcad\\parking_motion_adapter.py",
+      "line": 107,
+      "function": "parking_motion_for_stall",
+      "primitive_calls": 534,
+      "calls": 534,
+      "self_seconds": 0.0938364,
+      "cumulative_seconds": 42.9342333
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Lib\\site-packages\\shapely\\ops.py",
+      "line": 111,
+      "function": "unary_union",
+      "primitive_calls": 17590,
+      "calls": 17590,
+      "self_seconds": 0.0763172,
+      "cumulative_seconds": 34.501900400000004
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Lib\\site-packages\\shapely\\set_operations.py",
+      "line": 463,
+      "function": "union_all",
+      "primitive_calls": 17590,
+      "calls": 17590,
+      "self_seconds": 33.5437871,
+      "cumulative_seconds": 33.642530400000005
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\geometry-seed-gates-20260930\\prototype-source\\openparkcad\\road_transitions.py",
+      "line": 479,
+      "function": "try_dogleg",
+      "primitive_calls": 2663,
+      "calls": 2663,
+      "self_seconds": 0.27110100000000004,
+      "cumulative_seconds": 32.6077166
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\geometry-seed-gates-20260930\\prototype-source\\openparkcad\\swept_path.py",
+      "line": 373,
+      "function": "reverse_in_90_template",
+      "primitive_calls": 534,
+      "calls": 534,
+      "self_seconds": 0.07386140000000001,
+      "cumulative_seconds": 30.727345500000002
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\geometry-seed-gates-20260930\\prototype-source\\openparkcad\\swept_path.py",
+      "line": 1445,
+      "function": "_search_reverse_in_arc_candidates",
+      "primitive_calls": 534,
+      "calls": 534,
+      "self_seconds": 0.8187135000000001,
+      "cumulative_seconds": 29.554403200000003
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\geometry-seed-gates-20260930\\prototype-source\\openparkcad\\swept_path.py",
+      "line": 1683,
+      "function": "_as_polygon",
+      "primitive_calls": 509026,
+      "calls": 509026,
+      "self_seconds": 0.7196784,
+      "cumulative_seconds": 21.9501916
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\geometry-seed-gates-20260930\\prototype-source\\openparkcad\\road_traversal.py",
+      "line": 220,
+      "function": "_journeys_for_graph",
+      "primitive_calls": 3,
+      "calls": 3,
+      "self_seconds": 0.0029296,
+      "cumulative_seconds": 17.2287032
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\geometry-seed-gates-20260930\\prototype-source\\openparkcad\\road_traversal.py",
+      "line": 543,
+      "function": "_journey_for_stall",
+      "primitive_calls": 189,
+      "calls": 189,
+      "self_seconds": 0.0567855,
+      "cumulative_seconds": 17.223684000000002
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\geometry-seed-gates-20260930\\prototype-source\\openparkcad\\road_traversal.py",
+      "line": 882,
+      "function": "_recheck_journey",
+      "primitive_calls": 188,
+      "calls": 188,
+      "self_seconds": 0.2689299,
+      "cumulative_seconds": 14.083222300000001
+    },
+    {
+      "file": "E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\geometry-seed-gates-20260930\\prototype-source\\openparkcad\\road_traversal.py",
+      "line": 870,
+      "function": "_recheck_piece",
+      "primitive_calls": 1330,
+      "calls": 1330,
+      "self_seconds": 0.0388861,
+      "cumulative_seconds": 13.157145700000001
+    }
+  ],
+  "contracts_passed": 170,
+  "artifacts": {
+    "output/clipped-validation-profile-20260930/state.json": "83795fe7c80f1727e823fd2c02fef70a9a27169fdddda9e5f24aa19bd8a8e5d7",
+    "output/clipped-validation-profile-20260930/validation.prof": "da01bfae9412fd1637a6ef1cee7739b5c0389053de16d9b829801d7054ec817f",
+    "output/clipped-validation-profile-20260930/hotspots.json": "12fe5296fb313e000c2c23cf37f7baad1c8af955565582a8addf02614a5e1edd",
+    "output/geometry-seed-gates-20260930/prototype-hashes.json": "33b0828c4d4cb7ee8d231796db3456faa450fbafaba7e9c403563b6a45e2b3a8",
+    "output/shared-gate-portfolio-20260930/baseline-hashes.json": "76947ab5c6fb4b96c034a59c13b9f4b475ba8b8e974c816189c4500d262ee286",
+    "output/clipped-validation-profile-20260930/result.json": "5578008b86a35cda8f2192d466db5aaf6c2305ba952f95e747c25306051f475c",
+    "output/geometry-check-reuse-20260930/contracts-final.xml": "535768edfe959880c3ec2b5df78897c36aa1065d977f5151dc30c785b196c271",
+    "output/geometry-check-reuse-20260930/prototype-hashes.json": "cac0776378a0bea593d8173fb5ea16595f75d5244ad62890711597a570c2abcb",
+    "output/clipped-validation-profile-20260930/run.py": "273104a3a52cfe7ce94dca763d2d5c0e169676453e9fea750fff6f75f6904f87",
+    "output/clipped-validation-profile-20260930/worker.log": "1c2ee693ffb6e65fdbe394a7e38b1196d2b135b36cc192784cf2b632baf896ce",
+    "output/geometry-check-reuse-20260930/run_comparison.py": "a41201e01ec0614a54a72062cf551b9f4026b7f388de97685eaaaf65fee64b08",
+    "output/geometry-check-reuse-20260930/prototype-source/openparkcad/swept_path.py": "281e60c0afe94031e5aef89f09c32b3aa01a4d8eb9bfb0a44d21527e54c0dc7f",
+    "output/geometry-check-reuse-20260930/prototype-source/openparkcad/road_transitions.py": "dd8890bd9135c9cdedf67a312d9cdc78abcfe31d79e0651c0b64b881bd0f8eac",
+    "output/geometry-check-reuse-20260930/prototype-source/tests/test_geometry_validation_reuse.py": "b6db11f30df1db9f8ce17c50824a7a28b74fb8b26c41833295a1f8eae3ec1750"
+  },
+  "limits": [
+    "Instrumented cumulative durations overlap and are not uninstrumented latency",
+    "Nine new fail-closed reuse contracts plus 161 existing geometry/transition contracts",
+    "Algorithm contracts and serial ABBA pending; no full-suite, installed-product or real-site qualification"
+  ]
+}

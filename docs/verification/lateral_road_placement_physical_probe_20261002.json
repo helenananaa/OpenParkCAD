@@ -1,0 +1,65 @@
+{
+  "status": "lateral_six_cell_physical_probe_independently_audited",
+  "cells": 6,
+  "geometric_bases": 1,
+  "transformed_copies": 1,
+  "targeted_tests": 46,
+  "new_lateral_tests": 8,
+  "comparisons": [
+    {
+      "case_id": "offset_island_pair",
+      "control": [
+        8,
+        8
+      ],
+      "prototype": [
+        8,
+        8
+      ],
+      "conservative_capacity_delta": 0
+    },
+    {
+      "case_id": "offset_island_pair_rotated127",
+      "control": [
+        8
+      ],
+      "prototype": [
+        8
+      ],
+      "conservative_capacity_delta": 0
+    }
+  ],
+  "capacity_floor_failures": [],
+  "repeat_or_rotation_capacity_differences": [],
+  "admitted_for_broader_lateral_qualification": false,
+  "root_integration": false,
+  "protocol_sha256": "0a0a9f26a5a718cb14d99a955326a705b8b9633db910cd0376b466b9dd3b279e",
+  "artifacts": {
+    "output/lateral-road-placement-20261002/probe-results/offset-control-a1.json": "5e97c294b771402b1ab573afe9aeea729f6e094b4e57059d4c5ac3e5761fa29d",
+    "output/lateral-road-placement-20261002/probe-results/offset-control-a1.log": "9874a4c993bf40a32e53a0ce2fa520ff9366e7e56897d9de39488c3959ae41d5",
+    "output/lateral-road-placement-20261002/probe-results/offset-prototype-b1.json": "1af7fb637dec3974327f272e1b14a7f5f5ea4c8d60ee0c2c588ed7de822c6fc9",
+    "output/lateral-road-placement-20261002/probe-results/offset-prototype-b1.log": "1a8dc5940578f30db57b73661373aa5b9d7994af20ac0c81cf50cf72b538f240",
+    "output/lateral-road-placement-20261002/probe-results/offset-prototype-b2.json": "458734b65a38fb956eb8a9c7b4c325d1bdeeae431fda53a38103d965327be946",
+    "output/lateral-road-placement-20261002/probe-results/offset-prototype-b2.log": "9bcd165a95c040ea06ccb69e08f91df3cef471aadaa9d2331e7cc695bc347146",
+    "output/lateral-road-placement-20261002/probe-results/offset-control-a2.json": "3d7d8c0ff54e4b369bf875e3e3d09615bca53dc263d64948696964224c676108",
+    "output/lateral-road-placement-20261002/probe-results/offset-control-a2.log": "0a10de5c9def5a4bb8e32ab32c4546e431c2558e6ab7af004f51d142aefce340",
+    "output/lateral-road-placement-20261002/probe-results/offset-rotated-control.json": "d34b30fecc29ca5904ff8c1126cce53d55a8760cc5fa68ae2f6b9fb20f111dac",
+    "output/lateral-road-placement-20261002/probe-results/offset-rotated-control.log": "2204da32673b8b1df333d445ee908d3c0004047a311e7e45237d4cdd1f8f1ef2",
+    "output/lateral-road-placement-20261002/probe-results/offset-rotated-prototype.json": "c6ab20342cc39dae17b0f293ebacd9bc1016890ba58d475ee3599562657bd7e7",
+    "output/lateral-road-placement-20261002/probe-results/offset-rotated-prototype.log": "d57cd12a37a7b0483e0061ea03de45d01d1fd78f57e7508492cdb9bc732f9168",
+    "output/lateral-road-placement-20261002/run_probe.py": "dc3254b23a804c570fa8b2ba08a660710151c44264fd48fd5e2db65cd5112d54",
+    "output/lateral-road-placement-20261002/audit_probe.py": "e733f885f7a0d94e503cbf98723bc936c0979403267ffb5c0a71da5645c64ddf",
+    "output/lateral-road-placement-20261002/probe-protocol.json": "0a0a9f26a5a718cb14d99a955326a705b8b9633db910cd0376b466b9dd3b279e",
+    "output/lateral-road-placement-20261002/probe-targeted-tests.xml": "07a0dc023a8f4ab1869ede114392a3f0b28660a7f1a403a623251b59ae0d7728",
+    "output/lateral-road-placement-20261002/probe-targeted-tests.log": "d00dfb3497ec210a4bfe643c14706b1f20645894ef3e64304cd645f90b2df65f",
+    "output/lateral-road-placement-20261002/probe-prerequisite.json": "7faa6a5ed0abe2c70c15317a10726bf94bfb2beabb5def42b4383dd32b519b9e"
+  },
+  "limits": [
+    "One observed geometric base plus a rotation, not two independent sites",
+    "Fresh ABBA uses original 120/60 budgets and maximum four full evaluations; no dimensions or physical-gate changes",
+    "Raw 50-slot catalog is not accepted capacity; all capacities come from complete worker validations",
+    "Six complete cells are retained even if capacity is unchanged or regresses; strict improvement and repeat/rotation agreement required for broader admission",
+    "Do not start while previous qualification, wheel tests or CLI solves run; qualified root271 integration is required",
+    "Broader corpus, full regression, integration, installed delivery and field qualification remain separate requirements for this lateral prototype"
+  ]
+}

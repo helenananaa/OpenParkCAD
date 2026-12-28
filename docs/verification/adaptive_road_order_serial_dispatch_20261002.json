@@ -1,0 +1,38 @@
+{
+  "status": "serial_adaptive_qualification_dispatched_waiting_for_live_paired_job",
+  "controller_process_identities": [
+    {
+      "pid": 42936,
+      "command_line": "\"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Scripts\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-road-order-serial-qualification-20261002\\run.py\"",
+      "creation_ticks": "639265349398740180"
+    },
+    {
+      "pid": 16160,
+      "command_line": "\"D:\\anaconda\\python.exe\" -I \"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\adaptive-road-order-serial-qualification-20261002\\run.py\"",
+      "creation_ticks": "639265349399740360"
+    }
+  ],
+  "exact_current_preceding_manager_identities_verified": true,
+  "stage_order": [
+    "complete_30_cell_paired_independent_admission",
+    "47_logical_case_incumbent_independent_admission",
+    "1087_exact_identity_full_test_and_coverage_admission"
+  ],
+  "concurrent_heavy_jobs": false,
+  "restart_on_observation_error": false,
+  "root_integration": false,
+  "installed_delivery": false,
+  "artifacts": {
+    "output/adaptive-road-order-serial-qualification-20261002/run.py": "e78a8b59011ab536576546f5730f36a79595a2e4b4a85a80356707292491b935",
+    "output/adaptive-road-order-serial-qualification-20261002/protocol.json": "2c9ccad3fc385f488383405303e0f65930ae90db4d82d4f3cbd9bdb04c822bc1",
+    "output/adaptive-road-order-serial-qualification-20261002/preceding-manager-identities.json": "7c883096e2cc85189a3866463aead42a05201d2d91f7baeb3a1a4e441274e224",
+    "output/adaptive-road-order-serial-qualification-20261002/launcher-identity.json": "ca2ed62da65892aa4aebb1fae88883bf91fea08654ffb7b29593f01ee486f442",
+    "output/adaptive-road-order-serial-qualification-20261002/process-identities.json": "9d625cd84841ff2ac99a295adf6591ed4668a834b23b79d545ca0830d11cd210",
+    "output/adaptive-road-order-serial-qualification-20261002/initial-live-confirmation.json": "9d67aa78b4a9eb26a1f04aba2395d091b147066e334c15b5a1818beb57502480"
+  },
+  "limits": [
+    "Dispatch and current live-process evidence; subsequent stages have not passed yet",
+    "Normal capacity or transform losses deny the next stage after all planned outcomes are retained",
+    "Source drift, worker failure or incomplete accepted physical gates stop the pipeline"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "status": "coverage_deadline_and_headroom_diagnostics_audited",
+  "accepted_stalls": 11,
+  "road_coverage": 11,
+  "budget": {
+    "exhausted": true,
+    "exhaustion_reasons": [
+      "full_evaluation_limit",
+      "refinement_time_limit",
+      "repair_time_limit",
+      "road_traversal_incomplete"
+    ],
+    "configured_seconds": 120.0,
+    "elapsed_seconds": 120.07474560000264,
+    "max_full_evaluations": 4
+  },
+  "incomplete_17_stall_candidate": {
+    "not_promoted": true,
+    "budget_reasons": [
+      "road_traversal_incomplete",
+      "repair_time_limit",
+      "refinement_time_limit"
+    ],
+    "identity_matches_completed_uninstrumented_17_stall_reference": true
+  },
+  "frozen_source_inputs_unchanged": 240,
+  "headroom_diagnostic": {
+    "accepted_stalls": 17,
+    "road_coverage": 17,
+    "elapsed_seconds": 135.35702609999862,
+    "source_identity_matched": true,
+    "all_selected_gates_passed": true,
+    "configured_refinement_seconds": 300,
+    "configured_repair_seconds": 180,
+    "evaluation_cap": 4
+  },
+  "product_budget_changed": false,
+  "artifacts": {
+    "output\\unequal-wing-admission-20260929\\courtyard-product.json": "de3979a288e51d71ad63c1928610437da79d93ebded80a0a0a3852b5e93248d4",
+    "output\\unequal-wing-admission-20260929\\courtyard-product.log": "39de0ff67ceb4a8c98bf4cb6214e8993ca2ba6f8954b434c9538a97be1b9b939",
+    "output\\unequal-wing-admission-20260929\\diagnose_courtyard.py": "81d87aa7f2697f1dd6958186dbf1494fb6a3a05084f0a27367807dbd0324c1ee",
+    "output\\unequal-wing-admission-20260929\\courtyard-headroom.json": "c669147a1b8c307254fefb10093b8a3f367f283b87910260cf13110234527336",
+    "output\\unequal-wing-admission-20260929\\courtyard-headroom.log": "d8156aeb4557f3c178272215489e6c43bbdde5e04630b209ea187d0bbfcfb57e"
+  },
+  "limits": [
+    "Coverage-instrumented execution does not measure product latency",
+    "New full qualification and installed delivery pending",
+    "Used synthetic case only"
+  ]
+}

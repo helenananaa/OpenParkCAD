@@ -1,0 +1,139 @@
+{
+  "status": "saved_report_classification_gap_reproduced_main_unchanged",
+  "scope": "Actual build_review_bundle on an empty official shell with saved search rows; no solve or browser rendering",
+  "qualified_main_inputs_verified": 250,
+  "misclassified_attempted_incomplete": [
+    {
+      "candidate_id": "skeleton-road-skeleton-1:1f07a33b5fbfb1275a81d73f4f1c4f8296dafe16847318368f0b3d0d6755e217",
+      "attempted": true,
+      "saved_incomplete": true,
+      "elapsed_seconds": 60.299577199999476,
+      "saved_stall_count": 52,
+      "budget_reasons": [
+        "road_traversal_incomplete",
+        "repair_time_limit"
+      ],
+      "bundle_status": "not_solved"
+    },
+    {
+      "candidate_id": "spacing-bea314e89d4e71f0756b6f1e",
+      "attempted": true,
+      "saved_incomplete": true,
+      "elapsed_seconds": 18.3327180999986,
+      "saved_stall_count": 81,
+      "budget_reasons": [
+        "road_traversal_incomplete",
+        "repair_time_limit",
+        "refinement_time_limit"
+      ],
+      "bundle_status": "not_solved"
+    }
+  ],
+  "all_rows": [
+    {
+      "candidate_id": "skeleton-road-skeleton-1:983be9b24672b30e31d6ad0d974cd9e954cfcdfc623ea0d3ca290cca797a3bbb",
+      "attempted": true,
+      "saved_incomplete": false,
+      "elapsed_seconds": 18.486134500002663,
+      "saved_stall_count": 36,
+      "budget_reasons": [],
+      "bundle_status": "preview"
+    },
+    {
+      "candidate_id": "spacing-76363323ff8eb81744e82868",
+      "attempted": true,
+      "saved_incomplete": false,
+      "elapsed_seconds": 22.34272339999734,
+      "saved_stall_count": 72,
+      "budget_reasons": [],
+      "bundle_status": "preview"
+    },
+    {
+      "candidate_id": "skeleton-road-skeleton-1:1f07a33b5fbfb1275a81d73f4f1c4f8296dafe16847318368f0b3d0d6755e217",
+      "attempted": true,
+      "saved_incomplete": true,
+      "elapsed_seconds": 60.299577199999476,
+      "saved_stall_count": 52,
+      "budget_reasons": [
+        "road_traversal_incomplete",
+        "repair_time_limit"
+      ],
+      "bundle_status": "not_solved"
+    },
+    {
+      "candidate_id": "spacing-bea314e89d4e71f0756b6f1e",
+      "attempted": true,
+      "saved_incomplete": true,
+      "elapsed_seconds": 18.3327180999986,
+      "saved_stall_count": 81,
+      "budget_reasons": [
+        "road_traversal_incomplete",
+        "repair_time_limit",
+        "refinement_time_limit"
+      ],
+      "bundle_status": "not_solved"
+    },
+    {
+      "candidate_id": "spacing-59be8528162a86e8a675533f",
+      "attempted": false,
+      "saved_incomplete": true,
+      "elapsed_seconds": 0.0,
+      "saved_stall_count": null,
+      "budget_reasons": [
+        "full_evaluation_limit",
+        "refinement_time_limit"
+      ],
+      "bundle_status": "not_solved"
+    },
+    {
+      "candidate_id": "spacing-87cd9079babe28c0681cd5b4",
+      "attempted": false,
+      "saved_incomplete": true,
+      "elapsed_seconds": 0.0,
+      "saved_stall_count": null,
+      "budget_reasons": [
+        "full_evaluation_limit",
+        "refinement_time_limit"
+      ],
+      "bundle_status": "not_solved"
+    },
+    {
+      "candidate_id": "spacing-ff718333289b9f0b69c03ff6",
+      "attempted": false,
+      "saved_incomplete": true,
+      "elapsed_seconds": 0.0,
+      "saved_stall_count": null,
+      "budget_reasons": [
+        "full_evaluation_limit",
+        "refinement_time_limit"
+      ],
+      "bundle_status": "not_solved"
+    },
+    {
+      "candidate_id": "spacing-98cefd3b21b2a03423afd676",
+      "attempted": false,
+      "saved_incomplete": true,
+      "elapsed_seconds": 0.0,
+      "saved_stall_count": null,
+      "budget_reasons": [
+        "full_evaluation_limit",
+        "refinement_time_limit"
+      ],
+      "bundle_status": "not_solved"
+    }
+  ],
+  "next_requirement": "Distinguish attempted but incomplete validation from candidates never evaluated; retain the candidate identity, elapsed time and budget reasons.",
+  "artifacts": {
+    "output/spacing-window-20260930/probe-results/07-clipped_corner-prototype.json": "dd3cf4afd0dab680df4ca770b3632917657c348e0ba2cd055a7d5fad3af4e791",
+    "output/synthetic-characterization-next-20260929/cases/clipped_corner.json": "25e4d30b57085ff8d106f8e106a85e64782bf2c238049cb227cc8ee44ac4ec39",
+    "output/shared-gate-portfolio-20260930/baseline-hashes.json": "76947ab5c6fb4b96c034a59c13b9f4b475ba8b8e974c816189c4500d262ee286",
+    "openparkcad/review_bundle.py": "b6aca6b30cb237419af01e267bc16e707ee0ec91264c4f3ec06818a0b2bacaa2",
+    "openparkcad/viewer_assets/review.js": "bb4dd0ff7e0b4338ce6530a368626ef7639def7face37cf57ca8c0c640f70c9f",
+    "output/review-budget-20260930/characterize.py": "f9299005c6c5d904fc69c3535fd2a13aa21dcdc9961b219ebfcf1dad37202010"
+  },
+  "limits": [
+    "Synthetic saved evidence; no feasibility or capacity claim from the empty official shell",
+    "Data-model reproduction only; no rendered browser interaction tested",
+    "No product source changes or fix qualification implied"
+  ]
+}

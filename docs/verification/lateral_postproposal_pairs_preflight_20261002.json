@@ -1,0 +1,29 @@
+{
+  "status": "postproposal_forty_four_cell_protocol_frozen_no_solves_started",
+  "cells": 44,
+  "input_cases": 22,
+  "ordinary_geometric_bases": 16,
+  "declared_negative_bases": 2,
+  "transformed_copies": 4,
+  "solves_launched": false,
+  "source_inputs": {
+    "control": 271,
+    "prototype": 273
+  },
+  "protocol_sha256": "3be487d547efa78abe32eef0604b9d069bb0130ed285a8eec47bd87e6839fa10",
+  "limits": [
+    "Inputs frozen after prototype273 and before its outcomes on these cases; not a pre-existing external field benchmark",
+    "Sixteen ordinary geometric bases with unknown physical feasibility, two declared controls and four rigid copies",
+    "Profiles and ranges reflect project engineering coverage, not unbiased parking-site population sampling",
+    "No road skeleton construction, raw catalogue, complete vehicle solve, accepted capacity or whole-site optimum is established by freezing",
+    "Do not repeatedly replace difficult draws, lower expectations or label transformed copies as independent sites",
+    "Vehicle, margins, rules, locks, optimization and budgets remain byte-equivalent to the original template",
+    "Broader older corpus and complete installed delivery remain separate requirements",
+    "Forty-four fixed cells on twenty-two inputs, with alternating lane order and all ordinary rejected outcomes retained",
+    "Fresh control count is the comparison reference; no pre-solve claim that ordinary inputs are physically feasible or have known capacity",
+    "Admission as additional proposal evidence requires no per-case capacity losses, transform agreement, correctly rejected controls and a gain on at least one new ordinary geometric base",
+    "Admission does not complete historical corpus, full regression, integration, installed exports, performance qualification or field validation",
+    "Do not launch until adaptive installed delivery and broader original thirty-cell physical comparison are fully audited and admitted, with all preceding heavy processes absent",
+    "If outcomes drive tuning, mark the relevant inputs development rather than retaining an independent-validation claim"
+  ]
+}

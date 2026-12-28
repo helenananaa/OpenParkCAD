@@ -1,0 +1,46 @@
+{
+  "status": "installed_baseline_phase_profile_waiting_owner_dispatch_independently_audited",
+  "actual_owner_identity": {
+    "ProcessId": 45764,
+    "ParentProcessId": 57684,
+    "CommandLine": "\"D:\\anaconda\\python.exe\" -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\whole-cli-phase-profile-v2-20261002\\wait_then_run.py",
+    "CreationTicks": "639265487019454490"
+  },
+  "proxy_identity": {
+    "ProcessId": 57684,
+    "ParentProcessId": 39248,
+    "CommandLine": "\"E:\\Disk0Merged\\H\\program\\OpenParkCAD\\.venv\\Scripts\\python.exe\" -I E:\\Disk0Merged\\H\\program\\OpenParkCAD\\output\\whole-cli-phase-profile-v2-20261002\\wait_then_run.py",
+    "CreationTicks": "639265487018698160"
+  },
+  "observed_python_children": [],
+  "profile_solves_started": 0,
+  "profile_actual_cli_tests_claimed": false,
+  "waiting_for_existing_pipeline": true,
+  "current_predecessor_state": {
+    "stage": "postproposal-pairs",
+    "worker_pid": 55576,
+    "helper": "output/lateral-postproposal-pairs-20261002/run.py"
+  },
+  "broader30_receipt_sha256": "4cdf6f982ad6edc14913a112c6a33ac9dbbe1a5c5622e5ab92885432d11306b2",
+  "broader30_admitted": true,
+  "artifacts": {
+    "output/whole-cli-phase-profile-v2-20261002/audit_dispatch.py": "be6a40075538f4d16171561c6a7daa1e6d46a5ec0909c13e21110abc5078ff00",
+    "output/whole-cli-phase-profile-v2-20261002/protocol.json": "554cdb52667e75436f6d2c3618cad108bdbeb08ff5bd609dc3ae7d1e0916c55c",
+    "output/whole-cli-phase-profile-v2-20261002/owner-process-identities.json": "9af173a0875ee7fba10f2696d3d566756e02588b32e71e21acf8e2c9476ce349",
+    "output/whole-cli-phase-profile-v2-20261002/initial-live-confirmation.json": "1966d3a94f73db1c27e3c394bc0b1951e306473fcfde64aeb7638f55e4a3bd3d",
+    "output/whole-cli-phase-profile-v2-20261002/smoke-result.json": "21d4e89669167a84c373824013720a033310e298fd624c5825e359dae0d49211",
+    "docs/verification/installed_cli_phase_profile_preflight_20261002.json": "868cae10fee953649033ed90654e134ffba35730a1b2115d006aa9d59182bd8e",
+    "docs/verification/lateral_prospective_pairs_20261002.json": "4cdf6f982ad6edc14913a112c6a33ac9dbbe1a5c5622e5ab92885432d11306b2"
+  },
+  "goal_complete": false,
+  "limits": [
+    "Two known synthetic inputs selected after previous results; diagnostic development evidence, no field or general latency claim",
+    "One invocation per input; no ABBA speed comparison or new performance improvement claim",
+    "Installed qualified271 baseline is measured regardless of whether isolated lateral275 is admitted",
+    "Original argument/result objects, vehicle geometry, margins, requested gates and120/60-second budgets with max4 evaluations",
+    "Span overhead may affect budget boundaries; fresh capacities and official identities are compared with retained historical results",
+    "Inclusive nested function timings overlap and must not be summed; exclusive wall partition is independently reconciled",
+    "Process CPU includes native worker threads; host is shared and unrelated system load is not controlled",
+    "No full solves while the existing qualification owner or any known heavy worker remains active; execution failure stops without retry"
+  ]
+}

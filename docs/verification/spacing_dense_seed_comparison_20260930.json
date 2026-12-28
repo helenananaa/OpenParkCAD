@@ -1,0 +1,1526 @@
+{
+  "status": "fresh_serial_comparison_audited_not_integrated",
+  "source_inputs": {
+    "baseline": 250,
+    "prototype": 258
+  },
+  "pairs": [
+    {
+      "case_id": "offset_rectangle",
+      "group": "general",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 66,
+        "seconds": 30.977439800000866,
+        "layout_identity": "80542a729530df3cfcfcba22b9c5bcb14cfc09611d459e8f0ae5552bdd572360",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 30.847819399998116,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 66,
+        "seconds": 30.720090800001344,
+        "layout_identity": "80542a729530df3cfcfcba22b9c5bcb14cfc09611d459e8f0ae5552bdd572360",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 30.601098799998,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "clipped_corner",
+      "group": "general",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 80,
+        "seconds": 84.5929066000026,
+        "layout_identity": "baa6e3459f47e0c172c98535a71b78371b170cd0db7dc78e069eba4c9d9773d1",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 84.42811330000404,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 80,
+        "seconds": 84.56777249999868,
+        "layout_identity": "baa6e3459f47e0c172c98535a71b78371b170cd0db7dc78e069eba4c9d9773d1",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 84.40789979999681,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "tapered_boundary",
+      "group": "general",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 99,
+        "seconds": 45.555475000001024,
+        "layout_identity": "35143e2c29d8ce476ad70f315a4a5adf04e3e9783361593934f1dca8ec847fd7",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 45.45865730000514,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 99,
+        "seconds": 49.631152900001325,
+        "layout_identity": "35143e2c29d8ce476ad70f315a4a5adf04e3e9783361593934f1dca8ec847fd7",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 49.53735899999447,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "left_deeper_step",
+      "group": "general",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 86,
+        "seconds": 78.4953888999953,
+        "layout_identity": "84a51e61e9ad1699467bad55bbcb009a27449442c6691ea050475603f4769286",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 78.352942599995,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 86,
+        "seconds": 75.45922569999675,
+        "layout_identity": "84a51e61e9ad1699467bad55bbcb009a27449442c6691ea050475603f4769286",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 75.30936990000191,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "right_deeper_step",
+      "group": "general",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 48,
+        "seconds": 37.46333149999555,
+        "layout_identity": "f478132cf801374bfff3b8584004600e42a3e29fe190846e4b70244fbcdc41a0",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 37.343486000005214,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 48,
+        "seconds": 36.55039659999602,
+        "layout_identity": "f478132cf801374bfff3b8584004600e42a3e29fe190846e4b70244fbcdc41a0",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 36.44129120000434,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "rear_central_notch",
+      "group": "general",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 46,
+        "seconds": 26.15148990000307,
+        "layout_identity": "614ca7d3cee113e7db6e4ae1b5736b65331a55d8d6124ef50bf4174ad9f8f2b8",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 26.042703500002972,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 46,
+        "seconds": 26.41673659999651,
+        "layout_identity": "614ca7d3cee113e7db6e4ae1b5736b65331a55d8d6124ef50bf4174ad9f8f2b8",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 26.30915609999647,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "entrance_neck",
+      "group": "general",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 58,
+        "seconds": 28.02433480000036,
+        "layout_identity": "f7721fe3e694d7de0251eeb5b98a620a5d371a7b062be08d10f4d6d30e656453",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 27.955938899998728,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 58,
+        "seconds": 27.77021579999564,
+        "layout_identity": "f7721fe3e694d7de0251eeb5b98a620a5d371a7b062be08d10f4d6d30e656453",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 27.695589399998426,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "oblique_side_bite",
+      "group": "general",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 60,
+        "seconds": 42.276932699998724,
+        "layout_identity": "40e359aa0aba92a56f7aee13710ffcc2110d1b7c1c753037ef98f5450749c601",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 42.15365710000333,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 60,
+        "seconds": 39.794625800001086,
+        "layout_identity": "40e359aa0aba92a56f7aee13710ffcc2110d1b7c1c753037ef98f5450749c601",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 39.66505749999487,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "central_island",
+      "group": "general",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 42,
+        "seconds": 16.610650300004636,
+        "layout_identity": "4af795412dd2d3842440f5d63e106c0a148d8d9ea4996819d22825e9725fedf9",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 16.50210469999729,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 42,
+        "seconds": 16.36835129999963,
+        "layout_identity": "4af795412dd2d3842440f5d63e106c0a148d8d9ea4996819d22825e9725fedf9",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 16.260284399999364,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "oblique_two_islands",
+      "group": "general",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 24,
+        "seconds": 13.461324200005038,
+        "layout_identity": "f6cfbab5bf4c5e7c35676dbef36f9186a9be402a2806b202946c11acbff54f2e",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 13.256133499999123,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 24,
+        "seconds": 13.404269200000272,
+        "layout_identity": "f6cfbab5bf4c5e7c35676dbef36f9186a9be402a2806b202946c11acbff54f2e",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 13.202915100002429,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "separate_entry_exit",
+      "group": "general",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 62,
+        "seconds": 28.87056809999922,
+        "layout_identity": "69e3e72bec63cedc48de941120d0cb087263af19d56bc83327bf02fb10531479",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 28.76473029999761,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 62,
+        "seconds": 28.651442499998666,
+        "layout_identity": "69e3e72bec63cedc48de941120d0cb087263af19d56bc83327bf02fb10531479",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 28.541414599996642,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "blocked_gate_control",
+      "group": "general",
+      "baseline": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 0.012630199998966418,
+        "layout_identity": "24c51b41e926efb581168cab25ccd2dde01ea7075860fe22ddb5b202b85ff801",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": false,
+          "exhaustion_reasons": [],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 0.0013781000016024336,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 0.012095799997041468,
+        "layout_identity": "24c51b41e926efb581168cab25ccd2dde01ea7075860fe22ddb5b202b85ff801",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": false,
+          "exhaustion_reasons": [],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 0.0014750000045751221,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "primary_shared_side_shared",
+      "group": "gate_check",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 72,
+        "seconds": 34.03529949999938,
+        "layout_identity": "11270c334c9623b1cb37cf201d08235e0ed30d2d343daa241c69869d5b46f2ce",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 33.930206000004546,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 72,
+        "seconds": 36.04584109999996,
+        "layout_identity": "11270c334c9623b1cb37cf201d08235e0ed30d2d343daa241c69869d5b46f2ce",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 35.842486100002134,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "primary_shared_narrow_side",
+      "group": "gate_check",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 72,
+        "seconds": 33.54485089999798,
+        "layout_identity": "f5447cd4d92e8f6f3afa0ddd6bd28038216d79ddc215c261ff15fdb39cef1159",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 33.44575810000242,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 72,
+        "seconds": 33.20627650000097,
+        "layout_identity": "f5447cd4d92e8f6f3afa0ddd6bd28038216d79ddc215c261ff15fdb39cef1159",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 33.10120779999852,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "primary_shared_blocked_side",
+      "group": "gate_check",
+      "baseline": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 0.028684700002486352,
+        "layout_identity": "e652edc69fe279d369519aa9423f3fbbb8673dcfa65095d7e46e662538231c23",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": false,
+          "exhaustion_reasons": [],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 0.0014851000014459714,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 0.056215799995698035,
+        "layout_identity": "e652edc69fe279d369519aa9423f3fbbb8673dcfa65095d7e46e662538231c23",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": false,
+          "exhaustion_reasons": [],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 0.0014669000011053868,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "three_shared_gates",
+      "group": "gate_check",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 72,
+        "seconds": 36.361067699996056,
+        "layout_identity": "f98c43d90787ab92d149c9fec4bcdf4a3c125cfa1f3c80b8e3f66eef0e67ac5c",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 36.26089829999546,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 72,
+        "seconds": 36.74362490000203,
+        "layout_identity": "f98c43d90787ab92d149c9fec4bcdf4a3c125cfa1f3c80b8e3f66eef0e67ac5c",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 36.51381650000258,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "three_shared_gates_rotated217",
+      "group": "gate_check",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 72,
+        "seconds": 36.50671270000021,
+        "layout_identity": "8c88cd52cd40d3beaedabba14c174c435763c22aab8a413c93353ff36d635859",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 36.406138099999225,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 72,
+        "seconds": 38.30211810000037,
+        "layout_identity": "8c88cd52cd40d3beaedabba14c174c435763c22aab8a413c93353ff36d635859",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 38.06561380000494,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "separate_exit_rotated37",
+      "group": "gate_check",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 62,
+        "seconds": 30.220089700000244,
+        "layout_identity": "896b07a12870e862f0d0a35d504fde3e7e7f747713bb688f68e73fe2cc49e004",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 30.09754470000189,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 62,
+        "seconds": 29.97446929999569,
+        "layout_identity": "896b07a12870e862f0d0a35d504fde3e7e7f747713bb688f68e73fe2cc49e004",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 29.85431200000312,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "exit_first_rotated217",
+      "group": "gate_check",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 62,
+        "seconds": 30.285443099994154,
+        "layout_identity": "f8a989c9827e38dae1f9b1930ccb8591cfb824dd4ee1a91d366332c2cab9f45e",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 30.172564699998475,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 62,
+        "seconds": 30.25159619999613,
+        "layout_identity": "f8a989c9827e38dae1f9b1930ccb8591cfb824dd4ee1a91d366332c2cab9f45e",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 30.1366876999964,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "dual_exit_rotated113",
+      "group": "gate_check",
+      "baseline": {
+        "valid": true,
+        "accepted_stall_count": 74,
+        "seconds": 35.3949713999973,
+        "layout_identity": "91acdb2897998bd7f5dc5ae5d64d83b21f2013216262ffc6c065139c00e8e754",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 35.25966459999472,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 74,
+        "seconds": 35.96167869999772,
+        "layout_identity": "91acdb2897998bd7f5dc5ae5d64d83b21f2013216262ffc6c065139c00e8e754",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 35.820384300001024,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "blocked_exit_rotated17",
+      "group": "gate_check",
+      "baseline": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 0.033789100001740735,
+        "layout_identity": "4cc27f05551968280a67d733285c40a3b3c41439d78de513c0b07791af5f712d",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": false,
+          "exhaustion_reasons": [],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 0.001603599994268734,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 0.03434209999977611,
+        "layout_identity": "4cc27f05551968280a67d733285c40a3b3c41439d78de513c0b07791af5f712d",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": false,
+          "exhaustion_reasons": [],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 0.0014188999994075857,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "narrow_exit_rotated323",
+      "group": "gate_check",
+      "baseline": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 46.5863743000009,
+        "layout_identity": "b4c14ec2d2caea646ddf6f550c8bc19bef9c5771cfd59f28a51aa5ebe4e034f7",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 46.488583300000755,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 46.494288800000504,
+        "layout_identity": "b4c14ec2d2caea646ddf6f550c8bc19bef9c5771cfd59f28a51aa5ebe4e034f7",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 46.38440700000501,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    },
+    {
+      "case_id": "shared_side_exit",
+      "group": "secondary_only",
+      "baseline": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 46.16662250000081,
+        "layout_identity": "c0ac9b2b1227e90b82607a762de28e11c92bb4473cfa56051ba8bfb06e6754f9",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 46.06147919999785,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 62,
+        "seconds": 40.321697200000926,
+        "layout_identity": "b057deca90df428dda8ffe1f93c8e1fa920272429f179b420383871869d67935",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 40.100348300002224,
+          "max_full_evaluations": 4
+        },
+        "secondary_only_proof": "output/spacing-dense-seed-20260930/comparison-results/shared-only-proofs/shared_side_exit-prototype.json"
+      },
+      "delta": 62
+    },
+    {
+      "case_id": "shared_side_exit_rotated37",
+      "group": "secondary_only",
+      "baseline": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 46.75229589999799,
+        "layout_identity": "462059ebc4b05add3a712d35926450e317651797e4c7f30059da57ed25ef2cdb",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 46.64928459999646,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": true,
+        "accepted_stall_count": 62,
+        "seconds": 41.704627800005255,
+        "layout_identity": "93bb644088d394c18e358045a1a19d9d4eb46b4ef944e739938b20b3052bd7f5",
+        "gates": {
+          "graph": true,
+          "maneuver": true,
+          "site_constraints": true,
+          "engineering": true,
+          "operational": true,
+          "road_complete": true,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": true,
+          "exhaustion_reasons": [
+            "full_evaluation_limit"
+          ],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 41.46655350000219,
+          "max_full_evaluations": 4
+        },
+        "secondary_only_proof": "output/spacing-dense-seed-20260930/comparison-results/shared-only-proofs/shared_side_exit_rotated37-prototype.json"
+      },
+      "delta": 62
+    },
+    {
+      "case_id": "blocked_shared_side_exit",
+      "group": "secondary_only",
+      "baseline": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 0.028664600002230145,
+        "layout_identity": "cfefd409b5adc02315d677383baa8ff888b1f72159ec68cdb63a0a74bbb6a4f5",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": false,
+          "exhaustion_reasons": [],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 0.0014136000027065165,
+          "max_full_evaluations": 4
+        }
+      },
+      "prototype": {
+        "valid": false,
+        "accepted_stall_count": 0,
+        "seconds": 0.05796420000115177,
+        "layout_identity": "cfefd409b5adc02315d677383baa8ff888b1f72159ec68cdb63a0a74bbb6a4f5",
+        "gates": {
+          "graph": false,
+          "maneuver": false,
+          "site_constraints": false,
+          "engineering": false,
+          "operational": false,
+          "road_complete": false,
+          "vehicle_stall_and_site_preserved": true,
+          "locks": true
+        },
+        "budget": {
+          "exhausted": false,
+          "exhaustion_reasons": [],
+          "configured_seconds": 120.0,
+          "elapsed_seconds": 0.0014568999977200292,
+          "max_full_evaluations": 4
+        }
+      },
+      "delta": 0
+    }
+  ],
+  "summary": {
+    "pairs": 25,
+    "capacity_regressions": [],
+    "observed_capacity_floor_failures": [],
+    "capacity_gains": [
+      "shared_side_exit",
+      "shared_side_exit_rotated37"
+    ],
+    "accepted_cases": {
+      "baseline": 18,
+      "prototype": 20
+    }
+  },
+  "artifacts": {
+    "output/spacing-dense-seed-20260930/comparison-manifest.json": "ca9518236fd867936ed191587a26b4bdc163648fe3cefd34bd4e66c3b12692f8",
+    "docs/verification/spacing_dense_seed_probes_20260930.json": "4eb79a621041b4d66ee3c4104a4e48c4d431142f43335702cc40cc9e2cc3b9a4",
+    "output/spacing-dense-seed-20260930/compare_all.py": "3e00d1d7b3ef0310e8cfc673886286b6182e2fdc2bff6ee7ee48f887cd5163d4",
+    "output/synthetic-characterization-next-20260929/evaluate_worker_v2.py": "26ed9cd6eb4039f3cf9dbe9ee71bb8e1ff7a1450406f0c6751cd0b3c3ae27075",
+    "output/shared-gate-prototype-20260930/evaluate_shared_worker.py": "af907c571e70c5d6e4ea6c7726e15980fb07a6c32d3665f2a2edba21059338f4",
+    "output/shared-gate-portfolio-20260930/baseline-hashes.json": "76947ab5c6fb4b96c034a59c13b9f4b475ba8b8e974c816189c4500d262ee286",
+    "output/spacing-dense-seed-20260930/prototype-hashes.json": "67e84c917990d44169ba4f85a8ee82ca9eedc8c4f6bd7f3c3fde400661aa3221",
+    "output/synthetic-characterization-next-20260929/cases/offset_rectangle.json": "82e66e136a9e69d4ac41cbfaa8643e2523408ebd86b9ea03ea9dc6a41085faa6",
+    "output/spacing-dense-seed-20260930/comparison-results/offset_rectangle-baseline.json": "25357da45bee9d0bc4b1fa03dbca7582b6c6178136159d0bfc32a8987f76f061",
+    "output/spacing-dense-seed-20260930/comparison-results/offset_rectangle-baseline.log": "437accc5f1f747e21c532821943ec31299129635929eadc656b1297c331f9e18",
+    "output/spacing-dense-seed-20260930/comparison-results/offset_rectangle-prototype.json": "ce0866eeda35ed6e15fdb5a390d2997dab957c5f618321b1830f1fb2492a2d17",
+    "output/spacing-dense-seed-20260930/comparison-results/offset_rectangle-prototype.log": "51c92de9633f5b234e4e8912cb5c2cac17cf4e704c134dee0dd3b3d547e37cc9",
+    "output/synthetic-characterization-next-20260929/cases/clipped_corner.json": "25e4d30b57085ff8d106f8e106a85e64782bf2c238049cb227cc8ee44ac4ec39",
+    "output/spacing-dense-seed-20260930/comparison-results/clipped_corner-baseline.json": "4bbcd5935049382b2b368304a43afbade90956f89c346d39b7c35a40d69beafe",
+    "output/spacing-dense-seed-20260930/comparison-results/clipped_corner-baseline.log": "f6dcfad68bfca95a16de5dc9422e432df3d456460dbdf979fd32bc8b18cbaf40",
+    "output/spacing-dense-seed-20260930/comparison-results/clipped_corner-prototype.json": "ce036de0b18ae038df3d908bb44a0d8ebe9b7de8770d31ea6e9739964d947b7d",
+    "output/spacing-dense-seed-20260930/comparison-results/clipped_corner-prototype.log": "d10d18244335da8ff65e61c8ffea16836ea0b1e616bdfb21043f6daed946aa8f",
+    "output/synthetic-characterization-next-20260929/cases/tapered_boundary.json": "fd11b80cd80f3a6ca7ea1b452be174ddde06eab3c8d1f9f253c6f9fded6c4fc9",
+    "output/spacing-dense-seed-20260930/comparison-results/tapered_boundary-baseline.json": "99e79be94f61997a754a48c7ec64a36c20a0af1ae3f14c621c57f871806dd866",
+    "output/spacing-dense-seed-20260930/comparison-results/tapered_boundary-baseline.log": "947cb8e746261406f575b79bd07a7f9b1bea2cdf2bea9f18fe7e3e87777a6557",
+    "output/spacing-dense-seed-20260930/comparison-results/tapered_boundary-prototype.json": "5e876f4d16f7f3ab3f962568a87921a529ce7a232b51561e3b1d9b17b814eb60",
+    "output/spacing-dense-seed-20260930/comparison-results/tapered_boundary-prototype.log": "851367a3b6024ee312d1a827b8a176ac06484c180e30ad4a47de211181172bef",
+    "output/synthetic-characterization-next-20260929/cases/left_deeper_step.json": "fab5ae6076eb7343f62bef79fa33716cf870a799b06d3fe848401c6c0100617b",
+    "output/spacing-dense-seed-20260930/comparison-results/left_deeper_step-baseline.json": "e3630b5eada816788ac4683db320cba4ff37b151893b2843fedb2cdfdbcbfc72",
+    "output/spacing-dense-seed-20260930/comparison-results/left_deeper_step-baseline.log": "c3e46af723d6a675e4814459a3f335b84573533482f30a0d3603d404fc9f0a85",
+    "output/spacing-dense-seed-20260930/comparison-results/left_deeper_step-prototype.json": "d2d0dab8976c4d192257ed21083cfd16be32053f5868102c219e5a85a7fc9426",
+    "output/spacing-dense-seed-20260930/comparison-results/left_deeper_step-prototype.log": "660ff71be0f70196e64bf50088c310dabf66bfaf11f0304d7d7932ae29c5f42f",
+    "output/synthetic-characterization-next-20260929/cases/right_deeper_step.json": "406f571201abd215aa449b24b2081271678e0ac717492ccb39f93cf486abca55",
+    "output/spacing-dense-seed-20260930/comparison-results/right_deeper_step-baseline.json": "f7653f0633284ca618ef1e886dcb9f33036a52755445ef1e7d98afb054556b81",
+    "output/spacing-dense-seed-20260930/comparison-results/right_deeper_step-baseline.log": "e8d0ea5d77b172f470ee3b2f5509b2fbe2853aad89fc39bae58cf5e6f0f55cc1",
+    "output/spacing-dense-seed-20260930/comparison-results/right_deeper_step-prototype.json": "cac199ccae5746a2b85bbdca485dfaf0fb5fd4e2578bac5dcdf55f4dfc001f85",
+    "output/spacing-dense-seed-20260930/comparison-results/right_deeper_step-prototype.log": "9c84cae255bb598ab8830236023ebaf91a49ed12730d9172db76ee968a48404e",
+    "output/synthetic-characterization-next-20260929/cases/rear_central_notch.json": "9aa49ab8b2ae8c597742301ee4da49108aabb58fa5459f0c745e9aac402ac3a9",
+    "output/spacing-dense-seed-20260930/comparison-results/rear_central_notch-baseline.json": "c66e890ee465c1ccdf9a23ac308c53791c870aab2624fa73d59effb862fac3d7",
+    "output/spacing-dense-seed-20260930/comparison-results/rear_central_notch-baseline.log": "4c2518f74f0b1673c7a7f59778a0853df7b7cfed5668f5d950ba731d08f45245",
+    "output/spacing-dense-seed-20260930/comparison-results/rear_central_notch-prototype.json": "5acc306a636902dcd041c910a8025b398c03644b3635c3db001542dc19916af4",
+    "output/spacing-dense-seed-20260930/comparison-results/rear_central_notch-prototype.log": "0ab0a7f0fca0d359e0fa540e2f3d693fac569e1e6d0f0f0a00e4136edb3d5229",
+    "output/synthetic-characterization-next-20260929/cases/entrance_neck.json": "a764f6b5c7568f30e72f1d96da0ba24edff34e6f8bead1f3557d5a08c9e401c7",
+    "output/spacing-dense-seed-20260930/comparison-results/entrance_neck-baseline.json": "17cdb12e0a7360cd14a1d9ee0297f2dc3363933706f54925935db2255f8de5f0",
+    "output/spacing-dense-seed-20260930/comparison-results/entrance_neck-baseline.log": "4d85d477de632a5f683b4290818465b4f5af701d5c09e643738f49e64ee90a5e",
+    "output/spacing-dense-seed-20260930/comparison-results/entrance_neck-prototype.json": "9e796917c2a43d2d0c7e9faa0eedc14d85cf948c57534c8c5cbc217404f8af25",
+    "output/spacing-dense-seed-20260930/comparison-results/entrance_neck-prototype.log": "9a2096f906a708205cad5635d1315d321b00ff83a83b7bb0e3e6a41f8dbca650",
+    "output/synthetic-characterization-next-20260929/cases/oblique_side_bite.json": "600dae916c61f643a6ece145435541d2b3ede4ffe426e5351b83484b26a64028",
+    "output/spacing-dense-seed-20260930/comparison-results/oblique_side_bite-baseline.json": "258b5fb8985e2fd7eabb4ff63070944d0e9ca2d60cebbc292bf507b4c8fc4689",
+    "output/spacing-dense-seed-20260930/comparison-results/oblique_side_bite-baseline.log": "562ca93836a4272b720699da9d40bbe2f5236d3f52b05f9a38b44826a97015fd",
+    "output/spacing-dense-seed-20260930/comparison-results/oblique_side_bite-prototype.json": "6b2296ef01ba1a724d3ad21b1862774cc7fb1d2bbab4e74cc9d4e04b60d0c90b",
+    "output/spacing-dense-seed-20260930/comparison-results/oblique_side_bite-prototype.log": "13fe7b7eed7b96ec69cdc699e32b0a3305adec8889e994b9889c47588a3a3188",
+    "output/synthetic-characterization-next-20260929/cases/central_island.json": "85f511cea8104d46355557ce5fd04e10b6b012ca3b4c242e2746c738b5864d48",
+    "output/spacing-dense-seed-20260930/comparison-results/central_island-baseline.json": "f3b69e019c0ccf11a2e14c830f17c751f15e12f568ea8f33e70d3005f487ddcb",
+    "output/spacing-dense-seed-20260930/comparison-results/central_island-baseline.log": "1d2211fd97bb7b191ca04ef06a653eca3d018ab50196493ed80e9e0abc471daa",
+    "output/spacing-dense-seed-20260930/comparison-results/central_island-prototype.json": "8329e5684ca4cb23f905af4bd8a6a213403769820177f594564774c503bc3e51",
+    "output/spacing-dense-seed-20260930/comparison-results/central_island-prototype.log": "9673004a7c340fb8fb37e118094f7ee86c5237307d911db1b2cd6c45a8492715",
+    "output/synthetic-characterization-next-20260929/cases/oblique_two_islands.json": "713f3f596fff681e758ce5b07d63a5e589c7569969bf8ddb63e4482ade1e712f",
+    "output/spacing-dense-seed-20260930/comparison-results/oblique_two_islands-baseline.json": "ea9b60177dd1d08cc57d7c088b4d5c9093f0f5ece93c083da3e8343c5a3cb085",
+    "output/spacing-dense-seed-20260930/comparison-results/oblique_two_islands-baseline.log": "0edea254d3aaa3163a22afbdaf2090776d2589a0d9e99fa015f866580759f25e",
+    "output/spacing-dense-seed-20260930/comparison-results/oblique_two_islands-prototype.json": "5ca2e1c1ae3cebfdeb7ece6cf113f40a1960127c32636bb941eb9694375eefb3",
+    "output/spacing-dense-seed-20260930/comparison-results/oblique_two_islands-prototype.log": "c6f5442ce3d42eb4a649de9cf2c0d908024eeabbc08a3e54d98ff81823382247",
+    "output/synthetic-characterization-next-20260929/cases/separate_entry_exit.json": "8061b0f1c9a53cb0351fbcbcdd37f024ddf6a1b6ac839c6be582e6b51edcf6f4",
+    "output/spacing-dense-seed-20260930/comparison-results/separate_entry_exit-baseline.json": "2671a18860cbc945fb2692831e3de40f73d361a947182a19128668b7c224c8ab",
+    "output/spacing-dense-seed-20260930/comparison-results/separate_entry_exit-baseline.log": "b6ea969168b07513d63901242da03a7c5fe3e2f594e62cb65f7ecd75e9c327ba",
+    "output/spacing-dense-seed-20260930/comparison-results/separate_entry_exit-prototype.json": "38fc27d8796358a8535b1ad167146c707a90245b04c407265bd5ad789a66e86d",
+    "output/spacing-dense-seed-20260930/comparison-results/separate_entry_exit-prototype.log": "352cfa0fa293d8b147a490878194785a453582ec46d555dcca255dbe739ccef0",
+    "output/synthetic-characterization-next-20260929/cases/blocked_gate_control.json": "51378fbb3576b9e7e3cbac786cf214fe9e1e35577dfa75dcd9bb7791aca7f437",
+    "output/spacing-dense-seed-20260930/comparison-results/blocked_gate_control-baseline.json": "61ba291be15bd9015434e1acffd5d25dc349e39c769798feee36377d433a9d0a",
+    "output/spacing-dense-seed-20260930/comparison-results/blocked_gate_control-baseline.log": "abac4c1dd312755c4d3b0cf09494df6e6293cdaec9a8e43e67968a7fe327f5e3",
+    "output/spacing-dense-seed-20260930/comparison-results/blocked_gate_control-prototype.json": "ccb4be200ddd5d8ac4986d390513e3e356871d6e1c99a70462ec708f8dff5b0a",
+    "output/spacing-dense-seed-20260930/comparison-results/blocked_gate_control-prototype.log": "6a42d0844a1d408d789ca6770866996f484961b9cb3fc667b4964c056bd195b2",
+    "output/shared-gate-portfolio-20260930/gate-checks/primary_shared_side_shared.json": "733c835b3207b0838af6ee6679847959d08cdda39a365a88b67897d545de003b",
+    "output/spacing-dense-seed-20260930/comparison-results/primary_shared_side_shared-baseline.json": "d0b6f80bc150a15bdf779885409de5ed4d8e13d5b630efc2709e51675d77a357",
+    "output/spacing-dense-seed-20260930/comparison-results/primary_shared_side_shared-baseline.log": "f647daf76a18bd85f3237227cc8622b2da70bb76e27353da387f4572b857450a",
+    "output/spacing-dense-seed-20260930/comparison-results/primary_shared_side_shared-prototype.json": "c7c9cd8bcc35257a893021a20d7fbe912bbd594cfc05b10a2c1411f22ecd110e",
+    "output/spacing-dense-seed-20260930/comparison-results/primary_shared_side_shared-prototype.log": "25ab26b67a0c714535dc8311bb9aa7458eb75517d182cd0de069a9ae711b56c1",
+    "output/shared-gate-portfolio-20260930/gate-checks/primary_shared_narrow_side.json": "5d3886a5a82630c8a90e7c39126b14b931c24415cb6c7dc6006447ae68ea571e",
+    "output/spacing-dense-seed-20260930/comparison-results/primary_shared_narrow_side-baseline.json": "7682fc27d676cc7376891fc135cf777beb75f887dad53d6fe26612f042de141a",
+    "output/spacing-dense-seed-20260930/comparison-results/primary_shared_narrow_side-baseline.log": "aabcaa3c815d912d97fafd3cf16850cff0af01bf47e35586b88a4214b5b5f63c",
+    "output/spacing-dense-seed-20260930/comparison-results/primary_shared_narrow_side-prototype.json": "0dc6d83ac030ed19a4ce543b242f0625b1aa03850a1a8657c720dace113f79e4",
+    "output/spacing-dense-seed-20260930/comparison-results/primary_shared_narrow_side-prototype.log": "ba94cbc894f3f3186e63d54086ac06854a6a2d72eaee67c546a48fd5d3892487",
+    "output/shared-gate-portfolio-20260930/gate-checks/primary_shared_blocked_side.json": "f612f60c7736c4fcdd93f3c1092b0fea45df275a5aa1ba6adc5805b1cbbbc006",
+    "output/spacing-dense-seed-20260930/comparison-results/primary_shared_blocked_side-baseline.json": "1c36089a61a38a4355b9ee28939daab382584a13507752cd7311f640fff03591",
+    "output/spacing-dense-seed-20260930/comparison-results/primary_shared_blocked_side-baseline.log": "8eb98ea8b3738d585cfa097d700fdc85b54a1cef85bebab2f222992a6d5ed63f",
+    "output/spacing-dense-seed-20260930/comparison-results/primary_shared_blocked_side-prototype.json": "7497a146feaae7a27080eaef471ceaa4d565d81f969f2b1dd9dfaf52daa3dcf7",
+    "output/spacing-dense-seed-20260930/comparison-results/primary_shared_blocked_side-prototype.log": "1f9f1b9e3c69ff49fc3cd49da06caedb59a3ec86f4ee8138705f0d3df9558265",
+    "output/shared-gate-portfolio-20260930/gate-checks/three_shared_gates.json": "155024eadd3573dcceaf2f89a6e99f9b01a74dc849d5a68ec65fe6589d3cdda5",
+    "output/spacing-dense-seed-20260930/comparison-results/three_shared_gates-baseline.json": "cab4d1dac01d307047830307d1a6831ad8c76987c0573c316327e11761a3f924",
+    "output/spacing-dense-seed-20260930/comparison-results/three_shared_gates-baseline.log": "619c6f231ed143380b8b681ba16168ac88b274700457a35ebaa557b7961f7791",
+    "output/spacing-dense-seed-20260930/comparison-results/three_shared_gates-prototype.json": "ccd81126e0358967ff2f4df7916ad2543f18b3ef3d4ff7db0cf49fa14572c292",
+    "output/spacing-dense-seed-20260930/comparison-results/three_shared_gates-prototype.log": "94798c8c0d20af7b14251611fa9784dcec0ae7e4872f3c07876a664b713fe7c4",
+    "output/shared-gate-portfolio-20260930/gate-checks/three_shared_gates_rotated217.json": "7b1e7525c896ea24472808e0acc42f63f99ea2af6bf08215c11e15060df7586a",
+    "output/spacing-dense-seed-20260930/comparison-results/three_shared_gates_rotated217-baseline.json": "6ede82993d45c6ded5e232b329480ae63c22f9613c495ce8649fe23ac18f872d",
+    "output/spacing-dense-seed-20260930/comparison-results/three_shared_gates_rotated217-baseline.log": "0405cab795290792239a3dd0ef6520cc93b0a35bbc258b8fa7015f8473c8a65f",
+    "output/spacing-dense-seed-20260930/comparison-results/three_shared_gates_rotated217-prototype.json": "56bba1033742061089176210c8b770447b3baa8cea541b1488d979a63846d1bc",
+    "output/spacing-dense-seed-20260930/comparison-results/three_shared_gates_rotated217-prototype.log": "f26b7127ce9980b69e1e839cf0b61c1a2f0cf8ae38943b497aef75a5a38640b9",
+    "output/shared-gate-portfolio-20260930/gate-checks/separate_exit_rotated37.json": "8f8e53bca4fcd018be4b3228a06d51ee7d20edd8175ed716ea14c7115a3337ad",
+    "output/spacing-dense-seed-20260930/comparison-results/separate_exit_rotated37-baseline.json": "507e1fe4e9198f49d8d973f1f415c4f5ca90bcba26659488d5db2d51aa16c673",
+    "output/spacing-dense-seed-20260930/comparison-results/separate_exit_rotated37-baseline.log": "6e92a0d6cd9ea9c137ef59520bf7a3063f7a8ace08763944412a3024463c8691",
+    "output/spacing-dense-seed-20260930/comparison-results/separate_exit_rotated37-prototype.json": "ea3af70c9a205f5a068d78be9b78ea89952aa4d39e7f81e62c5b791afc361c82",
+    "output/spacing-dense-seed-20260930/comparison-results/separate_exit_rotated37-prototype.log": "6a7c937debd57365ea72fed6e67af494c68cb2c7b7bc07916411986f32b80ec1",
+    "output/shared-gate-portfolio-20260930/gate-checks/exit_first_rotated217.json": "7dcf04e9d31fcf971fd115140bda107c0253cc150f3ef51f478f94d38d268bbb",
+    "output/spacing-dense-seed-20260930/comparison-results/exit_first_rotated217-baseline.json": "2720ef55e6ccdd5c17200d663853fc62444a734321b31c4c45675b3ba01ad808",
+    "output/spacing-dense-seed-20260930/comparison-results/exit_first_rotated217-baseline.log": "a45f770593c8e674f4379eb5e6f25339b9ef88e26eec493bd1ab724a1de51e43",
+    "output/spacing-dense-seed-20260930/comparison-results/exit_first_rotated217-prototype.json": "15467a4710e4c08251bf2eef333b9fb91f17db0d27dde29a45912ef14dc22994",
+    "output/spacing-dense-seed-20260930/comparison-results/exit_first_rotated217-prototype.log": "980cb51fe2a3148720578ff2093405f5fff3fd64dfb6a8a316ddcd609e5e6a74",
+    "output/shared-gate-portfolio-20260930/gate-checks/dual_exit_rotated113.json": "31b15efff99a7ae61653681ddeda10f2c5764f96af740d46da2e5c77490cbbfd",
+    "output/spacing-dense-seed-20260930/comparison-results/dual_exit_rotated113-baseline.json": "a7fa18a91a2fe164652d59b264ae39f21827a4977513ca03e3b15000377f54ed",
+    "output/spacing-dense-seed-20260930/comparison-results/dual_exit_rotated113-baseline.log": "adb47908c15bd434a9df5f2fa1ab254432217fce5388d00ab0fa1132d8e88007",
+    "output/spacing-dense-seed-20260930/comparison-results/dual_exit_rotated113-prototype.json": "c7ea09b0d3f8a6a2ecfbedba94b7cab981c2e2e9b4d384ec0e8116e59567a6f5",
+    "output/spacing-dense-seed-20260930/comparison-results/dual_exit_rotated113-prototype.log": "f08917bf39597e3cda4b5fff8db369d993c4cfb789f1fbf91ad8eef59b904866",
+    "output/shared-gate-portfolio-20260930/gate-checks/blocked_exit_rotated17.json": "92e694b5b6c3a0c4b76673618a4f2b88186ef256822166b8548102a823109e6a",
+    "output/spacing-dense-seed-20260930/comparison-results/blocked_exit_rotated17-baseline.json": "969d8823a2004273be60b5a4be530baa65da6b1c4afca9a790bd1cb09912aa97",
+    "output/spacing-dense-seed-20260930/comparison-results/blocked_exit_rotated17-baseline.log": "64c2aaa4d7b82548f3f241f1807b907426868dc10ae2fd727d0b1787d2eaa6ec",
+    "output/spacing-dense-seed-20260930/comparison-results/blocked_exit_rotated17-prototype.json": "89de9002f76a179e810251310db2f9575b6b3e435b75cd4d6bb0c1687eed6c30",
+    "output/spacing-dense-seed-20260930/comparison-results/blocked_exit_rotated17-prototype.log": "0458a710a9eb78713b6b6912c6205324d2ba95baea2049eceb83ab59e6226f79",
+    "output/shared-gate-portfolio-20260930/gate-checks/narrow_exit_rotated323.json": "07f3f6d096bd2998f34637cb23203b4dfda7eeee4493391b737426f8feb75f11",
+    "output/spacing-dense-seed-20260930/comparison-results/narrow_exit_rotated323-baseline.json": "fff8096fde305e95e334a1a19952803c70e2e6317b970fa2ff6948ec59d1b615",
+    "output/spacing-dense-seed-20260930/comparison-results/narrow_exit_rotated323-baseline.log": "ed6bac83d07f7700fc3c5ea5ec9f31e117b3f6dddfc1adf030d10492156613db",
+    "output/spacing-dense-seed-20260930/comparison-results/narrow_exit_rotated323-prototype.json": "70ca1eaf138351a5b78176001ed65f28b322dc655ebca6f1d12a872cf4e528e6",
+    "output/spacing-dense-seed-20260930/comparison-results/narrow_exit_rotated323-prototype.log": "09bef65d228a6dcccbaee13561a06a3587845f2a753c9c61e4e7d5d16f2e42d8",
+    "output/shared-exit-inputs-20260930/shared_side_exit.json": "decde08a29aa5b92fe1828e923501124971918c94f2fba7754b282608a725018",
+    "output/spacing-dense-seed-20260930/comparison-results/shared_side_exit-baseline.json": "859858685c7562720f7724992d62d3f9daf39bd9568b745c3d678603fbd8c536",
+    "output/spacing-dense-seed-20260930/comparison-results/shared_side_exit-baseline.log": "1478f029c53a928ea39489afe447f2cf1f7761ae8fd826b57a5d833d71c9412b",
+    "output/spacing-dense-seed-20260930/comparison-results/shared-only-proofs/shared_side_exit-prototype.json": "721dbd22ed11ccf2c6322d503d23304798e1582dc237ee43998d30e45f772aa9",
+    "output/spacing-dense-seed-20260930/comparison-results/shared_side_exit-prototype.json": "33afcc24f24a598c61f0051ea1ef2530f9694180347007bee2c482196354c43d",
+    "output/spacing-dense-seed-20260930/comparison-results/shared_side_exit-prototype.log": "63561c5304f361d4d56d3a4a43ce8553b4c79a73075ed8f7ea1ad4d7ceb83daa",
+    "output/shared-exit-inputs-20260930/shared_side_exit_rotated37.json": "8d52eb6f228cefc7c586395f3ae3caa35159a8788a4677e80039b9bd5480cec1",
+    "output/spacing-dense-seed-20260930/comparison-results/shared_side_exit_rotated37-baseline.json": "5a38265af5780424bc89e63e7352f0afaa4e2c02d936d8ea930026d1df1d35f3",
+    "output/spacing-dense-seed-20260930/comparison-results/shared_side_exit_rotated37-baseline.log": "a797b1420a5b98e57a5593cb82d1fd1660b2ae8ab03d2db23bb22e01d45f9159",
+    "output/spacing-dense-seed-20260930/comparison-results/shared-only-proofs/shared_side_exit_rotated37-prototype.json": "43b05a6145ce2c77358e480f38362faee7b77af53538f26700c44cb0ba6e1fbe",
+    "output/spacing-dense-seed-20260930/comparison-results/shared_side_exit_rotated37-prototype.json": "cd0f22a78261059c815d0f40fc40f239256a65df1098def14d1fd7afa80a79c2",
+    "output/spacing-dense-seed-20260930/comparison-results/shared_side_exit_rotated37-prototype.log": "17c6eb6283bbdf987781950c46d3c20f97a3176686a964b55b23979b30c3ed59",
+    "output/shared-exit-inputs-20260930/blocked_shared_side_exit.json": "f9a6ec7163c13c40b67d4978c7f527b4799dfc5abfeab91fc8ba6456fd5b20b2",
+    "output/spacing-dense-seed-20260930/comparison-results/blocked_shared_side_exit-baseline.json": "6fc58151fcbcd8657b8b9b02d2dff859a59abb107907baf28ee1bdf648f68d48",
+    "output/spacing-dense-seed-20260930/comparison-results/blocked_shared_side_exit-baseline.log": "df71ec05ae7780bbc9c38b79e794aba0e698579c1af8491637b42920440d27f4",
+    "output/spacing-dense-seed-20260930/comparison-results/blocked_shared_side_exit-prototype.json": "8ecf597dbf5baf67e0ad0bb6cc9793ea2987c8ad37353d72fff3badc3ba362eb",
+    "output/spacing-dense-seed-20260930/comparison-results/blocked_shared_side_exit-prototype.log": "b921852c6ceb4cc23e2c2b1ca4d3673d4c94cbcd97d208e9d673bf2771151ed3",
+    "output/spacing-dense-seed-20260930/comparison-state.json": "83d38c16a7fcf80f34bd50ef49c78963bafd4869cd113fb93554cac080750148"
+  },
+  "limits": [
+    "Reused algorithm-informed synthetic cases; no real-site or human reference",
+    "Single pair per case does not establish broad deadline stability or general speed",
+    "Rejected bounded search is not physical infeasibility proof",
+    "No full-suite, CLI, installed or integrated qualification implied"
+  ]
+}

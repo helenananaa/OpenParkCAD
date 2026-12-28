@@ -1,0 +1,91 @@
+{
+  "status": "three_meter_proposal_connected_but_full_road_gate_failed",
+  "case": "exit_width_3_angle_0",
+  "accepted_stalls": 0,
+  "fully_evaluated_candidates": 4,
+  "rows": [
+    {
+      "candidate_id": "skeleton-road-skeleton-1:2c7ad1bc6d93a6c59b5a38695a9a1532ca1a37215959431e3ea4ff088f3ad5db",
+      "stall_count": 13,
+      "connected_exit_ids": [
+        "east-exit"
+      ],
+      "road": {
+        "requested": true,
+        "status": "failed",
+        "valid": false,
+        "pose_graph_entry_to_exit_reachable": false,
+        "pose_graph_entry_reachable_parking_start_count": 13,
+        "pose_graph_exit_reachable_parking_exit_count": 0,
+        "pose_graph_stall_count_with_both_road_legs": 0
+      },
+      "failure_class": "repair_failed",
+      "repair_reason": "full_layout_validation_failed"
+    },
+    {
+      "candidate_id": "spacing-95233a7bb2a86f31e7838090",
+      "stall_count": 21,
+      "connected_exit_ids": [
+        "east-exit"
+      ],
+      "road": {
+        "requested": true,
+        "status": "failed",
+        "valid": false,
+        "pose_graph_entry_to_exit_reachable": false,
+        "pose_graph_entry_reachable_parking_start_count": 21,
+        "pose_graph_exit_reachable_parking_exit_count": 0,
+        "pose_graph_stall_count_with_both_road_legs": 0
+      },
+      "failure_class": "repair_failed",
+      "repair_reason": "full_layout_validation_failed"
+    },
+    {
+      "candidate_id": "spacing-306d5453bbd7130ed3262546",
+      "stall_count": 19,
+      "connected_exit_ids": [
+        "east-exit"
+      ],
+      "road": {
+        "requested": true,
+        "status": "failed",
+        "valid": false,
+        "pose_graph_entry_to_exit_reachable": false,
+        "pose_graph_entry_reachable_parking_start_count": 19,
+        "pose_graph_exit_reachable_parking_exit_count": 0,
+        "pose_graph_stall_count_with_both_road_legs": 0
+      },
+      "failure_class": "repair_failed",
+      "repair_reason": "full_layout_validation_failed"
+    },
+    {
+      "candidate_id": "spacing-7b2171e4a22371113134f504",
+      "stall_count": 20,
+      "connected_exit_ids": [
+        "east-exit"
+      ],
+      "road": {
+        "requested": true,
+        "status": "failed",
+        "valid": false,
+        "pose_graph_entry_to_exit_reachable": false,
+        "pose_graph_entry_reachable_parking_start_count": 20,
+        "pose_graph_exit_reachable_parking_exit_count": 0,
+        "pose_graph_stall_count_with_both_road_legs": 0
+      },
+      "failure_class": "repair_failed",
+      "repair_reason": "full_layout_validation_failed"
+    }
+  ],
+  "artifacts": {
+    "output/narrow-exit-tolerance-20261002/paired-results/exit_width_3_angle_0--prototype.json": "c914aaae6920691ed88543f7602d2bdbd0f229c26fea4d6fad5bf54013c19084",
+    "output/narrow-exit-tolerance-20261002/paired-protocol.json": "605b87eb833b5571d30ea7ed8c9fafa9e95a8b97cebc49c2c8470bc9ea1194fc",
+    "output/narrow-exit-inputs-20261002/cases/exit_width_3_angle_0.json": "c49ddcf84637442f5e4e9803532222228c03e0ad4ad6790f15c1e6395a7d1f45",
+    "output/narrow-exit-tolerance-20261002/prototype-source-hashes.json": "161061af6d5164faae4493e8a215f145933b593fdcbb32987ec1888be9a7f542"
+  },
+  "limits": [
+    "Single purpose-designed synthetic 3 m case; other paired outcomes still running",
+    "Connectivity is not a physical feasibility or capacity proof",
+    "No general speed claim from earlier failure termination"
+  ]
+}

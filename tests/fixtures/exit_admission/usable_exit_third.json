@@ -1,0 +1,225 @@
+{
+  "version": "0.3",
+  "name": "Frozen synthetic exit-admission check: usable_exit_third",
+  "units": "m",
+  "standards": {
+    "jurisdiction": "unspecified",
+    "standard_profile": "project-policy-only",
+    "strictness": "conservative",
+    "notes": "Synthetic development case. Not a licensed site, code-compliance example, or constructability proof."
+  },
+  "site": {
+    "boundary": {
+      "type": "polygon",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          56.0,
+          0
+        ],
+        [
+          56.0,
+          65.0
+        ],
+        [
+          0,
+          65.0
+        ]
+      ]
+    },
+    "obstacles": [],
+    "reserved_areas": []
+  },
+  "entrances": [
+    {
+      "id": "south-gate",
+      "mode": "entry_only",
+      "center": [
+        28.0,
+        0
+      ],
+      "width": 10,
+      "heading_degrees": 90,
+      "allowed_movements": [
+        "enter"
+      ]
+    },
+    {
+      "id": "z-east-open",
+      "mode": "exit_only",
+      "center": [
+        56.0,
+        24.7
+      ],
+      "width": 10,
+      "heading_degrees": 180,
+      "allowed_movements": [
+        "exit"
+      ]
+    },
+    {
+      "id": "a-west-narrow",
+      "mode": "exit_only",
+      "center": [
+        0,
+        45.5
+      ],
+      "width": 4,
+      "heading_degrees": 0,
+      "allowed_movements": [
+        "exit"
+      ]
+    },
+    {
+      "id": "b-north-narrow",
+      "mode": "exit_only",
+      "center": [
+        28,
+        65
+      ],
+      "width": 4,
+      "heading_degrees": 270,
+      "allowed_movements": [
+        "exit"
+      ]
+    }
+  ],
+  "vehicles": {
+    "design_vehicle": {
+      "id": "passenger-car",
+      "length": 4.8,
+      "width": 1.9,
+      "wheelbase": 2.8,
+      "min_turning_radius": 5.5,
+      "turning_radius_reference": "outer_front_wheel",
+      "track_width": 1.6,
+      "front_overhang": 1.0,
+      "rear_overhang": 1.0,
+      "swept_path_margin": 0.3,
+      "max_reverse_distance": 12.0
+    }
+  },
+  "parking": {
+    "stall_types": [
+      {
+        "id": "standard-90",
+        "family": "perpendicular",
+        "width": 2.5,
+        "length": 5.0,
+        "allowed_angles": [
+          90
+        ]
+      }
+    ]
+  },
+  "aisles": {
+    "selection_mode": "fixed",
+    "fixed_class": "wide-two-way-no-cross",
+    "classes": [
+      {
+        "id": "wide-two-way-no-cross",
+        "width": 6.0,
+        "capacity": "two_vehicle",
+        "directionality": "two_way"
+      }
+    ]
+  },
+  "constraints": {
+    "setbacks": {
+      "site_boundary": 0.0
+    },
+    "maneuvering": {
+      "require_turning_radius_check": true,
+      "require_swept_path_check": false,
+      "max_reverse_distance": 12.0
+    },
+    "road_traversal": {
+      "enabled": true,
+      "scope": "site_interior",
+      "time_budget_seconds": 60
+    }
+  },
+  "optimization": {
+    "objective": "balanced",
+    "heading_deltas_degrees": [
+      0
+    ],
+    "entrance_offsets": [
+      0
+    ],
+    "enable_branches": true,
+    "max_branches": 2,
+    "branch_sides": [
+      "left",
+      "right"
+    ],
+    "branch_start_positions": [
+      18,
+      30
+    ],
+    "enable_connectors": false,
+    "enable_t_end_caps": false,
+    "promote_candidate_layout_preview": true,
+    "road_network": {
+      "enabled": true,
+      "families": [
+        "legacy",
+        "parallel_ladder"
+      ],
+      "max_skeletons": 2,
+      "dominant_axis_count": 1,
+      "max_parallel_aisles": 3,
+      "max_full_evaluations": 4,
+      "cross_aisle_policy": "both_ends",
+      "refinement_budget_seconds": 120,
+      "repair": {
+        "enabled": true,
+        "max_rounds": 3,
+        "time_budget_seconds": 60,
+        "min_retained_stalls": 1
+      },
+      "spacing_search": {
+        "enabled": true,
+        "inter_aisle_gaps_m": [
+          0,
+          0.65
+        ],
+        "stall_gaps_m": [
+          0,
+          0.65
+        ],
+        "max_variants": 4,
+        "stop_after_improvement": false
+      }
+    },
+    "selector_backend": "cpsat",
+    "weights": {
+      "stall_count": 100,
+      "aisle_area": 0,
+      "dead_end_length": 0,
+      "branch_count": 0
+    }
+  },
+  "metadata": {
+    "fixture_provenance": "synthetic",
+    "quality_split": "frozen_unseen_characterization_before_evaluation",
+    "scenario": "usable_exit_third",
+    "human_reference": "not_available",
+    "corpus": "next_synthetic_20260929",
+    "seed": 2026092923,
+    "index": 10,
+    "width_m": 56.0,
+    "depth_m": 65.0,
+    "angle_degrees": 0,
+    "translation_m": [
+      0,
+      0
+    ],
+    "expected_infeasible_control": false,
+    "sampling_limit": "purpose-designed synthetic stress inputs; not independent field samples or unbiased prevalence estimates",
+    "evidence_scope": "algorithm_informed_synthetic_gate_admission_no_capacity_oracle"
+  }
+}

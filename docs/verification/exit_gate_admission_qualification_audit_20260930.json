@@ -1,0 +1,72 @@
+{
+  "status": "terminal_qualification_independently_audited",
+  "source_inputs": 250,
+  "tests": 927,
+  "coverage_percent_combined_lines_branches": 84.68865127145295,
+  "package_files": 61,
+  "schemas": 4,
+  "reports": [
+    {
+      "lane": "source",
+      "case_id": "separate_entry_exit",
+      "stalls": 62,
+      "complete_report_gates_verified": true,
+      "report_sha256": "6b2df9942f8c560afb303f423f5a593d768bcae6e22b3451ed62b29f5e43ba19"
+    },
+    {
+      "lane": "source",
+      "case_id": "usable_exit_third",
+      "stalls": 62,
+      "complete_report_gates_verified": true,
+      "report_sha256": "45a459c87155ef87a27ac9051f5d26f4ffd858a9a1f7ad0deae1e561d643e6b9"
+    },
+    {
+      "lane": "installed",
+      "case_id": "gate_inboard_16",
+      "stalls": 41,
+      "complete_report_gates_verified": true,
+      "report_sha256": "cf6c35767c42700b08a86324eb3be9c2fff353fd462c3cccfde1d7cc2a43fcfc"
+    },
+    {
+      "lane": "installed",
+      "case_id": "skinny_deep_wing_24",
+      "stalls": 17,
+      "complete_report_gates_verified": true,
+      "report_sha256": "5c0eedf8ae1a8f817335442292fd6e6035abce999ccab332ccc70e0ca2cd33b4"
+    },
+    {
+      "lane": "installed",
+      "case_id": "two_obstacles",
+      "stalls": 42,
+      "complete_report_gates_verified": true,
+      "report_sha256": "0472679c7e55002cbc569589a2ac98ce9ccbc8d54e6a4aa0c7fc0cab06c3d86e"
+    },
+    {
+      "lane": "installed",
+      "case_id": "entrance_neck",
+      "stalls": 58,
+      "complete_report_gates_verified": true,
+      "report_sha256": "9c877a977816a23ac6df9ca2a9fadcf019b85b3c4305a63454938575b11f767e"
+    },
+    {
+      "lane": "installed",
+      "case_id": "separate_entry_exit",
+      "stalls": 62,
+      "complete_report_gates_verified": true,
+      "report_sha256": "b5680f8ade9c4f8b2336867cdb228d27a42b35cf75bb94a50e1d3b01eb08db92"
+    },
+    {
+      "lane": "installed",
+      "case_id": "usable_exit_third",
+      "stalls": 62,
+      "complete_report_gates_verified": true,
+      "report_sha256": "989963d0eb7d7ca5860ff71796cab37b784f4a786141f379ead6478ef1775812"
+    }
+  ],
+  "limits": [
+    "Single local development environment; unpublished wheel with existing dependencies.",
+    "Synthetic cases only; no real-site or human-layout capacity reference.",
+    "Report audit inspects completed pipeline checks, not an independent physics implementation.",
+    "No optimal capacity or general timing claim."
+  ]
+}

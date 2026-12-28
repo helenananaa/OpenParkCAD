@@ -1,0 +1,24 @@
+{
+  "status": "full_regression_passed",
+  "tests": 729,
+  "test_failures": 0,
+  "test_errors": 0,
+  "coverage_percent_combined_lines_branches": 84.46548395992279,
+  "coverage_requirement_percent": 80,
+  "source_files_verified": 222,
+  "source_files_unchanged": true,
+  "template_revision": "orthogonal-tangents-scoped-exclusions-5",
+  "artifacts": {
+    "full-source-hashes.json": "855f9ec646a467e48691e3bd21a82d7c5b777e2601f0d0d86d9eda31c8e796a6",
+    "full-source.zip": "e464c6ff4907f4d28529c662bdd2768d10eb016f79b784ce149c2a9a901f33ca",
+    "full-tests.xml": "8e490dff3d1376d041b492d029d03e7a489626c98f020cc8e09a6961d388b751",
+    "full-coverage.json": "0abbecc98a818103ceef8c7afb32b58120b5a18e42d10aba0d0198b944f73b04"
+  },
+  "limits": [
+    "single local Windows/Python environment",
+    "full regression is not real-site or human CAD qualification",
+    "installed wheel and live browser interaction were not checked by this suite"
+  ],
+  "repair_version": "ladder-conflict-repair-3",
+  "candidate_schedule": "base_and_first_variant_per_skeleton_then_round_robin-1"
+}
