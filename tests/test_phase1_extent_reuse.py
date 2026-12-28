@@ -121,7 +121,10 @@ def test_each_actual_input_change_misses_and_matches_original(field):
 @pytest.mark.parametrize("owner,name", [
     (phase1, "_geometry_fits"), (phase1, "_module_step_width"),
     (layout_geometry, "main_aisle_polygon"), (layout_geometry.affinity, "rotate"),
-    (phase1._geometry_operations, "union_all"), (phase1._geometry_operations, "covers"),
+    (phase1._geometry_operations, "union_all"),
+    # Shapely 2.2 dispatches scalar geometries directly to the native predicate.
+    ((phase1._geometry_operations.lib, "covers_scalar")
+     if hasattr(phase1._geometry_operations.lib, "covers_scalar") else (phase1._geometry_operations, "covers")),
     (phase1._geometry_operations, "linearrings"), (phase1.BaseGeometry, "covers"),
     (phase1.ShapelyPolygon, "covers"),
 ])

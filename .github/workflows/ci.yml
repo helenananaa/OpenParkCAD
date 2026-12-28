@@ -96,6 +96,8 @@ jobs:
         run: |
           python -m pytest -q -rs \
             tests/test_candidate_cpsat.py \
+            tests/test_ladder_repair.py \
+            tests/test_graph_planner.py \
             tests/test_selection_rebuild.py \
             tests/test_stall_modules.py \
             tests/test_mixed_segment_scoring.py \

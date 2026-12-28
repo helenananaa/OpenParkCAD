@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 from dataclasses import replace
+from importlib.util import find_spec
 import json
 from pathlib import Path
 import time
@@ -37,6 +38,17 @@ def raw_layout():
 
 def config_for(layout):
     return parse_road_network_mapping(layout.site.optimization["road_network"]).repair
+
+
+def assert_selector(selector, *, feasible):
+    assert selector["requested"] == "cpsat"
+    if find_spec("ortools") is None:
+        assert selector["actual"] == "greedy"
+        assert selector["fallback_reason"] == "ortools_missing"
+        assert selector["status"] == ("heuristic" if feasible else "infeasible_locked_conflicts")
+    else:
+        assert selector["actual"] == "cpsat"
+        assert selector["status"] == ("optimal" if feasible else "infeasible")
 
 
 def road_partial_layout():
@@ -78,7 +90,7 @@ def test_dense_conflict_repair_validates_every_retained_journey(raw_layout, repa
     assert report["rounds"][-1]["parking_passed"] == 12
     assert {x["stall_id"] for x in report["removed_stalls"]} == {s.id for s in raw_layout.stalls} - {s.id for s in layout.stalls}
     assert all(row["conflicts_with_retained"] for row in report["removed_stalls"])
-    assert report["rounds"][0]["selector"]["status"] == "optimal"
+    assert_selector(report["rounds"][0]["selector"], feasible=True)
     assert "not_site_global" in report["solver_scope"]
     assert raw_layout.road_traversal_validation == {}
 
@@ -217,7 +229,7 @@ def test_conflicting_locked_stalls_fail_closed(raw_layout, repaired):
     assert not report["accepted"] and report["status"] == "failed"
     assert layout.stalls == locked.stalls
     assert report["pinned_stall_ids"] == sorted([a, b])
-    assert report["rounds"][0]["selector"]["status"] == "infeasible"
+    assert_selector(report["rounds"][0]["selector"], feasible=False)
 
 
 def test_retention_floor_cannot_be_satisfied_by_an_empty_or_tiny_layout(raw_layout):

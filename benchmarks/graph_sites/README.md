@@ -32,4 +32,10 @@ compares placed and paved geometry. Its `capacity` field is the
 was generated separately from the previous working tree. It does not use
 the corrected centerline check. Wall times are descriptive and may vary.
 
+The archived SHA-256 values cover the exact bytes used for each solve.
+The twelve files in this directory and `examples/phase0_site.json` used CRLF
+line endings. The other fourteen inputs used LF. Git may convert line endings
+on checkout. Check for that difference before comparing input hashes across
+platforms.
+
 [Experiment and limitations](../../docs/planning_architecture.zh-CN.md) · [Records](../../docs/verification/road_graph_comparison.jsonl)
