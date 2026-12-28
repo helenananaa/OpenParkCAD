@@ -767,6 +767,8 @@ def reverse_in_90_template(
     geometry_tolerance: float = 1e-7,
     sample_step: float = 0.2,
     max_heading_step_degrees: float = 1.5,
+    _valid_approaches: list[ReverseIn90Template] | None = None,
+    _aisle_half_width: float | None = None,
 ) -> ReverseIn90Template:
     """Construct an audited reverse-in template for a perpendicular stall.
 
@@ -931,6 +933,8 @@ def reverse_in_90_template(
         heading_reject_reason="stall_not_perpendicular_to_serving_aisle",
         template_version="reverse_in_90_bicycle_v1",
         arc_label="reverse_90_arc",
+        valid_approaches=_valid_approaches,
+        aisle_half_width=_aisle_half_width,
         simulation_fail_reason="reverse_in_90_simulation_failed",
         narrow_aisle_reason="serving_aisle_too_narrow_for_reverse_in_90",
         not_constructible_reason="reverse_in_90_template_not_constructible",
@@ -1859,6 +1863,8 @@ def _search_reverse_in_arc_candidates(
     require_explicit_track_width: bool,
     geometry_tolerance: float,
     extra_details: dict[str, Any] | None = None,
+    valid_approaches: list[ReverseIn90Template] | None = None,
+    aisle_half_width: float | None = None,
 ) -> ReverseIn90Template:
     margin = max(vehicle.swept_path_margin, 0.0)
     allowed_area = unary_union((active_drivable, stall_geometry.buffer(margin)))
@@ -1890,7 +1896,18 @@ def _search_reverse_in_arc_candidates(
             failures.append((arc_from_origin.reason or "reverse_arc_simulation_failed", arc_from_origin.details))
             continue
         arc_end = arc_from_origin.final_pose
-        for arc_end_depth in _template_arc_end_depths(target_depth):
+        depths = _template_arc_end_depths(target_depth)
+        if aisle_half_width is not None:
+            # Place the approach rear axle exactly on the serving road's
+            # centerline. For a quarter turn the transverse displacement
+            # is the rear-axle radius. The actual simulated displacement
+            # also covers translated/rotated coordinates without snapping.
+            tangent_depth = arc_end.x * inward[0] + arc_end.y * inward[1] - aisle_half_width
+            if 0 <= tangent_depth <= target_depth:
+                depths = (tangent_depth, *(v for v in depths if v != tangent_depth))
+            if crossing_rule == "forbidden":
+                depths = tuple(v for v in depths if v >= tangent_depth - geometry_tolerance)
+        for arc_end_depth in depths:
             arc_target = (
                 midpoint[0] + inward[0] * arc_end_depth,
                 midpoint[1] + inward[1] * arc_end_depth,
@@ -2000,6 +2017,10 @@ def _search_reverse_in_arc_candidates(
             details={"failures": [{"reason": item[0], "details": item[1]} for item in failures], **details},
         )
     candidates.sort(key=lambda item: (item[0], item[1], item[2], item[3]))
+    if valid_approaches is not None:
+        # Both tangent directions have already been simulated. Preserve the
+        # alternative for an actual road-leg failure, never as a validation.
+        valid_approaches.extend(item[4] for item in candidates if item[4].valid)
     return candidates[0][4]
 
 

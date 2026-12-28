@@ -34,7 +34,9 @@ def _rebuild_geometry(site, usable, base, road_gap, include_shared_connections):
     return _build_one(site, usable, base.axis_degrees, base.aisle_count, base.policy,
         site.aisle_width, site.stall.length, site.aisle_width + 2 * site.stall.length + road_gap,
         max(2 * site.stall.width, 8.0), terminal_u=base.skeleton.source.get("terminal_u"),
-        entry_u=base.skeleton.source.get("entry_u"), include_shared_connections=include_shared_connections)
+        entry_u=base.skeleton.source.get("entry_u"),
+        lane_centers=base.skeleton.source.get("lane_centers_m"),
+        include_shared_connections=include_shared_connections)
 
 
 def _append_shared_choices(site, usable, bases, candidates, config, deadline, evaluation_limit):
@@ -98,8 +100,20 @@ def _append_shared_choices(site, usable, bases, candidates, config, deadline, ev
     return attempts
 
 
+def _with_outer_rows(site, skeleton):
+    """Both cross aisles run along increasing local v. Only face away from the parking roads."""
+    if skeleton.source.get("topology_variant") or skeleton.source.get("policy") != "both_ends":
+        return skeleton
+    outer = {"S-CROSS-ENTRY": "left", "S-CROSS-FAR": "right"}
+    segments = [replace(seg, parking_sides=(outer[seg.id],)) if seg.id in outer else seg
+                for seg in skeleton.segments]
+    return make_skeleton(family=skeleton.family, nodes=skeleton.nodes, segments=segments,
+                         movements=skeleton.movements, entrance_ids=skeleton.entrance_ids,
+                         source={**dict(skeleton.source), "outer_rows": True}, site=site, strict=False)
+
+
 def expand_spacing_candidates(site: SiteSpec, generation: LadderGenerationResult, config: SpacingSearchConfig,
-                              *, deadline: float | None = None,
+                              *, deadline: float | None = None, outer_rows: bool = False,
                               evaluation_limit: int | None = None):
     if not config.enabled:
         return generation, None
@@ -148,26 +162,14 @@ def expand_spacing_candidates(site: SiteSpec, generation: LadderGenerationResult
             if deadline is not None and time.perf_counter() >= deadline:
                 row["status"] = "incomplete"
                 continue
-            if base.skeleton.source.get("topology_variant") in (SIDE_WING_LOOP_VERSION, ASYMMETRIC_WING_LOOP_VERSION):
-                built = _build_side_wing_loops(site, usable, base.axis_degrees,
-                                               site.aisle_width, site.stall.length,
-                                               max(2 * site.stall.width, 8.0), road_gap=road_gap,
-                                               terminal_u=(None if "wing_terminal_us" in base.skeleton.source else
-                                                           base.skeleton.source.get("terminal_u")),
-                                               wing_terminal_us=base.skeleton.source.get("wing_terminal_us"),
-                                               max_parking_aisles=base.aisle_count,
-                                               include_shared_connections=include_shared_connections)
-            else:
-                built = _build_one(site, usable, base.axis_degrees, base.aisle_count, base.policy,
-                                   site.aisle_width, site.stall.length,
-                                   site.aisle_width + 2 * site.stall.length + road_gap,
-                                   max(2 * site.stall.width, 8.0),
-                                   terminal_u=base.skeleton.source.get("terminal_u"),
-                                   entry_u=base.skeleton.source.get("entry_u"),
-                                   include_shared_connections=include_shared_connections)
+            built = _rebuild_geometry(site, usable, base, road_gap, include_shared_connections)
             if built is None:
                 continue
             skeleton, components = built
+            # Keep the original and the first spaced grid as fallbacks.
+            # A translated grid may also use the outside of a cross aisle.
+            if outer_rows and phase > 0 and stall_gap > 0:
+                skeleton = _with_outer_rows(site, skeleton)
             identity_payload = {"skeleton_id": skeleton.skeleton_id, "stall_gap_m": stall_gap}
             if phase:
                 identity_payload["stall_start_phase"] = phase

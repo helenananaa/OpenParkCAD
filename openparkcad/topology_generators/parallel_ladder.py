@@ -582,6 +582,23 @@ def _build_with_terminal_fallback(site, usable, heading, count, policy, aisle_wi
     return None, attempts, entry_attempts
 
 
+def _minimum_entry_station(site, u_min, aisle_width):
+    """Leave room for both gate tangents, including the outbound front overhang."""
+    from openparkcad.road_traversal_models import parse_traversal_policy
+    from openparkcad.swept_path import resolve_vehicle_overhangs
+    from openparkcad.vehicle_kinematics import rear_axle_turning_radius
+
+    station = max(u_min, 0.0) + aisle_width / 2
+    vehicle = site.vehicle
+    if parse_traversal_policy(site).requested and vehicle is not None:
+        radius = rear_axle_turning_radius(vehicle)
+        overhangs = resolve_vehicle_overhangs(vehicle)
+        if radius.valid and radius.rear_axle_radius is not None and overhangs.valid:
+            reach = max(vehicle.wheelbase + overhangs.front_overhang, overhangs.rear_overhang)
+            station = max(station, radius.rear_axle_radius + reach + vehicle.swept_path_margin + 0.05)
+    return station
+
+
 def _build_one(
     site: SiteSpec,
     usable: BaseGeometry,
@@ -595,6 +612,7 @@ def _build_one(
     *,
     terminal_u: float | None = None,
     entry_u: float | None = None,
+    lane_centers: tuple[float, ...] | None = None,
     include_shared_connections: bool = True,
 ) -> tuple[RoadSkeleton, dict[str, float]] | None:
     entrance = _primary_entrance(site)
@@ -606,26 +624,20 @@ def _build_one(
     v0 = (v_min + v_max - pack) / 2.0
     aisle_vs = [v0 + aisle_width / 2.0 + i * pitch for i in range(count)]
     ev = _to_local(entrance.center, frame, heading)[1]
-    if not (aisle_vs[0] - aisle_width - 1e-7 <= ev <= aisle_vs[-1] + aisle_width + 1e-7):
+    if lane_centers is not None:
+        if (len(lane_centers) != count or any(not math.isfinite(v) for v in lane_centers)
+                or any(b - a < pitch - 1e-7 for a, b in zip(lane_centers, lane_centers[1:]))):
+            return None
+        aisle_vs = list(lane_centers)
+    elif not (aisle_vs[0] - aisle_width - 1e-7 <= ev <= aisle_vs[-1] + aisle_width + 1e-7):
         shift = ev - (aisle_vs[0] + aisle_vs[-1]) / 2.0
         aisle_vs = [v + shift for v in aisle_vs]
         if aisle_vs[0] - aisle_width / 2.0 < v_min - 0.2 or aisle_vs[-1] + aisle_width / 2.0 > v_max + 0.2:
             return None
-    u_entry = max(u_min + aisle_width / 2.0, aisle_width / 2.0)
+    u_entry = _minimum_entry_station(site, u_min, aisle_width)
     from openparkcad.road_traversal_models import parse_traversal_policy
-    from openparkcad.swept_path import resolve_vehicle_overhangs
-    from openparkcad.vehicle_kinematics import rear_axle_turning_radius
 
     traversal_requested = parse_traversal_policy(site).requested
-    if traversal_requested and site.vehicle is not None:
-        vehicle = site.vehicle
-        radius = rear_axle_turning_radius(vehicle)
-        overhangs = resolve_vehicle_overhangs(vehicle)
-        if radius.valid and radius.rear_axle_radius is not None and overhangs.valid:
-            # Both ingress and egress need a tangent before the cross aisle.
-            # The outbound anchor is inset by the front reach of the vehicle.
-            reach = max(vehicle.wheelbase + overhangs.front_overhang, overhangs.rear_overhang)
-            u_entry = max(u_entry, radius.rear_axle_radius + reach + vehicle.swept_path_margin + 0.05)
     if entry_u is not None:
         u_entry = max(u_entry, entry_u)
     u_far = u_max - aisle_width / 2.0
@@ -762,6 +774,7 @@ def _build_one(
                 "policy": policy,
                 "aisle_count": count,
                 "pitch": pitch,
+                **({"lane_centers_m": list(lane_centers)} if lane_centers is not None else {}),
                 **({"exit_connection_version": ("dedicated-exit-flared-1" if any(s.source.get("generator") == "dedicated-exit-flared-1" for s in segments) else "shared-gate-ray-1" if shared_ids else "dedicated-exit-ray-2"), "connected_exit_ids": list(exit_ids)}
                    if exit_ids else {}),
                 **({"connected_shared_gate_ids": list(shared_ids)} if shared_ids else {}),

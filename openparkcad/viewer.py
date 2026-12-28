@@ -31,6 +31,7 @@ def write_review_html(bundle: dict[str, Any], path: str | Path) -> None:
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>{title}</title>
   <link rel="stylesheet" href="{escape(css_name)}"/>
 </head>
@@ -44,15 +45,27 @@ def write_review_html(bundle: dict[str, Any], path: str | Path) -> None:
     <label>Candidate <select id="candidate-select"></select></label>
     <label><input type="checkbox" id="layer-aisles" checked/> aisles</label>
     <label><input type="checkbox" id="layer-stalls" checked/> stalls</label>
+    <label id="graph-label" hidden><input type="checkbox" id="layer-graph" checked/> road graph</label>
+    <label id="change-label" hidden><input type="checkbox" id="layer-changes" checked/> compare parent</label>
+    <label id="space-label" hidden><input type="checkbox" id="layer-space"/> unassigned area</label>
     <label><input type="checkbox" id="layer-journeys" checked/> journeys</label>
     <label><input type="checkbox" id="layer-failures" checked/> failures</label>
     <button type="button" id="play-journey">Play stall journey</button>
   </div>
+  <div id="graph-summary" aria-live="polite" hidden></div>
   <div id="layout">
     <svg id="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"></svg>
     <aside id="details">
-      <h2>Details</h2>
-      <pre id="detail-text"></pre>
+      <section id="inspection" hidden>
+        <p id="object-label"></p>
+        <h2 id="object-title"></h2>
+        <div id="object-info"></div>
+        <p id="object-hint"></p>
+      </section>
+      <details id="raw-details" open>
+        <summary>Details</summary>
+        <pre id="detail-text"></pre>
+      </details>
     </aside>
   </div>
   <script type="application/json" id="review-bundle">{encoded}</script>

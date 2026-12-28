@@ -31,6 +31,14 @@ def main(argv: list[str] | None = None) -> int:
 
     solve_parser = subparsers.add_parser("solve", help="Generate a parking layout for a site JSON file.")
     solve_parser.add_argument("site", help="Path to site JSON")
+    solve_parser.add_argument(
+        "--maximize-parking", action="store_true",
+        help="Evaluate road-graph seeds by verified 90-degree stall count, without feedback edits.",
+    )
+    solve_parser.add_argument(
+        "--joint-search", action="store_true",
+        help="Jointly edit road-graph connectivity and curb parking. Require complete interior journeys.",
+    )
     solve_parser.add_argument("--out", default="output/layout.dxf", help="DXF output path")
     solve_parser.add_argument("--preview", default="output/layout.svg", help="SVG preview path")
     solve_parser.add_argument("--report", default="output/report.json", help="JSON report path")
@@ -206,7 +214,12 @@ def _solve(args: argparse.Namespace) -> int:
             return _error(str(exc), exit_code=4)
 
     try:
-        layout = generate_layout(site)
+        if getattr(args, "maximize_parking", False) or getattr(args, "joint_search", False):
+            from openparkcad.generator import generate_capacity_layout
+
+            layout = generate_capacity_layout(site, joint_search=getattr(args, "joint_search", False))
+        else:
+            layout = generate_layout(site)
     except ValueError as exc:
         return _error(f"could not generate layout: {exc}")
 

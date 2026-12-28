@@ -349,8 +349,19 @@ def poses_joinable(
 
 def layout_traversal_identity(layout: LayoutResult, policy: TraversalPolicy) -> str:
     vehicle = layout.site.vehicle
+    graph_settings = {}
+    if layout.generation_mode == "road_graph":
+        from openparkcad.maneuver_validation import _centerline_crossing_rule
+
+        graph_settings = {
+            "road_graph": layout.site.metadata.get("road_graph"),
+            "routing": "incident-roads-and-centerline-parking-3",
+            "centerline_crossing": _centerline_crossing_rule(layout.site),
+            "max_parking_reverse": policy.source_maneuvering.get("max_reverse_distance"),
+        }
     payload = {
         "algorithm_version": policy.algorithm_version,
+        **graph_settings,
         **({"template_revision": TEMPLATE_REVISION} if policy.requested else {}),
         "scope": policy.scope,
         "requested": policy.requested,

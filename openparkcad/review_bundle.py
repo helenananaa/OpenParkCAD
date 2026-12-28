@@ -141,6 +141,7 @@ def _layout_snapshot(layout: LayoutResult, *, candidate_id: str, official: bool)
         "score": dict(layout.score or {}),
         "stall_count": layout.stall_count,
         "geometry": snapshot_candidate_geometry(layout),
+        **({"road_graph": meta.get("road_graph")} if layout.generation_mode == "road_graph" else {}),
         "family": meta.get("skeleton_family"),
         "skeleton_id": meta.get("skeleton_id"),
         "generation_mode": layout.generation_mode,
@@ -213,6 +214,7 @@ def _search_candidate_snapshot(item: dict[str, Any], official_id: str) -> dict[s
         "score": {"total": item.get("official_score_total")},
         "stall_count": item.get("stall_count"),
         "geometry": deepcopy(geometry),
+        **({"road_graph": item["road_graph"]} if item.get("road_graph") else {}),
         "family": item.get("family"),
         "skeleton_id": item.get("skeleton_id"),
         "generation_mode": item.get("generation_mode"),
@@ -273,6 +275,9 @@ def _journey_records(layout: LayoutResult) -> list[dict[str, Any]]:
                 "status": item.get("status"),
                 "entrance_id": item.get("entrance_id"),
                 "exit_id": item.get("exit_id"),
+                **({"path_length": item.get("path_length"), "reverse_distance": item.get("reverse_distance"),
+                    "parking_approach": (item.get("details") or {}).get("parking_approach")}
+                   if layout.generation_mode == "road_graph" else {}),
                 "trajectory": traces.get(stall_id) or (item.get("details") or {}).get("trajectory") or [],
             }
         )
@@ -280,9 +285,9 @@ def _journey_records(layout: LayoutResult) -> list[dict[str, Any]]:
 
 
 def _official_id(layout: LayoutResult) -> str:
-    if layout.generation_mode == "parallel_ladder" and (layout.site.metadata or {}).get("spacing_candidate_id"):
+    if layout.generation_mode in {"parallel_ladder", "road_graph"} and (layout.site.metadata or {}).get("spacing_candidate_id"):
         return str(layout.site.metadata["spacing_candidate_id"])
-    if layout.generation_mode == "parallel_ladder" and (layout.site.metadata or {}).get("skeleton_id"):
+    if layout.generation_mode in {"parallel_ladder", "road_graph"} and (layout.site.metadata or {}).get("skeleton_id"):
         return f"skeleton-{layout.site.metadata['skeleton_id']}"
     search = layout.layout_search if isinstance(layout.layout_search, dict) else {}
     if search.get("official_candidate_id"):

@@ -65,7 +65,7 @@ def build_and_select_ladder_modules(
     legacy_stall_order: dict[str, tuple[tuple[int, str, int], tuple[int, int, int]]] = {}
     for segment_position, segment in enumerate(skeleton.segments):
         check_refinement_deadline(deadline)
-        if segment.role != "parking_aisle":
+        if segment.role != "parking_aisle" and not _outer_row(skeleton, segment):
             continue
         modules.extend(_modules_for_segment(site, skeleton, segment, usable,
                                             legacy_stall_order, segment_position))
@@ -121,6 +121,11 @@ def build_and_select_ladder_modules(
     )
 
 
+def _outer_row(skeleton, segment):
+    return (skeleton.source.get("outer_rows") and segment.role == "cross_aisle"
+            and segment.id in {"S-CROSS-ENTRY", "S-CROSS-FAR"})
+
+
 def _modules_for_segment(site: SiteSpec, skeleton: RoadSkeleton, segment, usable,
                          legacy_stall_order: dict[str, tuple[tuple[int, str, int], tuple[int, int, int]]],
                          segment_position: int) -> list[LadderModule]:
@@ -134,7 +139,8 @@ def _modules_for_segment(site: SiteSpec, skeleton: RoadSkeleton, segment, usable
         width=segment.width,
         heading_degrees=heading,
     )
-    phase = float(skeleton.source.get("stall_start_phase", 0.0))
+    phases = skeleton.source.get("segment_phases", {})
+    phase = float(phases.get(segment.id, skeleton.source.get("stall_start_phase", 0.0)))
     if not math.isfinite(phase) or not 0.0 <= phase < 1.0:
         raise ValueError("skeleton stall_start_phase must be a finite fraction in [0, 1)")
     stalls = place_main_family_stalls(
@@ -150,6 +156,14 @@ def _modules_for_segment(site: SiteSpec, skeleton: RoadSkeleton, segment, usable
         stall_gap_m=float(skeleton.source.get("stall_gap_m", 0.0)),
     )
     junction_points = [node.point for node in skeleton.nodes if node.kind in {"junction", "entrance_port"}]
+    outer = _outer_row(skeleton, segment)
+    if outer:
+        # The parking roads meet the opposite curb. Reserve the gate, exit
+        # connections and both turning ends. All roads remain collision objects.
+        junction_points = [node.point for node in skeleton.nodes
+                           if node.kind == "entrance_port" or node.id in {
+                               segment.start_node_id, segment.end_node_id, "N-GATE"
+                           } or node.id.startswith("N-EXIT")]
     clearance = segment.width / 2.0
     from openparkcad.road_traversal_models import parse_traversal_policy
     from openparkcad.vehicle_kinematics import rear_axle_turning_radius
@@ -162,6 +176,8 @@ def _modules_for_segment(site: SiteSpec, skeleton: RoadSkeleton, segment, usable
             clearance = max(clearance, 2.0 * radius)
     kept = []
     for stall in stalls:
+        if outer and stall.aisle_side not in segment.parking_sides:
+            continue
         poly = ShapelyPolygon(stall.polygon)
         if any(poly.distance(ShapelyPoint(point)) < clearance for point in junction_points):
             continue

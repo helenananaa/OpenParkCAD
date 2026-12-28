@@ -70,6 +70,17 @@ class ProjectService:
     def accept_layout(self, layout: LayoutResult, *, site: dict[str, Any] | None = None, locks: list[dict[str, Any]] | None = None) -> int:
         with self._lock:
             site_payload = deepcopy(site) if site is not None else site_dict_from_layout(layout)
+            if layout.generation_mode == "road_graph":
+                # A caller may supply the input from before the CLI mode was
+                # selected. Reopening and regenerating must keep its checks.
+                site_payload.setdefault("optimization", {})["road_network"] = deepcopy(
+                    layout.site.optimization["road_network"])
+                site_payload.setdefault("constraints", {})["road_traversal"] = deepcopy(
+                    layout.site.constraints["road_traversal"])
+                site_payload.setdefault("metadata", {}).update({
+                    k: deepcopy(layout.site.metadata[k]) for k in ("road_graph", "graph_placement")
+                    if k in layout.site.metadata
+                })
             lock_payload = locks if locks is not None else (self.state.revisions[-1].locks if self.state.revisions else [])
             lock_payload = deepcopy(lock_payload)
             digest = input_digest(site_payload, lock_payload)
@@ -103,7 +114,7 @@ class ProjectService:
         aisle = next((item for item in self.last_accepted.aisles if item.id == aisle_id), None)
         if aisle is None:
             raise ValueError(f"aisle {aisle_id} not in accepted layout")
-        if self.last_accepted.generation_mode == "parallel_ladder":
+        if self.last_accepted.generation_mode in {"parallel_ladder", "road_graph"}:
             return self.lock_road(aisle_id)
         lock = replace(lock_from_aisle(aisle), project_object_id=self.state.object_ids.get(aisle.id, aisle.id))
         self._append_lock(lock)
@@ -324,6 +335,14 @@ class ProjectService:
         # Revision inputs own their mutable data; later caller or historical
         # edits must not change the payload covered by this revision's digest.
         site, locks = deepcopy((site, locks))
+        # A regenerated solution can have moved roads or repacked curbs.
+        # Seed the next edit with the accepted solution, never a stale
+        # parent from an earlier revision. Keep historical digests intact.
+        if self.last_accepted is not None and self.last_accepted.generation_mode == "road_graph":
+            meta = self.last_accepted.site.metadata
+            site.setdefault("metadata", {}).update({
+                key: deepcopy(meta[key]) for key in ("road_graph", "graph_placement") if key in meta
+            })
         digest = input_digest(site, locks)
         if self.state.revisions and not self.state.undo_stack:
             self.state.undo_stack.append(deepcopy(self.state.to_record()))
@@ -380,7 +399,7 @@ class ProjectService:
         from openparkcad.skeleton_identity import official_skeleton_mapping
 
         mapping = official_skeleton_mapping(layout)
-        if mapping.get("skeleton_id") and layout.generation_mode == "parallel_ladder":
+        if mapping.get("skeleton_id") and layout.generation_mode in {"parallel_ladder", "road_graph"}:
             from openparkcad.layout_locks import _polygon_mismatch
             current_locks = [parse_lock(item) for item in self.state.revisions[-1].locks] if self.state.revisions else []
             # S-* / P-* are local to a skeleton; identical slots in a different

@@ -88,6 +88,13 @@ def _official_aisle_polygon(segment, site: SiteSpec) -> list[tuple[float, float]
     site_poly = ShapelyPolygon(site.boundary)
     if site_poly.is_empty or derived.is_empty:
         return list(derived.exterior.coords)[:-1] if not derived.is_empty else []
+    # The port is at the real gate. Its connecting interior pavement starts
+    # at the setback line, just like the main aisle in the legacy generator.
+    # Never cut around an obstacle or bridge disconnected fragments.
+    if segment.id == "S-THROAT" and site.margin > 0:
+        inset = derived.intersection(site_poly.buffer(-site.margin, join_style="mitre"))
+        if inset.geom_type == "Polygon" and not inset.is_empty and not inset.interiors:
+            return list(inset.exterior.coords)[:-1]
     clipped = derived.intersection(site_poly)
     polygon = _largest_polygon(clipped)
     if polygon is None or polygon.is_empty or polygon.area < 1e-6:

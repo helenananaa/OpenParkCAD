@@ -1,9 +1,9 @@
-"""Outer search over legacy baseline plus opt-in parallel_ladder skeletons (N7)."""
+"""Road-network dispatch, common vehicle evaluation and audited candidate reporting."""
 
 from __future__ import annotations
 
 import time
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from typing import Any
 
 from openparkcad.models import LayoutResult, SiteSpec
@@ -16,13 +16,17 @@ from openparkcad.road_network_config import (
 from openparkcad.scoring import score_total
 from openparkcad.search_budget import RefinementDeadlineExceeded
 from openparkcad.skeleton_identity import official_skeleton_mapping
-from openparkcad.topology_generators.ladder_layout import layout_from_skeleton
-from openparkcad.topology_generators.ladder_modules import build_and_select_ladder_modules
-from openparkcad.topology_generators.parallel_ladder import generate_parallel_ladder_skeletons
 
 REPORT_VERSION = "road-network-search-1"
 OFFICIAL_GENERATION_MODE = "parallel_ladder"
 ADAPTIVE_SCHEDULE_VERSION = "observed-unreachable-road-deferred-1"
+
+
+def build_and_select_ladder_modules(*args, **kwargs):
+    """Keep the legacy selection hook out of the graph planner's imports."""
+    from openparkcad.topology_generators.ladder_modules import build_and_select_ladder_modules as select
+
+    return select(*args, **kwargs)
 
 
 def _observe_road_connectivity(road: dict[str, Any], skeleton_id: str, unreachable: set[str]) -> None:
@@ -64,6 +68,20 @@ def _locks_valid(layout: LayoutResult) -> bool:
     return locks_satisfied(layout, locks)[0] and not lock_site_conflicts(layout, locks)
 
 
+def _complete_journeys(layout: LayoutResult) -> bool:
+    """The capacity objective counts only bays with individual passing evidence."""
+    road = layout.road_traversal_validation or {}
+    journeys = road.get("journeys") or []
+    if (not layout.stalls or road.get("requested") is not True or road.get("executed") is not True
+            or road.get("status") != "passed" or road.get("valid") is not True
+            or road.get("stall_count") != layout.stall_count or road.get("stall_coverage") != layout.stall_count
+            or not isinstance(journeys, list) or len(journeys) != layout.stall_count):
+        return False
+    passed = {j.get("stall_id") for j in journeys
+              if isinstance(j, dict) and j.get("status") == "passed" and j.get("valid") is True}
+    return len(passed) == layout.stall_count and passed == {stall.id for stall in layout.stalls}
+
+
 def road_network_requested(site: SiteSpec) -> bool:
     raw = (site.optimization or {}).get("road_network")
     if not isinstance(raw, dict):
@@ -71,7 +89,8 @@ def road_network_requested(site: SiteSpec) -> bool:
     return parse_road_network_mapping(raw).enabled is True
 
 
-def apply_road_network_search(site: SiteSpec, baseline: LayoutResult) -> LayoutResult:
+def apply_road_network_search(site: SiteSpec, baseline: LayoutResult, *, maximize: bool = False,
+                              joint_search: bool = False) -> LayoutResult:
     raw = (site.optimization or {}).get("road_network")
     if not isinstance(raw, dict):
         return baseline
@@ -79,14 +98,22 @@ def apply_road_network_search(site: SiteSpec, baseline: LayoutResult) -> LayoutR
     if config.enabled is not True:
         return baseline
     families = list(config.families)
+    if "road_graph" in families or joint_search:
+        if not maximize or baseline.stalls or not config.repair.enabled or not config.spacing_search.enabled:
+            raise ValueError("road graph search requires the verified capacity profile and empty baseline")
+        if "road_graph" not in families:
+            raise ValueError("joint search requires the road_graph family")
+        return _search_graph(site, config, baseline)
     if "parallel_ladder" not in families:
         report = _empty_report(requested=True, executed=True, families=families)
         report["notes"] = ["families exclude parallel_ladder"]
         return _with_report(baseline, report)
 
+    from openparkcad.topology_generators.parallel_ladder import generate_parallel_ladder_skeletons
+
     promotion = bool((site.optimization or {}).get("promote_candidate_layout_preview"))
     ladder = generate_parallel_ladder_skeletons(site, config=raw)
-    from openparkcad.generator import _finalize_candidate, _layout_valid
+    from openparkcad.generator import _layout_valid
 
     budget_seconds = _refinement_budget_seconds(site, config)
     max_full = config.max_full_evaluations
@@ -95,11 +122,9 @@ def apply_road_network_search(site: SiteSpec, baseline: LayoutResult) -> LayoutR
     official = baseline
     started = time.perf_counter()
     deadline = started + budget_seconds
-    from openparkcad.topology_generators.ladder_spacing import expand_spacing_candidates
+    from openparkcad.planning.portfolio import prepare_portfolio
 
-    ladder, spacing = expand_spacing_candidates(site, ladder, config.spacing_search,
-                                               deadline=deadline, evaluation_limit=max_full)
-    candidates = list(ladder.candidates)
+    ladder, candidates, spacing, packing = prepare_portfolio(site, ladder, config, deadline, maximize=maximize)
     unreachable_road_ids: set[str] = set()
     schedule_adjustments = []
     baseline_valid = False
@@ -119,6 +144,9 @@ def apply_road_network_search(site: SiteSpec, baseline: LayoutResult) -> LayoutR
     attempted_evaluations = 0
     if spacing is not None and any(item["status"] == "incomplete" for item in spacing["attempts"]):
         exhaustion_reasons.add("refinement_time_limit")
+    from functools import partial
+
+    evaluate = partial(_evaluate_candidate, site=site, config=config, backend=backend, maximize=maximize)
     for index, candidate in enumerate(candidates):
         limits = []
         if attempted_evaluations >= max_full:
@@ -133,87 +161,19 @@ def apply_road_network_search(site: SiteSpec, baseline: LayoutResult) -> LayoutR
                 evaluated.append(_incomplete_skeleton_row(rest, budget_reasons=limits))
             break
         attempted_evaluations += 1
-        item_started = time.perf_counter()
-        try:
-            catalog = build_and_select_ladder_modules(site, candidate.skeleton, backend=backend, deadline=deadline)
-            if time.perf_counter() >= deadline:
-                raise RefinementDeadlineExceeded("refinement_time_limit")
-            layout = layout_from_skeleton(site, candidate.skeleton, catalog.selected_stalls)
-            if time.perf_counter() >= deadline:
-                raise RefinementDeadlineExceeded("refinement_time_limit")
-            repair = None
-            if config.repair.enabled:
-                from openparkcad.ladder_repair import repair_ladder_layout
-
-                layout, repair = repair_ladder_layout(layout, config.repair, backend=backend, deadline=deadline)
-            else:
-                layout = _finalize_candidate(layout, deadline=deadline)
-        except RefinementDeadlineExceeded as exc:
-            partial = getattr(exc, "partial_layout", None)
-            if partial is None:
-                row = _incomplete_skeleton_row(candidate, budget_reasons=["refinement_time_limit"])
-                row.update(attempted=True, elapsed_seconds=time.perf_counter() - item_started)
-            else:
-                row = _evaluated_skeleton_row(
-                    candidate, partial, catalog, False, time.perf_counter() - item_started, locks_valid=None,
-                )
-                row.update(incomplete=True, failure_class="budget_exhausted", selected_reason="budget_exhausted")
-                row["budget_reasons"].append("refinement_time_limit")
-            evaluated.append(row)
-            exhaustion_reasons.add("refinement_time_limit")
-            exhaustion_reasons.update(row["budget_reasons"])
-            continue
-        deadline_hit = time.perf_counter() >= deadline
-        layout_valid = False
-        locks_valid = None
-        if not deadline_hit:
-            layout_valid = _layout_valid(layout)
-            deadline_hit = time.perf_counter() >= deadline
-        if layout_valid and not deadline_hit:
-            locks_valid = _locks_valid(layout)
-            deadline_hit = time.perf_counter() >= deadline
-        valid = not deadline_hit and layout_valid and locks_valid is True and (repair is None or repair["accepted"])
-        row = _evaluated_skeleton_row(
-            candidate, layout, catalog, valid, time.perf_counter() - item_started, locks_valid=locks_valid,
-        )
-        if repair is not None:
-            row["repair"] = repair
-            row["incomplete"] = row["incomplete"] or repair["status"] == "incomplete"
-            if repair["status"] == "incomplete":
-                row["budget_reasons"].append({
-                    "repair_time_budget_exhausted": "repair_time_limit",
-                    "repair_round_budget_exhausted": "repair_round_limit",
-                }.get(repair.get("reason"), "repair_incomplete"))
-            row["modules"]["selected_stall_count_before_repair"] = len(catalog.selected_stalls)
-            row["modules"]["official_stall_count"] = layout.stall_count
-            if not repair["accepted"]:
-                row["failure_class"] = "repair_incomplete" if row["incomplete"] else "repair_failed"
-        # Gates and the review snapshot can themselves use the remaining budget.
-        # Recheck after them, before certifying or promoting the result.
-        deadline_hit = deadline_hit or time.perf_counter() >= deadline
-        candidate_score = score_total(layout) if valid and not deadline_hit else None
-        deadline_hit = deadline_hit or time.perf_counter() >= deadline
-        if deadline_hit:
-            row.update(incomplete=True, failure_class="budget_exhausted")
-            row["budget_reasons"].append("refinement_time_limit")
-        exhaustion_reasons.update(row["budget_reasons"])
-        if row["incomplete"]:
-            valid = False
-            row["valid"] = False
+        trial = evaluate(candidate, deadline)
+        row, layout = trial.row, trial.layout
         evaluated.append(row)
-        if not deadline_hit and time.perf_counter() >= deadline:
-            deadline_hit = True
-            valid = False
-            row.update(valid=False, incomplete=True, failure_class="budget_exhausted")
-            row["budget_reasons"].append("refinement_time_limit")
-            exhaustion_reasons.add("refinement_time_limit")
+        exhaustion_reasons.update(row["budget_reasons"])
+        if layout is None or trial.expired:
+            row["selected_reason"] = "budget_exhausted"
+            continue
+        valid, candidate_score = row["valid"], trial.score
         improved = valid and (best_verified_score is None or candidate_score > best_verified_score + 1e-6)
         if improved:
             best_verified_score = candidate_score
         if not promotion:
             row["selected_reason"] = "promotion_off"
-        elif deadline_hit:
-            row["selected_reason"] = "budget_exhausted"
         elif not valid:
             row["selected_reason"] = "candidate_invalid"
         elif not official_valid:
@@ -221,7 +181,9 @@ def apply_road_network_search(site: SiteSpec, baseline: LayoutResult) -> LayoutR
             official_valid = True
             official_score = candidate_score
             row["selected_reason"] = "recovered_feasible"
-        elif candidate_score > official_score + 1e-6:
+        elif ((maximize and layout.stall_count > official.stall_count)
+              or ((not maximize or layout.stall_count == official.stall_count)
+                  and candidate_score > official_score + 1e-6)):
             official = layout
             official_score = candidate_score
             row["selected_reason"] = "promoted"
@@ -283,7 +245,151 @@ def apply_road_network_search(site: SiteSpec, baseline: LayoutResult) -> LayoutR
     if spacing is not None:
         report["spacing_search"] = spacing
         report["counts"]["not_evaluated"] = sum(1 for row in evaluated if row.get("not_evaluated"))
+    if packing is not None:
+        report["aisle_packing"] = packing
+    if maximize:
+        report["objective"] = "verified_stalls_then_score"
     return _with_report(official, report)
+
+
+def _search_graph(site: SiteSpec, config: RoadNetworkConfig, baseline: LayoutResult) -> LayoutResult:
+    """Seed-only control and feedback arm share the exact same evaluation path."""
+    from functools import partial
+    from openparkcad.planning.joint import search_graph
+
+    started = time.perf_counter()
+    seconds = _refinement_budget_seconds(site, config)
+    backend = str(site.optimization.get("selector_backend") or "greedy")
+    evaluate = partial(_evaluate_candidate, site=site, config=config, backend=backend, maximize=True)
+    outcome, generation = search_graph(site, config, evaluate, started + seconds, time.perf_counter,
+                                       feedback_enabled=config.graph_feedback)
+    official = outcome.incumbent.layout if outcome.incumbent is not None else baseline
+    evaluated = list(outcome.trials)
+    limits = set(outcome.limits)
+    for row in evaluated:
+        limits.update(row["budget_reasons"])
+    for pending in outcome.pending:
+        row = _incomplete_skeleton_row(pending.design, budget_reasons=outcome.limits)
+        row.update(operator=pending.operator, parent_candidate_id=pending.parent)
+        evaluated.append(row)
+    report = _empty_report(requested=True, executed=True, families=["road_graph"])
+    report["counts"].update(
+        generated=len(evaluated) + generation.get("duplicate_designs", 0),
+        deduplicated=generation.get("duplicate_designs", 0),
+        prefilter_passed=len(evaluated), retained=len(evaluated),
+        fully_evaluated=sum(not row["incomplete"] for row in outcome.trials),
+        attempted_evaluations=len(outcome.trials), verified=sum(row["valid"] for row in outcome.trials),
+        incomplete=sum(row["incomplete"] for row in evaluated), not_evaluated=len(outcome.pending),
+    )
+    if not evaluated and not limits:
+        report["failure_class"] = "no_graph_candidate"
+    elapsed = time.perf_counter() - started
+    if outcome.incumbent is not None:
+        from openparkcad.planning.graph.coverage import space_use
+
+        report["space_use"] = space_use(official)
+    report.update(
+        objective="verified_stalls_then_score", promotion_requested=True,
+        budget={"exhausted": bool(limits), "exhaustion_reasons": sorted(limits),
+                "configured_seconds": seconds, "elapsed_seconds": elapsed,
+                "max_full_evaluations": config.max_full_evaluations},
+        skeletons=evaluated, graph_search=generation,
+        joint_search={"version": "street-neighborhood-1", "trace": outcome.trace,
+                      "winner_id": outcome.winner.key if outcome.winner else None,
+                      "seed_count": generation["seed_count"],
+                      "neighborhood_count": sum(row["operator"] != "seed" for row in evaluated)},
+        baseline_retained=False,
+        official_mapping=official_skeleton_mapping(official) if outcome.incumbent is not None else None,
+    )
+    return _with_report(official, report)
+
+
+@dataclass(frozen=True)
+class _Trial:
+    layout: LayoutResult | None
+    row: dict[str, Any]
+    score: float | None
+    expired: bool
+
+
+def _evaluate_candidate(candidate, deadline, *, site, config, backend, maximize, assemble=None) -> _Trial:
+    """One authoritative evaluation path for seed and neighborhood proposals."""
+    from openparkcad.generator import _finalize_candidate, _layout_valid
+
+    item_started = time.perf_counter()
+    try:
+        if assemble is not None:
+            catalog, layout = assemble(candidate, backend, deadline)
+        else:
+            from openparkcad.topology_generators.ladder_layout import layout_from_skeleton
+
+            catalog = build_and_select_ladder_modules(site, candidate.skeleton, backend=backend, deadline=deadline)
+            if time.perf_counter() >= deadline:
+                raise RefinementDeadlineExceeded("refinement_time_limit")
+            layout = layout_from_skeleton(site, candidate.skeleton, catalog.selected_stalls)
+        if time.perf_counter() >= deadline:
+            raise RefinementDeadlineExceeded("refinement_time_limit")
+        repair = None
+        if config.repair.enabled:
+            if assemble is not None:
+                from openparkcad.network_repair import repair_fixed_network as repair_network
+            else:
+                from openparkcad.ladder_repair import repair_ladder_layout as repair_network
+            layout, repair = repair_network(
+                layout, config.repair, backend=backend, deadline=deadline,
+                prune_blocked_stalls=maximize or "lane_centers_m" in candidate.skeleton.source,
+            )
+        else:
+            layout = _finalize_candidate(layout, deadline=deadline)
+    except RefinementDeadlineExceeded as exc:
+        partial = getattr(exc, "partial_layout", None)
+        if partial is None:
+            row = _incomplete_skeleton_row(candidate, budget_reasons=["refinement_time_limit"])
+            row.update(attempted=True, elapsed_seconds=time.perf_counter() - item_started)
+        else:
+            row = _evaluated_skeleton_row(
+                candidate, partial, catalog, False, time.perf_counter() - item_started, locks_valid=None,
+            )
+            row.update(incomplete=True, failure_class="budget_exhausted", selected_reason="budget_exhausted")
+            row["budget_reasons"].append("refinement_time_limit")
+        return _Trial(None, row, None, True)
+    deadline_hit = time.perf_counter() >= deadline
+    layout_valid = False
+    locks_valid = None
+    if not deadline_hit:
+        layout_valid = _layout_valid(layout) and (not maximize or _complete_journeys(layout))
+        deadline_hit = time.perf_counter() >= deadline
+    if layout_valid and not deadline_hit:
+        locks_valid = _locks_valid(layout)
+        deadline_hit = time.perf_counter() >= deadline
+    valid = not deadline_hit and layout_valid and locks_valid is True and (repair is None or repair["accepted"])
+    row = _evaluated_skeleton_row(
+        candidate, layout, catalog, valid, time.perf_counter() - item_started, locks_valid=locks_valid,
+    )
+    if repair is not None:
+        row["repair"] = repair
+        row["incomplete"] = row["incomplete"] or repair["status"] == "incomplete"
+        if repair["status"] == "incomplete":
+            row["budget_reasons"].append({
+                "repair_time_budget_exhausted": "repair_time_limit",
+                "repair_round_budget_exhausted": "repair_round_limit",
+            }.get(repair.get("reason"), "repair_incomplete"))
+        row["modules"]["selected_stall_count_before_repair"] = len(catalog.selected_stalls)
+        row["modules"]["official_stall_count"] = layout.stall_count
+        if not repair["accepted"]:
+            row["failure_class"] = "repair_incomplete" if row["incomplete"] else "repair_failed"
+    # Gates and the review snapshot can themselves use the remaining budget.
+    # Recheck after them, before certifying or promoting the result.
+    deadline_hit = deadline_hit or time.perf_counter() >= deadline
+    candidate_score = score_total(layout) if valid and not deadline_hit else None
+    deadline_hit = deadline_hit or time.perf_counter() >= deadline
+    if deadline_hit:
+        row.update(incomplete=True, failure_class="budget_exhausted")
+        row["budget_reasons"].append("refinement_time_limit")
+    if row["incomplete"]:
+        valid = False
+        row["valid"] = False
+    return _Trial(layout, row, candidate_score if valid else None, deadline_hit)
 
 
 def _refinement_budget_seconds(site: SiteSpec, config: RoadNetworkConfig) -> float:
@@ -300,6 +406,7 @@ def _refinement_budget_seconds(site: SiteSpec, config: RoadNetworkConfig) -> flo
 
 def _incomplete_skeleton_row(candidate: Any, *, budget_reasons: list[str] | None = None) -> dict[str, Any]:
     return {
+        **_placement(candidate),
         **({"topology_variant": candidate.skeleton.source["topology_variant"]}
            if candidate.skeleton.source.get("topology_variant") else {}),
         **({"wing_terminal_us": list(candidate.skeleton.source["wing_terminal_us"]),
@@ -318,7 +425,7 @@ def _incomplete_skeleton_row(candidate: Any, *, budget_reasons: list[str] | None
         "candidate_id": candidate.candidate_id or f"skeleton-{candidate.skeleton.skeleton_id}",
         "skeleton_id": candidate.skeleton.skeleton_id,
         "family": candidate.skeleton.family,
-        "source": "parallel_ladder",
+        "source": candidate.skeleton.family,
         "prefilter_score": candidate.prefilter_score,
         "stall_count": None,
         "score_total": None,
@@ -333,6 +440,18 @@ def _incomplete_skeleton_row(candidate: Any, *, budget_reasons: list[str] | None
         "modules": None,
         "gates": None,
     }
+
+
+def _placement(candidate):
+    if candidate.skeleton.family == "road_graph":
+        return {"road_graph": candidate.network.record, "placement": candidate.placement(),
+                **({"move": candidate.move} if candidate.move else {})}
+    centers = candidate.skeleton.source.get("lane_centers_m")
+    outer = candidate.skeleton.source.get("outer_rows")
+    if centers is None and not outer:
+        return {}
+    return {"placement": {"axis_degrees": candidate.axis_degrees, "outer_rows": bool(outer),
+                          **({"lane_centers_m": list(centers)} if centers is not None else {})}}
 
 
 def _evaluated_skeleton_row(
@@ -360,6 +479,7 @@ def _evaluated_skeleton_row(
         else:
             failure = "candidate_invalid"
     return {
+        **_placement(candidate),
         "skeleton_id": candidate.skeleton.skeleton_id,
         **({"topology_variant": candidate.skeleton.source["topology_variant"]}
            if candidate.skeleton.source.get("topology_variant") else {}),
@@ -385,7 +505,7 @@ def _evaluated_skeleton_row(
         if candidate.skeleton.source.get("spacing_version") else None,
         "generation_mode": layout.generation_mode,
         "family": candidate.skeleton.family,
-        "source": "parallel_ladder",
+        "source": candidate.skeleton.family,
         "prefilter_score": candidate.prefilter_score,
         "stall_count": layout.stall_count,
         "score_total": score_total(layout) if layout.score else None,

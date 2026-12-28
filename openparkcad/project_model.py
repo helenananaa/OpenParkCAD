@@ -165,6 +165,7 @@ def accepted_layout_snapshot(layout: LayoutResult) -> dict[str, Any]:
             "main_stall_id": layout.site.main_stall.id if layout.site.main_stall else None,
             "branch_stall_id": layout.site.branch_stall.id if layout.site.branch_stall else None,
             "aisle_width": layout.site.aisle_width,
+            **({"fixed_aisle_class": layout.site.fixed_aisle_class} if layout.generation_mode == "road_graph" else {}),
             "angle_degrees": layout.site.angle_degrees,
             "margin": layout.site.margin,
         },
@@ -217,6 +218,9 @@ def layout_from_project_state(state: ProjectState) -> LayoutResult | None:
         metadata.update(skeleton_id=mapping["skeleton_id"], skeleton_family=mapping["family"])
     if mapping.get("spacing_candidate_id"):
         metadata["spacing_candidate_id"] = mapping["spacing_candidate_id"]
+    if mapping.get("road_graph"):
+        metadata["road_graph"] = deepcopy(mapping["road_graph"])
+        metadata["graph_placement"] = deepcopy(mapping.get("graph_placement"))
     site = replace(
         site,
         metadata=metadata,
@@ -224,6 +228,7 @@ def layout_from_project_state(state: ProjectState) -> LayoutResult | None:
         main_stall=specs.get(selection.get("main_stall_id")),
         branch_stall=specs.get(selection.get("branch_stall_id")),
         aisle_width=selection.get("aisle_width", site.aisle_width),
+        fixed_aisle_class=selection.get("fixed_aisle_class", site.fixed_aisle_class),
         angle_degrees=selection.get("angle_degrees", site.angle_degrees),
         margin=selection.get("margin", site.margin),
     )

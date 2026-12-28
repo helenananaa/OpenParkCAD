@@ -95,19 +95,35 @@ class OccupancySet:
     aisle_polygons: dict[str, BaseGeometry]
     entrance_throats: dict[str, BaseGeometry]
     _motion_buffers: _ObstacleBuffers = field(default_factory=_ObstacleBuffers, compare=False, repr=False)
+    _regions: dict = field(default_factory=dict, init=False, compare=False, repr=False)
 
     def road_allowed(self) -> BaseGeometry:
-        parts = [self.road_pavement, *self.entrance_throats.values()]
-        return unary_union(parts)
+        parts = (self.road_pavement, *self.entrance_throats.values())
+        cached = self._regions.get(None)
+        # The dictionaries can still change in a frozen OccupancySet. Retain
+        # references to immutable source shapes and compare identities.
+        if cached and len(cached[0]) == len(parts) and all(a is b for a, b in zip(cached[0], parts)):
+            return cached[1]
+        result = unary_union(parts)
+        self._regions[None] = (parts, result)
+        return result
 
     def parking_allowed(self, stall_id: str, serving_aisle_id: str | None, *, margin: float = 0.0) -> BaseGeometry:
         parts = [self.road_pavement]
         stall = self.stall_faces.get(stall_id)
+        aisle = self.aisle_polygons.get(serving_aisle_id) if serving_aisle_id else None
+        cached = self._regions.get(stall_id)
+        if (cached and cached[0] is stall and cached[1] is aisle and cached[2] == margin
+                and cached[3] is self.road_pavement):
+            return cached[4]
         if stall is not None:
             parts.append(stall.buffer(max(margin, 0.0)))
-        if serving_aisle_id and serving_aisle_id in self.aisle_polygons:
-            parts.append(self.aisle_polygons[serving_aisle_id])
-        return unary_union(parts)
+        if aisle is not None:
+            parts.append(aisle)
+        result = unary_union(parts)
+        if stall is not None:
+            self._regions[stall_id] = (stall, aisle, margin, self.road_pavement, result)
+        return result
 
     def obstacles_excluding_stall(self, stall_id: str | None) -> list[BaseGeometry]:
         parts: list[BaseGeometry] = []

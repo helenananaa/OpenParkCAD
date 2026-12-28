@@ -16,18 +16,27 @@
         "type": "string",
         "enum": [
           "legacy",
-          "parallel_ladder"
+          "parallel_ladder",
+          "road_graph"
         ]
       },
       "minItems": 1,
       "default": [
-        "legacy"
-      ]
+        "road_graph"
+      ],
+      "if": {
+        "contains": {
+          "const": "road_graph"
+        }
+      },
+      "then": {
+        "maxItems": 1
+      }
     },
     "max_skeletons": {
       "type": "integer",
       "minimum": 1,
-      "default": 16
+      "description": "Seed graph limit. Graph mode defaults to 4 and the compatibility planner to 16."
     },
     "dominant_axis_count": {
       "type": "integer",
@@ -37,7 +46,7 @@
     "max_parallel_aisles": {
       "type": "integer",
       "minimum": 1,
-      "default": 6
+      "description": "Maximum number of simultaneous parallel parking runs per axis. Graph mode derives an upper bound from parcel size if omitted. The ladder default is 6."
     },
     "max_full_evaluations": {
       "type": "integer",
@@ -115,7 +124,11 @@
         },
         "stall_start_phases": {
           "type": "array",
-          "default": [0, 0.5, 0.75],
+          "default": [
+            0,
+            0.5,
+            0.75
+          ],
           "minItems": 1,
           "maxItems": 8,
           "items": {
@@ -132,6 +145,22 @@
         "stop_after_improvement": {
           "type": "boolean",
           "default": true
+        }
+      }
+    },
+    "graph_feedback": {
+      "type": "boolean",
+      "default": true,
+      "description": "Evaluate topology and curb edits after a verified solution."
+    }
+  },
+  "dependentSchemas": {
+    "graph_feedback": {
+      "properties": {
+        "families": {
+          "contains": {
+            "const": "road_graph"
+          }
         }
       }
     }

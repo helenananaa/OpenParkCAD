@@ -6,12 +6,13 @@ import math
 from dataclasses import dataclass
 from typing import Any
 
-ALLOWED_FAMILIES = frozenset({"legacy", "parallel_ladder"})
+ALLOWED_FAMILIES = frozenset({"legacy", "parallel_ladder", "road_graph"})
 ALLOWED_POLICIES = frozenset({"entry_end", "both_ends"})
 KNOWN_KEYS = frozenset(
     {
         "enabled",
         "families",
+        "graph_feedback",
         "max_skeletons",
         "dominant_axis_count",
         "max_parallel_aisles",
@@ -28,7 +29,7 @@ DEFAULT_DOMINANT_AXIS_COUNT = 2
 DEFAULT_MAX_PARALLEL_AISLES = 6
 DEFAULT_MAX_FULL_EVALUATIONS = 8
 DEFAULT_REFINEMENT_BUDGET_SECONDS = 20.0
-DEFAULT_FAMILIES = ("legacy",)
+DEFAULT_FAMILIES = ("road_graph",)
 DEFAULT_POLICY = "entry_end"
 
 
@@ -63,6 +64,7 @@ class RoadNetworkConfig:
     allow_one_way_loop: bool = False
     repair: RepairConfig = RepairConfig()
     spacing_search: SpacingSearchConfig = SpacingSearchConfig()
+    graph_feedback: bool = True
 
 
 def parse_road_network_mapping(raw: Any) -> RoadNetworkConfig:
@@ -76,6 +78,10 @@ def parse_road_network_mapping(raw: Any) -> RoadNetworkConfig:
 
     enabled = _optional_bool(raw, "enabled", False)
     families = _optional_families(raw)
+    if "road_graph" in families and len(families) != 1:
+        raise ValueError("road_graph cannot be mixed with other road_network families")
+    if "graph_feedback" in raw and "road_graph" not in families:
+        raise ValueError("optimization.road_network.graph_feedback requires road_graph")
     policy = _optional_policy(raw)
     allow_loop = _optional_bool(raw, "allow_one_way_loop", False)
     if allow_loop or policy == "one_way_loop":
@@ -83,6 +89,7 @@ def parse_road_network_mapping(raw: Any) -> RoadNetworkConfig:
     return RoadNetworkConfig(
         enabled=enabled,
         families=families,
+        graph_feedback=_optional_bool(raw, "graph_feedback", True),
         max_skeletons=_optional_positive_int(raw, "max_skeletons", DEFAULT_MAX_SKELETONS),
         dominant_axis_count=_optional_positive_int(raw, "dominant_axis_count", DEFAULT_DOMINANT_AXIS_COUNT),
         max_parallel_aisles=_optional_positive_int(raw, "max_parallel_aisles", DEFAULT_MAX_PARALLEL_AISLES),

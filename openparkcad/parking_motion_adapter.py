@@ -110,6 +110,8 @@ def parking_motion_for_stall(
     occupancy: OccupancySet,
     policy: TraversalPolicy,
     vehicle: VehicleSpec,
+    *,
+    alternatives: dict[str, ReverseIn90Template] | None = None,
 ) -> ParkingMotion:
     family = stall_family_for(layout, stall)
     builder = _TEMPLATE_BUILDERS.get(family)
@@ -135,6 +137,14 @@ def parking_motion_for_stall(
     if serving_geometry is None or stall_geometry is None:
         return _invalid(stall.id, family, "stall_or_aisle_geometry_missing")
     drivable = unary_union((serving_geometry, stall_geometry, occupancy.road_pavement))
+    variants: list[ReverseIn90Template] = []
+    collect = layout.generation_mode == "road_graph" and family == "perpendicular"
+    graph_options = {}
+    if collect:
+        from openparkcad.maneuver_validation import _centerline_crossing_rule
+
+        graph_options = {"_valid_approaches": variants, "_aisle_half_width": layout.site.aisle_width / 2,
+                         "centerline_crossing": _centerline_crossing_rule(layout.site)}
     template = builder(
         vehicle,
         stall,
@@ -142,10 +152,34 @@ def parking_motion_for_stall(
         drivable_area=drivable,
         sample_step=policy.sample_step_m,
         max_heading_step_degrees=policy.max_heading_step_degrees,
+        **graph_options,
     )
     if not template.valid or template.start_pose is None or template.final_pose is None:
         return _invalid(stall.id, family, template.reason or "parking_template_not_constructible", {"template": template.to_record()})
 
+    result = check_parking_approach(layout, stall, occupancy, policy, vehicle, template)
+    for other in variants:
+        if other.variant == template.variant:
+            continue
+        if result.valid:
+            if alternatives is not None:
+                alternatives[stall.id] = other
+            break
+        # Either approach must pass the same occupied-bay and exit checks.
+        alternate = check_parking_approach(layout, stall, occupancy, policy, vehicle, other)
+        if alternate.valid:
+            return alternate
+    return result
+
+
+def check_parking_approach(layout: LayoutResult, stall: ParkingStall, occupancy: OccupancySet,
+                           policy: TraversalPolicy, vehicle: VehicleSpec,
+                           template: ReverseIn90Template) -> ParkingMotion:
+    """Verify one proposed approach from scratch in this exact occupancy."""
+    family = stall_family_for(layout, stall)
+    aisle = _serving_aisle(layout, stall)
+    if aisle is None or not template.valid or template.start_pose is None or template.final_pose is None:
+        return _invalid(stall.id, family, "parking_template_not_constructible")
     inbound = tuple(template.segments)
     inbound_evidence = evaluate_motion(
         vehicle,
@@ -199,12 +233,17 @@ def parking_motion_for_stall(
         )
 
     reverse_distance = sum(abs(segment.distance) for segment in inbound if segment.distance < 0.0)
-    if vehicle.max_reverse_distance is not None and reverse_distance > vehicle.max_reverse_distance + 1e-6:
+    reverse_limit = vehicle.max_reverse_distance
+    if layout.generation_mode == "road_graph":
+        specified = policy.source_maneuvering.get("max_reverse_distance")
+        if specified is not None:
+            reverse_limit = min(float(specified), reverse_limit) if reverse_limit is not None else float(specified)
+    if reverse_limit is not None and reverse_distance > reverse_limit + 1e-6:
         return _invalid(
             stall.id,
             family,
             "parking_reverse_distance_exceeded",
-            {"reverse_distance": reverse_distance, "max_reverse_distance": vehicle.max_reverse_distance},
+            {"reverse_distance": reverse_distance, "max_reverse_distance": reverse_limit},
         )
 
     start_state = make_state(

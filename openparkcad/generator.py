@@ -3,6 +3,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from dataclasses import replace
 from itertools import product
+import math
 
 from openparkcad.candidate_snapshot import attach_candidate_snapshot
 from openparkcad.constraint_geometry_cache import _constraint_geometry_scope
@@ -50,12 +51,71 @@ def collect_layout_candidate_contexts(site: SiteSpec) -> list[LayoutCandidateCon
 @_phase1_extent_scope(enabled=False)
 def generate_layout(site: SiteSpec, locks: list | None = None) -> LayoutResult:
     from openparkcad.layout_locks import generate_with_locks, prepare_site_locks
+    from openparkcad.road_network_config import parse_road_network_mapping
+
+    network = parse_road_network_mapping((site.optimization or {}).get("road_network"))
+    if network.enabled and "road_graph" in network.families:
+        return generate_capacity_layout(site, locks, joint_search=network.graph_feedback)
 
     prepared, merged = prepare_site_locks(site, locks)
     if merged:
         layout = generate_with_locks(prepared, merged, _unconstrained_generate, _finalize_candidate)
         return attach_candidate_snapshot(_with_engineering_validation(layout))
     return _unconstrained_generate(prepared)
+
+
+@_constraint_geometry_scope()
+def generate_capacity_layout(site: SiteSpec, locks: list | None = None, *, joint_search: bool = False) -> LayoutResult:
+    """Maximize verified stall count within the road search budget.
+
+    Never use the unverified legacy preview as a fallback. An empty result
+    retains the candidate diagnostics and is rejected by official publication.
+    """
+    from openparkcad.layout_locks import prepare_site_locks
+    from openparkcad.phase1_support import module_angle_allowed
+    from openparkcad.road_network_search import apply_road_network_search
+    from openparkcad.road_traversal_models import parse_traversal_policy, vehicle_support_reason
+
+    site, _ = prepare_site_locks(site, locks)
+    reason = vehicle_support_reason(site.vehicle)
+    if reason:
+        raise ValueError(f"verified parking requires a supported design vehicle: {reason}")
+    if not site.entrances or not any(g.mode != "exit_only" and "enter" in g.allowed_movements
+                                    for g in site.entrances):
+        raise ValueError("verified parking requires an entry-capable gate")
+    if site.stall.family != "perpendicular" or not module_angle_allowed(90, site.stall.allowed_angles):
+        raise ValueError("verified parking requires a perpendicular 90-degree stall type")
+    if site.aisle_classes:
+        selected = next((cls for cls in site.aisle_classes
+                         if cls.enabled and cls.directionality == "two_way"
+                         and abs(cls.width - site.aisle_width) < 1e-7
+                         and (not site.fixed_aisle_class or cls.id == site.fixed_aisle_class)), None)
+        if selected is None:
+            raise ValueError("verified parking requires a two-way aisle class")
+        # All maneuver checks must see the class that actually supplied the
+        # two-way road, including its centerline rule.
+        site = replace(site, fixed_aisle_class=selected.id)
+    traversal = {"time_budget_seconds": 60, **(site.constraints.get("road_traversal") or {}), "enabled": True}
+    network = {"max_skeletons": 4,
+               "refinement_budget_seconds": 120, **(site.optimization.get("road_network") or {})}
+    if "max_parallel_aisles" not in network:
+        # A parcel diagonal bounds every cross section in any gate frame.
+        # Retain explicit limits, without a fixed road-count ceiling on
+        # large sites that never requested a limit.
+        xs, ys = zip(*site.boundary)
+        diameter = math.hypot(max(xs) - min(xs), max(ys) - min(ys))
+        network["max_parallel_aisles"] = max(1, math.ceil(diameter / site.aisle_width))
+    network.update(enabled=True, families=["road_graph"], graph_feedback=joint_search,
+                   repair={"time_budget_seconds": 60, **network.get("repair", {}), "enabled": True},
+                   spacing_search={**network.get("spacing_search", {}), "enabled": True,
+                                   "stop_after_improvement": False})
+    prepared = replace(
+        site, constraints={**site.constraints, "road_traversal": traversal},
+        optimization={**site.optimization, "road_network": network, "promote_candidate_layout_preview": True},
+    )
+    parse_traversal_policy(prepared)
+    return apply_road_network_search(prepared, LayoutResult(site=prepared, stalls=[]),
+                                     maximize=True, joint_search=joint_search)
 
 
 def _unconstrained_generate(site: SiteSpec) -> LayoutResult:
