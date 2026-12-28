@@ -1310,7 +1310,7 @@ runtime diagnostics, and regression tests.
 
 ## 17. Current Next Step
 
-### Road-network search (v0.5 integration)
+### Road-network search
 
 `optimization.road_network` is an explicit opt-in object in the main input
 Schema as well as the packaged `road-network.schema.json` fragment. Both
@@ -1319,26 +1319,29 @@ represent the same contract and require no remote Schema resolution.
 | Field | Default | Supported values |
 | --- | --- | --- |
 | `enabled` | `false` | Boolean |
-| `families` | `["legacy"]` | Nonempty array of `legacy`, `parallel_ladder` |
-| `max_skeletons` | `16` | Positive integer |
-| `dominant_axis_count` | `2` | Positive integer |
-| `max_parallel_aisles` | `6` | Positive integer |
+| `families` | `["road_graph"]` | Graph-only or explicit compatibility selection of `legacy` and/or `parallel_ladder` |
+| `graph_feedback` | `true` | Graph only. Use verified results to edit roads and curb placement |
+| `max_skeletons` | Graph 4, ladder 16 | Positive number of shortlisted seed networks |
+| `dominant_axis_count` | `2` | Positive integer, ladder only |
+| `max_parallel_aisles` | Graph derived from parcel size, ladder 6 | Positive integer |
 | `max_full_evaluations` | `8` | Positive integer |
-| `refinement_budget_seconds` | Runtime fallback, normally `20` | Positive finite number |
-| `cross_aisle_policy` | `entry_end` | `entry_end`, `both_ends` |
+| `refinement_budget_seconds` | Graph 120, ladder fallback 20 | Positive finite number |
+| `cross_aisle_policy` | `entry_end` | Ladder-only `entry_end`, `both_ends` |
 | `allow_one_way_loop` | `false` | Only `false`; loop generation remains unsupported |
-| `repair` | Disabled | Bounded occupied-stall selection repair; see [contract](dense_repair.md) |
-| `spacing_search` | Disabled | Bounded road/stall gap candidates; see [contract](spacing_search.md) |
+| `repair` | Enabled in graph mode | Bounded occupied-stall selection repair |
+| `spacing_search` | Enabled in graph mode | Bounded road/stall gap candidates |
 
 Omit optional fields to use defaults. Explicit nulls, unknown fields/families,
 booleans used as integers, and unsupported loop requests are rejected even when
 the family is disabled. Runtime also rejects NaN/infinity, which are not JSON
 numbers. JSON Schema treats `1.0` as an integer; the runtime deliberately requires
-integer tokens for integer options. Promotion remains separately opt-in.
+integer tokens for integer options. Explicit ladder generation retains its
+separate promotion switch. Graph mode always requires a verified, nonempty
+solution. See the [effective network settings](road_network_input.md).
 
 Projects persist accepted geometry, search snapshots, skeleton/version and
 project-object/source/official-object mappings. `ProjectService.lock_road(id)`
-locks a road in a ladder without converting it into a single-main-aisle layout.
+locks a road in a graph or ladder while preserving the selected planning mode.
 Conflicting regeneration keeps the last accepted geometry. These are Python
 service operations; this does not add an interactive CAD editor or a project CLI.
 

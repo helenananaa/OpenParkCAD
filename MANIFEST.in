@@ -1,4 +1,9 @@
 recursive-include tests *.py *.json
 include examples/*.json
+include examples/road_graph/*.json
+include benchmarks/graph_sites/*.json benchmarks/graph_sites/README.md
+include tools/run_openparkcad.py tools/compare_planners.py tools/build_graph_demo.py
+include docs/planning_architecture.zh-CN.md docs/proposal_talk.zh-CN.md docs/verified_capacity.md
+include docs/proposal.zh-CN.html docs/verification/road_graph_comparison.jsonl
 include tools/benchmark_generation_quality.py tools/benchmark_layouts.py tools/v0_5_n9_matrix.py
 include benchmarks/layout_v0_4.json benchmarks/layout_v0_5.json

@@ -1,5 +1,7 @@
 # OpenParkCAD
 
+[开题交互演示](docs/proposal.zh-CN.html) · [规划架构与实验](docs/planning_architecture.zh-CN.md) · [答辩讲稿](docs/proposal_talk.zh-CN.md)
+
 OpenParkCAD is a Python-first experimental kernel for generating parking layouts
 inside irregular land parcels. The package version is `0.3.0`; the
 [current capability matrix](docs/current_status.md) and each generated report,
@@ -10,6 +12,21 @@ checker, a construction-design system, or a substitute for independent vehicle,
 fire-access, accessibility, and local-authority review.
 
 ## Current capability
+
+The [road-graph planner](docs/verified_capacity.md) generates topology from
+gate, boundary, obstacle and visibility geometry. It can add or remove links,
+reroute connections, move straight runs and repack individual curbs. Parking
+uses actual connected streets in either direction. Each published bay needs
+an entry, a parking maneuver, an exit maneuver and a return path to an allowed
+gate with the other bays occupied. The offline viewer can overlay the parent
+graph, inspect unassigned areas and play each verified journey.
+
+Use `--joint-search`, or enable `optimization.road_network` without specifying
+a family. The default family for **enabled** network search is now
+`road_graph`. Explicit legacy and ladder configurations are still supported.
+Graph search never calls those generators or falls back to them.
+
+### Earlier planners and qualification history
 
 The opt-in v0.5 `parallel_ladder` development line now includes public input
 Schema validation, project source mappings and road locks, and frozen candidate
@@ -120,6 +137,35 @@ the optional `optimization.selector_backend=cpsat` shadow selector:
 ```
 
 ## Quick start
+
+Run [a small graph input](examples/road_graph/entry_court.json) directly, or
+override the planning strategy of an existing input with `--joint-search`.
+The latter keeps the input file unchanged. On Windows with a relocated
+matching Python environment, `python tools/run_openparkcad.py` can replace
+`python -m openparkcad` in these commands.
+
+```powershell
+python -m openparkcad solve examples/road_graph/entry_court.json --compact-report
+python -m openparkcad solve tests/fixtures/generation_quality/rear_notch.json --joint-search --compact-report `
+  --out output/graph/layout.dxf --preview output/graph/layout.svg --report output/graph/report.json `
+  --review-bundle output/graph/review.json --diagnostics output/graph/rejected.json
+python -m openparkcad view output/graph/review.json --out output/graph/explore.html
+```
+
+For the seed-only control use `--maximize-parking`. Both strategies share
+the graph supply, validation and budgets. The [paired comparison](tools/compare_planners.py)
+records both arms. The current scope is a rigid vehicle, two-way aisles,
+90-degree bays and a common pair of orthogonal axes in the gate frame.
+When no verified plan is found the CLI only writes requested diagnostics.
+
+```powershell
+python -m openparkcad solve examples/phase0_site.json --maximize-parking --compact-report `
+  --out output/verified.dxf --preview output/verified.svg --report output/verified.json `
+  --review-bundle output/verified-review.json --diagnostics output/verified-rejected.json
+```
+
+For the original input-driven workflow, use the command below. The example
+does not request full road traversal in this mode.
 
 ```powershell
 .\.venv\Scripts\openparkcad.exe solve examples/phase0_site.json `
@@ -297,8 +343,8 @@ checks do not establish emergency-apparatus access or regulatory compliance.
 
 The current release does not provide:
 
-- arbitrary road-network synthesis, general intersections, multiple coordinated
-  entrances/exits, or a general loop optimizer;
+- free-angle road geometry, non-orthogonal gate combinations, one-way graph
+  optimization or simultaneous traffic management;
 - general vehicle-path search, multi-point maneuvers, steering transients,
   tyre/dynamic behavior, exact articulated swept paths, or emergency-vehicle
   models;

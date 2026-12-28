@@ -1,5 +1,15 @@
 # Current status
 
+The current [road-graph research planner](verified_capacity.md) is available
+through `--joint-search` or an enabled `road_network` with the default
+`road_graph` family. It searches connected orthogonal road subgraphs and
+curb assignments, rechecking occupied-bay journeys after each modification.
+See [the design and experiment](planning_architecture.zh-CN.md) for the
+scope, comparison protocol and limitations. The release records below
+describe earlier code and do not certify this planner.
+
+## Earlier release checkpoints
+
 The [2026-10-03 local closeout](verification/generation_quality_closeout_20261003.json)
 binds the 2026-10-03 source snapshot to the completed adaptive-order qualification: 1087
 passing full-regression tests, 84.88% combined line/branch coverage, 37 installed

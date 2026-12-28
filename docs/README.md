@@ -6,6 +6,8 @@ Start with the [project README](../README.md) for setup and a first solve.
 
 | Question | Document |
 | --- | --- |
+| 开题时如何讲清研究问题、算法与实验？ | [离线演示](proposal.zh-CN.html) · [架构设计](planning_architecture.zh-CN.md) · [讲稿与问答](proposal_talk.zh-CN.md) |
+| How do I search over road graphs and reproduce the comparisons? | [Graph planner](verified_capacity.md) · [Inputs](road_network_input.md) · [Evidence](verification/road_graph_comparison.jsonl) |
 | What works today, and which checks can I rely on? | [Current status and capability matrix](current_status.md) |
 | Which source and evidence were preserved at the latest local closeout? | [2026-10-03 closeout receipt](verification/generation_quality_closeout_20261003.json) |
 | What input fields are supported? | [Input model](input_model.md) and [JSON Schema](../schema/openparkcad-input.schema.json) |
